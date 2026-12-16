@@ -1482,10 +1482,10 @@
 
         <div class="flex justify-center">
           <button type="button" id="collectionCenterMenuBtn" class="glass-pill px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-extrabold tracking-wide text-white hover:border-white/35 active:scale-95 transition cursor-pointer inline-flex items-center gap-1.5 sm:gap-2 shadow-[0_8px_24px_rgba(0,0,0,0.65)]">
-            <svg class="w-3.5 h-3.5 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <svg id="collectionCenterBtnIcon" class="w-3.5 h-3.5 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
-            <span>Menù</span>
+            <span id="collectionCenterBtnLabel">Menù</span>
           </button>
         </div>
 
@@ -1585,19 +1585,10 @@
 
       <div id="collectionShadesView" class="hidden flex-1 h-full flex-col min-h-0 overflow-hidden pt-2.5 pb-1.5 sm:pt-3 sm:pb-2 relative gap-2">
         <div class="flex items-center justify-between gap-2 shrink-0">
-          <button type="button" id="backToFamiliesBtn" class="glass-pill px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-zinc-200 hover:text-white hover:border-white/30 active:scale-95 transition cursor-pointer flex items-center gap-1.5 shrink-0">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-            <span>Famiglie</span>
-          </button>
-
-          <div class="text-center min-w-0">
+          <div class="text-center min-w-0 mx-auto">
             <div id="familyViewTitle" class="text-sm sm:text-base font-extrabold text-white truncate">Rosso</div>
             <div id="familyViewSubtitle" class="font-mono-code text-[10px] sm:text-xs text-zinc-400">0 / 0 sbloccati</div>
           </div>
-
-          <div class="w-[78px] sm:w-[92px] shrink-0"></div>
         </div>
 
         <div class="flex-1 flex flex-col md:flex-row gap-2.5 sm:gap-4 min-h-0 overflow-hidden">
@@ -6004,11 +5995,37 @@
           headerMenuBtn.classList.remove("hidden"); headerMenuBtn.classList.add("inline-flex");
         }
       }
+      if (phaseId === "phaseCollection") {
+        syncCollectionCenterButton();
+      }
       document.querySelectorAll(".phase").forEach((el) => el.classList.remove("active", "visible"));
       const targetEl = document.getElementById(phaseId);
       if (!targetEl) return;
       targetEl.classList.add("active");
       requestAnimationFrame(() => requestAnimationFrame(() => targetEl.classList.add("visible")));
+    }
+
+    function syncCollectionCenterButton() {
+      const labelEl = document.getElementById("collectionCenterBtnLabel");
+      const iconEl = document.getElementById("collectionCenterBtnIcon");
+      const btnEl = document.getElementById("collectionCenterMenuBtn");
+      const shadesView = document.getElementById("collectionShadesView");
+      const isInsideFamily = shadesView && !shadesView.classList.contains("hidden");
+      if (labelEl) {
+        labelEl.textContent = isInsideFamily ? "Famiglie" : "Menù";
+      }
+      if (iconEl) {
+        if (isInsideFamily) {
+          iconEl.className = "w-3.5 h-3.5 text-amber-300";
+          iconEl.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />`;
+        } else {
+          iconEl.className = "w-3.5 h-3.5 text-zinc-300";
+          iconEl.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />`;
+        }
+      }
+      if (btnEl) {
+        btnEl.setAttribute("aria-label", isInsideFamily ? "Torna alle Famiglie" : "Torna al Menù");
+      }
     }
 
     function startNewRound() {
@@ -6175,91 +6192,64 @@
       renderFamiliesGrid();
       const famView = document.getElementById("collectionFamiliesView");
       const shadesView = document.getElementById("collectionShadesView");
-      if (shadesView) { shadesView.classList.add("hidden"); shadesView.classList.remove("flex", "fluid-subview-enter"); }
-      if (famView) { famView.classList.remove("hidden", "fluid-subview-enter"); void famView.offsetWidth; famView.classList.add("fluid-subview-enter"); }
+      if (famView) famView.classList.remove("hidden");
+      if (shadesView) {
+        shadesView.classList.add("hidden");
+        shadesView.classList.remove("flex", "fluid-subview-enter");
+      }
       showPhase("phaseCollection");
       openNewlyUnlockedShowcaseIfNeeded();
     });
 
     const newlyUnlockedNextBtn = document.getElementById("newlyUnlockedNextBtn");
-    const newlyUnlockedEnterBtn = document.getElementById("newlyUnlockedEnterInventoryBtn");
     if (newlyUnlockedNextBtn) {
       newlyUnlockedNextBtn.addEventListener("click", () => {
         if (activeShowcaseIndex < pendingShowcaseQueue.length - 1) {
           activeShowcaseIndex++;
           renderNewlyUnlockedShowcaseCard();
+        } else {
+          dismissNewlyUnlockedShowcase();
         }
       });
     }
+
+    const newlyUnlockedEnterBtn = document.getElementById("newlyUnlockedEnterInventoryBtn");
     if (newlyUnlockedEnterBtn) {
       newlyUnlockedEnterBtn.addEventListener("click", () => {
         dismissNewlyUnlockedShowcase();
       });
     }
 
-    document.getElementById("openAllMyColorsBtn").addEventListener("click", () => openFamilyShades("my_all"));
-    document.getElementById("openRarityLegendBtn").addEventListener("click", openRarityLegendModal);
-    document.getElementById("detailOpenLegendBtn").addEventListener("click", openRarityLegendModal);
-    document.getElementById("closeRarityLegendModalBtn").addEventListener("click", () => {
-      const modal = document.getElementById("rarityLegendModal");
-      if (modal) { if (typeof window.closeFluidModal === "function") window.closeFluidModal(modal); else modal.style.display = "none"; }
-    });
-    document.getElementById("closeDetailModalBtn").addEventListener("click", () => {
-      const modal = document.getElementById("colorDetailModal");
-      if (modal) { if (typeof window.closeFluidModal === "function") window.closeFluidModal(modal); else modal.style.display = "none"; }
-    });
+    const openRarityLegendBtn = document.getElementById("openRarityLegendBtn");
+    if (openRarityLegendBtn) {
+      openRarityLegendBtn.addEventListener("click", openRarityLegendModal);
+    }
 
-    const avgStatsBadgeBtn = document.getElementById("avgStatsBadgeBtn");
-    const statsQuickDropdown = document.getElementById("statsQuickDropdown");
-    if (avgStatsBadgeBtn && statsQuickDropdown) {
-      avgStatsBadgeBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isHidden = statsQuickDropdown.classList.contains("hidden");
-        if (isHidden) { updatePlayerStatsUI(); statsQuickDropdown.classList.remove("hidden"); avgStatsBadgeBtn.setAttribute("aria-expanded", "true"); }
-        else { statsQuickDropdown.classList.add("hidden"); avgStatsBadgeBtn.setAttribute("aria-expanded", "false"); }
-      });
-      document.addEventListener("click", (e) => {
-        if (!statsQuickDropdown.classList.contains("hidden") && !avgStatsBadgeBtn.contains(e.target) && !statsQuickDropdown.contains(e.target)) {
-          statsQuickDropdown.classList.add("hidden"); avgStatsBadgeBtn.setAttribute("aria-expanded", "false");
+    const closeRarityLegendModalBtn = document.getElementById("closeRarityLegendModalBtn");
+    if (closeRarityLegendModalBtn) {
+      closeRarityLegendModalBtn.addEventListener("click", () => {
+        const modal = document.getElementById("rarityLegendModal");
+        if (modal) {
+          if (typeof window.closeFluidModal === "function") window.closeFluidModal(modal);
+          else modal.style.display = "none";
         }
       });
     }
 
-    document.getElementById("backToFamiliesBtn").addEventListener("click", () => {
-      renderFamiliesGrid();
-      document.getElementById("collectionShadesView").classList.add("hidden");
-      document.getElementById("collectionShadesView").classList.remove("flex", "fluid-subview-enter");
-      const famView = document.getElementById("collectionFamiliesView");
-      famView.classList.remove("hidden", "fluid-subview-enter"); void famView.offsetWidth; famView.classList.add("fluid-subview-enter");
-    });
-
-    document.querySelectorAll(".filter-tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeFilterMode = btn.dataset.filterMode;
-        filteredBucketCache.list = null;
-        updateFilterTabsUI();
-        const viewport = document.getElementById("shadesViewport");
-        if (viewport) viewport.scrollTop = 0;
-        const activeBucket = getActiveBucket();
-        if (activeBucket.length > 0) selectLobbyColor(activeBucket[0], 0);
-        renderVirtualShades();
+    const closeDetailModalBtn = document.getElementById("closeDetailModalBtn");
+    if (closeDetailModalBtn) {
+      closeDetailModalBtn.addEventListener("click", () => {
+        const modal = document.getElementById("colorDetailModal");
+        if (modal) {
+          if (typeof window.closeFluidModal === "function") window.closeFluidModal(modal);
+          else modal.style.display = "none";
+        }
       });
-    });
+    }
 
-    const rarityDropdownWrapper = document.getElementById("rarityDropdownWrapper");
-    const rarityDropdownBtn = document.getElementById("rarityDropdownBtn");
-    const rarityDropdownMenu = document.getElementById("rarityDropdownMenu");
-    const closeRarityMenu = () => {
-      if (rarityDropdownMenu) rarityDropdownMenu.classList.remove("is-open");
-      if (rarityDropdownBtn) { rarityDropdownBtn.classList.remove("is-open"); rarityDropdownBtn.setAttribute("aria-expanded", "false"); }
-    };
-    if (rarityDropdownBtn && rarityDropdownMenu) {
-      rarityDropdownBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (rarityDropdownMenu.classList.contains("is-open")) closeRarityMenu();
-        else { rarityDropdownMenu.classList.add("is-open"); rarityDropdownBtn.classList.add("is-open"); rarityDropdownBtn.setAttribute("aria-expanded", "true"); }
-      });
-      document.addEventListener("click", (e) => { if (rarityDropdownWrapper && !rarityDropdownWrapper.contains(e.target)) closeRarityMenu(); });
+    const detailOpenLegendBtn = document.getElementById("detailOpenLegendBtn");
+    if (detailOpenLegendBtn) {
+      detailOpenLegendBtn.addEventListener("click", openRarityLegendModal);
     }
 
     document.querySelectorAll(".rarity-filter-btn").forEach((btn) => {
@@ -6270,28 +6260,27 @@
         closeRarityMenu();
         const viewport = document.getElementById("shadesViewport");
         if (viewport) viewport.scrollTop = 0;
+        const scrubber = document.getElementById("shadesScrubberSlider");
+        const scrubberLabel = document.getElementById("shadesScrubberLabel");
+        if (scrubber) scrubber.value = 0;
+        if (scrubberLabel) scrubberLabel.textContent = "0%";
         const activeBucket = getActiveBucket();
         if (activeBucket.length > 0) selectLobbyColor(activeBucket[0], 0);
-        renderVirtualShades();
+        syncCollectionCenterButton();
+        requestAnimationFrame(() => { updateFilterTabsUI(); renderVirtualShades(); });
       });
     });
 
-    const shadesViewportEl = document.getElementById("shadesViewport");
-    const shadesScrubberEl = document.getElementById("shadesScrubberSlider");
-    const shadesScrubberLabelEl = document.getElementById("shadesScrubberLabel");
-    let virtualScrollRaf = null;
-    shadesViewportEl.addEventListener("scroll", () => {
-      if (virtualScrollRaf) return;
-      virtualScrollRaf = requestAnimationFrame(() => { virtualScrollRaf = null; renderVirtualShades(); });
-    });
-    if (shadesScrubberEl) {
-      shadesScrubberEl.addEventListener("input", () => {
-        const spacer = document.getElementById("shadesSpacer");
-        if (!spacer || !shadesViewportEl) return;
-        const ratio = Number(shadesScrubberEl.value) / 1000;
-        shadesViewportEl.scrollTop = ratio * Math.max(0, spacer.offsetHeight - shadesViewportEl.clientHeight);
-        if (shadesScrubberLabelEl) shadesScrubberLabelEl.textContent = `${Math.round(ratio * 100)}%`;
-      });
+    function renderVirtualShades() {
+      if (viewport) viewport.scrollTop = 0;
+      const scrubber = document.getElementById("shadesScrubberSlider");
+      const scrubberLabel = document.getElementById("shadesScrubberLabel");
+      if (scrubber) scrubber.value = 0;
+      if (scrubberLabel) scrubberLabel.textContent = "0%";
+      const activeBucket = getActiveBucket();
+      if (activeBucket.length > 0) selectLobbyColor(activeBucket[0], 0);
+      syncCollectionCenterButton();
+      requestAnimationFrame(() => { updateFilterTabsUI(); renderVirtualShades(); });
     }
 
     window.addEventListener("resize", () => {
@@ -6341,8 +6330,25 @@
       showPhase("phaseStart");
     };
 
+    const handleCollectionCenterAction = () => {
+      const shadesView = document.getElementById("collectionShadesView");
+      const isInsideFamily = shadesView && !shadesView.classList.contains("hidden");
+      if (isInsideFamily) {
+        renderFamiliesGrid();
+        shadesView.classList.add("hidden");
+        shadesView.classList.remove("flex", "fluid-subview-enter");
+        const famView = document.getElementById("collectionFamiliesView");
+        famView.classList.remove("hidden", "fluid-subview-enter");
+        void famView.offsetWidth;
+        famView.classList.add("fluid-subview-enter");
+        syncCollectionCenterButton();
+      } else {
+        returnToMainMenu();
+      }
+    };
+
     document.getElementById("headerMenuBtn").addEventListener("click", returnToMainMenu);
-    document.getElementById("collectionCenterMenuBtn").addEventListener("click", returnToMainMenu);
+    document.getElementById("collectionCenterMenuBtn").addEventListener("click", handleCollectionCenterAction);
     document.getElementById("skipBtn").addEventListener("click", () => goToGuessPhase(GAMUTS[activeGamut].defaultVal));
     document.getElementById("confirmBtn").addEventListener("click", evaluateGuess);
     document.getElementById("nextRoundBtn").addEventListener("click", startNewRound);
