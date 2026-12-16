@@ -1376,46 +1376,62 @@
                     <span>Accedi con Google</span>
                   </button>
 
-                  <button type="button" id="toggleFirebaseConfigBtn" title="Configura progetto Firebase" class="glass-pill px-3 py-2.5 rounded-xl font-mono-code text-xs font-semibold text-zinc-300 hover:text-white transition cursor-pointer">
-                    ⚙ Config Cloud
+                  <button type="button" id="profileGoogleLogoutBtn" class="hidden px-4 py-2.5 rounded-xl bg-black/60 hover:bg-rose-500/25 text-zinc-200 hover:text-rose-200 border border-white/15 hover:border-rose-400/40 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    Disconnetti account
                   </button>
                 </div>
 
-                <button type="button" id="profileGoogleLogoutBtn" class="hidden px-4 py-2.5 rounded-xl bg-black/60 hover:bg-rose-500/25 text-zinc-200 hover:text-rose-200 border border-white/15 hover:border-rose-400/40 text-xs sm:text-sm font-semibold transition cursor-pointer">
-                  Disconnetti account
+                <button type="button" id="openFavColorPickerBtn" class="glass-pill px-3.5 py-2 rounded-xl font-mono-code text-xs font-semibold text-zinc-400 border-white/10 transition cursor-pointer inline-flex items-center gap-1.5">
+                  <svg id="favPickerLockIcon" class="w-3.5 h-3.5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <rect x="5" y="11" width="14" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 118 0v4" />
+                  </svg>
+                  <span id="openFavColorPickerLabel">Accedi per scegliere</span>
                 </button>
-
-                <button type="button" id="openFavColorPickerBtn" class="glass-pill px-3.5 py-2 rounded-xl font-mono-code text-xs font-semibold text-zinc-200 hover:text-white hover:border-white/35 transition cursor-pointer">
-                  Scegli preferito
-                </button>
-              </div>
-
-              <!-- Box Messaggio / Configurazione Firebase Cloud -->
-              <div id="firebaseSetupBox" class="hidden mt-4 p-3.5 rounded-2xl bg-black/75 border border-amber-400/35 text-xs space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono-code font-bold text-amber-300 uppercase tracking-wider text-[11px]">
-                    Configurazione Firebase Google Auth
-                  </span>
-                  <button type="button" id="closeFirebaseSetupBtn" class="text-zinc-400 hover:text-white font-mono-code text-xs cursor-pointer">✕</button>
-                </div>
-                <p id="firebaseSetupMessage" class="text-zinc-300 leading-relaxed text-[11px]">
-                  Per attivare il login Google reale su questo sito, incolla i 3 dati della tua app Web da <strong>console.firebase.google.com</strong> (Authentication → Google attivo + dominio autorizzato):
-                </p>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono-code text-[11px]">
-                  <input type="text" id="fbApiKeyInput" placeholder="apiKey (AIzaSy...)" class="bg-black/80 text-white border border-white/20 rounded-xl px-2.5 py-2 focus:outline-none focus:border-white" />
-                  <input type="text" id="fbAuthDomainInput" placeholder="authDomain (...firebaseapp.com)" class="bg-black/80 text-white border border-white/20 rounded-xl px-2.5 py-2 focus:outline-none focus:border-white" />
-                  <input type="text" id="fbProjectIdInput" placeholder="projectId (es. colore-rgb)" class="bg-black/80 text-white border border-white/20 rounded-xl px-2.5 py-2 focus:outline-none focus:border-white" />
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <button type="button" id="activateLocalGoogleFallbackBtn" class="glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[11px] font-semibold text-emerald-300 hover:text-emerald-200 border-emerald-400/30 cursor-pointer">
-                    Usa Profilo Locale Rapido (senza Firebase)
-                  </button>
-                  <button type="button" id="saveFirebaseConfigBtn" class="glass-btn-primary px-3.5 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer">
-                    Salva e Connetti Firebase
-                  </button>
-                </div>
               </div>
             </div>
+
+            <!-- Colonna Destra: Mini Card 3D Colore Preferito -->
+            <div class="w-full md:w-[215px] shrink-0 flex flex-col items-center justify-center">
+              <button type="button" id="favCardStageBtn" class="swatch-3d-stage w-full max-w-[215px] cursor-pointer group focus:outline-none">
+                <div class="swatch-3d-shadow-base"></div>
+                <div id="favMiniCardBox" class="swatch-3d-card w-full h-[180px] sm:h-[210px] rounded-2xl overflow-hidden flex flex-col justify-between p-4 text-left bg-[#121218]">
+                  <div class="swatch-3d-depth-content flex items-center justify-between gap-1">
+                    <span class="font-mono-code text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-black/65 text-zinc-200 border border-white/20">
+                      Preferito
+                    </span>
+                    <span id="favCardAccessBadge" class="font-mono-code text-[9px] px-2 py-0.5 rounded-full bg-black/65 text-zinc-400 border border-white/15">
+                      Solo Account
+                    </span>
+                  </div>
+
+                  <!-- Stato Ospite / Nessun Preferito -->
+                  <div id="favCardEmptyHint" class="swatch-3d-depth-content my-auto text-center px-2">
+                    <div id="favCardLockCircle" class="w-8 h-8 rounded-full bg-black/70 border border-white/25 mx-auto mb-1.5 flex items-center justify-center text-zinc-300">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <rect x="5" y="11" width="14" height="10" rx="2" />
+                        <path d="M8 11V7a4 4 0 118 0v4" />
+                      </svg>
+                    </div>
+                    <div id="favCardHintText" class="font-mono-code text-[10px] text-zinc-300 leading-snug">
+                      Accedi con Google per impostare il tuo colore preferito
+                    </div>
+                  </div>
+
+                  <!-- Stato Preferito Attivo (solo account loggato) -->
+                  <div id="favCardFilledFooter" class="hidden swatch-3d-depth-content flex flex-col gap-0.5">
+                    <span id="favCardHexText" class="font-mono-code text-sm sm:text-base font-extrabold tracking-tight">#000000</span>
+                    <span id="favCardRgbText" class="font-mono-code text-[10px] opacity-85 truncate">rgb(0, 0, 0)</span>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Messaggio informativo solo in caso di errore o avviso accesso Google -->
+          <div id="firebaseAuthNoticeBox" class="hidden mt-4 p-3 rounded-2xl bg-black/75 border border-rose-400/35 text-xs flex items-center justify-between gap-2 relative z-10">
+            <p id="firebaseAuthNoticeText" class="text-rose-300 leading-relaxed text-[11px]"></p>
+            <button type="button" id="closeFirebaseNoticeBtn" class="text-zinc-400 hover:text-white font-mono-code text-xs cursor-pointer shrink-0">✕</button>
           </div>
 
           <!-- Selettore Rapido Colore Preferito tra quelli Sbloccati -->
@@ -1610,10 +1626,7 @@
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    const FB_CONFIG_STORAGE_KEY = "rgb_calib_firebase_custom_config_v1";
-    const LOCAL_ACCOUNT_STORAGE_KEY = "rgb_calib_local_google_profile_v1";
-
-    const DEFAULT_FIREBASE_CONFIG = {
+    const firebaseConfig = {
       apiKey: "AIzaSyDRvw2nfEAqhPbbqrEYhJOPpUMSNNC_IS4",
       authDomain: "colore-rgb.firebaseapp.com",
       projectId: "colore-rgb",
@@ -1623,24 +1636,6 @@
       measurementId: "G-Y7E5YJLMMH"
     };
 
-    function getStoredFirebaseConfig() {
-      try {
-        const raw = window.localStorage.getItem(FB_CONFIG_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.apiKey && parsed.authDomain && parsed.projectId && !parsed.apiKey.includes("DummyKey")) {
-            return parsed;
-          }
-        }
-      } catch (e) {}
-      return DEFAULT_FIREBASE_CONFIG;
-    }
-
-    function isDummyFirebaseConfig(cfg) {
-      return !cfg || !cfg.apiKey || cfg.apiKey.includes("DummyKey");
-    }
-
-    let activeFbConfig = getStoredFirebaseConfig();
     let app = null;
     let analytics = null;
     let auth = null;
@@ -1691,7 +1686,7 @@
           if (cardAvatar) cardAvatar.classList.add("hidden");
           if (cardFallback) cardFallback.classList.remove("hidden");
         }
-        if (emailEl) emailEl.textContent = user.email || "Account connesso";
+        if (emailEl) emailEl.textContent = user.email || "Account Google connesso";
         if (loginBtn) loginBtn.classList.add("hidden");
         if (logoutBtn) logoutBtn.classList.remove("hidden");
         setSyncBadgeText(modeLabel, true);
@@ -1703,6 +1698,8 @@
         if (emailEl) emailEl.textContent = "Modalità Ospite · Accedi per sincronizzare";
         if (loginBtn) loginBtn.classList.remove("hidden");
         if (logoutBtn) logoutBtn.classList.add("hidden");
+        const drawer = document.getElementById("favPickerDrawer");
+        if (drawer) drawer.classList.add("hidden");
         setSyncBadgeText("Profilo Locale (Ospite)", false);
       }
 
@@ -1713,7 +1710,7 @@
 
     // Salva su Firestore con leggero debounce per evitare scritture superflue
     window.syncProgressToCloud = function () {
-      if (!currentCloudUser || currentCloudUser.isLocalProfile || !db) return;
+      if (!currentCloudUser || !db) return;
       setSyncBadgeText("Salvataggio cloud...", true);
       if (cloudSaveTimeout) clearTimeout(cloudSaveTimeout);
       cloudSaveTimeout = setTimeout(async () => {
@@ -1801,7 +1798,6 @@
         auth = getAuth(app);
         db = getFirestore(app);
 
-        // Gestisce eventuale ritorno da redirect OAuth su mobile/iframe
         getRedirectResult(auth).catch(() => {});
 
         onAuthStateChanged(auth, async (user) => {
@@ -1809,12 +1805,7 @@
             applySignedInUI(user, "Cloud attivo · Sincronizzato");
             await loadAndMergeFromCloud(user);
           } else {
-            const localSaved = getSavedLocalProfile();
-            if (localSaved) {
-              applySignedInUI(localSaved, "Profilo Locale Attivo");
-            } else {
-              applySignedInUI(null);
-            }
+            applySignedInUI(null);
           }
         });
       } catch (e) {
@@ -1822,33 +1813,7 @@
       }
     }
 
-    function getSavedLocalProfile() {
-      try {
-        const raw = window.localStorage.getItem(LOCAL_ACCOUNT_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function activateLocalFallbackAccount() {
-      const prefs = window.getProfilePrefsSnapshot();
-      const localProfile = {
-        uid: "local-player",
-        displayName: prefs.customDisplayName || "Giocatore RGB",
-        email: "Salvataggio automatico su questo dispositivo",
-        photoURL: "",
-        isLocalProfile: true
-      };
-      try {
-        window.localStorage.setItem(LOCAL_ACCOUNT_STORAGE_KEY, JSON.stringify(localProfile));
-      } catch (e) {}
-      applySignedInUI(localProfile, "Profilo Locale Attivo");
-      const setupBox = document.getElementById("firebaseSetupBox");
-      if (setupBox) setupBox.classList.add("hidden");
-    }
-
-    initFirebaseEngine(activeFbConfig);
+    initFirebaseEngine(firebaseConfig);
 
     window.addEventListener("DOMContentLoaded", () => {
       const authBtn = document.getElementById("googleAuthBtn");
@@ -1856,21 +1821,9 @@
       const closeAccountBtn = document.getElementById("closeAccountModalBtn");
       const profileLoginBtn = document.getElementById("profileGoogleLoginBtn");
       const profileLogoutBtn = document.getElementById("profileGoogleLogoutBtn");
-      const toggleCfgBtn = document.getElementById("toggleFirebaseConfigBtn");
-      const setupBox = document.getElementById("firebaseSetupBox");
-      const closeSetupBtn = document.getElementById("closeFirebaseSetupBtn");
-      const saveCfgBtn = document.getElementById("saveFirebaseConfigBtn");
-      const localFallbackBtn = document.getElementById("activateLocalGoogleFallbackBtn");
-      const setupMsgEl = document.getElementById("firebaseSetupMessage");
-
-      if (!isDummyFirebaseConfig(activeFbConfig)) {
-        const kIn = document.getElementById("fbApiKeyInput");
-        const dIn = document.getElementById("fbAuthDomainInput");
-        const pIn = document.getElementById("fbProjectIdInput");
-        if (kIn) kIn.value = activeFbConfig.apiKey;
-        if (dIn) dIn.value = activeFbConfig.authDomain;
-        if (pIn) pIn.value = activeFbConfig.projectId;
-      }
+      const noticeBox = document.getElementById("firebaseAuthNoticeBox");
+      const noticeText = document.getElementById("firebaseAuthNoticeText");
+      const closeNoticeBtn = document.getElementById("closeFirebaseNoticeBtn");
 
       if (authBtn && accountModal) {
         authBtn.addEventListener("click", (e) => {
@@ -1883,71 +1836,35 @@
       if (closeAccountBtn && accountModal) {
         closeAccountBtn.addEventListener("click", () => {
           accountModal.style.display = "none";
+          if (noticeBox) noticeBox.classList.add("hidden");
           const drawer = document.getElementById("favPickerDrawer");
           if (drawer) drawer.classList.add("hidden");
         });
       }
 
-      if (toggleCfgBtn && setupBox) {
-        toggleCfgBtn.addEventListener("click", () => {
-          setupBox.classList.toggle("hidden");
-        });
-      }
-
-      if (closeSetupBtn && setupBox) {
-        closeSetupBtn.addEventListener("click", () => {
-          setupBox.classList.add("hidden");
-        });
-      }
-
-      if (localFallbackBtn) {
-        localFallbackBtn.addEventListener("click", activateLocalFallbackAccount);
-      }
-
-      if (saveCfgBtn) {
-        saveCfgBtn.addEventListener("click", async () => {
-          const apiKey = (document.getElementById("fbApiKeyInput")?.value || "").trim();
-          const authDomain = (document.getElementById("fbAuthDomainInput")?.value || "").trim();
-          const projectId = (document.getElementById("fbProjectIdInput")?.value || "").trim();
-          if (!apiKey || !authDomain || !projectId) {
-            if (setupMsgEl) {
-              setupMsgEl.innerHTML = `<span class="text-rose-400 font-bold">Compila tutti e 3 i campi (apiKey, authDomain, projectId) prima di salvare.</span>`;
-            }
-            return;
-          }
-          activeFbConfig = { apiKey, authDomain, projectId };
-          try {
-            window.localStorage.setItem(FB_CONFIG_STORAGE_KEY, JSON.stringify(activeFbConfig));
-          } catch (e) {}
-          await initFirebaseEngine(activeFbConfig);
-          if (setupBox) setupBox.classList.add("hidden");
-          setSyncBadgeText("Configurazione salvata · Premi Accedi con Google", false);
+      if (closeNoticeBtn && noticeBox) {
+        closeNoticeBtn.addEventListener("click", () => {
+          noticeBox.classList.add("hidden");
         });
       }
 
       if (profileLoginBtn) {
         profileLoginBtn.addEventListener("click", async () => {
-          // Se c'è ancora la chiave fittizia di anteprima, apre subito il pannello spiegando perché e offrendo il profilo locale
-          if (isDummyFirebaseConfig(activeFbConfig)) {
-            if (setupBox) setupBox.classList.remove("hidden");
-            if (setupMsgEl) {
-              setupMsgEl.innerHTML = `<span class="text-amber-300 font-bold">Manca la chiave Firebase reale:</span> il codice usa ancora una chiave segnaposto. Incolla i dati del tuo progetto Firebase qui sotto oppure attiva subito il <strong>Profilo Locale Rapido</strong>.`;
-            }
-            setSyncBadgeText("Configurazione Firebase richiesta", false);
-            return;
-          }
-
+          if (noticeBox) noticeBox.classList.add("hidden");
           const originalHtml = profileLoginBtn.innerHTML;
           profileLoginBtn.disabled = true;
-          profileLoginBtn.innerHTML = `<span>Connessione in corso...</span>`;
-          setSyncBadgeText("Apertura finestra Google...", false);
+          profileLoginBtn.innerHTML = `<span>Connessione con Google...</span>`;
+          setSyncBadgeText("Connessione con Google...", false);
 
           try {
             await signInWithPopup(auth, googleProvider);
           } catch (err) {
             console.error("Errore Login Google:", err);
             const code = err?.code || "";
-            if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+            if (
+              code === "auth/popup-blocked" ||
+              code === "auth/operation-not-supported-in-this-environment"
+            ) {
               try {
                 await signInWithRedirect(auth, googleProvider);
                 return;
@@ -1955,14 +1872,14 @@
                 console.error("Errore Redirect:", redirErr);
               }
             }
-            if (setupBox) setupBox.classList.remove("hidden");
-            if (setupMsgEl) {
-              if (code === "auth/unauthorized-domain") {
-                setupMsgEl.innerHTML = `<span class="text-rose-400 font-bold">Dominio non autorizzato (${window.location.hostname}):</span> vai su Firebase Console → Authentication → Settings → Authorized domains e aggiungi questo dominio.`;
-              } else if (code === "auth/popup-closed-by-user") {
-                setupMsgEl.innerHTML = `<span class="text-amber-300">Finestra di accesso chiusa prima del completamento.</span>`;
+            if (noticeBox && noticeText) {
+              noticeBox.classList.remove("hidden");
+              if (code === "auth/popup-closed-by-user") {
+                noticeText.textContent = "Finestra di accesso chiusa prima del completamento.";
+              } else if (code === "auth/unauthorized-domain") {
+                noticeText.textContent = `Dominio non autorizzato (${window.location.hostname}). Aggiungilo in Firebase Authentication → Settings → Authorized domains.`;
               } else {
-                setupMsgEl.innerHTML = `<span class="text-rose-400 font-bold">Errore Google Auth (${code || "rete"}):</span> verifica che il provider Google sia attivo su Firebase Console oppure usa il Profilo Locale.`;
+                noticeText.textContent = "Impossibile completare l'accesso con Google in questo momento. Riprova tra poco.";
               }
             }
             setSyncBadgeText("Accesso non completato", false);
@@ -1975,9 +1892,6 @@
 
       if (profileLogoutBtn) {
         profileLogoutBtn.addEventListener("click", async () => {
-          try {
-            window.localStorage.removeItem(LOCAL_ACCOUNT_STORAGE_KEY);
-          } catch (e) {}
           if (auth && auth.currentUser) {
             await signOut(auth);
           } else {
@@ -2111,6 +2025,7 @@
     };
 
     window.setFavoriteColorInt = (intVal, triggerCloud = true) => {
+      if (!window.currentFirebaseUser) return;
       if (Number.isInteger(intVal) && intVal >= 0 && intVal < 16777216) {
         favoriteColorInt = intVal;
       } else {
@@ -2121,6 +2036,7 @@
     };
 
     window.refreshAccountProfileUI = () => {
+      const isLoggedIn = Boolean(window.currentFirebaseUser);
       const fallbackUserName = window.currentFirebaseUser?.displayName || "Giocatore RGB";
       const effectiveName = customDisplayName || fallbackUserName;
 
@@ -2129,7 +2045,7 @@
       if (headerLabel) {
         headerLabel.textContent = customDisplayName
           ? customDisplayName
-          : (window.currentFirebaseUser ? effectiveName.split(" ")[0] : "Account");
+          : (isLoggedIn ? effectiveName.split(" ")[0] : "Account");
       }
 
       // Aggiorna nome e statistiche nella card profilo
@@ -2145,9 +2061,43 @@
       const streakEl = document.getElementById("profileStatStreak");
       if (streakEl) streakEl.textContent = `${currentStreak} 🔥`;
 
-      // Se non c'è ancora un colore preferito scelto ma ci sono colori sbloccati, usa il primo sbloccato come anteprima
-      let effectiveFav = favoriteColorInt;
-      if ((effectiveFav === null || !unlockedSet.has(effectiveFav)) && unlockedSet.size > 0) {
+      // Aggiorna pulsante e stato della sezione Colore Preferito in base al login
+      const openFavBtn = document.getElementById("openFavColorPickerBtn");
+      const openFavLabel = document.getElementById("openFavColorPickerLabel");
+      const favLockIcon = document.getElementById("favPickerLockIcon");
+      const accessBadge = document.getElementById("favCardAccessBadge");
+      const favLockCircle = document.getElementById("favCardLockCircle");
+      const favHintText = document.getElementById("favCardHintText");
+
+      if (isLoggedIn) {
+        if (openFavBtn) {
+          openFavBtn.className = "glass-pill px-3.5 py-2 rounded-xl font-mono-code text-xs font-semibold text-zinc-200 hover:text-white hover:border-white/35 transition cursor-pointer inline-flex items-center gap-1.5";
+        }
+        if (openFavLabel) openFavLabel.textContent = "Scegli preferito";
+        if (favLockIcon) favLockIcon.classList.add("hidden");
+        if (accessBadge) {
+          accessBadge.textContent = "Sbloccati";
+          accessBadge.className = "font-mono-code text-[9px] px-2 py-0.5 rounded-full bg-black/65 text-emerald-300 border border-emerald-400/30";
+        }
+        if (favLockCircle) favLockCircle.classList.add("hidden");
+        if (favHintText) favHintText.textContent = "Clicca per scegliere uno dei tuoi colori sbloccati";
+      } else {
+        if (openFavBtn) {
+          openFavBtn.className = "glass-pill px-3.5 py-2 rounded-xl font-mono-code text-xs font-semibold text-zinc-400 border-white/10 transition cursor-pointer inline-flex items-center gap-1.5";
+        }
+        if (openFavLabel) openFavLabel.textContent = "Accedi per scegliere";
+        if (favLockIcon) favLockIcon.classList.remove("hidden");
+        if (accessBadge) {
+          accessBadge.textContent = "Solo Account";
+          accessBadge.className = "font-mono-code text-[9px] px-2 py-0.5 rounded-full bg-black/65 text-zinc-400 border border-white/15";
+        }
+        if (favLockCircle) favLockCircle.classList.remove("hidden");
+        if (favHintText) favHintText.textContent = "Accedi con Google per impostare il tuo colore preferito";
+      }
+
+      // Il colore preferito è attivo e visibile SOLO se l'utente è loggato con Google
+      let effectiveFav = isLoggedIn ? favoriteColorInt : null;
+      if (isLoggedIn && (effectiveFav === null || !unlockedSet.has(effectiveFav)) && unlockedSet.size > 0) {
         effectiveFav = Array.from(unlockedSet)[0];
       }
 
@@ -2158,7 +2108,7 @@
       const hexText = document.getElementById("favCardHexText");
       const rgbText = document.getElementById("favCardRgbText");
 
-      if (effectiveFav !== null && Number.isInteger(effectiveFav)) {
+      if (isLoggedIn && effectiveFav !== null && Number.isInteger(effectiveFav)) {
         const { r, g, b } = intToRgb(effectiveFav);
         const hex = formatHex(r, g, b, "srgb");
         const contrast = getContrastColor(r, g, b, "srgb");
@@ -2191,6 +2141,22 @@
     };
 
     function openFavoriteColorPicker() {
+      // Blocca l'apertura se l'utente non ha effettuato l'accesso con Google
+      if (!window.currentFirebaseUser) {
+        const noticeBox = document.getElementById("firebaseAuthNoticeBox");
+        const noticeText = document.getElementById("firebaseAuthNoticeText");
+        if (noticeBox && noticeText) {
+          noticeText.textContent = "Il colore preferito è riservato agli account registrati: clicca su \"Accedi con Google\" per sbloccare questa funzione.";
+          noticeBox.classList.remove("hidden");
+        }
+        const loginBtn = document.getElementById("profileGoogleLoginBtn");
+        if (loginBtn) {
+          loginBtn.classList.add("ring-2", "ring-white/80");
+          setTimeout(() => loginBtn.classList.remove("ring-2", "ring-white/80"), 1400);
+        }
+        return;
+      }
+
       const drawer = document.getElementById("favPickerDrawer");
       const grid = document.getElementById("favPickerGrid");
       const emptyMsg = document.getElementById("favPickerEmptyMsg");
