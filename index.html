@@ -30,86 +30,157 @@
     }
 
     html, body {
-      background: transparent !important;
+      background: #060609 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
     }
 
     body {
       color: var(--text);
       min-height: 100dvh;
+      height: 100dvh;
+      width: 100vw;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      align-items: stretch;
+      justify-content: stretch;
       padding: 0;
       margin: 0;
       position: relative;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
-    /* Bagliore ambientale disattivato per mantenere lo sfondo esterno trasparente */
+    /* Bagliore ambientale disattivato */
     .ambient-orb {
       display: none;
     }
 
-    /* Contenitore Principale Liquid Glass */
+    /* Contenitore Principale a Schermo Intero Edge-to-Edge (Nessun bordo arrotondato o cornice) */
     .liquid-glass {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 780px;
-      height: 660px;
+      max-width: 100%;
+      height: 100dvh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      background: linear-gradient(
-        145deg,
-        rgba(24, 24, 30, 0.92) 0%,
-        rgba(12, 12, 16, 0.95) 45%,
-        rgba(6, 6, 9, 0.98) 100%
+      background: radial-gradient(
+        circle at 50% 0%,
+        rgba(26, 26, 34, 0.96) 0%,
+        rgba(12, 12, 16, 0.99) 52%,
+        #060609 100%
       );
-      backdrop-filter: blur(32px) saturate(180%);
-      -webkit-backdrop-filter: blur(32px) saturate(180%);
-      border-radius: 28px;
-      padding: 24px 28px;
-      border: 1px solid var(--glass-border);
-      box-shadow:
-        inset 0 1px 0 0 var(--glass-specular),
-        inset 1px 0 0 0 rgba(255, 255, 255, 0.12),
-        inset 0 -1px 0 0 rgba(0, 0, 0, 0.65);
-      transition: max-width 0.3s ease, height 0.3s ease, border-radius 0.3s ease, padding 0.3s ease;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      margin: 0;
+      padding: 16px 24px 20px;
     }
 
     /* =========================================================================
-       ADATTAMENTO AUTOMATICO PC / DESKTOP vs SMARTPHONE / MOBILE
+       ADATTAMENTO AUTOMATICO PC / DESKTOP vs SMARTPHONE / MOBILE (FULL-SCREEN)
        ========================================================================= */
-    body.device-desktop {
-      padding: 16px;
-      justify-content: center;
-    }
-
     body.device-desktop .liquid-glass {
-      max-width: 780px;
-      height: 665px;
-      border-radius: 30px;
-      padding: 24px 30px;
+      padding: 18px 36px 24px;
     }
 
-    body.device-mobile {
-      padding: 0;
-      justify-content: flex-start;
-    }
-
-    body.device-mobile .liquid-glass {
-      max-width: 100%;
+    body.device-desktop header,
+    body.device-desktop .phase {
       width: 100%;
-      height: 100dvh;
-      min-height: 100dvh;
-      border-radius: 0;
-      border-left: none;
-      border-right: none;
-      border-top: none;
+      max-width: 1240px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Layout Desktop a 2 colonne per Ricrea Colore e Confronto Finale */
+    body.device-desktop #guessWorkspace {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+    }
+
+    body.device-desktop #guessWorkspace #livePreview {
+      height: 100%;
+      min-height: 300px;
+      margin-bottom: 0;
+    }
+
+    body.device-desktop #guessControlsCol {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    body.device-desktop #resultWorkspace {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 16px;
+    }
+
+    body.device-desktop #resultSwatchesGrid {
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 0;
+      height: 100%;
+    }
+
+    body.device-desktop #origSwatch,
+    body.device-desktop #userSwatch {
+      height: calc(100% - 64px);
+      min-height: 220px;
+    }
+
+    body.device-desktop #resultScorePanel {
+      margin-bottom: 0;
+      height: 100%;
+    }
+
+    body.device-desktop #familiesGrid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    body.device-desktop #shadesGridLayer,
+    body.device-desktop #liveSearchGridLayer {
+      grid-template-columns: repeat(16, minmax(0, 1fr));
+    }
+
+    /* Layout Smartphone a Schermo Intero Edge-to-Edge con Safe-Area */
+    body.device-mobile .liquid-glass {
       padding: max(10px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+    }
+
+    body.device-mobile #guessWorkspace {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    body.device-mobile #guessControlsCol {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    body.device-mobile #resultWorkspace {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
     }
 
     /* Controlli touch più comodi e precisi su Smartphone */
@@ -143,7 +214,7 @@
     }
 
     body.device-mobile #colorDetailModal {
-      border-radius: 0;
+      border-radius: 0 !important;
       padding: max(14px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
     }
 
@@ -458,19 +529,13 @@
     }
 
     body.victory-100 .liquid-glass {
-      border-color: rgba(255, 215, 0, 0.65);
-      background: linear-gradient(
-        145deg,
-        rgba(255, 215, 0, 0.18) 0%,
-        rgba(42, 30, 8, 0.82) 48%,
-        rgba(18, 13, 4, 0.92) 100%
+      background: radial-gradient(
+        circle at 50% 35%,
+        rgba(255, 215, 0, 0.22) 0%,
+        rgba(38, 26, 6, 0.94) 52%,
+        #090702 100%
       );
-      box-shadow:
-        0 0 85px rgba(255, 215, 0, 0.35),
-        0 32px 70px -15px rgba(0, 0, 0, 0.92),
-        inset 0 1px 0 0 rgba(255, 236, 139, 0.7),
-        inset 1px 0 0 0 rgba(255, 215, 0, 0.35);
-      transition: all 0.6s ease;
+      transition: background 0.6s ease;
     }
 
     body.victory-100 .glass-panel {
@@ -815,17 +880,6 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Indicatore / Selettore Vista Dispositivo (PC / Mobile) -->
-        <button type="button" id="deviceModeToggleBtn" title="Cambia layout PC / Smartphone" class="glass-pill px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-300 hover:text-white hover:border-white/30 active:scale-95 transition cursor-pointer inline-flex items-center gap-1">
-          <span id="deviceModeIcon" class="inline-flex items-center">
-            <svg class="w-3 h-3 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <path stroke-linecap="round" d="M8 21h8M12 17v4" />
-            </svg>
-          </span>
-          <span id="deviceModeLabel">PC</span>
-        </button>
-
         <!-- Selettore Rapido Spazio Colore (8-bit / P3 / 10-bit) -->
         <div class="relative">
           <button type="button" id="activeGamutBadge" aria-haspopup="true" aria-expanded="false" title="Cambia modalità colore" class="glass-pill px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-200 hover:text-white hover:border-white/30 active:scale-95 transition cursor-pointer inline-flex items-center gap-1">
@@ -1158,9 +1212,9 @@
         </div>
       </div>
     </section>
-
-    <!-- Scheda Dettaglio Colore con Card 3D Animata (ancorata al contenitore principale) -->
-    <div id="colorDetailModal" style="display: none;" class="absolute inset-0 z-40 bg-[#08080c]/[0.98] backdrop-blur-2xl rounded-[22px] sm:rounded-[28px] p-3.5 sm:p-5 flex-col justify-between border border-white/20">
+    <!-- Scheda Dettaglio Colore con Card 3D Animata a Schermo Intero -->
+    <div id="colorDetailModal" style="display: none;" class="fixed inset-0 z-40 bg-[#08080c]/[0.98] backdrop-blur-2xl rounded-none p-4 sm:p-8 flex-col justify-between">
+      <div class="w-full max-w-[1040px] mx-auto flex-1 flex flex-col justify-between min-h-0">
       <!-- Barra Superiore Modale -->
       <div class="flex items-center justify-between shrink-0 pb-2.5 border-b border-white/10">
         <span id="detailStatusBadge" class="glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300">
@@ -1172,11 +1226,11 @@
       </div>
 
       <!-- Layout Affiancato su PC / Impilato su Smartphone -->
-      <div id="detailLayoutBody" class="flex-1 flex flex-row gap-3.5 sm:gap-5 items-center pt-3 pb-2 min-h-0">
+      <div id="detailLayoutBody" class="flex-1 flex flex-row gap-3.5 sm:gap-8 items-center pt-3 pb-2 min-h-0">
         <!-- Parte Sinistra: Card 3D Animata del Colore -->
         <div id="detailSwatchStage" class="w-[42%] shrink-0 swatch-3d-stage">
           <div id="detailSwatchShadowBase" class="swatch-3d-shadow-base"></div>
-          <div id="detailSwatchBox" class="swatch-3d-card w-full h-[225px] sm:h-[285px] rounded-2xl overflow-hidden flex flex-col justify-end p-3 select-none">
+          <div id="detailSwatchBox" class="swatch-3d-card w-full h-[225px] sm:h-[340px] rounded-2xl overflow-hidden flex flex-col justify-end p-3 select-none">
             <span id="detailCardBottomHex" class="swatch-3d-depth-content relative z-10 font-mono-code text-xs sm:text-sm font-extrabold tracking-tight">
               #000000
             </span>
@@ -1219,6 +1273,7 @@
           </div>
         </div>
       </div>
+      </div>
     </div>
 
     <!-- 3. FASE 1 - MEMORIZZA (5 SECONDI) -->
@@ -1248,132 +1303,138 @@
     </section>
 
     <!-- 4. FASE 2 - RICREA IL COLORE -->
-    <section id="phaseGuess" class="phase">
-      <!-- Anteprima Grande in Tempo Reale con Badge Discreti -->
-      <div id="livePreview" class="w-full flex-1 min-h-[104px] sm:min-h-[168px] rounded-2xl mb-2 sm:mb-3 border border-white/20 shadow-[0_14px_32px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.28)] flex items-end justify-between p-2.5 sm:p-3.5 transition-colors duration-75" style="background-color: rgb(128, 128, 128);">
-        <span id="liveHexBadge" class="font-mono-code px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-bold backdrop-blur-xl border border-white/20">#808080</span>
-        <span id="liveRgbBadge" class="font-mono-code px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-medium backdrop-blur-xl border border-white/20">rgb(128, 128, 128)</span>
+    <section id="phaseGuess" class="phase py-1 sm:py-3">
+      <div id="guessWorkspace">
+        <!-- Anteprima Grande in Tempo Reale con Badge Discreti -->
+        <div id="livePreview" class="w-full flex-1 min-h-[104px] sm:min-h-[168px] rounded-2xl mb-2 sm:mb-3 border border-white/20 shadow-[0_14px_32px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.28)] flex items-end justify-between p-2.5 sm:p-3.5 transition-colors duration-75" style="background-color: rgb(128, 128, 128);">
+          <span id="liveHexBadge" class="font-mono-code px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-bold backdrop-blur-xl border border-white/20">#808080</span>
+          <span id="liveRgbBadge" class="font-mono-code px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-medium backdrop-blur-xl border border-white/20">rgb(128, 128, 128)</span>
+        </div>
+
+        <div id="guessControlsCol">
+          <!-- Tre Barre R, G, B Compatte -->
+          <div class="space-y-1.5 sm:space-y-3 mb-2.5 sm:mb-0">
+            <!-- Rosso (R) -->
+            <div class="glass-panel px-2.5 py-2 sm:px-4 sm:py-3 rounded-xl">
+              <div class="flex justify-between items-center mb-1.5 gap-2">
+                <label for="rangeR" class="font-mono-code font-bold text-xs sm:text-sm text-zinc-200 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                  R
+                </label>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-step-ch="R" data-step-dir="-1" aria-label="Riduci Rosso" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">−</button>
+                  <input type="number" id="numR" min="0" max="255" value="128" class="w-14 sm:w-16 bg-black/75 text-white border border-white/15 rounded-lg py-0.5 px-1 text-center font-mono-code font-bold text-xs focus:outline-none focus:border-white/50" />
+                  <button type="button" data-step-ch="R" data-step-dir="1" aria-label="Aumenta Rosso" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">+</button>
+                </div>
+              </div>
+              <input type="range" id="rangeR" min="0" max="255" value="128" />
+            </div>
+
+            <!-- Verde (G) -->
+            <div class="glass-panel px-2.5 py-2 sm:px-4 sm:py-3 rounded-xl">
+              <div class="flex justify-between items-center mb-1.5 gap-2">
+                <label for="rangeG" class="font-mono-code font-bold text-xs sm:text-sm text-zinc-200 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  G
+                </label>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-step-ch="G" data-step-dir="-1" aria-label="Riduci Verde" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">−</button>
+                  <input type="number" id="numG" min="0" max="255" value="128" class="w-14 sm:w-16 bg-black/75 text-white border border-white/15 rounded-lg py-0.5 px-1 text-center font-mono-code font-bold text-xs focus:outline-none focus:border-white/50" />
+                  <button type="button" data-step-ch="G" data-step-dir="1" aria-label="Aumenta Verde" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">+</button>
+                </div>
+              </div>
+              <input type="range" id="rangeG" min="0" max="255" value="128" />
+            </div>
+
+            <!-- Blu (B) -->
+            <div class="glass-panel px-2.5 py-2 sm:px-4 sm:py-3 rounded-xl">
+              <div class="flex justify-between items-center mb-1.5 gap-2">
+                <label for="rangeB" class="font-mono-code font-bold text-xs sm:text-sm text-zinc-200 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                  B
+                </label>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-step-ch="B" data-step-dir="-1" aria-label="Riduci Blu" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">−</button>
+                  <input type="number" id="numB" min="0" max="255" value="128" class="w-14 sm:w-16 bg-black/75 text-white border border-white/15 rounded-lg py-0.5 px-1 text-center font-mono-code font-bold text-xs focus:outline-none focus:border-white/50" />
+                  <button type="button" data-step-ch="B" data-step-dir="1" aria-label="Aumenta Blu" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">+</button>
+                </div>
+              </div>
+              <input type="range" id="rangeB" min="0" max="255" value="128" />
+            </div>
+          </div>
+
+          <button id="confirmBtn" class="w-full py-2.5 sm:py-3.5 px-4 rounded-xl glass-btn-primary active:scale-[0.99] font-bold text-xs sm:text-sm cursor-pointer">
+            Conferma
+          </button>
+        </div>
       </div>
-
-      <!-- Tre Barre R, G, B Compatte -->
-      <div class="space-y-1.5 sm:space-y-2.5 mb-2.5 sm:mb-3.5">
-        <!-- Rosso (R) -->
-        <div class="glass-panel px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-xl">
-          <div class="flex justify-between items-center mb-1.5 gap-2">
-            <label for="rangeR" class="font-mono-code font-bold text-xs sm:text-sm text-zinc-200 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-              R
-            </label>
-            <div class="flex items-center gap-1">
-              <button type="button" data-step-ch="R" data-step-dir="-1" aria-label="Riduci Rosso" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">−</button>
-              <input type="number" id="numR" min="0" max="255" value="128" class="w-14 sm:w-16 bg-black/75 text-white border border-white/15 rounded-lg py-0.5 px-1 text-center font-mono-code font-bold text-xs focus:outline-none focus:border-white/50" />
-              <button type="button" data-step-ch="R" data-step-dir="1" aria-label="Aumenta Rosso" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">+</button>
-            </div>
-          </div>
-          <input type="range" id="rangeR" min="0" max="255" value="128" />
-        </div>
-
-        <!-- Verde (G) -->
-        <div class="glass-panel px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-xl">
-          <div class="flex justify-between items-center mb-1.5 gap-2">
-            <label for="rangeG" class="font-mono-code font-bold text-xs sm:text-sm text-zinc-200 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              G
-            </label>
-            <div class="flex items-center gap-1">
-              <button type="button" data-step-ch="G" data-step-dir="-1" aria-label="Riduci Verde" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">−</button>
-              <input type="number" id="numG" min="0" max="255" value="128" class="w-14 sm:w-16 bg-black/75 text-white border border-white/15 rounded-lg py-0.5 px-1 text-center font-mono-code font-bold text-xs focus:outline-none focus:border-white/50" />
-              <button type="button" data-step-ch="G" data-step-dir="1" aria-label="Aumenta Verde" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">+</button>
-            </div>
-          </div>
-          <input type="range" id="rangeG" min="0" max="255" value="128" />
-        </div>
-
-        <!-- Blu (B) -->
-        <div class="glass-panel px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-xl">
-          <div class="flex justify-between items-center mb-1.5 gap-2">
-            <label for="rangeB" class="font-mono-code font-bold text-xs sm:text-sm text-zinc-200 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-              B
-            </label>
-            <div class="flex items-center gap-1">
-              <button type="button" data-step-ch="B" data-step-dir="-1" aria-label="Riduci Blu" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">−</button>
-              <input type="number" id="numB" min="0" max="255" value="128" class="w-14 sm:w-16 bg-black/75 text-white border border-white/15 rounded-lg py-0.5 px-1 text-center font-mono-code font-bold text-xs focus:outline-none focus:border-white/50" />
-              <button type="button" data-step-ch="B" data-step-dir="1" aria-label="Aumenta Blu" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">+</button>
-            </div>
-          </div>
-          <input type="range" id="rangeB" min="0" max="255" value="128" />
-        </div>
-      </div>
-
-      <button id="confirmBtn" class="w-full py-2.5 sm:py-3 px-4 rounded-xl glass-btn-primary active:scale-[0.99] font-bold text-xs sm:text-sm cursor-pointer">
-        Conferma
-      </button>
     </section>
 
     <!-- 5. FASE 3 - CONFRONTO FINALE -->
-    <section id="phaseResult" class="phase">
-      <!-- Due Schede Affiancate Compatte -->
-      <div class="grid grid-cols-2 gap-2 sm:gap-3.5 mb-2 sm:mb-3.5">
-        <div id="origResultCard" class="result-card glass-panel rounded-xl overflow-hidden">
-          <div id="origSwatch" class="h-14 sm:h-28 w-full border-b border-white/10"></div>
-          <div class="px-2.5 py-2 sm:p-3 flex items-baseline justify-between gap-1">
-            <div>
-              <div class="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-zinc-500">Target</div>
-              <div id="origHex" class="font-mono-code text-xs sm:text-base font-bold text-white truncate">#000000</div>
+    <section id="phaseResult" class="phase py-1 sm:py-3">
+      <div id="resultWorkspace">
+        <!-- Due Schede Affiancate Compatte -->
+        <div id="resultSwatchesGrid" class="grid grid-cols-2 gap-2 sm:gap-3.5 mb-2 sm:mb-3.5">
+          <div id="origResultCard" class="result-card glass-panel rounded-xl overflow-hidden">
+            <div id="origSwatch" class="h-14 sm:h-28 w-full border-b border-white/10"></div>
+            <div class="px-2.5 py-2 sm:p-3 flex items-baseline justify-between gap-1">
+              <div>
+                <div class="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-zinc-500">Target</div>
+                <div id="origHex" class="font-mono-code text-xs sm:text-base font-bold text-white truncate">#000000</div>
+              </div>
+              <div id="origRgb" class="font-mono-code text-[10px] sm:text-xs text-zinc-400 truncate">rgb(0, 0, 0)</div>
             </div>
-            <div id="origRgb" class="font-mono-code text-[10px] sm:text-xs text-zinc-400 truncate">rgb(0, 0, 0)</div>
           </div>
-        </div>
 
-        <div id="userResultCard" class="result-card glass-panel rounded-xl overflow-hidden">
-          <div id="userSwatch" class="h-14 sm:h-28 w-full border-b border-white/10"></div>
-          <div class="px-2.5 py-2 sm:p-3 flex items-baseline justify-between gap-1">
-            <div>
-              <div class="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-zinc-500">Tuo</div>
-              <div id="userHex" class="font-mono-code text-xs sm:text-base font-bold text-white truncate">#000000</div>
+          <div id="userResultCard" class="result-card glass-panel rounded-xl overflow-hidden">
+            <div id="userSwatch" class="h-14 sm:h-28 w-full border-b border-white/10"></div>
+            <div class="px-2.5 py-2 sm:p-3 flex items-baseline justify-between gap-1">
+              <div>
+                <div class="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-zinc-500">Tuo</div>
+                <div id="userHex" class="font-mono-code text-xs sm:text-base font-bold text-white truncate">#000000</div>
+              </div>
+              <div id="userRgb" class="font-mono-code text-[10px] sm:text-xs text-zinc-400 truncate">rgb(0, 0, 0)</div>
             </div>
-            <div id="userRgb" class="font-mono-code text-[10px] sm:text-xs text-zinc-400 truncate">rgb(0, 0, 0)</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pannello Risultato Pulito -->
-      <div class="glass-panel flex-1 flex flex-col justify-center rounded-xl p-2 sm:p-3.5 text-center mb-2 sm:mb-3.5 relative overflow-hidden">
-        <div id="perfectBadge" class="hidden mb-1">
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-widest bg-amber-400/20 text-amber-200 border border-amber-300/50">
-            100% Perfetto
-          </span>
-        </div>
-        <div id="unlockedToastBadge" class="hidden mb-1">
-          <span id="unlockedToastText" class="inline-block px-2.5 py-0.5 rounded-full font-mono-code text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-emerald-400/15 text-emerald-200 border border-emerald-300/40">
-            Colore Sbloccato nella Collezione
-          </span>
-        </div>
-
-        <!-- Cerchio SVG di progresso -->
-        <div class="score-ring-wrapper !w-[116px] !h-[116px] sm:!w-[152px] sm:!h-[152px] !my-1 sm:!my-1.5">
-          <svg class="score-ring-svg" viewBox="0 0 174 174">
-            <circle class="score-ring-track" cx="87" cy="87" r="74"></circle>
-            <circle id="scoreRingProgress" class="score-ring-progress" cx="87" cy="87" r="74"></circle>
-          </svg>
-          <div class="score-ring-center">
-            <div id="scoreDisplay" class="font-mono-code text-xl sm:text-3xl font-extrabold score-gradient">0.0%</div>
           </div>
         </div>
 
-        <div class="flex justify-center gap-1.5 sm:gap-2 font-mono-code text-[10px] sm:text-xs font-semibold">
-          <span id="deltaR" class="glass-pill text-zinc-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">R 0</span>
-          <span id="deltaG" class="glass-pill text-zinc-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">G 0</span>
-          <span id="deltaB" class="glass-pill text-zinc-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">B 0</span>
+        <!-- Pannello Risultato Pulito -->
+        <div id="resultScorePanel" class="glass-panel flex-1 flex flex-col justify-center rounded-xl p-2 sm:p-4 text-center mb-2 sm:mb-3.5 relative overflow-hidden">
+          <div id="perfectBadge" class="hidden mb-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-widest bg-amber-400/20 text-amber-200 border border-amber-300/50">
+              100% Perfetto
+            </span>
+          </div>
+          <div id="unlockedToastBadge" class="hidden mb-1">
+            <span id="unlockedToastText" class="inline-block px-2.5 py-0.5 rounded-full font-mono-code text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-emerald-400/15 text-emerald-200 border border-emerald-300/40">
+              Colore Sbloccato nella Collezione
+            </span>
+          </div>
+
+          <!-- Cerchio SVG di progresso -->
+          <div class="score-ring-wrapper !w-[116px] !h-[116px] sm:!w-[164px] sm:!h-[164px] !my-1 sm:!my-2">
+            <svg class="score-ring-svg" viewBox="0 0 174 174">
+              <circle class="score-ring-track" cx="87" cy="87" r="74"></circle>
+              <circle id="scoreRingProgress" class="score-ring-progress" cx="87" cy="87" r="74"></circle>
+            </svg>
+            <div class="score-ring-center">
+              <div id="scoreDisplay" class="font-mono-code text-xl sm:text-3xl font-extrabold score-gradient">0.0%</div>
+            </div>
+          </div>
+
+          <div class="flex justify-center gap-1.5 sm:gap-2 font-mono-code text-[10px] sm:text-xs font-semibold">
+            <span id="deltaR" class="glass-pill text-zinc-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">R 0</span>
+            <span id="deltaG" class="glass-pill text-zinc-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">G 0</span>
+            <span id="deltaB" class="glass-pill text-zinc-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">B 0</span>
+          </div>
         </div>
       </div>
 
       <div class="grid grid-cols-3 gap-2">
-        <button id="changeGamutBtn" class="col-span-1 py-2.5 sm:py-3 px-2 rounded-xl glass-btn-secondary active:scale-[0.99] font-semibold text-xs cursor-pointer">
+        <button id="changeGamutBtn" class="col-span-1 py-2.5 sm:py-3.5 px-2 rounded-xl glass-btn-secondary active:scale-[0.99] font-semibold text-xs cursor-pointer">
           Modalità
         </button>
-        <button id="nextRoundBtn" class="col-span-2 py-2.5 sm:py-3 px-4 rounded-xl glass-btn-primary active:scale-[0.99] font-bold text-xs sm:text-sm cursor-pointer">
+        <button id="nextRoundBtn" class="col-span-2 py-2.5 sm:py-3.5 px-4 rounded-xl glass-btn-primary active:scale-[0.99] font-bold text-xs sm:text-sm cursor-pointer">
           Continua
         </button>
       </div>
@@ -1420,13 +1481,11 @@
     let currentStreak = 0;
     let bestStreak = 0;
     let currentDeviceMode = "desktop";
-    let manualDeviceOverride = null;
 
     // =========================================================================
     // RILEVAMENTO AUTOMATICO DISPOSITIVO (PC / DESKTOP vs SMARTPHONE / MOBILE)
     // =========================================================================
     function detectDeviceProfile() {
-      if (manualDeviceOverride) return manualDeviceOverride;
       const ua = navigator.userAgent || "";
       const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
       const isCoarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
@@ -1437,32 +1496,18 @@
       return "desktop";
     }
 
-    function applyAdaptiveDeviceLayout(forceMode = null) {
-      if (forceMode) {
-        manualDeviceOverride = forceMode;
-      }
+    function applyAdaptiveDeviceLayout() {
       const mode = detectDeviceProfile();
       currentDeviceMode = mode;
 
       document.body.classList.remove("device-mobile", "device-desktop");
       document.body.classList.add(mode === "mobile" ? "device-mobile" : "device-desktop");
-
-      const iconEl = document.getElementById("deviceModeIcon");
-      const labelEl = document.getElementById("deviceModeLabel");
-      if (labelEl) {
-        labelEl.textContent = mode === "mobile" ? "Mobile" : "PC";
-      }
-      if (iconEl) {
-        iconEl.innerHTML = mode === "mobile"
-          ? `<svg class="w-3 h-3 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="18" r="0.8" fill="currentColor"/></svg>`
-          : `<svg class="w-3 h-3 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path stroke-linecap="round" d="M8 21h8M12 17v4"/></svg>`;
-      }
     }
 
     function getAdaptiveGridColumns() {
       if (currentDeviceMode === "mobile" || window.innerWidth < 640) return 6;
       if (window.innerWidth < 768) return 10;
-      return 12;
+      return 16;
     }
 
     // =========================================================================
@@ -2695,22 +2740,6 @@
       loadUnlockedColors();
       updatePlayerStatsUI();
       selectGamut("srgb");
-
-      const deviceToggleBtn = document.getElementById("deviceModeToggleBtn");
-      if (deviceToggleBtn) {
-        deviceToggleBtn.addEventListener("click", () => {
-          const nextMode = currentDeviceMode === "mobile" ? "desktop" : "mobile";
-          applyAdaptiveDeviceLayout(nextMode);
-          const shadesView = document.getElementById("collectionShadesView");
-          if (shadesView && !shadesView.classList.contains("hidden")) {
-            renderVirtualShadesGrid();
-          }
-          const liveBox = document.getElementById("liveSearchResultsContainer");
-          if (liveBox && !liveBox.classList.contains("hidden")) {
-            renderLiveSearchGrid();
-          }
-        });
-      }
 
       document.querySelectorAll(".gamut-option").forEach((btn) => {
         btn.addEventListener("click", () => selectGamut(btn.dataset.gamut));
