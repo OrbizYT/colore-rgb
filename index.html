@@ -851,6 +851,52 @@
       45% { transform: scale(0.965); filter: brightness(1.18); }
       100% { transform: scale(1); filter: brightness(1); }
     }
+
+    @keyframes newlyUnlockedShowcaseIn {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.84) rotateX(12deg);
+      }
+      62% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.03) rotateX(0deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(0deg);
+      }
+    }
+
+    @keyframes newlyUnlockedHaloPulse {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.45;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 0.9;
+      }
+    }
+
+    .newly-unlocked-overlay {
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      opacity: 0;
+      transition: opacity 0.34s var(--ease-fluid);
+    }
+
+    .newly-unlocked-overlay.is-visible {
+      opacity: 1;
+    }
+
+    .newly-unlocked-card-anim {
+      animation: newlyUnlockedShowcaseIn 0.62s var(--ease-spring) both;
+    }
+
+    .newly-unlocked-halo-anim {
+      animation: newlyUnlockedHaloPulse 2.4s ease-in-out infinite;
+    }
+
     .friend-strip-tapping {
       animation: friendStripTapPulse 0.22s var(--ease-spring) both;
     }
@@ -867,6 +913,95 @@
       transform: translateY(-1px);
       border-color: rgba(255, 255, 255, 0.42);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+    .soft-trade-picker {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+    .soft-trade-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 16px rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-spring),
+                  background 0.28s var(--ease-fluid),
+                  border-color 0.28s var(--ease-fluid),
+                  box-shadow 0.3s var(--ease-fluid);
+    }
+    .soft-trade-trigger:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+      border-color: rgba(255, 255, 255, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 22px rgba(0, 0, 0, 0.58);
+    }
+    .soft-trade-trigger:active {
+      transform: scale(0.975);
+      transition-duration: 0.12s;
+    }
+    .soft-trade-chevron {
+      transition: transform 0.32s var(--ease-spring);
+      flex-shrink: 0;
+    }
+    .soft-trade-trigger.is-open .soft-trade-chevron {
+      transform: rotate(180deg);
+    }
+    .soft-trade-menu {
+      position: fixed;
+      z-index: 90;
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 6px;
+      border-radius: 18px;
+      background: rgba(14, 14, 22, 0.96);
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease-fluid), transform 0.28s var(--ease-spring);
+    }
+    .soft-trade-menu.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .soft-trade-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      border-radius: 12px;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #f4f4f5;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring),
+                  background 0.2s var(--ease-fluid),
+                  border-color 0.2s var(--ease-fluid);
+    }
+    .soft-trade-option:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: translateX(2px);
+    }
+    .soft-trade-option.is-selected {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.34);
     }
     .trade-obtained-swatch {
       animation: tradeRevealPop 0.62s var(--ease-spring) both;
@@ -1359,6 +1494,72 @@
             <span class="w-4 h-4 rounded-full bg-amber-400/20 text-amber-200 flex items-center justify-center text-[10px] font-black">?</span>
             <span>Rarità</span>
           </button>
+        </div>
+      </div>
+
+      <!-- SCHERMATA ANIMATA A TUTTO SCHERMO NUOVO COLORE SBLOCCATO -->
+      <div id="newlyUnlockedShowcaseOverlay" style="display: none;" class="newly-unlocked-overlay fixed inset-0 z-[65] bg-[#040408]/[0.92] flex-col items-center justify-center p-4 sm:p-8 select-none">
+        <div id="newlyUnlockedAmbientGlow" class="newly-unlocked-halo-anim absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl pointer-events-none" style="background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);"></div>
+
+        <div class="relative z-10 w-full max-w-md flex flex-col items-center gap-4 sm:gap-5">
+          <div class="flex items-center justify-between w-full gap-2">
+            <span id="newlyUnlockedSourceBadge" class="glass-pill px-3 py-1 rounded-full font-mono-code text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-200 border border-emerald-300/45">
+              Nuovo Colore Sbloccato
+            </span>
+            <span id="newlyUnlockedCounterBadge" class="font-mono-code text-[10px] sm:text-xs font-bold text-zinc-300 bg-black/50 border border-white/15 px-2.5 py-1 rounded-full">
+              1 / 1
+            </span>
+          </div>
+
+          <div id="newlyUnlockedCardBox" class="newly-unlocked-card-anim w-full rounded-[28px] border border-white/25 p-5 sm:p-6 shadow-[0_28px_70px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.32)] flex flex-col gap-4" style="background: linear-gradient(155deg, rgba(16,16,24,0.95) 0%, rgba(28,28,42,0.92) 100%);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono-code text-[10px] uppercase tracking-widest text-zinc-400">Rarità</span>
+              <span id="newlyUnlockedRarityBadge" class="px-3 py-0.5 rounded-full font-mono-code text-[10px] sm:text-xs font-black uppercase tracking-wider bg-white/15 text-white border border-white/25">
+                Comune
+              </span>
+            </div>
+
+            <div id="newlyUnlockedColorSwatch" class="w-full h-40 sm:h-52 rounded-2xl border border-white/30 shadow-[0_18px_38px_rgba(0,0,0,0.75)] flex flex-col justify-between p-4 transition-colors duration-300" style="background-color: rgb(239, 68, 68);">
+              <div class="flex items-center justify-between gap-2">
+                <span id="newlyUnlockedFamilyTag" class="font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-black/55 text-white border border-white/15 backdrop-blur-md">
+                  Rosso
+                </span>
+                <span id="newlyUnlockedOriginTag" class="font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-black/55 text-zinc-200 border border-white/15 backdrop-blur-md">
+                  Partita
+                </span>
+              </div>
+
+              <div>
+                <div id="newlyUnlockedSwatchHex" class="font-mono-code text-xl sm:text-2xl font-black tracking-tight text-white">
+                  #EF4444
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 font-mono-code">
+              <div class="rounded-2xl bg-black/55 border border-white/15 p-3">
+                <div class="text-[9px] uppercase tracking-widest text-zinc-400">HEX</div>
+                <div id="newlyUnlockedHexText" class="text-sm sm:text-base font-extrabold text-white mt-0.5 select-all truncate">
+                  #EF4444
+                </div>
+              </div>
+              <div class="rounded-2xl bg-black/55 border border-white/15 p-3">
+                <div class="text-[9px] uppercase tracking-widest text-zinc-400">RGB</div>
+                <div id="newlyUnlockedRgbText" class="text-xs sm:text-sm font-extrabold text-white mt-0.5 select-all truncate">
+                  rgb(239, 68, 68)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 w-full">
+            <button type="button" id="newlyUnlockedNextBtn" class="hidden glass-btn-secondary py-3 px-4 rounded-2xl font-mono-code text-xs font-bold text-white cursor-pointer shrink-0">
+              Prossimo ›
+            </button>
+            <button type="button" id="newlyUnlockedEnterInventoryBtn" class="glass-btn-primary flex-1 py-3 px-5 rounded-2xl font-extrabold text-xs sm:text-sm cursor-pointer">
+              Apri Collezione
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2138,26 +2339,36 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-center">
               <div class="rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 p-3 space-y-2">
-                <label for="publicTradeOfferSelect" class="block font-mono-code text-[10px] uppercase tracking-wider text-zinc-200/85 font-bold">
+                <label class="block font-mono-code text-[10px] uppercase tracking-wider text-zinc-200/85 font-bold">
                   Il tuo colore (offri)
                 </label>
                 <div class="flex items-center gap-2.5">
                   <span id="publicTradeOfferSwatch" class="w-10 h-10 rounded-xl border border-white/35 shadow-md shrink-0 transition-transform duration-300" style="background: #18181b;"></span>
-                  <select id="publicTradeOfferSelect" class="trade-select-dropdown flex-1 min-w-0 rounded-xl border border-white/20 px-3 py-2 font-mono-code text-xs font-bold text-white focus:outline-none focus:border-white cursor-pointer">
-                    <option value="">Seleziona un tuo colore...</option>
-                  </select>
+                  <div class="soft-trade-picker">
+                    <button type="button" id="publicTradeOfferTrigger" aria-expanded="false" class="soft-trade-trigger">
+                      <span id="publicTradeOfferTriggerText" class="font-mono-code text-xs font-bold text-white truncate">Seleziona un tuo colore...</span>
+                      <svg class="soft-trade-chevron w-3.5 h-3.5 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               </div>
 
               <div class="rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 p-3 space-y-2">
-                <label for="publicTradeWantSelect" class="block font-mono-code text-[10px] uppercase tracking-wider text-zinc-200/85 font-bold">
+                <label class="block font-mono-code text-[10px] uppercase tracking-wider text-zinc-200/85 font-bold">
                   Colore dell'amico (ricevi)
                 </label>
                 <div class="flex items-center gap-2.5">
                   <span id="publicTradeWantSwatch" class="w-10 h-10 rounded-xl border border-white/35 shadow-md shrink-0 transition-transform duration-300" style="background: #18181b;"></span>
-                  <select id="publicTradeWantSelect" class="trade-select-dropdown flex-1 min-w-0 rounded-xl border border-white/20 px-3 py-2 font-mono-code text-xs font-bold text-white focus:outline-none focus:border-white cursor-pointer">
-                    <option value="">Seleziona colore amico...</option>
-                  </select>
+                  <div class="soft-trade-picker">
+                    <button type="button" id="publicTradeWantTrigger" aria-expanded="false" class="soft-trade-trigger">
+                      <span id="publicTradeWantTriggerText" class="font-mono-code text-xs font-bold text-white truncate">Seleziona colore amico...</span>
+                      <svg class="soft-trade-chevron w-3.5 h-3.5 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -3081,35 +3292,146 @@
     window.closeFluidModal = closeFluidModal;
 
     let activePublicTradeTarget = null;
+    let selectedTradeOfferInt = null;
+    let selectedTradeWantInt = null;
+    let activeTradeDropdownKind = null;
+    let tradeOfferOptionsList = [];
+    let tradeWantOptionsList = [];
+    let softTradeMenuEl = null;
+
+    function ensureSoftTradeMenuElement() {
+      if (softTradeMenuEl) return softTradeMenuEl;
+      softTradeMenuEl = document.createElement("div");
+      softTradeMenuEl.id = "softTradeFloatingMenu";
+      softTradeMenuEl.className = "soft-trade-menu vault-scroll";
+      document.body.appendChild(softTradeMenuEl);
+      return softTradeMenuEl;
+    }
+
+    function closeSoftTradeDropdown() {
+      activeTradeDropdownKind = null;
+      const menu = ensureSoftTradeMenuElement();
+      menu.classList.remove("is-open");
+      document.getElementById("publicTradeOfferTrigger")?.classList.remove("is-open");
+      document.getElementById("publicTradeWantTrigger")?.classList.remove("is-open");
+      document.getElementById("publicTradeOfferTrigger")?.setAttribute("aria-expanded", "false");
+      document.getElementById("publicTradeWantTrigger")?.setAttribute("aria-expanded", "false");
+    }
+
+    function getTradeRarityMeta(colorInt) {
+      const r = (colorInt >> 16) & 255;
+      const g = (colorInt >> 8) & 255;
+      const b = colorInt & 255;
+      if (typeof getColorRarity === "function") {
+        const tier = getColorRarity(r, g, b, colorInt);
+        if (tier && tier.shortLabel) return tier.shortLabel;
+      }
+      return "Comune";
+    }
+
+    function formatTradeOptionLabel(colorInt) {
+      const r = (colorInt >> 16) & 255;
+      const g = (colorInt >> 8) & 255;
+      const b = colorInt & 255;
+      const hex = hexFromColorInt(colorInt);
+      const rarity = getTradeRarityMeta(colorInt);
+      return `${rarity} · ${hex} · rgb(${r},${g},${b})`;
+    }
+
+    function openSoftTradeDropdown(kind, triggerBtn) {
+      if (!triggerBtn) return;
+      if (activeTradeDropdownKind === kind) {
+        closeSoftTradeDropdown();
+        return;
+      }
+      const list = kind === "offer" ? tradeOfferOptionsList : tradeWantOptionsList;
+      const currentVal = kind === "offer" ? selectedTradeOfferInt : selectedTradeWantInt;
+      const menu = ensureSoftTradeMenuElement();
+
+      if (!list || list.length === 0) {
+        menu.innerHTML = `<div class="px-3 py-2.5 font-mono-code text-[11px] text-zinc-400 text-center">Nessun colore disponibile</div>`;
+      } else {
+        menu.innerHTML = list.map((cInt) => {
+          const r = (cInt >> 16) & 255;
+          const g = (cInt >> 8) & 255;
+          const b = cInt & 255;
+          const hex = hexFromColorInt(cInt);
+          const rarity = getTradeRarityMeta(cInt);
+          const isSel = currentVal === cInt;
+          return `
+            <button type="button" data-trade-pick-int="${cInt}" class="soft-trade-option ${isSel ? "is-selected" : ""}">
+              <span class="w-6 h-6 rounded-lg border border-white/40 shadow-sm shrink-0" style="background: rgb(${r}, ${g}, ${b});"></span>
+              <span class="flex-1 min-w-0 font-mono-code text-[11px] font-bold text-white truncate">${escapeHtml(hex)}</span>
+              <span class="font-mono-code text-[9px] uppercase px-1.5 py-0.5 rounded-md bg-white/10 text-zinc-200 shrink-0">${escapeHtml(rarity)}</span>
+              <span class="font-mono-code text-[10px] text-zinc-300 shrink-0">${r},${g},${b}</span>
+            </button>
+          `;
+        }).join("");
+
+        menu.querySelectorAll("[data-trade-pick-int]").forEach((optBtn) => {
+          optBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const picked = Number(optBtn.getAttribute("data-trade-pick-int"));
+            if (kind === "offer") selectedTradeOfferInt = picked;
+            else selectedTradeWantInt = picked;
+            syncPublicTradeControls();
+            closeSoftTradeDropdown();
+          });
+        });
+      }
+
+      const rect = triggerBtn.getBoundingClientRect();
+      const menuWidth = Math.max(rect.width, 260);
+      const left = Math.max(12, Math.min(window.innerWidth - menuWidth - 12, rect.left));
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const top = spaceBelow >= 180
+        ? Math.min(window.innerHeight - 160, rect.bottom + 6)
+        : Math.max(12, rect.top - 220);
+
+      menu.style.width = `${menuWidth}px`;
+      menu.style.left = `${left}px`;
+      menu.style.top = `${top}px`;
+
+      closeSoftTradeDropdown();
+      activeTradeDropdownKind = kind;
+      triggerBtn.classList.add("is-open");
+      triggerBtn.setAttribute("aria-expanded", "true");
+      menu.classList.add("is-open");
+    }
 
     function syncPublicTradeControls() {
-      const offerSelect = document.getElementById("publicTradeOfferSelect");
-      const wantSelect = document.getElementById("publicTradeWantSelect");
+      const offerTextEl = document.getElementById("publicTradeOfferTriggerText");
+      const wantTextEl = document.getElementById("publicTradeWantTriggerText");
       const offerSwatch = document.getElementById("publicTradeOfferSwatch");
       const wantSwatch = document.getElementById("publicTradeWantSwatch");
       const sendBtn = document.getElementById("publicTradeSendBtn");
-      if (!offerSelect || !wantSelect || !sendBtn) return;
+      if (!offerTextEl || !wantTextEl || !sendBtn) return;
 
-      const offerVal = offerSelect.value !== "" ? Number(offerSelect.value) : null;
-      const wantVal = wantSelect.value !== "" ? Number(wantSelect.value) : null;
+      const offerVal = Number.isInteger(selectedTradeOfferInt) ? selectedTradeOfferInt : null;
+      const wantVal = Number.isInteger(selectedTradeWantInt) ? selectedTradeWantInt : null;
 
       if (offerSwatch) {
-        if (offerVal !== null && Number.isInteger(offerVal)) {
+        if (offerVal !== null) {
           offerSwatch.style.backgroundColor = `rgb(${(offerVal >> 16) & 255}, ${(offerVal >> 8) & 255}, ${offerVal & 255})`;
           offerSwatch.style.transform = "scale(1.06)";
+          offerTextEl.textContent = formatTradeOptionLabel(offerVal);
         } else {
           offerSwatch.style.backgroundColor = "#18181b";
           offerSwatch.style.transform = "scale(1)";
+          offerTextEl.textContent = `Seleziona un tuo colore (${tradeOfferOptionsList.length})...`;
         }
       }
 
       if (wantSwatch) {
-        if (wantVal !== null && Number.isInteger(wantVal)) {
+        if (wantVal !== null) {
           wantSwatch.style.backgroundColor = `rgb(${(wantVal >> 16) & 255}, ${(wantVal >> 8) & 255}, ${wantVal & 255})`;
           wantSwatch.style.transform = "scale(1.06)";
+          wantTextEl.textContent = formatTradeOptionLabel(wantVal);
         } else {
           wantSwatch.style.backgroundColor = "#18181b";
           wantSwatch.style.transform = "scale(1)";
+          const friendName = activePublicTradeTarget?.customDisplayName || "amico";
+          wantTextEl.textContent = `Colore di ${friendName} (${tradeWantOptionsList.length})...`;
         }
       }
 
@@ -3124,19 +3446,22 @@
 
     function setupPublicFriendTradeSection(entry, isMe) {
       const section = document.getElementById("publicFriendTradeSection");
-      const offerSelect = document.getElementById("publicTradeOfferSelect");
-      const wantSelect = document.getElementById("publicTradeWantSelect");
       const subtitleEl = document.getElementById("publicTradeSubtitle");
       const favDot = document.getElementById("publicTradeFavDot");
       const favPill = document.getElementById("publicTradeFavPill");
       const feedbackEl = document.getElementById("publicTradeFeedback");
-      if (!section || !offerSelect || !wantSelect) return;
+      if (!section) return;
 
+      closeSoftTradeDropdown();
       if (feedbackEl) feedbackEl.classList.add("hidden");
 
       const isFriend = !isMe && Boolean(currentCloudUser) && Boolean(entry.isFriend || myFriendsUids.has(entry.uid));
       if (!isFriend) {
         activePublicTradeTarget = null;
+        selectedTradeOfferInt = null;
+        selectedTradeWantInt = null;
+        tradeOfferOptionsList = [];
+        tradeWantOptionsList = [];
         section.classList.add("hidden");
         section.classList.remove("friend-trade-card-enter");
         return;
@@ -3173,20 +3498,10 @@
         : [];
       const friendColors = Array.isArray(entry.unlockedColors) ? entry.unlockedColors : [];
 
-      offerSelect.innerHTML = `<option value="">Seleziona un tuo colore (${myColors.length})...</option>` +
-        myColors.slice(0, 300).map((cInt) => {
-          const hex = hexFromColorInt(cInt);
-          return `<option value="${cInt}">${hex} · rgb(${(cInt >> 16) & 255}, ${(cInt >> 8) & 255}, ${cInt & 255})</option>`;
-        }).join("");
-
-      wantSelect.innerHTML = `<option value="">Seleziona colore di ${escapeHtml(friendName)} (${friendColors.length})...</option>` +
-        friendColors.slice(0, 300).map((cInt) => {
-          const hex = hexFromColorInt(cInt);
-          return `<option value="${cInt}">${hex} · rgb(${(cInt >> 16) & 255}, ${(cInt >> 8) & 255}, ${cInt & 255})</option>`;
-        }).join("");
-
-      offerSelect.value = "";
-      wantSelect.value = "";
+      tradeOfferOptionsList = myColors.slice(0, 300);
+      tradeWantOptionsList = friendColors.slice(0, 300);
+      selectedTradeOfferInt = null;
+      selectedTradeWantInt = null;
       syncPublicTradeControls();
 
       section.classList.remove("hidden", "friend-trade-card-enter");
@@ -4264,7 +4579,8 @@
           if (completedPayload && typeof window.applyTradeColorsToLocalCollection === "function") {
             window.applyTradeColorsToLocalCollection(
               completedPayload.receivedColorInt,
-              completedPayload.givenColorInt
+              completedPayload.givenColorInt,
+              "trade"
             );
           }
 
@@ -4331,19 +4647,22 @@
           }
         });
       }
+
       document.querySelectorAll(".friends-tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => setFriendsTab(btn.dataset.friendsTab));
+        btn.addEventListener("click", () => {
+          setFriendsTab(btn.dataset.friendsTab);
+        });
       });
-      const dismissTradeObtainedBtn = document.getElementById("dismissTradeObtainedBtn");
-      if (dismissTradeObtainedBtn) {
-        dismissTradeObtainedBtn.addEventListener("click", () => {
-          clearTimeout(tradeObtainedTimer);
+
+      const dismissTradeBtn = document.getElementById("dismissTradeObtainedBtn");
+      if (dismissTradeBtn) {
+        dismissTradeBtn.addEventListener("click", () => {
           document.getElementById("tradeObtainedBanner")?.classList.add("hidden");
         });
       }
 
-      const pubOfferSelect = document.getElementById("publicTradeOfferSelect");
-      const pubWantSelect = document.getElementById("publicTradeWantSelect");
+      const pubOfferTrigger = document.getElementById("publicTradeOfferTrigger");
+      const pubWantTrigger = document.getElementById("publicTradeWantTrigger");
       const pubSendBtn = document.getElementById("publicTradeSendBtn");
       const pubFeedback = document.getElementById("publicTradeFeedback");
 
@@ -4356,16 +4675,34 @@
         pubFeedback.classList.remove("hidden");
       };
 
-      if (pubOfferSelect) pubOfferSelect.addEventListener("change", syncPublicTradeControls);
-      if (pubWantSelect) pubWantSelect.addEventListener("change", syncPublicTradeControls);
+      if (pubOfferTrigger) {
+        pubOfferTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openSoftTradeDropdown("offer", pubOfferTrigger);
+        });
+      }
+      if (pubWantTrigger) {
+        pubWantTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openSoftTradeDropdown("want", pubWantTrigger);
+        });
+      }
+      document.addEventListener("click", (e) => {
+        const menu = document.getElementById("softTradeFloatingMenu");
+        if (menu && menu.contains(e.target)) return;
+        if (pubOfferTrigger && pubOfferTrigger.contains(e.target)) return;
+        if (pubWantTrigger && pubWantTrigger.contains(e.target)) return;
+        closeSoftTradeDropdown();
+      });
 
-      if (pubSendBtn && pubOfferSelect && pubWantSelect) {
+      if (pubSendBtn) {
         pubSendBtn.addEventListener("click", async () => {
           if (!currentCloudUser || !firebaseDb || !activePublicTradeTarget) return;
-          const offerInt = Number(pubOfferSelect.value);
-          const wantInt = Number(pubWantSelect.value);
+          const offerInt = selectedTradeOfferInt;
+          const wantInt = selectedTradeWantInt;
           if (!Number.isInteger(offerInt) || !Number.isInteger(wantInt) || offerInt === wantInt) return;
 
+          closeSoftTradeDropdown();
           pubSendBtn.disabled = true;
           try {
             await setDoc(doc(collection(firebaseDb, "colorTrades")), {
@@ -4376,8 +4713,8 @@
               status: "pending",
               createdAt: serverTimestamp()
             });
-            pubOfferSelect.value = "";
-            pubWantSelect.value = "";
+            selectedTradeOfferInt = null;
+            selectedTradeWantInt = null;
             syncPublicTradeControls();
             showPublicTradeFeedback(`Proposta inviata a ${activePublicTradeTarget.customDisplayName || "l'amico"}!`);
             await loadFriendsAndTradesData();
@@ -4453,6 +4790,8 @@
 
     const STORAGE_KEY = "rgb_calib_16m_unlocked_v1";
     let unlockedSet = new Set();
+    let pendingShowcaseQueue = [];
+    let activeShowcaseIndex = 0;
     let familyBuckets = {};
     let activeFamilyId = "red";
     let activeFilterMode = "all";
@@ -4502,67 +4841,108 @@
 
     function initAll16MillionBuckets() {
       const pureUniqueInts = [
-        rgbToInt(255, 0, 0), rgbToInt(255, 128, 0), rgbToInt(255, 255, 0),
-        rgbToInt(0, 255, 0), rgbToInt(0, 255, 255), rgbToInt(0, 0, 255),
-        rgbToInt(128, 0, 255), rgbToInt(255, 255, 255), rgbToInt(0, 0, 0)
+        rgbToInt(255, 0, 0),
+        rgbToInt(255, 128, 0),
+        rgbToInt(255, 255, 0),
+        rgbToInt(0, 255, 0),
+        rgbToInt(0, 255, 255),
+        rgbToInt(0, 0, 255),
+        rgbToInt(178, 0, 255),
+        rgbToInt(255, 255, 255),
+        rgbToInt(0, 0, 0)
       ];
       UNIQUE_COLOR_SET = new Set(pureUniqueInts);
 
-      const tempBuckets = { red: [], orange: [], yellow: [], green: [], cyan: [], blue: [], purple: [], neutral: [] };
-      for (let i = 0; i < 16777216; i++) {
-        tempBuckets[classifyRgb24((i >> 16) & 255, (i >> 8) & 255, i & 255)].push(i);
-      }
+      const mythicPoolByFamily = {
+        red: [
+          rgbToInt(220, 20, 60), rgbToInt(178, 34, 34), rgbToInt(139, 0, 0), rgbToInt(255, 36, 0), rgbToInt(204, 0, 0),
+          rgbToInt(165, 42, 42), rgbToInt(227, 38, 54), rgbToInt(196, 30, 58), rgbToInt(150, 0, 24), rgbToInt(255, 69, 0),
+          rgbToInt(215, 25, 28), rgbToInt(185, 28, 28), rgbToInt(128, 0, 32), rgbToInt(240, 28, 62), rgbToInt(190, 15, 45),
+          rgbToInt(158, 19, 36), rgbToInt(235, 50, 56), rgbToInt(172, 22, 33), rgbToInt(142, 11, 24), rgbToInt(252, 48, 72),
+          rgbToInt(208, 32, 52), rgbToInt(162, 16, 38), rgbToInt(122, 8, 20), rgbToInt(245, 38, 66), rgbToInt(182, 24, 46),
+          rgbToInt(148, 12, 30), rgbToInt(230, 25, 55), rgbToInt(176, 18, 38), rgbToInt(134, 9, 22), rgbToInt(255, 20, 60)
+        ],
+        orange: [
+          rgbToInt(255, 140, 0), rgbToInt(255, 127, 80), rgbToInt(255, 99, 71), rgbToInt(233, 116, 81), rgbToInt(204, 85, 0),
+          rgbToInt(210, 105, 30), rgbToInt(244, 164, 96), rgbToInt(255, 165, 0), rgbToInt(226, 114, 91), rgbToInt(192, 64, 0),
+          rgbToInt(255, 117, 24), rgbToInt(238, 130, 23), rgbToInt(214, 92, 25), rgbToInt(184, 72, 12), rgbToInt(250, 128, 45),
+          rgbToInt(224, 102, 35), rgbToInt(198, 78, 18), rgbToInt(255, 152, 32), rgbToInt(228, 118, 42), rgbToInt(200, 88, 22),
+          rgbToInt(170, 64, 10), rgbToInt(248, 136, 52), rgbToInt(218, 108, 38), rgbToInt(188, 78, 16), rgbToInt(255, 110, 15),
+          rgbToInt(222, 96, 28), rgbToInt(194, 74, 14), rgbToInt(164, 58, 8), rgbToInt(242, 124, 40), rgbToInt(212, 98, 32)
+        ],
+        yellow: [
+          rgbToInt(255, 215, 0), rgbToInt(255, 223, 0), rgbToInt(240, 230, 140), rgbToInt(218, 165, 32), rgbToInt(184, 134, 11),
+          rgbToInt(255, 250, 205), rgbToInt(238, 232, 170), rgbToInt(250, 218, 94), rgbToInt(244, 196, 48), rgbToInt(228, 185, 36),
+          rgbToInt(255, 228, 36), rgbToInt(236, 204, 44), rgbToInt(212, 176, 32), rgbToInt(190, 152, 24), rgbToInt(252, 232, 58),
+          rgbToInt(232, 200, 40), rgbToInt(208, 172, 28), rgbToInt(186, 148, 20), rgbToInt(254, 220, 28), rgbToInt(234, 198, 36),
+          rgbToInt(210, 170, 26), rgbToInt(188, 146, 18), rgbToInt(255, 210, 18), rgbToInt(230, 192, 32), rgbToInt(204, 166, 24),
+          rgbToInt(180, 142, 16), rgbToInt(248, 214, 24), rgbToInt(224, 186, 30), rgbToInt(198, 160, 22), rgbToInt(174, 136, 14)
+        ],
+        green: [
+          rgbToInt(0, 128, 0), rgbToInt(34, 139, 34), rgbToInt(50, 205, 50), rgbToInt(0, 168, 107), rgbToInt(46, 139, 87),
+          rgbToInt(60, 179, 113), rgbToInt(80, 200, 120), rgbToInt(11, 102, 35), rgbToInt(23, 114, 69), rgbToInt(107, 142, 35),
+          rgbToInt(128, 128, 0), rgbToInt(154, 205, 50), rgbToInt(124, 252, 0), rgbToInt(127, 255, 0), rgbToInt(0, 250, 154),
+          rgbToInt(0, 255, 127), rgbToInt(143, 188, 143), rgbToInt(102, 205, 170), rgbToInt(32, 178, 170), rgbToInt(0, 139, 139),
+          rgbToInt(0, 100, 0), rgbToInt(18, 130, 56), rgbToInt(28, 156, 74), rgbToInt(42, 182, 92), rgbToInt(56, 204, 112),
+          rgbToInt(16, 118, 48), rgbToInt(24, 142, 64), rgbToInt(38, 168, 82), rgbToInt(52, 192, 98), rgbToInt(66, 214, 118)
+        ],
+        cyan: [
+          rgbToInt(0, 139, 139), rgbToInt(0, 206, 209), rgbToInt(64, 224, 208), rgbToInt(72, 209, 204), rgbToInt(32, 178, 170),
+          rgbToInt(95, 158, 160), rgbToInt(127, 255, 212), rgbToInt(102, 205, 170), rgbToInt(175, 238, 238), rgbToInt(0, 191, 255),
+          rgbToInt(135, 206, 235), rgbToInt(135, 206, 250), rgbToInt(70, 130, 180), rgbToInt(92, 214, 230), rgbToInt(38, 196, 218),
+          rgbToInt(18, 172, 196), rgbToInt(8, 148, 172), rgbToInt(112, 224, 240), rgbToInt(54, 202, 224), rgbToInt(28, 178, 202),
+          rgbToInt(12, 152, 178), rgbToInt(4, 128, 154), rgbToInt(84, 212, 232), rgbToInt(42, 186, 210), rgbToInt(20, 162, 188),
+          rgbToInt(6, 138, 164), rgbToInt(2, 114, 140), rgbToInt(96, 218, 236), rgbToInt(48, 192, 216), rgbToInt(24, 168, 194)
+        ],
+        blue: [
+          rgbToInt(0, 0, 128), rgbToInt(0, 0, 139), rgbToInt(0, 0, 205), rgbToInt(25, 25, 112), rgbToInt(0, 71, 171),
+          rgbToInt(15, 82, 186), rgbToInt(0, 128, 128), rgbToInt(65, 105, 225), rgbToInt(30, 144, 255), rgbToInt(70, 130, 180),
+          rgbToInt(100, 149, 237), rgbToInt(123, 104, 238), rgbToInt(106, 90, 205), rgbToInt(72, 61, 139), rgbToInt(18, 52, 156),
+          rgbToInt(24, 68, 184), rgbToInt(32, 86, 212), rgbToInt(42, 104, 236), rgbToInt(12, 42, 132), rgbToInt(16, 58, 164),
+          rgbToInt(22, 76, 196), rgbToInt(28, 94, 224), rgbToInt(36, 112, 244), rgbToInt(10, 36, 118), rgbToInt(14, 52, 148),
+          rgbToInt(20, 70, 180), rgbToInt(26, 88, 210), rgbToInt(34, 106, 234), rgbToInt(8, 32, 106), rgbToInt(12, 48, 138)
+        ],
+        purple: [
+          rgbToInt(128, 0, 128), rgbToInt(139, 0, 139), rgbToInt(153, 50, 204), rgbToInt(148, 0, 211), rgbToInt(138, 43, 226),
+          rgbToInt(147, 112, 219), rgbToInt(186, 85, 211), rgbToInt(218, 112, 214), rgbToInt(221, 160, 221), rgbToInt(238, 130, 238),
+          rgbToInt(255, 0, 255), rgbToInt(199, 21, 133), rgbToInt(219, 112, 147), rgbToInt(120, 40, 180), rgbToInt(142, 54, 204),
+          rgbToInt(164, 72, 224), rgbToInt(184, 92, 242), rgbToInt(104, 28, 160), rgbToInt(126, 42, 188), rgbToInt(148, 58, 212),
+          rgbToInt(170, 76, 232), rgbToInt(92, 20, 142), rgbToInt(114, 34, 172), rgbToInt(136, 48, 198), rgbToInt(158, 64, 220),
+          rgbToInt(180, 82, 238), rgbToInt(84, 16, 128), rgbToInt(108, 30, 162), rgbToInt(132, 44, 192), rgbToInt(156, 60, 216)
+        ],
+        neutral: [
+          rgbToInt(24, 24, 27), rgbToInt(39, 39, 42), rgbToInt(63, 63, 70), rgbToInt(82, 82, 91), rgbToInt(113, 113, 122),
+          rgbToInt(161, 161, 170), rgbToInt(212, 212, 216), rgbToInt(228, 228, 231), rgbToInt(244, 244, 245), rgbToInt(112, 128, 144),
+          rgbToInt(119, 136, 153), rgbToInt(47, 79, 79), rgbToInt(105, 105, 105), rgbToInt(192, 192, 192), rgbToInt(245, 245, 245),
+          rgbToInt(250, 240, 230), rgbToInt(250, 235, 215), rgbToInt(245, 245, 220), rgbToInt(255, 250, 240), rgbToInt(248, 248, 255),
+          rgbToInt(240, 248, 255), rgbToInt(240, 255, 240), rgbToInt(240, 255, 255), rgbToInt(255, 245, 238), rgbToInt(255, 250, 250),
+          rgbToInt(253, 245, 230), rgbToInt(255, 228, 225), rgbToInt(255, 228, 196), rgbToInt(255, 239, 213), rgbToInt(255, 235, 205)
+        ]
+      };
 
-      const nextMythicSet = new Set();
-      for (const fam of COLOR_FAMILIES) {
-        const arr = tempBuckets[fam.id] || [];
-        if (arr.length === 0) continue;
-        const step = arr.length / 30;
-        for (let k = 0; k < 30; k++) {
-          const idx = Math.min(arr.length - 1, Math.floor((k + 0.5) * step));
-          const candidate = arr[idx];
-          if (!UNIQUE_COLOR_SET.has(candidate)) nextMythicSet.add(candidate);
+      const mythicAllInts = [];
+      Object.keys(mythicPoolByFamily).forEach((famKey) => {
+        const list = mythicPoolByFamily[famKey];
+        for (let i = 0; i < list.length; i++) {
+          const val = list[i];
+          if (!UNIQUE_COLOR_SET.has(val)) {
+            mythicAllInts.push(val);
+          }
         }
-      }
-      mythicColorSet = nextMythicSet;
+      });
+      mythicColorSet = new Set(mythicAllInts);
 
-      familyBuckets = {};
-      for (const fam of COLOR_FAMILIES) {
-        familyBuckets[fam.id] = Uint32Array.from(tempBuckets[fam.id] || []);
+      const lists = { red: [], orange: [], yellow: [], green: [], cyan: [], blue: [], purple: [], neutral: [] };
+      for (let val = 0; val < 16777216; val++) {
+        const r = (val >> 16) & 255;
+        const g = (val >> 8) & 255;
+        const b = val & 255;
+        const fam = classifyRgb24(r, g, b);
+        lists[fam].push(val);
       }
-    }
-
-    function computeTopFamilyForColors(colorInts) {
-      if (!Array.isArray(colorInts) || colorInts.length === 0) return null;
-      const counts = { red: 0, orange: 0, yellow: 0, green: 0, cyan: 0, blue: 0, purple: 0, neutral: 0 };
-      for (let i = 0; i < colorInts.length; i++) {
-        const val = colorInts[i];
-        if (!Number.isInteger(val) || val < 0 || val >= 16777216) continue;
-        const { r, g, b } = intToRgb(val);
-        counts[classifyRgb24(r, g, b)]++;
+      for (const fam of Object.keys(lists)) {
+        familyBuckets[fam] = new Uint32Array(lists[fam]);
       }
-      let bestId = null, bestCount = 0;
-      for (const fam of COLOR_FAMILIES) {
-        if (counts[fam.id] > bestCount) { bestCount = counts[fam.id]; bestId = fam.id; }
-      }
-      if (bestCount <= 0) return null;
-      const famObj = COLOR_FAMILIES.find((f) => f.id === bestId) || COLOR_FAMILIES[0];
-      return { id: famObj.id, name: famObj.name, accent: famObj.accent, count: bestCount };
-    }
-
-    window.computeTopFamilyForColors = computeTopFamilyForColors;
-
-    function loadUnlockedColors() {
-      let raw = null;
-      try { raw = window.localStorage.getItem(STORAGE_KEY); } catch (e) { raw = null; }
-      if (!raw && window.name && window.name.startsWith("RGB16M:")) raw = window.name.slice(7);
-      if (raw) {
-        try {
-          const arr = JSON.parse(raw);
-          if (Array.isArray(arr)) unlockedSet = new Set(arr.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
-        } catch (e) { unlockedSet = new Set(); }
-      }
-      updateCollectionCounters();
     }
 
     function saveUnlockedColors() {
@@ -4570,61 +4950,125 @@
       try { window.localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
       try { window.name = "RGB16M:" + serialized; } catch (e) {}
       updateCollectionCounters();
-      if (typeof window.syncGameProgressToCloud === "function") window.syncGameProgressToCloud();
+      if (typeof window.syncGameProgressToCloud === "function") {
+        window.syncGameProgressToCloud();
+      }
     }
 
-    window.getGameStatsSnapshot = () => ({
-      rounds, totalScore, bestScore, currentStreak, bestStreak, perfectCount,
-      unlockedCount: unlockedSet.size, unlockedColors: Array.from(unlockedSet)
-    });
+    function loadUnlockedColors() {
+      let raw = null;
+      try { raw = window.localStorage.getItem(STORAGE_KEY); } catch (e) {}
+      if (!raw) {
+        try {
+          if (typeof window.name === "string" && window.name.startsWith("RGB16M:")) {
+            raw = window.name.slice(7);
+          }
+        } catch (e) {}
+      }
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          unlockedSet = new Set(parsed.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
+        }
+      } catch (e) {}
+      updateCollectionCounters();
+    }
 
     function persistLocalStatsNow() {
       if (typeof window.saveLocalPlayerStats === "function") {
-        window.saveLocalPlayerStats({ rounds, totalScore, bestScore, currentStreak, bestStreak, perfectCount });
+        window.saveLocalPlayerStats({
+          rounds,
+          totalScore,
+          bestScore,
+          currentStreak,
+          bestStreak,
+          perfectCount
+        });
       }
     }
 
     function hydrateLocalStatsOnBoot() {
       if (typeof window.loadLocalPlayerStats !== "function") return;
-      const st = window.loadLocalPlayerStats();
-      if (!st) return;
-      if (typeof st.rounds === "number" && st.rounds >= 0) rounds = st.rounds;
-      if (typeof st.totalScore === "number" && st.totalScore >= 0) totalScore = st.totalScore;
-      if (typeof st.bestScore === "number") bestScore = st.bestScore;
-      if (typeof st.currentStreak === "number" && st.currentStreak >= 0) currentStreak = st.currentStreak;
-      if (typeof st.bestStreak === "number" && st.bestStreak >= 0) bestStreak = st.bestStreak;
-      if (typeof st.perfectCount === "number" && st.perfectCount >= 0) perfectCount = st.perfectCount;
+      const saved = window.loadLocalPlayerStats();
+      if (!saved) return;
+      if (Number.isFinite(saved.rounds) && saved.rounds > rounds) rounds = saved.rounds;
+      if (Number.isFinite(saved.totalScore) && saved.totalScore > totalScore) totalScore = saved.totalScore;
+      if (Number.isFinite(saved.bestScore) && (bestScore === null || saved.bestScore > bestScore)) bestScore = saved.bestScore;
+      if (Number.isFinite(saved.currentStreak) && saved.currentStreak > currentStreak) currentStreak = saved.currentStreak;
+      if (Number.isFinite(saved.bestStreak) && saved.bestStreak > bestStreak) bestStreak = saved.bestStreak;
+      if (Number.isFinite(saved.perfectCount) && saved.perfectCount > perfectCount) perfectCount = saved.perfectCount;
     }
+
+    window.getGameStatsSnapshot = () => ({
+      rounds,
+      totalScore,
+      bestScore,
+      currentStreak,
+      bestStreak,
+      perfectCount,
+      unlockedCount: unlockedSet.size,
+      unlockedColors: Array.from(unlockedSet)
+    });
+
+    window.computeTopFamilyForColors = (colorIntsList) => {
+      if (!Array.isArray(colorIntsList) || colorIntsList.length === 0) return null;
+      const counts = { red: 0, orange: 0, yellow: 0, green: 0, cyan: 0, blue: 0, purple: 0, neutral: 0 };
+      for (let i = 0; i < colorIntsList.length; i++) {
+        const val = colorIntsList[i];
+        if (!Number.isInteger(val)) continue;
+        const { r, g, b } = intToRgb(val);
+        counts[classifyRgb24(r, g, b)]++;
+      }
+      let bestFam = COLOR_FAMILIES[0];
+      let bestCnt = -1;
+      for (const fam of COLOR_FAMILIES) {
+        const c = counts[fam.id] || 0;
+        if (c > bestCnt) {
+          bestCnt = c;
+          bestFam = fam;
+        }
+      }
+      return bestCnt > 0 ? { name: bestFam.name, count: bestCnt, accent: bestFam.dotColor } : null;
+    };
 
     window.mergeCloudDataIntoGame = (cloudData) => {
       if (!cloudData || typeof cloudData !== "object") return;
-      let addedAny = false;
+      let changed = false;
       if (Array.isArray(cloudData.unlockedColors)) {
-        unlockedSet = new Set(cloudData.unlockedColors.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
-        addedAny = true;
+        const beforeSize = unlockedSet.size;
+        for (const c of cloudData.unlockedColors) {
+          if (Number.isInteger(c) && c >= 0 && c < 16777216) {
+            unlockedSet.add(c);
+          }
+        }
+        if (unlockedSet.size !== beforeSize) {
+          changed = true;
+          filteredBucketCache.list = null;
+          updateCollectionCounters();
+        }
       }
-      if (cloudData.stats && typeof cloudData.stats === "object") {
-        const s = cloudData.stats;
-        if (typeof s.rounds === "number" && s.rounds >= rounds) { rounds = s.rounds; totalScore = typeof s.totalScore === "number" ? s.totalScore : totalScore; }
-        if (typeof s.bestScore === "number" && (bestScore === null || s.bestScore > bestScore)) bestScore = s.bestScore;
-        if (typeof s.bestStreak === "number" && s.bestStreak > bestStreak) bestStreak = s.bestStreak;
-        if (typeof s.perfectCount === "number" && s.perfectCount > perfectCount) perfectCount = s.perfectCount;
-      }
-      persistLocalStatsNow();
-      filteredBucketCache.list = null;
-      updateCollectionCounters();
-      updatePlayerStatsUI();
-      if (addedAny) {
-        const serialized = JSON.stringify(Array.from(unlockedSet));
-        try { window.localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
-        try { window.name = "RGB16M:" + serialized; } catch (e) {}
-        if (!document.getElementById("collectionFamiliesView")?.classList.contains("hidden")) renderFamiliesGrid();
-        if (!document.getElementById("collectionShadesView")?.classList.contains("hidden")) renderVirtualShades();
+      const st = cloudData.stats || {};
+      if (Number.isFinite(st.rounds) && st.rounds > rounds) { rounds = st.rounds; changed = true; }
+      if (Number.isFinite(st.totalScore) && st.totalScore > totalScore) { totalScore = st.totalScore; changed = true; }
+      if (Number.isFinite(st.bestScore) && (bestScore === null || st.bestScore > bestScore)) { bestScore = st.bestScore; changed = true; }
+      if (Number.isFinite(st.bestStreak) && st.bestStreak > bestStreak) { bestStreak = st.bestStreak; changed = true; }
+      if (Number.isFinite(st.perfectCount) && st.perfectCount > perfectCount) { perfectCount = st.perfectCount; changed = true; }
+      if (changed) {
+        saveUnlockedColors();
+        persistLocalStatsNow();
+        updatePlayerStatsUI();
       }
     };
 
-    window.applyTradeColorsToLocalCollection = (receivedColorInt, givenColorInt) => {
-      if (Number.isInteger(receivedColorInt) && receivedColorInt >= 0 && receivedColorInt < 16777216) unlockedSet.add(receivedColorInt);
+    window.applyTradeColorsToLocalCollection = (receivedColorInt, givenColorInt, source = "trade") => {
+      if (Number.isInteger(receivedColorInt) && receivedColorInt >= 0 && receivedColorInt < 16777216) {
+        const wasAlreadyUnlocked = unlockedSet.has(receivedColorInt);
+        unlockedSet.add(receivedColorInt);
+        if (!wasAlreadyUnlocked) {
+          enqueueNewlyUnlockedShowcase(receivedColorInt, source);
+        }
+      }
       if (Number.isInteger(givenColorInt) && givenColorInt >= 0 && givenColorInt < 16777216) unlockedSet.delete(givenColorInt);
       const serialized = JSON.stringify(Array.from(unlockedSet));
       try { window.localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
@@ -4636,13 +5080,128 @@
       if (!document.getElementById("collectionShadesView")?.classList.contains("hidden")) renderVirtualShades();
     };
 
+    function enqueueNewlyUnlockedShowcase(colorInt, source = "match") {
+      if (!Number.isInteger(colorInt) || colorInt < 0 || colorInt >= 16777216) return;
+      if (!pendingShowcaseQueue.some((item) => item.colorInt === colorInt)) {
+        pendingShowcaseQueue.push({ colorInt, source });
+      }
+    }
+
+    function renderNewlyUnlockedShowcaseCard() {
+      const overlay = document.getElementById("newlyUnlockedShowcaseOverlay");
+      if (!overlay || pendingShowcaseQueue.length === 0) return;
+
+      activeShowcaseIndex = Math.max(0, Math.min(activeShowcaseIndex, pendingShowcaseQueue.length - 1));
+      const item = pendingShowcaseQueue[activeShowcaseIndex];
+      const { r, g, b } = intToRgb(item.colorInt);
+      const hex = formatHex(r, g, b, "srgb");
+      const rgbStr = `rgb(${r}, ${g}, ${b})`;
+      const rarity = getColorRarity(r, g, b, item.colorInt);
+      const famId = classifyRgb24(r, g, b);
+      const famObj = COLOR_FAMILIES.find((f) => f.id === famId) || COLOR_FAMILIES[0];
+      const lum = 0.2126 * (r / 255) + 0.7152 * (g / 255) + 0.0722 * (b / 255);
+      const contrastColor = lum > 0.56 ? "#09090d" : "#ffffff";
+
+      const glowEl = document.getElementById("newlyUnlockedAmbientGlow");
+      const sourceBadge = document.getElementById("newlyUnlockedSourceBadge");
+      const counterBadge = document.getElementById("newlyUnlockedCounterBadge");
+      const cardBox = document.getElementById("newlyUnlockedCardBox");
+      const rarityBadge = document.getElementById("newlyUnlockedRarityBadge");
+      const swatchEl = document.getElementById("newlyUnlockedColorSwatch");
+      const familyTag = document.getElementById("newlyUnlockedFamilyTag");
+      const originTag = document.getElementById("newlyUnlockedOriginTag");
+      const swatchHex = document.getElementById("newlyUnlockedSwatchHex");
+      const hexText = document.getElementById("newlyUnlockedHexText");
+      const rgbText = document.getElementById("newlyUnlockedRgbText");
+      const nextBtn = document.getElementById("newlyUnlockedNextBtn");
+      const enterBtn = document.getElementById("newlyUnlockedEnterInventoryBtn");
+
+      const isTrade = item.source === "trade";
+      if (sourceBadge) {
+        sourceBadge.textContent = isTrade ? "Nuovo Colore da Scambio" : "Nuovo Colore Sbloccato";
+      }
+      if (originTag) {
+        originTag.textContent = isTrade ? "Scambio" : "Partita";
+      }
+      if (counterBadge) {
+        counterBadge.textContent = `${activeShowcaseIndex + 1} / ${pendingShowcaseQueue.length}`;
+      }
+      if (glowEl) {
+        glowEl.style.background = `radial-gradient(circle, rgba(${r}, ${g}, ${b}, 0.42) 0%, transparent 72%)`;
+      }
+      if (cardBox) {
+        cardBox.style.background = `linear-gradient(155deg, rgba(12, 12, 18, 0.95) 0%, rgba(${r}, ${g}, ${b}, 0.24) 100%)`;
+        cardBox.style.borderColor = `rgba(${r}, ${g}, ${b}, 0.55)`;
+        cardBox.classList.remove("newly-unlocked-card-anim");
+        void cardBox.offsetWidth;
+        cardBox.classList.add("newly-unlocked-card-anim");
+      }
+      if (rarityBadge) {
+        rarityBadge.textContent = rarity.shortLabel;
+        rarityBadge.className = rarity.badgeClass;
+      }
+      if (swatchEl) {
+        swatchEl.style.backgroundColor = rgbStr;
+      }
+      if (familyTag) {
+        familyTag.textContent = famObj.name;
+      }
+      if (swatchHex) {
+        swatchHex.textContent = hex;
+        swatchHex.style.color = contrastColor;
+      }
+      if (hexText) hexText.textContent = hex;
+      if (rgbText) rgbText.textContent = rgbStr;
+
+      const hasMore = activeShowcaseIndex < pendingShowcaseQueue.length - 1;
+      if (nextBtn) {
+        nextBtn.classList.toggle("hidden", !hasMore);
+      }
+      if (enterBtn) {
+        enterBtn.textContent = hasMore ? "Salta all'Inventario" : "Apri Collezione";
+      }
+    }
+
+    function openNewlyUnlockedShowcaseIfNeeded() {
+      const overlay = document.getElementById("newlyUnlockedShowcaseOverlay");
+      if (!overlay || pendingShowcaseQueue.length === 0) return false;
+
+      activeShowcaseIndex = 0;
+      renderNewlyUnlockedShowcaseCard();
+      overlay.style.display = "flex";
+      overlay.classList.remove("is-visible");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          overlay.classList.add("is-visible");
+        });
+      });
+      return true;
+    }
+
+    function dismissNewlyUnlockedShowcase() {
+      const overlay = document.getElementById("newlyUnlockedShowcaseOverlay");
+      pendingShowcaseQueue = [];
+      activeShowcaseIndex = 0;
+      if (!overlay) return;
+      overlay.classList.remove("is-visible");
+      setTimeout(() => {
+        if (!overlay.classList.contains("is-visible")) {
+          overlay.style.display = "none";
+        }
+      }, 320);
+    }
+
     function unlockOriginalTargetColor(r, g, b, gamutId) {
       const r8 = gamutId === "deep10" ? Math.round((r / 1023) * 255) : Math.round(r);
       const g8 = gamutId === "deep10" ? Math.round((g / 1023) * 255) : Math.round(g);
       const b8 = gamutId === "deep10" ? Math.round((b / 1023) * 255) : Math.round(b);
       const intVal = rgbToInt(r8, g8, b8);
       const isNew = !unlockedSet.has(intVal);
-      if (isNew) { unlockedSet.add(intVal); saveUnlockedColors(); }
+      if (isNew) {
+        unlockedSet.add(intVal);
+        enqueueNewlyUnlockedShowcase(intVal, "match");
+        saveUnlockedColors();
+      }
       return { intVal, r8, g8, b8, isNew };
     }
 
@@ -5350,7 +5909,24 @@
       if (shadesView) { shadesView.classList.add("hidden"); shadesView.classList.remove("flex", "fluid-subview-enter"); }
       if (famView) { famView.classList.remove("hidden", "fluid-subview-enter"); void famView.offsetWidth; famView.classList.add("fluid-subview-enter"); }
       showPhase("phaseCollection");
+      openNewlyUnlockedShowcaseIfNeeded();
     });
+
+    const newlyUnlockedNextBtn = document.getElementById("newlyUnlockedNextBtn");
+    const newlyUnlockedEnterBtn = document.getElementById("newlyUnlockedEnterInventoryBtn");
+    if (newlyUnlockedNextBtn) {
+      newlyUnlockedNextBtn.addEventListener("click", () => {
+        if (activeShowcaseIndex < pendingShowcaseQueue.length - 1) {
+          activeShowcaseIndex++;
+          renderNewlyUnlockedShowcaseCard();
+        }
+      });
+    }
+    if (newlyUnlockedEnterBtn) {
+      newlyUnlockedEnterBtn.addEventListener("click", () => {
+        dismissNewlyUnlockedShowcase();
+      });
+    }
 
     document.getElementById("openAllMyColorsBtn").addEventListener("click", () => openFamilyShades("my_all"));
     document.getElementById("openRarityLegendBtn").addEventListener("click", openRarityLegendModal);
