@@ -3297,6 +3297,9 @@
     let activeTradeDropdownKind = null;
     let tradeOfferOptionsList = [];
     let tradeWantOptionsList = [];
+    let tradeFilterRarity = "all";
+    let tradeFilterFamily = "all";
+    let tradeFilterQuery = "";
     let softTradeMenuEl = null;
 
     function ensureSoftTradeMenuElement() {
@@ -3329,6 +3332,27 @@
       return "Comune";
     }
 
+    function getTradeRarityId(colorInt) {
+      const r = (colorInt >> 16) & 255;
+      const g = (colorInt >> 8) & 255;
+      const b = colorInt & 255;
+      if (typeof getColorRarity === "function") {
+        const tier = getColorRarity(r, g, b, colorInt);
+        if (tier && tier.id) return tier.id;
+      }
+      return "common";
+    }
+
+    function getTradeFamilyId(colorInt) {
+      const r = (colorInt >> 16) & 255;
+      const g = (colorInt >> 8) & 255;
+      const b = colorInt & 255;
+      if (typeof classifyRgb24 === "function") {
+        return classifyRgb24(r, g, b);
+      }
+      return "neutral";
+    }
+
     function formatTradeOptionLabel(colorInt) {
       const r = (colorInt >> 16) & 255;
       const g = (colorInt >> 8) & 255;
@@ -3338,55 +3362,166 @@
       return `${rarity} · ${hex} · rgb(${r},${g},${b})`;
     }
 
+    function filterTradeOptions(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      const q = (tradeFilterQuery || "").trim().toLowerCase();
+      return rawList.filter((cInt) => {
+        if (tradeFilterRarity !== "all" && getTradeRarityId(cInt) !== tradeFilterRarity) {
+          return false;
+        }
+        if (tradeFilterFamily !== "all" && getTradeFamilyId(cInt) !== tradeFilterFamily) {
+          return false;
+        }
+        if (q) {
+          const r = (cInt >> 16) & 255;
+          const g = (cInt >> 8) & 255;
+          const b = cInt & 255;
+          const hex = hexFromColorInt(cInt).toLowerCase();
+          const rgbPlain = `${r},${g},${b}`;
+          const rgbSpaced = `${r}, ${g}, ${b}`;
+          const rarityName = getTradeRarityMeta(cInt).toLowerCase();
+          const famName = (COLOR_FAMILIES.find((f) => f.id === getTradeFamilyId(cInt))?.name || "").toLowerCase();
+          if (
+            !hex.includes(q) &&
+            !rgbPlain.includes(q) &&
+            !rgbSpaced.includes(q) &&
+            !rarityName.includes(q) &&
+            !famName.includes(q)
+          ) {
+            return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    function renderSoftTradeMenuContent(kind) {
+      const menu = ensureSoftTradeMenuElement();
+      const baseList = kind === "offer" ? tradeOfferOptionsList : tradeWantOptionsList;
+      const filteredList = filterTradeOptions(baseList);
+      const currentVal = kind === "offer" ? selectedTradeOfferInt : selectedTradeWantInt;
+
+      const raritySelectHtml = `
+        <select id="softTradeRarityFilter" title="Filtra per rarità" class="flex-1 min-w-0 bg-black/75 text-zinc-100 border border-white/15 rounded-xl px-2 py-1 font-mono-code text-[10px] font-bold focus:outline-none focus:border-white/40 cursor-pointer">
+          <option value="all" ${tradeFilterRarity === "all" ? "selected" : ""}>Rarità: Tutte</option>
+          <option value="unique" ${tradeFilterRarity === "unique" ? "selected" : ""}>Unico</option>
+          <option value="mythic" ${tradeFilterRarity === "mythic" ? "selected" : ""}>Mitico</option>
+          <option value="legendary" ${tradeFilterRarity === "legendary" ? "selected" : ""}>Leggendario</option>
+          <option value="epic" ${tradeFilterRarity === "epic" ? "selected" : ""}>Epico</option>
+          <option value="rare" ${tradeFilterRarity === "rare" ? "selected" : ""}>Raro</option>
+          <option value="uncommon" ${tradeFilterRarity === "uncommon" ? "selected" : ""}>Non Comune</option>
+          <option value="common" ${tradeFilterRarity === "common" ? "selected" : ""}>Comune</option>
+        </select>
+      `;
+
+      const familyOptions = COLOR_FAMILIES.map((f) =>
+        `<option value="${escapeHtml(f.id)}" ${tradeFilterFamily === f.id ? "selected" : ""}>${escapeHtml(f.name)}</option>`
+      ).join("");
+
+      const familySelectHtml = `
+        <select id="softTradeFamilyFilter" title="Filtra per famiglia colore" class="flex-1 min-w-0 bg-black/75 text-zinc-100 border border-white/15 rounded-xl px-2 py-1 font-mono-code text-[10px] font-bold focus:outline-none focus:border-white/40 cursor-pointer">
+          <option value="all" ${tradeFilterFamily === "all" ? "selected" : ""}>Famiglia: Tutte</option>
+          ${familyOptions}
+        </select>
+      `;
+
+      const filterHeaderHtml = `
+        <div class="sticky top-0 z-10 bg-[#0e0e16]/95 backdrop-blur-md pb-1.5 mb-1 border-b border-white/10 space-y-1.5">
+          <input type="text" id="softTradeSearchInput" value="${escapeHtml(tradeFilterQuery)}" placeholder="Cerca #HEX, RGB, rarità o famiglia..." class="w-full bg-black/70 text-white placeholder-zinc-500 border border-white/15 rounded-xl px-2.5 py-1 font-mono-code text-[10px] focus:outline-none focus:border-white/40" />
+          <div class="flex items-center gap-1.5">
+            ${raritySelectHtml}
+            ${familySelectHtml}
+          </div>
+        </div>
+      `;
+
+      const itemsHtml = filteredList.length === 0
+        ? `<div class="px-3 py-3 font-mono-code text-[11px] text-zinc-400 text-center">Nessun colore corrisponde ai filtri</div>`
+        : filteredList.map((cInt) => {
+            const r = (cInt >> 16) & 255;
+            const g = (cInt >> 8) & 255;
+            const b = cInt & 255;
+            const hex = hexFromColorInt(cInt);
+            const rarity = getTradeRarityMeta(cInt);
+            const famName = COLOR_FAMILIES.find((f) => f.id === getTradeFamilyId(cInt))?.name || "";
+            const isSel = currentVal === cInt;
+            return `
+              <button type="button" data-trade-pick-int="${cInt}" class="soft-trade-option ${isSel ? "is-selected" : ""}">
+                <span class="w-6 h-6 rounded-lg border border-white/40 shadow-sm shrink-0" style="background: rgb(${r}, ${g}, ${b});"></span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-mono-code text-[11px] font-bold text-white truncate">${escapeHtml(hex)}</span>
+                    <span class="font-mono-code text-[9px] uppercase px-1.5 py-0.2 rounded bg-white/10 text-zinc-200 shrink-0">${escapeHtml(rarity)}</span>
+                  </div>
+                  <div class="font-mono-code text-[9px] text-zinc-400 truncate">${escapeHtml(famName)} · rgb(${r},${g},${b})</div>
+                </div>
+              </button>
+            `;
+          }).join("");
+
+      menu.innerHTML = filterHeaderHtml + `<div class="space-y-0.5">${itemsHtml}</div>`;
+
+      const searchInp = menu.querySelector("#softTradeSearchInput");
+      const rarSel = menu.querySelector("#softTradeRarityFilter");
+      const famSel = menu.querySelector("#softTradeFamilyFilter");
+
+      if (searchInp) {
+        searchInp.addEventListener("click", (ev) => ev.stopPropagation());
+        searchInp.addEventListener("input", () => {
+          tradeFilterQuery = searchInp.value;
+          const caret = searchInp.selectionStart;
+          renderSoftTradeMenuContent(kind);
+          const nextInp = menu.querySelector("#softTradeSearchInput");
+          if (nextInp) {
+            nextInp.focus();
+            if (typeof caret === "number") nextInp.setSelectionRange(caret, caret);
+          }
+        });
+      }
+
+      if (rarSel) {
+        rarSel.addEventListener("click", (ev) => ev.stopPropagation());
+        rarSel.addEventListener("change", () => {
+          tradeFilterRarity = rarSel.value;
+          renderSoftTradeMenuContent(kind);
+        });
+      }
+
+      if (famSel) {
+        famSel.addEventListener("click", (ev) => ev.stopPropagation());
+        famSel.addEventListener("change", () => {
+          tradeFilterFamily = famSel.value;
+          renderSoftTradeMenuContent(kind);
+        });
+      }
+
+      menu.querySelectorAll("[data-trade-pick-int]").forEach((optBtn) => {
+        optBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const picked = Number(optBtn.getAttribute("data-trade-pick-int"));
+          if (kind === "offer") selectedTradeOfferInt = picked;
+          else selectedTradeWantInt = picked;
+          syncPublicTradeControls();
+          closeSoftTradeDropdown();
+        });
+      });
+    }
+
     function openSoftTradeDropdown(kind, triggerBtn) {
       if (!triggerBtn) return;
       if (activeTradeDropdownKind === kind) {
         closeSoftTradeDropdown();
         return;
       }
-      const list = kind === "offer" ? tradeOfferOptionsList : tradeWantOptionsList;
-      const currentVal = kind === "offer" ? selectedTradeOfferInt : selectedTradeWantInt;
+
       const menu = ensureSoftTradeMenuElement();
-
-      if (!list || list.length === 0) {
-        menu.innerHTML = `<div class="px-3 py-2.5 font-mono-code text-[11px] text-zinc-400 text-center">Nessun colore disponibile</div>`;
-      } else {
-        menu.innerHTML = list.map((cInt) => {
-          const r = (cInt >> 16) & 255;
-          const g = (cInt >> 8) & 255;
-          const b = cInt & 255;
-          const hex = hexFromColorInt(cInt);
-          const rarity = getTradeRarityMeta(cInt);
-          const isSel = currentVal === cInt;
-          return `
-            <button type="button" data-trade-pick-int="${cInt}" class="soft-trade-option ${isSel ? "is-selected" : ""}">
-              <span class="w-6 h-6 rounded-lg border border-white/40 shadow-sm shrink-0" style="background: rgb(${r}, ${g}, ${b});"></span>
-              <span class="flex-1 min-w-0 font-mono-code text-[11px] font-bold text-white truncate">${escapeHtml(hex)}</span>
-              <span class="font-mono-code text-[9px] uppercase px-1.5 py-0.5 rounded-md bg-white/10 text-zinc-200 shrink-0">${escapeHtml(rarity)}</span>
-              <span class="font-mono-code text-[10px] text-zinc-300 shrink-0">${r},${g},${b}</span>
-            </button>
-          `;
-        }).join("");
-
-        menu.querySelectorAll("[data-trade-pick-int]").forEach((optBtn) => {
-          optBtn.addEventListener("click", (ev) => {
-            ev.stopPropagation();
-            const picked = Number(optBtn.getAttribute("data-trade-pick-int"));
-            if (kind === "offer") selectedTradeOfferInt = picked;
-            else selectedTradeWantInt = picked;
-            syncPublicTradeControls();
-            closeSoftTradeDropdown();
-          });
-        });
-      }
-
       const rect = triggerBtn.getBoundingClientRect();
-      const menuWidth = Math.max(rect.width, 260);
+      const menuWidth = Math.max(rect.width, 285);
       const left = Math.max(12, Math.min(window.innerWidth - menuWidth - 12, rect.left));
       const spaceBelow = window.innerHeight - rect.bottom;
-      const top = spaceBelow >= 180
-        ? Math.min(window.innerHeight - 160, rect.bottom + 6)
-        : Math.max(12, rect.top - 220);
+      const top = spaceBelow >= 210
+        ? Math.min(window.innerHeight - 235, rect.bottom + 6)
+        : Math.max(12, rect.top - 235);
 
       menu.style.width = `${menuWidth}px`;
       menu.style.left = `${left}px`;
@@ -3394,6 +3529,7 @@
 
       closeSoftTradeDropdown();
       activeTradeDropdownKind = kind;
+      renderSoftTradeMenuContent(kind);
       triggerBtn.classList.add("is-open");
       triggerBtn.setAttribute("aria-expanded", "true");
       menu.classList.add("is-open");
@@ -4195,6 +4331,49 @@
             }
           });
           allTradesList = tradesArr;
+
+          // Se sono chi ha inviato lo scambio ed è stato accettato, mostro la carta del colore ottenuto e aggiorno la collezione locale
+          const seenAcceptedTradesKey = `rgb_seen_accepted_trades_${myUid}`;
+          let seenAcceptedSet = new Set();
+          try {
+            const rawSeen = JSON.parse(window.localStorage.getItem(seenAcceptedTradesKey) || "[]");
+            if (Array.isArray(rawSeen)) seenAcceptedSet = new Set(rawSeen);
+          } catch (e) {}
+
+          const newlyAcceptedSentTrade = allTradesList.find(
+            (t) => t.fromUid === myUid && t.status === "accepted" && t.id && !seenAcceptedSet.has(t.id)
+          );
+
+          if (newlyAcceptedSentTrade) {
+            seenAcceptedSet.add(newlyAcceptedSentTrade.id);
+            try {
+              window.localStorage.setItem(seenAcceptedTradesKey, JSON.stringify(Array.from(seenAcceptedSet)));
+            } catch (e) {}
+
+            // Per chi ha inviato la proposta: riceve wantColorInt e cede offerColorInt
+            const receivedColorInt = newlyAcceptedSentTrade.wantColorInt;
+            const givenColorInt = newlyAcceptedSentTrade.offerColorInt;
+            const partnerUser = allUsersMap.get(newlyAcceptedSentTrade.toUid);
+
+            if (typeof window.applyTradeColorsToLocalCollection === "function") {
+              window.applyTradeColorsToLocalCollection(receivedColorInt, givenColorInt, "trade");
+            }
+
+            if (typeof window.mergeCloudDataIntoGame === "function") {
+              const myCloudDoc = await getDoc(doc(firebaseDb, "users", myUid));
+              if (myCloudDoc.exists()) {
+                window.mergeCloudDataIntoGame(myCloudDoc.data());
+              }
+            }
+
+            setFriendsTab("trades");
+            triggerObtainedColorAnimation(
+              receivedColorInt,
+              givenColorInt,
+              partnerUser ? partnerUser.name : "il tuo amico"
+            );
+            showFriendsNotice("Il tuo scambio è stato accettato! Nuovo colore ottenuto e aggiunto alla Collezione.");
+          }
 
           renderFriendsSystemUI();
         } catch (err) {
