@@ -2612,9 +2612,10 @@
             message: `Il nome utente "${cleanName}" è già in uso da un altro giocatore.`
           };
         }
+        const detail = err && (err.code || err.message) ? ` (${err.code || err.message})` : "";
         return {
           ok: false,
-          message: "Impossibile verificare la disponibilità del nome utente al momento."
+          message: `Impossibile verificare la disponibilità del nome utente al momento${detail}. Controlla le regole Firestore su "usernames".`
         };
       }
     }
