@@ -1276,7 +1276,7 @@
                   </div>
                 </div>
 
-                <!-- Pulsanti Accesso Google / Attiva Selezione Colore -->
+                <!-- Pulsanti Accesso Google -->
                 <div class="flex flex-wrap items-center gap-2 mt-4">
                   <button type="button" id="googleSignInBtn" class="px-4 py-2 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-xs shadow-lg active:scale-[0.98] transition cursor-pointer inline-flex items-center gap-2">
                     <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
@@ -1290,11 +1290,6 @@
 
                   <button type="button" id="googleSignOutBtn" class="hidden px-4 py-2 rounded-2xl bg-black/55 hover:bg-black/80 text-zinc-200 border border-white/20 font-semibold text-xs active:scale-[0.98] transition cursor-pointer">
                     Esci
-                  </button>
-
-                  <button type="button" id="openFavPickerBtn" class="px-4 py-2 rounded-2xl bg-black/55 hover:bg-black/80 text-white border border-white/25 font-semibold text-xs active:scale-[0.98] transition cursor-pointer inline-flex items-center gap-2">
-                    <span id="favBtnDot" class="w-2.5 h-2.5 rounded-full bg-zinc-500 border border-white/40 shrink-0"></span>
-                    <span id="favBtnLabel">Accedi per colore preferito</span>
                   </button>
                 </div>
               </div>
@@ -1327,24 +1322,43 @@
 
             <!-- Selezione Colore Integrata Direttamente dentro il Riquadro Profilo -->
             <div id="favPickerDrawer" class="hidden relative z-10 mt-5 pt-4 border-t border-white/15 space-y-3">
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="min-w-0">
                   <div class="text-xs sm:text-sm font-bold text-white">Colore Preferito del Profilo</div>
-                  <div class="font-mono-code text-[10px] text-zinc-300/80">Scegli dai tuoi colori sbloccati oppure inserisci un #HEX</div>
+                  <div class="font-mono-code text-[10px] text-zinc-300/80">Tocca uno swatch oppure cerca #HEX / RGB e premi Invio</div>
                 </div>
-                <button type="button" id="closeFavPickerBtn" class="glass-pill px-3 py-1 rounded-xl font-mono-code text-[10px] text-zinc-200 hover:text-white cursor-pointer shrink-0">
-                  Chiudi
-                </button>
+
+                <div class="flex items-center bg-black/65 border border-white/15 rounded-xl p-0.5 shrink-0">
+                  <button type="button" id="favModeHexBtn" class="px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-bold text-white bg-white/15 transition cursor-pointer">
+                    #HEX
+                  </button>
+                  <button type="button" id="favModeRgbBtn" class="px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-semibold text-zinc-400 hover:text-white transition cursor-pointer">
+                    RGB
+                  </button>
+                </div>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2">
-                <input type="text" id="favHexCustomInput" value="#" maxlength="7" placeholder="#FF5733" class="w-28 bg-black/70 text-white border border-white/25 rounded-xl px-3 py-1.5 font-mono-code text-xs uppercase focus:outline-none focus:border-white/60" />
-                <button type="button" id="applyFavHexBtn" class="px-3.5 py-1.5 rounded-xl bg-white text-black font-bold text-xs cursor-pointer hover:bg-zinc-200 transition">
-                  Applica #HEX
-                </button>
-                <button type="button" id="clearFavColorBtn" class="glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[11px] text-zinc-200 hover:text-white cursor-pointer">
-                  Rimuovi
-                </button>
+              <!-- Input #HEX -->
+              <div id="favHexSearchGroup" class="relative flex items-center">
+                <input type="text" id="favHexCustomInput" value="#" maxlength="7" placeholder="#FF5733 (premi Invio)" autocomplete="off" spellcheck="false" class="w-full bg-black/70 text-white border border-white/25 rounded-xl px-3 py-2 pr-9 font-mono-code text-xs uppercase focus:outline-none focus:border-white/60" />
+                <span id="favHexLiveDot" class="hidden w-4 h-4 rounded-md border border-white/35 absolute right-2.5 pointer-events-none"></span>
+              </div>
+
+              <!-- Input RGB -->
+              <div id="favRgbSearchGroup" class="hidden items-center gap-1.5">
+                <div class="flex-1 flex items-center bg-black/70 border border-white/20 focus-within:border-rose-400/60 rounded-xl px-2 py-1.5">
+                  <span class="font-mono-code text-[10px] font-bold text-rose-400 mr-1.5 select-none">R</span>
+                  <input type="number" id="favSearchR" min="0" max="255" placeholder="0" class="w-full bg-transparent text-white placeholder-zinc-600 font-mono-code text-xs font-bold text-center focus:outline-none" />
+                </div>
+                <div class="flex-1 flex items-center bg-black/70 border border-white/20 focus-within:border-emerald-400/60 rounded-xl px-2 py-1.5">
+                  <span class="font-mono-code text-[10px] font-bold text-emerald-400 mr-1.5 select-none">G</span>
+                  <input type="number" id="favSearchG" min="0" max="255" placeholder="0" class="w-full bg-transparent text-white placeholder-zinc-600 font-mono-code text-xs font-bold text-center focus:outline-none" />
+                </div>
+                <div class="flex-1 flex items-center bg-black/70 border border-white/20 focus-within:border-sky-400/60 rounded-xl px-2 py-1.5">
+                  <span class="font-mono-code text-[10px] font-bold text-sky-400 mr-1.5 select-none">B</span>
+                  <input type="number" id="favSearchB" min="0" max="255" placeholder="0" class="w-full bg-transparent text-white placeholder-zinc-600 font-mono-code text-xs font-bold text-center focus:outline-none" />
+                </div>
+                <button type="button" id="favRgbConfirmSwatch" title="Applica colore RGB" class="w-8 h-8 rounded-xl border border-white/35 shrink-0 shadow-md cursor-pointer hover:scale-105 active:scale-95 transition" style="background-color: rgb(0, 0, 0);"></button>
               </div>
 
               <div>
@@ -1794,13 +1808,8 @@
       const filledFooter = document.getElementById("favCardFilledFooter");
       const hexText = document.getElementById("favCardHexText");
       const rgbText = document.getElementById("favCardRgbText");
-      const favDot = document.getElementById("favBtnDot");
-      const favLabel = document.getElementById("favBtnLabel");
       const isLoggedIn = Boolean(currentCloudUser);
 
-      if (favLabel) {
-        favLabel.textContent = isLoggedIn ? "Scegli preferito" : "Accedi per colore preferito";
-      }
       if (emptyHintText) {
         emptyHintText.textContent = isLoggedIn
           ? "Tocca per scegliere il tuo colore preferito"
@@ -1827,7 +1836,6 @@
         }
         if (hexText) hexText.textContent = hex;
         if (rgbText) rgbText.textContent = `rgb(${r}, ${g}, ${b})`;
-        if (favDot) favDot.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
       } else {
         if (heroCard) {
           heroCard.style.background = "linear-gradient(135deg, #09090e 0%, #12121a 55%, #1d1d29 100%)";
@@ -1836,7 +1844,6 @@
         if (miniBtn) miniBtn.style.backgroundColor = "#121218";
         if (emptyHint) emptyHint.classList.remove("hidden");
         if (filledFooter) filledFooter.classList.add("hidden");
-        if (favDot) favDot.style.backgroundColor = "#71717a";
       }
     }
 
@@ -1926,16 +1933,20 @@
       applyFavoriteColorTheme();
     }
 
-    function renderFavoriteSwatchesDrawer() {
+    function renderFavoriteSwatchesDrawer(filterList = null) {
       const grid = document.getElementById("favUnlockedSwatchesGrid");
       const countLabel = document.getElementById("favUnlockedCountLabel");
       if (!grid || typeof window.getGameStatsSnapshot !== "function") return;
       const snap = window.getGameStatsSnapshot();
-      const colors = snap.unlockedColors || [];
+      const colors = Array.isArray(filterList) ? filterList : (snap.unlockedColors || []);
       if (countLabel) countLabel.textContent = colors.length.toLocaleString("it-IT");
 
       if (colors.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-4 text-center font-mono-code text-[10px] text-zinc-400">Nessun colore ancora sbloccato: ottieni ≥ 90% in un round oppure inserisci un #HEX sopra!</div>`;
+        grid.innerHTML = `<div class="col-span-full py-4 text-center font-mono-code text-[10px] text-zinc-400">${
+          Array.isArray(filterList)
+            ? "Nessuna corrispondenza trovata per questo filtro."
+            : "Nessun colore ancora sbloccato: ottieni ≥ 90% in un round oppure scrivi un #HEX / RGB sopra!"
+        }</div>`;
         return;
       }
 
@@ -1962,7 +1973,8 @@
       favoriteColorInt = intValOrNull;
       saveLocalProfilePrefs();
       applyFavoriteColorTheme();
-      renderFavoriteSwatchesDrawer();
+      const favDrawer = document.getElementById("favPickerDrawer");
+      if (favDrawer) favDrawer.classList.add("hidden");
       await syncProgressToCloud();
       renderLeaderboard();
     }
@@ -2395,6 +2407,22 @@
       const leaderboardModal = document.getElementById("leaderboardModal");
       const openLeaderboardBtn = document.getElementById("openLeaderboardModalBtn");
       const closeLeaderboardBtn = document.getElementById("closeLeaderboardModalBtn");
+      const refreshLbBtn = document.getElementById("refreshLeaderboardBtn");
+      const publicPlayerModal = document.getElementById("publicPlayerModal");
+      const closePublicPlayerBtn = document.getElementById("closePublicPlayerModalBtn");
+
+      if (openAccountBtn && accountModal) {
+        openAccountBtn.addEventListener("click", () => {
+          updateProfileAccountUI();
+          if (noticeBox) noticeBox.classList.add("hidden");
+          openFluidModal(accountModal);
+        });
+      }
+      if (closeAccountBtn && accountModal) {
+        closeAccountBtn.addEventListener("click", () => {
+          closeFluidModal(accountModal);
+        });
+      }
 
       if (openLeaderboardBtn && leaderboardModal) {
         openLeaderboardBtn.addEventListener("click", () => {
@@ -2402,47 +2430,20 @@
           fetchGlobalLeaderboardData();
         });
       }
-
       if (closeLeaderboardBtn && leaderboardModal) {
         closeLeaderboardBtn.addEventListener("click", () => {
           closeFluidModal(leaderboardModal);
         });
       }
-
-      if (openAccountBtn && accountModal) {
-        let touchExpandTimer = null;
-        openAccountBtn.addEventListener("touchstart", () => {
-          openAccountBtn.classList.add("touch-expanded");
-          if (touchExpandTimer) clearTimeout(touchExpandTimer);
-          touchExpandTimer = setTimeout(() => {
-            openAccountBtn.classList.remove("touch-expanded");
-          }, 1800);
-        }, { passive: true });
-
-        openAccountBtn.addEventListener("click", () => {
-          updateProfileAccountUI();
-          openFluidModal(accountModal);
-        });
+      if (refreshLbBtn) {
+        refreshLbBtn.addEventListener("click", () => fetchGlobalLeaderboardData());
       }
-
-      if (closeAccountBtn && accountModal) {
-        closeAccountBtn.addEventListener("click", () => {
-          closeFluidModal(accountModal);
-          if (noticeBox) noticeBox.classList.add("hidden");
-          const drawer = document.getElementById("favPickerDrawer");
-          if (drawer) drawer.classList.add("hidden");
-        });
-      }
-
-      const closePublicPlayerBtn = document.getElementById("closePublicPlayerModalBtn");
-      const publicPlayerModal = document.getElementById("publicPlayerModal");
       if (closePublicPlayerBtn && publicPlayerModal) {
         closePublicPlayerBtn.addEventListener("click", () => {
           closeFluidModal(publicPlayerModal);
         });
       }
 
-      // Tabs Graduatoria
       document.querySelectorAll(".lb-tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeLeaderboardTab = btn.dataset.lbTab;
@@ -2450,48 +2451,41 @@
         });
       });
 
-      const refreshLbBtn = document.getElementById("refreshLeaderboardBtn");
-      if (refreshLbBtn) {
-        refreshLbBtn.addEventListener("click", fetchGlobalLeaderboardData);
-      }
-
-      // Modifica Nome Utente
+      // Modifica nome utente pubblico
       const editNameBtn = document.getElementById("editProfileNameBtn");
-      const displayRow = document.getElementById("profileNameDisplayRow");
-      const editRow = document.getElementById("profileNameEditRow");
+      const nameDisplayRow = document.getElementById("profileNameDisplayRow");
+      const nameEditRow = document.getElementById("profileNameEditRow");
       const nameInput = document.getElementById("profileNameInput");
       const saveNameBtn = document.getElementById("saveProfileNameBtn");
       const cancelNameBtn = document.getElementById("cancelProfileNameBtn");
 
-      if (editNameBtn && displayRow && editRow && nameInput) {
+      if (editNameBtn && nameDisplayRow && nameEditRow && nameInput) {
         editNameBtn.addEventListener("click", () => {
           nameInput.value = customDisplayName || (currentCloudUser && currentCloudUser.displayName) || "";
-          displayRow.classList.add("hidden");
-          editRow.classList.remove("hidden");
-          editRow.classList.add("flex");
+          nameDisplayRow.classList.add("hidden");
+          nameEditRow.classList.remove("hidden");
+          nameEditRow.classList.add("flex");
           nameInput.focus();
         });
       }
-
-      const closeNameEditor = () => {
-        if (editRow) {
-          editRow.classList.add("hidden");
-          editRow.classList.remove("flex");
-        }
-        if (displayRow) displayRow.classList.remove("hidden");
-      };
-
-      if (cancelNameBtn) cancelNameBtn.addEventListener("click", closeNameEditor);
-
-      if (saveNameBtn && nameInput) {
+      if (cancelNameBtn && nameDisplayRow && nameEditRow) {
+        cancelNameBtn.addEventListener("click", () => {
+          nameEditRow.classList.add("hidden");
+          nameEditRow.classList.remove("flex");
+          nameDisplayRow.classList.remove("hidden");
+        });
+      }
+      if (saveNameBtn && nameInput && nameDisplayRow && nameEditRow) {
         const commitName = async () => {
           const val = nameInput.value.trim().slice(0, 24);
           customDisplayName = val || null;
           saveLocalProfilePrefs();
-          closeNameEditor();
           updateProfileAccountUI();
+          nameEditRow.classList.add("hidden");
+          nameEditRow.classList.remove("flex");
+          nameDisplayRow.classList.remove("hidden");
           await syncProgressToCloud();
-          fetchGlobalLeaderboardData();
+          renderLeaderboard();
         };
         saveNameBtn.addEventListener("click", commitName);
         nameInput.addEventListener("keydown", (e) => {
@@ -2502,13 +2496,73 @@
         });
       }
 
-      // Drawer Colore Preferito (solo utenti loggati)
+      // Drawer Colore Preferito (apertura e chiusura diretta dalla card colore)
       const favDrawer = document.getElementById("favPickerDrawer");
-      const openFavBtn = document.getElementById("openFavPickerBtn");
       const favMiniCard = document.getElementById("favMiniCardBtn");
-      const closeFavBtn = document.getElementById("closeFavPickerBtn");
+      const favModeHexBtn = document.getElementById("favModeHexBtn");
+      const favModeRgbBtn = document.getElementById("favModeRgbBtn");
+      const favHexGroup = document.getElementById("favHexSearchGroup");
+      const favRgbGroup = document.getElementById("favRgbSearchGroup");
+      const favHexInput = document.getElementById("favHexCustomInput");
+      const favHexLiveDot = document.getElementById("favHexLiveDot");
+      const favSearchR = document.getElementById("favSearchR");
+      const favSearchG = document.getElementById("favSearchG");
+      const favSearchB = document.getElementById("favSearchB");
+      const favRgbConfirmSwatch = document.getElementById("favRgbConfirmSwatch");
+      let favSearchMode = "hex";
 
-      const openFavDrawer = () => {
+      const filterUnlockedForFavDrawer = () => {
+        if (typeof window.getGameStatsSnapshot !== "function") return;
+        const all = window.getGameStatsSnapshot().unlockedColors || [];
+        if (favSearchMode === "hex") {
+          const prefix = (favHexInput ? favHexInput.value : "").replace(/[^0-9a-fA-F]/g, "").toUpperCase();
+          if (favHexLiveDot) {
+            if (prefix.length === 3 || prefix.length === 6) {
+              const full = prefix.length === 3 ? prefix.split("").map((c) => c + c).join("") : prefix;
+              const num = parseInt(full, 16);
+              favHexLiveDot.style.backgroundColor = `rgb(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255})`;
+              favHexLiveDot.classList.remove("hidden");
+            } else {
+              favHexLiveDot.classList.add("hidden");
+            }
+          }
+          if (!prefix) {
+            renderFavoriteSwatchesDrawer(null);
+            return;
+          }
+          const filtered = all.filter((v) => {
+            const hex = v.toString(16).padStart(6, "0").toUpperCase();
+            return hex.startsWith(prefix);
+          });
+          renderFavoriteSwatchesDrawer(filtered);
+        } else {
+          const rRaw = favSearchR ? favSearchR.value : "";
+          const gRaw = favSearchG ? favSearchG.value : "";
+          const bRaw = favSearchB ? favSearchB.value : "";
+          const rNum = rRaw === "" ? 0 : Math.max(0, Math.min(255, Math.floor(Number(rRaw))));
+          const gNum = gRaw === "" ? 0 : Math.max(0, Math.min(255, Math.floor(Number(gRaw))));
+          const bNum = bRaw === "" ? 0 : Math.max(0, Math.min(255, Math.floor(Number(bRaw))));
+          if (favRgbConfirmSwatch) {
+            favRgbConfirmSwatch.style.backgroundColor = `rgb(${rNum}, ${gNum}, ${bNum})`;
+          }
+          if (rRaw === "" && gRaw === "" && bRaw === "") {
+            renderFavoriteSwatchesDrawer(null);
+            return;
+          }
+          const filtered = all.filter((v) => {
+            const r = (v >> 16) & 255;
+            const g = (v >> 8) & 255;
+            const b = v & 255;
+            if (rRaw !== "" && r !== rNum) return false;
+            if (gRaw !== "" && g !== gNum) return false;
+            if (bRaw !== "" && b !== bNum) return false;
+            return true;
+          });
+          renderFavoriteSwatchesDrawer(filtered);
+        }
+      };
+
+      const toggleFavDrawer = () => {
         if (!currentCloudUser) {
           showAccountNotice("Devi accedere con un account Google per poter scegliere il tuo colore preferito.", true);
           return;
@@ -2519,36 +2573,85 @@
           favDrawer.classList.add("hidden");
           return;
         }
-        renderFavoriteSwatchesDrawer();
-        favDrawer.classList.remove("hidden");
-        favDrawer.classList.remove("fluid-subview-enter");
+        if (favHexInput) favHexInput.value = "#";
+        if (favHexLiveDot) favHexLiveDot.classList.add("hidden");
+        if (favSearchR) favSearchR.value = "";
+        if (favSearchG) favSearchG.value = "";
+        if (favSearchB) favSearchB.value = "";
+        renderFavoriteSwatchesDrawer(null);
+        favDrawer.classList.remove("hidden", "fluid-subview-enter");
         void favDrawer.offsetWidth;
         favDrawer.classList.add("fluid-subview-enter");
       };
 
-      if (openFavBtn) openFavBtn.addEventListener("click", openFavDrawer);
-      if (favMiniCard) favMiniCard.addEventListener("click", openFavDrawer);
-      if (closeFavBtn && favDrawer) {
-        closeFavBtn.addEventListener("click", () => favDrawer.classList.add("hidden"));
-      }
+      if (favMiniCard) favMiniCard.addEventListener("click", toggleFavDrawer);
 
-      const applyFavHexBtn = document.getElementById("applyFavHexBtn");
-      const favHexInput = document.getElementById("favHexCustomInput");
-      if (applyFavHexBtn && favHexInput) {
-        applyFavHexBtn.addEventListener("click", () => {
-          const cleaned = favHexInput.value.trim().replace(/^#/, "");
-          if (!/^[0-9a-fA-F]{6}$/.test(cleaned)) {
-            showAccountNotice("Inserisci un codice #HEX valido a 6 caratteri (es. #3B82F6).", true);
-            return;
+      if (favModeHexBtn && favModeRgbBtn) {
+        favModeHexBtn.addEventListener("click", () => {
+          favSearchMode = "hex";
+          favModeHexBtn.className = "px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-bold text-white bg-white/15 transition cursor-pointer";
+          favModeRgbBtn.className = "px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-semibold text-zinc-400 hover:text-white transition cursor-pointer";
+          if (favHexGroup) favHexGroup.classList.remove("hidden");
+          if (favRgbGroup) {
+            favRgbGroup.classList.add("hidden");
+            favRgbGroup.classList.remove("flex");
           }
-          const num = parseInt(cleaned, 16);
-          setFavoriteColor(num);
+          filterUnlockedForFavDrawer();
+        });
+
+        favModeRgbBtn.addEventListener("click", () => {
+          favSearchMode = "rgb";
+          favModeRgbBtn.className = "px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-bold text-white bg-white/15 transition cursor-pointer";
+          favModeHexBtn.className = "px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-semibold text-zinc-400 hover:text-white transition cursor-pointer";
+          if (favHexGroup) favHexGroup.classList.add("hidden");
+          if (favRgbGroup) {
+            favRgbGroup.classList.remove("hidden");
+            favRgbGroup.classList.add("flex");
+          }
+          filterUnlockedForFavDrawer();
         });
       }
 
-      const clearFavBtn = document.getElementById("clearFavColorBtn");
-      if (clearFavBtn) {
-        clearFavBtn.addEventListener("click", () => setFavoriteColor(null));
+      if (favHexInput) {
+        favHexInput.addEventListener("input", () => {
+          const cleaned = favHexInput.value.replace(/[^0-9a-fA-F]/g, "").slice(0, 6);
+          favHexInput.value = "#" + cleaned;
+          filterUnlockedForFavDrawer();
+        });
+        favHexInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const cleaned = favHexInput.value.trim().replace(/^#/, "");
+            if (!/^[0-9a-fA-F]{3}$|^[0-9a-fA-F]{6}$/.test(cleaned)) {
+              showAccountNotice("Inserisci un codice #HEX valido (es. #3B82F6).", true);
+              return;
+            }
+            const full = cleaned.length === 3 ? cleaned.split("").map((c) => c + c).join("") : cleaned;
+            setFavoriteColor(parseInt(full, 16));
+          }
+        });
+      }
+
+      const commitFavRgbBoxes = () => {
+        const r = Math.max(0, Math.min(255, Math.floor(Number((favSearchR && favSearchR.value) || 0))));
+        const g = Math.max(0, Math.min(255, Math.floor(Number((favSearchG && favSearchG.value) || 0))));
+        const b = Math.max(0, Math.min(255, Math.floor(Number((favSearchB && favSearchB.value) || 0))));
+        setFavoriteColor(((r & 255) << 16) | ((g & 255) << 8) | (b & 255));
+      };
+
+      [favSearchR, favSearchG, favSearchB].forEach((box) => {
+        if (!box) return;
+        box.addEventListener("input", filterUnlockedForFavDrawer);
+        box.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            commitFavRgbBoxes();
+          }
+        });
+      });
+
+      if (favRgbConfirmSwatch) {
+        favRgbConfirmSwatch.addEventListener("click", commitFavRgbBoxes);
       }
 
       // Login / Logout Google
