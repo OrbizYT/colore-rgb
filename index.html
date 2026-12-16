@@ -1768,10 +1768,6 @@
                   <button type="button" id="googleSignOutBtn" class="smooth-action-btn hidden px-4 py-2 rounded-2xl bg-black/55 hover:bg-black/80 text-zinc-200 border border-white/20 font-semibold text-xs cursor-pointer">
                     Esci
                   </button>
-
-                  <button type="button" id="resetProfileAvatarBtn" class="smooth-action-btn hidden px-3 py-2 rounded-2xl bg-black/55 hover:bg-black/80 text-zinc-300 hover:text-white border border-white/20 font-semibold text-xs cursor-pointer">
-                    Ripristina foto
-                  </button>
                 </div>
               </div>
 
@@ -2169,9 +2165,6 @@
             <div id="publicTradeFeedback" class="hidden rounded-xl px-3 py-2 font-mono-code text-[11px] border"></div>
 
             <div class="flex items-center justify-end gap-2.5 pt-1">
-              <button type="button" id="publicTradeSwapBtn" title="Inverti colori selezionati" class="smooth-action-btn px-3.5 py-2.5 rounded-xl bg-black/50 hover:bg-black/70 text-white border border-white/25 font-mono-code text-xs font-bold cursor-pointer">
-                ⇄ Inverti
-              </button>
               <button type="button" id="publicTradeSendBtn" disabled class="smooth-action-btn flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-white hover:bg-zinc-100 disabled:bg-black/35 disabled:text-zinc-400 text-zinc-950 font-extrabold text-xs shadow-lg cursor-pointer disabled:cursor-not-allowed">
                 Proponi scambio
               </button>
@@ -3424,7 +3417,6 @@
 
       const editAvatarBtn = document.getElementById("editProfileAvatarBtn");
       const avatarFileInput = document.getElementById("profileAvatarFileInput");
-      const resetAvatarBtn = document.getElementById("resetProfileAvatarBtn");
 
       function compressAvatarImage(file) {
         return new Promise((resolve, reject) => {
@@ -3475,17 +3467,6 @@
           } catch (err) {
             showAccountNotice(err.message || "Errore durante il caricamento dell'immagine.", true);
           }
-        });
-      }
-
-      if (resetAvatarBtn) {
-        resetAvatarBtn.addEventListener("click", async () => {
-          customPhotoDataUrl = null;
-          saveLocalProfilePrefs();
-          updateProfileAccountUI();
-          await syncProgressToCloud();
-          renderLeaderboard();
-          showAccountNotice("Immagine profilo originale ripristinata.");
         });
       }
 
@@ -4363,7 +4344,6 @@
 
       const pubOfferSelect = document.getElementById("publicTradeOfferSelect");
       const pubWantSelect = document.getElementById("publicTradeWantSelect");
-      const pubSwapBtn = document.getElementById("publicTradeSwapBtn");
       const pubSendBtn = document.getElementById("publicTradeSendBtn");
       const pubFeedback = document.getElementById("publicTradeFeedback");
 
@@ -4378,22 +4358,6 @@
 
       if (pubOfferSelect) pubOfferSelect.addEventListener("change", syncPublicTradeControls);
       if (pubWantSelect) pubWantSelect.addEventListener("change", syncPublicTradeControls);
-
-      if (pubSwapBtn && pubOfferSelect && pubWantSelect) {
-        pubSwapBtn.addEventListener("click", () => {
-          const a = pubOfferSelect.value;
-          const b = pubWantSelect.value;
-          const hasAInWant = Array.from(pubWantSelect.options).some((opt) => opt.value === a);
-          const hasBInOffer = Array.from(pubOfferSelect.options).some((opt) => opt.value === b);
-          if (a && hasAInWant && b && hasBInOffer) {
-            pubOfferSelect.value = b;
-            pubWantSelect.value = a;
-            syncPublicTradeControls();
-          } else {
-            showPublicTradeFeedback("Entrambi devono possedere il colore per invertirli.", true);
-          }
-        });
-      }
 
       if (pubSendBtn && pubOfferSelect && pubWantSelect) {
         pubSendBtn.addEventListener("click", async () => {
