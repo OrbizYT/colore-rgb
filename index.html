@@ -587,7 +587,6 @@
       transition-duration: 0.14s;
     }
 
-    /* Righe Graduatoria Globale senza overflow orizzontale */
     .lb-player-row {
       max-width: 100%;
       overflow: hidden;
@@ -1804,8 +1803,8 @@
             </span>
           </div>
 
-          <button type="button" id="tempToggleUnlockBtn" class="smooth-action-btn mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-extrabold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-black shadow-[0_8px_20px_rgba(251,191,36,0.35)] cursor-pointer flex items-center justify-center gap-1.5">
-            <span>⚡ Sblocca Colore (Temp)</span>
+          <button type="button" id="tempToggleUnlockBtn" class="hidden smooth-action-btn mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-extrabold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-black shadow-[0_8px_20px_rgba(251,191,36,0.35)] cursor-pointer items-center justify-center gap-1.5">
+            <span>⚡ Sblocca Colore (Dev)</span>
           </button>
         </div>
       </div>
@@ -1879,6 +1878,9 @@
                         <h2 id="accountDisplayName" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white truncate drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
                           Giocatore Ospite
                         </h2>
+                        <span id="officialDevBadge" class="hidden px-2 py-0.5 rounded-full font-mono-code text-[9px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/50 shrink-0">
+                          DEV
+                        </span>
                         <button type="button" id="editProfileNameBtn" title="Modifica nome utente" class="glass-pill w-7 h-7 rounded-xl flex items-center justify-center text-zinc-200 hover:text-white cursor-pointer shrink-0">
                           ✎
                         </button>
@@ -1990,6 +1992,43 @@
                       </button>
                       <button type="button" id="langSelectEnBtn" data-lang-choice="en" class="smooth-action-btn px-2.5 py-1 rounded-lg text-zinc-300 hover:text-white cursor-pointer">
                         English
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- PANNELLO DEV VISIBILE SOLO PER simone.senini.10@gmail.com -->
+                  <div id="officialDevToolsSection" class="hidden rounded-2xl bg-amber-500/10 border border-amber-300/35 p-3.5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-xs font-extrabold text-amber-200 flex items-center gap-1.5">
+                          <span>Strumenti Sviluppatore Ufficiali</span>
+                          <span class="px-1.5 py-0.2 rounded bg-amber-400/20 border border-amber-300/40 font-mono-code text-[9px] text-amber-100">simone.senini.10@gmail.com</span>
+                        </div>
+                        <div class="font-mono-code text-[10px] text-amber-100/75 mt-0.5">
+                          Visibili e attivi solo quando sei autenticato con il tuo account Google ufficiale
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2">
+                      <input type="text" id="devHexInput" maxlength="7" placeholder="#FF00AA (sblocca o blocca colore)" class="flex-1 bg-black/75 text-white placeholder-zinc-500 border border-amber-300/30 rounded-xl px-3 py-1.5 font-mono-code text-xs uppercase focus:outline-none focus:border-amber-300" />
+                      <button type="button" id="devUnlockHexBtn" class="smooth-action-btn px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-zinc-950 font-mono-code text-[11px] font-extrabold cursor-pointer shrink-0">
+                        Sblocca HEX
+                      </button>
+                      <button type="button" id="devLockHexBtn" class="smooth-action-btn px-3 py-1.5 rounded-xl bg-black/65 hover:bg-black/85 text-amber-200 border border-amber-300/30 font-mono-code text-[11px] font-bold cursor-pointer shrink-0">
+                        Blocca HEX
+                      </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono-code text-[10px]">
+                      <button type="button" id="devUnlockSampleBatchBtn" class="smooth-action-btn px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold cursor-pointer text-left">
+                        +24 Colori Test
+                      </button>
+                      <button type="button" id="devBoostStreakBtn" class="smooth-action-btn px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-emerald-200 border border-emerald-300/25 font-bold cursor-pointer text-left">
+                        +5 Streak Test
+                      </button>
+                      <button type="button" id="devAddPerfectRoundBtn" class="smooth-action-btn px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/25 font-bold cursor-pointer text-left">
+                        +1 Round 100%
                       </button>
                     </div>
                   </div>
@@ -2602,6 +2641,7 @@
       measurementId: "G-Y7E5YJLMMH"
     };
 
+    const OFFICIAL_DEV_EMAIL = "simone.senini.10@gmail.com";
     const LOCAL_PREFS_KEY = "rgb_calib_profile_prefs_v1";
     const LOCAL_STATS_KEY = "rgb_calib_player_stats_v1";
     let firebaseApp = null;
@@ -2621,6 +2661,14 @@
     let outgoingFriendReqs = [];
     let allTradesList = [];
 
+    function isOfficialDevAccount() {
+      const email = currentCloudUser && typeof currentCloudUser.email === "string"
+        ? currentCloudUser.email.trim().toLowerCase()
+        : "";
+      return Boolean(email && email === OFFICIAL_DEV_EMAIL);
+    }
+
+    window.isOfficialDevAccount = isOfficialDevAccount;
     window.currentFirebaseUser = null;
     window.loadLocalPlayerStats = function () {
       try {
@@ -2849,8 +2897,20 @@
       const editAvatarBtnEl = document.getElementById("editProfileAvatarBtn");
       const nameEditRowEl = document.getElementById("profileNameEditRow");
       const nameDisplayRowEl = document.getElementById("profileNameDisplayRow");
+      const devBadgeEl = document.getElementById("officialDevBadge");
+      const devToolsSectionEl = document.getElementById("officialDevToolsSection");
+      const tempToggleBtnEl = document.getElementById("tempToggleUnlockBtn");
 
       const isSignedIn = Boolean(currentCloudUser);
+      const isDev = isOfficialDevAccount();
+
+      if (devBadgeEl) devBadgeEl.classList.toggle("hidden", !isDev);
+      if (devToolsSectionEl) devToolsSectionEl.classList.toggle("hidden", !isDev);
+      if (tempToggleBtnEl) {
+        tempToggleBtnEl.classList.toggle("hidden", !isDev);
+        tempToggleBtnEl.classList.toggle("flex", isDev);
+      }
+
       if (editNameBtnEl) {
         editNameBtnEl.classList.toggle("hidden", !isSignedIn);
       }
@@ -4009,6 +4069,7 @@
           const isHidden = settingsDrawer.classList.contains("hidden");
           settingsDrawer.classList.toggle("hidden", !isHidden);
           toggleSettingsBtn.setAttribute("aria-expanded", String(isHidden));
+          updateProfileAccountUI();
         });
       }
       if (langSelectItBtn) {
@@ -4018,6 +4079,85 @@
         langSelectEnBtn.addEventListener("click", () => applyUiLanguage("en"));
       }
       applyUiLanguage(currentUiLang);
+
+      // Azioni riservate esclusivamente all'account Google simone.senini.10@gmail.com
+      const devHexInput = document.getElementById("devHexInput");
+      const devUnlockHexBtn = document.getElementById("devUnlockHexBtn");
+      const devLockHexBtn = document.getElementById("devLockHexBtn");
+      const devUnlockSampleBatchBtn = document.getElementById("devUnlockSampleBatchBtn");
+      const devBoostStreakBtn = document.getElementById("devBoostStreakBtn");
+      const devAddPerfectRoundBtn = document.getElementById("devAddPerfectRoundBtn");
+
+      function parseDevHexInput() {
+        if (!isOfficialDevAccount()) {
+          showAccountNotice("Accesso Dev negato: riservato a simone.senini.10@gmail.com.", true);
+          return null;
+        }
+        const cleaned = (devHexInput ? devHexInput.value : "").trim().replace(/^#/, "");
+        if (!/^[0-9a-fA-F]{3}$|^[0-9a-fA-F]{6}$/.test(cleaned)) {
+          showAccountNotice("Inserisci un codice #HEX valido (es. #FF00AA).", true);
+          return null;
+        }
+        const full = cleaned.length === 3 ? cleaned.split("").map((c) => c + c).join("") : cleaned;
+        return parseInt(full, 16);
+      }
+
+      if (devUnlockHexBtn) {
+        devUnlockHexBtn.addEventListener("click", async () => {
+          const colorInt = parseDevHexInput();
+          if (colorInt === null || typeof window.devSetColorUnlockedState !== "function") return;
+          await window.devSetColorUnlockedState(colorInt, true);
+          showAccountNotice(`Colore ${hexFromColorInt(colorInt)} sbloccato in modalità Dev.`);
+        });
+      }
+
+      if (devLockHexBtn) {
+        devLockHexBtn.addEventListener("click", async () => {
+          const colorInt = parseDevHexInput();
+          if (colorInt === null || typeof window.devSetColorUnlockedState !== "function") return;
+          await window.devSetColorUnlockedState(colorInt, false);
+          showAccountNotice(`Colore ${hexFromColorInt(colorInt)} bloccato in modalità Dev.`);
+        });
+      }
+
+      if (devUnlockSampleBatchBtn) {
+        devUnlockSampleBatchBtn.addEventListener("click", async () => {
+          if (!isOfficialDevAccount()) {
+            showAccountNotice("Accesso Dev negato: riservato a simone.senini.10@gmail.com.", true);
+            return;
+          }
+          if (typeof window.devUnlockBatchColors === "function") {
+            const added = await window.devUnlockBatchColors(24);
+            showAccountNotice(`Sbloccati ${added} nuovi colori campione in modalità Dev.`);
+          }
+        });
+      }
+
+      if (devBoostStreakBtn) {
+        devBoostStreakBtn.addEventListener("click", async () => {
+          if (!isOfficialDevAccount()) {
+            showAccountNotice("Accesso Dev negato: riservato a simone.senini.10@gmail.com.", true);
+            return;
+          }
+          if (typeof window.devAdjustStats === "function") {
+            await window.devAdjustStats({ streakDelta: 5 });
+            showAccountNotice("Streak aumentata di +5 in modalità Dev.");
+          }
+        });
+      }
+
+      if (devAddPerfectRoundBtn) {
+        devAddPerfectRoundBtn.addEventListener("click", async () => {
+          if (!isOfficialDevAccount()) {
+            showAccountNotice("Accesso Dev negato: riservato a simone.senini.10@gmail.com.", true);
+            return;
+          }
+          if (typeof window.devAdjustStats === "function") {
+            await window.devAdjustStats({ perfectDelta: 1, score: 100 });
+            showAccountNotice("Aggiunto 1 round perfetto (100%) in modalità Dev.");
+          }
+        });
+      }
 
       const leaderboardModal = document.getElementById("leaderboardModal");
       const openLeaderboardBtn = document.getElementById("openLeaderboardModalBtn");
@@ -4585,7 +4725,6 @@
           });
           allTradesList = tradesArr;
 
-          // Se sono chi ha inviato lo scambio ed è stato accettato, mostro la carta del colore ottenuto e aggiorno la collezione locale
           const seenAcceptedTradesKey = `rgb_seen_accepted_trades_${myUid}`;
           let seenAcceptedSet = new Set();
           try {
@@ -4603,7 +4742,6 @@
               window.localStorage.setItem(seenAcceptedTradesKey, JSON.stringify(Array.from(seenAcceptedSet)));
             } catch (e) {}
 
-            // Per chi ha inviato la proposta: riceve wantColorInt e cede offerColorInt
             const receivedColorInt = newlyAcceptedSentTrade.wantColorInt;
             const givenColorInt = newlyAcceptedSentTrade.offerColorInt;
             const partnerUser = allUsersMap.get(newlyAcceptedSentTrade.toUid);
@@ -5356,8 +5494,11 @@
 
     window.applyTradeColorsToLocalCollection = (receivedColorInt, givenColorInt, source = "trade") => {
       if (Number.isInteger(receivedColorInt) && receivedColorInt >= 0 && receivedColorInt < 16777216) {
+        const wasAlreadyUnlocked = unlockedSet.has(receivedColorInt);
         unlockedSet.add(receivedColorInt);
-        enqueueNewlyUnlockedShowcase(receivedColorInt, source);
+        if (!wasAlreadyUnlocked) {
+          enqueueNewlyUnlockedShowcase(receivedColorInt, source);
+        }
       }
       if (Number.isInteger(givenColorInt) && givenColorInt >= 0 && givenColorInt < 16777216) unlockedSet.delete(givenColorInt);
       const serialized = JSON.stringify(Array.from(unlockedSet));
@@ -5433,6 +5574,95 @@
       if (Number.isFinite(saved.perfectCount) && saved.perfectCount > perfectCount) perfectCount = saved.perfectCount;
     }
 
+    function refreshOpenCollectionViews() {
+      filteredBucketCache.list = null;
+      updateCollectionCounters();
+      updatePlayerStatsUI();
+      if (!document.getElementById("collectionFamiliesView")?.classList.contains("hidden")) {
+        renderFamiliesGrid();
+      }
+      if (!document.getElementById("collectionShadesView")?.classList.contains("hidden")) {
+        if (activeFamilyId === "my_all") {
+          const subEl = document.getElementById("familyViewSubtitle");
+          if (subEl) subEl.textContent = `${unlockedSet.size.toLocaleString("it-IT")} sbloccati`;
+        } else {
+          const bucket = familyBuckets[activeFamilyId];
+          if (bucket) {
+            let unlockedInFam = 0;
+            for (let i = 0; i < bucket.length; i++) if (unlockedSet.has(bucket[i])) unlockedInFam++;
+            const subEl = document.getElementById("familyViewSubtitle");
+            if (subEl) subEl.textContent = `${unlockedInFam.toLocaleString("it-IT")} / ${bucket.length.toLocaleString("it-IT")} sbloccati`;
+          }
+        }
+        selectLobbyColor(selectedLobbyColorInt, selectedLobbyBucketIdx);
+        renderVirtualShades();
+      }
+    }
+
+    // API Dev protetta: eseguibile solo quando l'utente autenticato è simone.senini.10@gmail.com
+    window.devSetColorUnlockedState = async (colorInt, shouldUnlock) => {
+      if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) {
+        return false;
+      }
+      if (!Number.isInteger(colorInt) || colorInt < 0 || colorInt >= 16777216) return false;
+      if (shouldUnlock) unlockedSet.add(colorInt);
+      else unlockedSet.delete(colorInt);
+      saveUnlockedColors();
+      refreshOpenCollectionViews();
+      if (currentDetailColorInt === colorInt) {
+        openColorDetailModal(colorInt, selectedLobbyBucketIdx);
+      }
+      return true;
+    };
+
+    window.devUnlockBatchColors = async (count = 24) => {
+      if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) {
+        return 0;
+      }
+      const targetCount = Math.max(1, Math.min(200, Number(count) || 24));
+      let added = 0;
+      let guard = 0;
+      while (added < targetCount && guard < targetCount * 30) {
+        guard++;
+        const candidate = Math.floor(Math.random() * 16777216);
+        if (!unlockedSet.has(candidate)) {
+          unlockedSet.add(candidate);
+          added++;
+        }
+      }
+      saveUnlockedColors();
+      refreshOpenCollectionViews();
+      return added;
+    };
+
+    window.devAdjustStats = async ({ streakDelta = 0, perfectDelta = 0, score = null } = {}) => {
+      if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) {
+        return false;
+      }
+      if (streakDelta) {
+        currentStreak = Math.max(0, currentStreak + Number(streakDelta));
+        if (currentStreak > bestStreak) bestStreak = currentStreak;
+      }
+      if (perfectDelta) {
+        perfectCount = Math.max(0, perfectCount + Number(perfectDelta));
+        rounds += Math.abs(Number(perfectDelta));
+        totalScore += 100 * Math.abs(Number(perfectDelta));
+        if (bestScore === null || bestScore < 100) bestScore = 100;
+      }
+      if (typeof score === "number" && !Number.isNaN(score)) {
+        const clamped = Math.max(0, Math.min(100, score));
+        rounds += 1;
+        totalScore += clamped;
+        if (bestScore === null || clamped > bestScore) bestScore = clamped;
+      }
+      persistLocalStatsNow();
+      updatePlayerStatsUI();
+      if (typeof window.syncGameProgressToCloud === "function") {
+        await window.syncGameProgressToCloud();
+      }
+      return true;
+    };
+
     window.getGameStatsSnapshot = () => ({
       rounds,
       totalScore,
@@ -5493,32 +5723,6 @@
         updatePlayerStatsUI();
       }
     };
-
-    window.applyTradeColorsToLocalCollection = (receivedColorInt, givenColorInt, source = "trade") => {
-      if (Number.isInteger(receivedColorInt) && receivedColorInt >= 0 && receivedColorInt < 16777216) {
-        const wasAlreadyUnlocked = unlockedSet.has(receivedColorInt);
-        unlockedSet.add(receivedColorInt);
-        if (!wasAlreadyUnlocked) {
-          enqueueNewlyUnlockedShowcase(receivedColorInt, source);
-        }
-      }
-      if (Number.isInteger(givenColorInt) && givenColorInt >= 0 && givenColorInt < 16777216) unlockedSet.delete(givenColorInt);
-      const serialized = JSON.stringify(Array.from(unlockedSet));
-      try { window.localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
-      try { window.name = "RGB16M:" + serialized; } catch (e) {}
-      filteredBucketCache.list = null;
-      updateCollectionCounters();
-      updatePlayerStatsUI();
-      if (!document.getElementById("collectionFamiliesView")?.classList.contains("hidden")) renderFamiliesGrid();
-      if (!document.getElementById("collectionShadesView")?.classList.contains("hidden")) renderVirtualShades();
-    };
-
-    function enqueueNewlyUnlockedShowcase(colorInt, source = "match") {
-      if (!Number.isInteger(colorInt) || colorInt < 0 || colorInt >= 16777216) return;
-      if (!pendingShowcaseQueue.some((item) => item.colorInt === colorInt)) {
-        pendingShowcaseQueue.push({ colorInt, source });
-      }
-    }
 
     function renderNewlyUnlockedShowcaseCard() {
       const overlay = document.getElementById("newlyUnlockedShowcaseOverlay");
@@ -5951,6 +6155,7 @@
       const fam = COLOR_FAMILIES.find((f) => f.id === famId) || COLOR_FAMILIES[0];
       const isUnlocked = unlockedSet.has(colorInt);
       const rarity = getColorRarity(r, g, b);
+      const isDev = typeof window.isOfficialDevAccount === "function" && window.isOfficialDevAccount();
       const modal = document.getElementById("colorDetailModal");
       const swatchBox = document.getElementById("detailSwatchBox");
       const detailShadowBase = document.getElementById("detailSwatchShadowBase");
@@ -5961,6 +6166,7 @@
       const rarityBadge = document.getElementById("detailRarityBadge");
       const rarityTitleEl = document.getElementById("detailRarityTitle");
       const rarityDropDescEl = document.getElementById("detailRarityDropDesc");
+      const tempUnlockBtn = document.getElementById("tempToggleUnlockBtn");
       const hexVal = document.getElementById("detailHexVal");
       const rgbVal = document.getElementById("detailRgbVal");
       const rVal = document.getElementById("detailRVal");
@@ -5968,7 +6174,6 @@
       const bVal = document.getElementById("detailBVal");
       const hslVal = document.getElementById("detailHslVal");
       const familyVal = document.getElementById("detailFamilyVal");
-      const tempUnlockBtn = document.getElementById("tempToggleUnlockBtn");
       const hexCard = document.getElementById("detailHexCard");
       const rgbCard = document.getElementById("detailRgbCard");
       const metaCard = document.getElementById("detailMetaCard");
@@ -5988,14 +6193,19 @@
       const cardBorder = `rgba(${r}, ${g}, ${b}, 0.42)`;
       [hexCard, rgbCard, metaCard, rarityInfoCard].forEach((card) => { if (card) { card.style.background = cardBg; card.style.borderColor = cardBorder; } });
 
+      if (tempUnlockBtn) {
+        tempUnlockBtn.classList.toggle("hidden", !isDev);
+        tempUnlockBtn.classList.toggle("flex", isDev);
+      }
+
       if (isUnlocked) {
         if (lockedVeil) lockedVeil.classList.add("hidden");
         if (statusBadge) { statusBadge.textContent = "Sbloccato"; statusBadge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-300 border border-emerald-400/35"; }
-        if (tempUnlockBtn) { tempUnlockBtn.innerHTML = "<span>🔒 Blocca di nuovo (Temp)</span>"; tempUnlockBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/15 text-zinc-200 border border-white/20 active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"; }
+        if (tempUnlockBtn) { tempUnlockBtn.innerHTML = "<span>🔒 Blocca di nuovo (Dev)</span>"; tempUnlockBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/15 text-zinc-200 border border-white/20 active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"; }
       } else {
         if (lockedVeil) lockedVeil.classList.remove("hidden");
         if (statusBadge) { statusBadge.textContent = "Bloccato"; statusBadge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300"; }
-        if (tempUnlockBtn) { tempUnlockBtn.innerHTML = "<span>⚡ Sblocca Colore (Temp)</span>"; tempUnlockBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-extrabold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-black shadow-[0_8px_20px_rgba(251,191,36,0.35)] active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"; }
+        if (tempUnlockBtn) { tempUnlockBtn.innerHTML = "<span>⚡ Sblocca Colore (Dev)</span>"; tempUnlockBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-extrabold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-black shadow-[0_8px_20px_rgba(251,191,36,0.35)] active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"; }
       }
 
       if (hexVal) hexVal.textContent = hex;
@@ -6456,19 +6666,6 @@
       });
     });
 
-    function triggerShadesRefreshAfterFilter() {
-      const viewport = document.getElementById("shadesViewport");
-      if (viewport) viewport.scrollTop = 0;
-      const scrubber = document.getElementById("shadesScrubberSlider");
-      const scrubberLabel = document.getElementById("shadesScrubberLabel");
-      if (scrubber) scrubber.value = 0;
-      if (scrubberLabel) scrubberLabel.textContent = "0%";
-      const activeBucket = getActiveBucket();
-      if (activeBucket.length > 0) selectLobbyColor(activeBucket[0], 0);
-      syncCollectionCenterButton();
-      requestAnimationFrame(() => { updateFilterTabsUI(); renderVirtualShades(); });
-    }
-
     window.addEventListener("resize", () => {
       updateFilterTabsUI();
       if (!document.getElementById("collectionShadesView").classList.contains("hidden")) renderVirtualShades();
@@ -6487,25 +6684,13 @@
       lobby3dCardEl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openColorDetailModal(selectedLobbyColorInt, selectedLobbyBucketIdx); } });
     }
 
-    document.getElementById("tempToggleUnlockBtn").addEventListener("click", () => {
+    document.getElementById("tempToggleUnlockBtn").addEventListener("click", async () => {
+      if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) return;
       if (currentDetailColorInt === null) return;
-      if (unlockedSet.has(currentDetailColorInt)) unlockedSet.delete(currentDetailColorInt);
-      else unlockedSet.add(currentDetailColorInt);
-      saveUnlockedColors();
-      filteredBucketCache.list = null;
-      if (activeFamilyId === "my_all") {
-        document.getElementById("familyViewSubtitle").textContent = `${unlockedSet.size.toLocaleString("it-IT")} sbloccati`;
-      } else {
-        const bucket = familyBuckets[activeFamilyId];
-        if (bucket) {
-          let unlockedInFam = 0;
-          for (let i = 0; i < bucket.length; i++) if (unlockedSet.has(bucket[i])) unlockedInFam++;
-          document.getElementById("familyViewSubtitle").textContent = `${unlockedInFam.toLocaleString("it-IT")} / ${bucket.length.toLocaleString("it-IT")} sbloccati`;
-        }
+      const shouldUnlock = !unlockedSet.has(currentDetailColorInt);
+      if (typeof window.devSetColorUnlockedState === "function") {
+        await window.devSetColorUnlockedState(currentDetailColorInt, shouldUnlock);
       }
-      selectLobbyColor(currentDetailColorInt, selectedLobbyBucketIdx);
-      renderVirtualShades();
-      openColorDetailModal(currentDetailColorInt, selectedLobbyBucketIdx);
     });
 
     const returnToMainMenu = () => {
