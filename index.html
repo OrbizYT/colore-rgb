@@ -1001,6 +1001,11 @@
             <span id="detailHslVal" class="text-zinc-200 leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">0°, 0%, 0%</span>
             <span id="detailFamilyVal" class="text-zinc-100 font-semibold leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">Neutri · #1</span>
           </div>
+
+          <!-- Controllo Temporaneo Admin per Sblocco Manuale -->
+          <button type="button" id="tempToggleUnlockBtn" class="mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-extrabold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-black shadow-[0_8px_20px_rgba(251,191,36,0.35)] active:scale-[0.98] transition cursor-pointer flex items-center justify-center gap-1.5">
+            <span>⚡ Sblocca Ora (Temp)</span>
+          </button>
         </div>
       </div>
     </div>
@@ -2389,6 +2394,8 @@
     let activeSearchMode = "hex";
     let filteredBucketCache = { familyId: null, mode: null, size: -1, list: null };
     let liveSearchBucket = null;
+    let currentInspectedColorInt = null;
+    let currentInspectedBucketIdx = 0;
 
     function rgbToInt(r, g, b) {
       return ((r & 255) << 16) | ((g & 255) << 8) | (b & 255);
@@ -2856,6 +2863,9 @@
     }
 
     function openColorDetailCard(intVal, bucketIdx) {
+      currentInspectedColorInt = intVal;
+      currentInspectedBucketIdx = Number.isInteger(bucketIdx) && bucketIdx >= 0 ? bucketIdx : 0;
+
       const { r, g, b } = intToRgb(intVal);
       const isUnlocked = unlockedSet.has(intVal);
       const hex = formatHex(r, g, b, "srgb");
@@ -2867,8 +2877,9 @@
       const badge = document.getElementById("detailStatusBadge");
       const swatch = document.getElementById("detailSwatchBox");
       const veil = document.getElementById("detailLockedVeil");
-      const validIndex = Number.isInteger(bucketIdx) && bucketIdx >= 0 ? bucketIdx : 0;
+      const validIndex = currentInspectedBucketIdx;
       const contrastCol = getContrastColor(r, g, b, "srgb");
+      const tempToggleBtn = document.getElementById("tempToggleUnlockBtn");
 
       swatch.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
       const bottomHexEl = document.getElementById("detailCardBottomHex");
@@ -2901,10 +2912,18 @@
         badge.textContent = "Sbloccato";
         badge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-300 border-emerald-400/40";
         veil.style.display = "none";
+        if (tempToggleBtn) {
+          tempToggleBtn.innerHTML = "<span>🔒 Riblocca Colore (Temp)</span>";
+          tempToggleBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-bold uppercase tracking-wider bg-white/15 hover:bg-white/25 text-zinc-200 border border-white/25 active:scale-[0.98] transition cursor-pointer flex items-center justify-center gap-1.5";
+        }
       } else {
         badge.textContent = "Bloccato";
         badge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300";
         veil.style.display = "flex";
+        if (tempToggleBtn) {
+          tempToggleBtn.innerHTML = "<span>⚡ Sblocca Colore (Temp)</span>";
+          tempToggleBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-extrabold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-black shadow-[0_8px_20px_rgba(251,191,36,0.35)] active:scale-[0.98] transition cursor-pointer flex items-center justify-center gap-1.5";
+        }
       }
 
       modal.style.display = "flex";
@@ -3622,6 +3641,33 @@
       document.getElementById("closeDetailModalBtn").addEventListener("click", () => {
         document.getElementById("colorDetailModal").style.display = "none";
       });
+
+      const tempToggleUnlockBtn = document.getElementById("tempToggleUnlockBtn");
+      if (tempToggleUnlockBtn) {
+        tempToggleUnlockBtn.addEventListener("click", () => {
+          if (currentInspectedColorInt === null) return;
+          if (unlockedSet.has(currentInspectedColorInt)) {
+            unlockedSet.delete(currentInspectedColorInt);
+          } else {
+            unlockedSet.add(currentInspectedColorInt);
+          }
+          filteredBucketCache.list = null;
+          saveUnlockedColors();
+          renderFamiliesGrid();
+          const shadesView = document.getElementById("collectionShadesView");
+          if (shadesView && !shadesView.classList.contains("hidden")) {
+            renderVirtualShadesGrid();
+          }
+          const liveBox = document.getElementById("liveSearchResultsContainer");
+          if (liveBox && !liveBox.classList.contains("hidden")) {
+            renderLiveSearchGrid();
+          }
+          if (typeof window.syncGameProgressToCloud === "function") {
+            window.syncGameProgressToCloud();
+          }
+          openColorDetailCard(currentInspectedColorInt, currentInspectedBucketIdx);
+        });
+      }
 
       const modeHexBtn = document.getElementById("searchModeHexBtn");
       const modeRgbBtn = document.getElementById("searchModeRgbBtn");
