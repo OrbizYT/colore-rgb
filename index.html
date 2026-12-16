@@ -2535,6 +2535,11 @@
     let activeLeaderboardTab = "unlocked";
     let cachedLeaderboardDocs = [];
     let activeClaimedUsernameKey = null;
+    let allUsersMap = new Map();
+    let myFriendsUids = new Set();
+    let incomingFriendReqs = [];
+    let outgoingFriendReqs = [];
+    let allTradesList = [];
 
     window.currentFirebaseUser = null;
     window.loadLocalPlayerStats = function () {
@@ -3907,14 +3912,7 @@
       const friendSearchInput = document.getElementById("friendSearchInput");
 
       let activeFriendsTab = "list";
-      let allUsersMap = new Map();
-      let myFriendsUids = new Set();
-      let incomingFriendReqs = [];
-      let outgoingFriendReqs = [];
-      let allTradesList = [];
-      let inspectedFriendEntry = null;
-      let selectedOfferColorInt = null;
-      let selectedWantColorInt = null;
+      let tradeObtainedTimer = null;
 
       function showFriendsNotice(msg, isError = false) {
         const box = document.getElementById("friendsNoticeBox");
@@ -3933,7 +3931,6 @@
         return `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`.toUpperCase();
       }
 
-      let tradeObtainedTimer = null;
       function triggerObtainedColorAnimation(receivedColorInt, givenColorInt, partnerName = "il tuo amico") {
         const banner = document.getElementById("tradeObtainedBanner");
         const swatchBox = document.getElementById("tradeObtainedSwatchBox");
@@ -4150,15 +4147,25 @@
             }).join("");
 
             listContainer.querySelectorAll("[data-friend-strip]").forEach((stripEl) => {
-              const openProfile = () => {
-                const fr = allUsersMap.get(stripEl.dataset.friendStrip);
-                if (fr) openPublicPlayerProfile(buildPublicEntryFromFriend(fr), null);
+              const openProfile = (ev) => {
+                if (ev) ev.stopPropagation();
+                const targetUid = stripEl.getAttribute("data-friend-strip");
+                const fr = allUsersMap.get(targetUid) || {
+                  uid: targetUid,
+                  name: "Giocatore RGB",
+                  photoURL: null,
+                  favoriteColor: null,
+                  unlockedColors: [],
+                  unlockedCount: 0,
+                  avgAccuracy: 0
+                };
+                openPublicPlayerProfile(buildPublicEntryFromFriend(fr), null);
               };
-              stripEl.addEventListener("click", openProfile);
+              stripEl.onclick = openProfile;
               stripEl.addEventListener("keydown", (e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  openProfile();
+                  openProfile(e);
                 }
               });
             });
@@ -4182,14 +4189,11 @@
                 : `<div class="w-8 h-8 rounded-xl bg-white/[0.08] flex items-center justify-center font-mono-code text-[10px] font-black text-zinc-100 shrink-0" style="border: 2px solid rgb(${r}, ${g}, ${b});">${escapeHtml(senderName.slice(0, 2).toUpperCase())}</div>`;
 
               return `
-                <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-black/45 border border-amber-300/25">
+                <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white/[0.035] border border-white/10">
                   <div class="flex items-center gap-2.5 min-w-0">
                     ${iconHtml}
                     <div class="min-w-0">
-                      <div class="flex items-center gap-1.5">
-                        <span class="text-xs font-bold text-white truncate">${escapeHtml(senderName)}</span>
-                        ${hasFav ? `<span class="w-2.5 h-2.5 rounded-full border border-white/40 inline-block shrink-0" style="background: rgb(${r}, ${g}, ${b});"></span>` : ""}
-                      </div>
+                      <div class="text-xs font-bold text-zinc-100 truncate">${escapeHtml(senderName)}</div>
                       <div class="font-mono-code text-[10px] text-zinc-400">Vuole aggiungerti agli amici</div>
                     </div>
                   </div>
