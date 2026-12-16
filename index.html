@@ -872,6 +872,14 @@
       0% { opacity: 0; transform: translateY(16px) scale(0.98); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
+    @keyframes friendStripTapPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(0.965); filter: brightness(1.18); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+    .friend-strip-tapping {
+      animation: friendStripTapPulse 0.22s var(--ease-spring) both;
+    }
     .friend-trade-card-enter {
       animation: friendTradeCardSlideIn 0.44s var(--ease-fluid) both;
     }
@@ -4148,7 +4156,10 @@
 
             listContainer.querySelectorAll("[data-friend-strip]").forEach((stripEl) => {
               const openProfile = (ev) => {
-                if (ev) ev.stopPropagation();
+                if (ev) {
+                  ev.preventDefault();
+                  ev.stopPropagation();
+                }
                 const targetUid = stripEl.getAttribute("data-friend-strip");
                 const fr = allUsersMap.get(targetUid) || {
                   uid: targetUid,
@@ -4159,12 +4170,16 @@
                   unlockedCount: 0,
                   avgAccuracy: 0
                 };
-                openPublicPlayerProfile(buildPublicEntryFromFriend(fr), null);
+                stripEl.classList.remove("friend-strip-tapping");
+                void stripEl.offsetWidth;
+                stripEl.classList.add("friend-strip-tapping");
+                setTimeout(() => {
+                  openPublicPlayerProfile(buildPublicEntryFromFriend(fr), null);
+                }, 130);
               };
-              stripEl.onclick = openProfile;
+              stripEl.addEventListener("click", openProfile);
               stripEl.addEventListener("keydown", (e) => {
                 if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
                   openProfile(e);
                 }
               });
