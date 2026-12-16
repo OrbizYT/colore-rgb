@@ -1205,6 +1205,7 @@
           </button>
         </div>
 
+        <!-- Viewport Griglia Virtualizzata Quadratini -->
         <div id="shadesViewport" class="vault-scroll relative flex-1 min-h-0 overflow-y-auto rounded-xl bg-black/40 border border-white/10 p-1.5">
           <div id="shadesSpacer" class="relative w-full">
             <div id="shadesGridLayer" class="absolute top-0 left-0 right-0 grid grid-cols-6 sm:grid-cols-10 md:grid-cols-16 gap-1.5"></div>
@@ -1214,6 +1215,7 @@
           </div>
         </div>
 
+        <!-- Linea di Scorrimento Rapido sempre fissata in fondo al blocco -->
         <div id="shadesScrubberBar" class="mt-2 shrink-0 glass-panel px-3 py-2 rounded-xl flex items-center gap-2.5 z-10">
           <span class="font-mono-code text-[9px] sm:text-[10px] uppercase tracking-wider text-zinc-400 shrink-0">Scorri</span>
           <input type="range" id="shadesScrubberSlider" min="0" max="1000" value="0" aria-label="Scorri tutti i colori della tipologia" class="flex-1 !h-1.5 bg-white/10" />
@@ -1224,23 +1226,27 @@
 
     <!-- Scheda Dettaglio Colore con Card 3D Animata -->
     <div id="colorDetailModal" style="display: none;" class="fixed inset-0 z-40 bg-[#08080c]/[0.98] backdrop-blur-2xl p-4 sm:p-8 flex-col justify-between">
+      <!-- Barra Superiore Modale -->
       <div class="flex items-center justify-between shrink-0 pb-2.5 border-b border-white/10 max-w-4xl w-full mx-auto">
         <span id="detailStatusBadge" class="glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300">
           Bloccato
         </span>
-        <button type="button" id="closeDetailModalBtn" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-200 hover:text-white cursor-pointer">
+        <button type="button" id="closeDetailModalBtn" aria-label="Chiudi dettaglio colore" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-200 hover:text-white cursor-pointer">
           ✕
         </button>
       </div>
 
-      <div id="detailLayoutBody" class="flex-1 flex flex-row gap-5 sm:gap-8 items-center justify-center py-4 min-h-0 max-w-4xl w-full mx-auto">
-        <div id="detailSwatchStage" class="w-[42%] max-w-[260px] shrink-0 swatch-3d-stage">
+      <!-- Layout Affiancato: Card 3D a sinistra + Valori #HEX e RGB a destra -->
+      <div id="detailLayoutBody" class="flex-1 flex flex-row gap-4 sm:gap-8 items-center justify-center pt-3 pb-2 min-h-0 max-w-4xl w-full mx-auto">
+        <!-- Parte Sinistra: Card 3D Animata del Colore -->
+        <div id="detailSwatchStage" class="w-[42%] max-w-[300px] shrink-0 swatch-3d-stage">
           <div id="detailSwatchShadowBase" class="swatch-3d-shadow-base"></div>
-          <div id="detailSwatchBox" class="swatch-3d-card w-full h-[230px] sm:h-[300px] rounded-2xl overflow-hidden flex flex-col justify-end p-4 select-none">
-            <span id="detailCardBottomHex" class="swatch-3d-depth-content relative z-10 font-mono-code text-sm sm:text-base font-extrabold tracking-tight">
+          <div id="detailSwatchBox" class="swatch-3d-card w-full h-[230px] sm:h-[310px] rounded-2xl overflow-hidden flex flex-col justify-end p-3.5 select-none">
+            <span id="detailCardBottomHex" class="swatch-3d-depth-content relative z-10 font-mono-code text-xs sm:text-base font-extrabold tracking-tight">
               #000000
             </span>
 
+            <!-- Velo leggermente traslucido con lucchetto se bloccato -->
             <div id="detailLockedVeil" class="absolute inset-0 z-20 bg-[#050508]/[0.55] flex flex-col items-center justify-center gap-1.5 p-2 text-center">
               <div class="swatch-3d-depth-content w-9 h-9 rounded-full bg-black/80 border border-white/30 shadow-[0_8px_16px_rgba(0,0,0,0.85)] flex items-center justify-center">
                 <svg class="w-4 h-4 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1255,32 +1261,33 @@
           </div>
         </div>
 
-        <div id="detailValuesCol" class="flex-1 flex flex-col justify-center gap-3 font-mono-code min-w-0">
-          <div id="detailHexCard" class="rounded-2xl p-3.5 sm:p-4 border border-white/15 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.85)]">
-            <div class="text-[10px] uppercase tracking-widest text-zinc-300/90">Codice Esadecimale</div>
-            <div id="detailHexVal" class="text-lg sm:text-2xl font-extrabold text-white tracking-wide mt-0.5 select-all truncate">#000000</div>
+        <!-- Parte Destra: Valori Specifici #HEX e RGB -->
+        <div id="detailValuesCol" class="flex-1 flex flex-col justify-center gap-2.5 sm:gap-3.5 font-mono-code min-w-0">
+          <div id="detailHexCard" class="rounded-xl p-3 sm:p-4 border border-white/15 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.85)]">
+            <div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-zinc-300/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">Codice Esadecimale</div>
+            <div id="detailHexVal" class="text-base sm:text-2xl font-extrabold text-white tracking-wide mt-0.5 select-all truncate drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">#000000</div>
           </div>
 
-          <div id="detailRgbCard" class="rounded-2xl p-3.5 sm:p-4 border border-white/15 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.85)]">
-            <div class="text-[10px] uppercase tracking-widest text-zinc-300/90">Valori RGB</div>
-            <div id="detailRgbVal" class="text-sm sm:text-lg font-bold text-white mt-0.5 select-all truncate">rgb(0, 0, 0)</div>
-            <div id="detailChannelsBreakdown" class="flex items-center gap-3 mt-1.5 text-xs sm:text-sm">
+          <div id="detailRgbCard" class="rounded-xl p-3 sm:p-4 border border-white/15 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.85)]">
+            <div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-zinc-300/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">Valori RGB</div>
+            <div id="detailRgbVal" class="text-xs sm:text-base font-bold text-white mt-0.5 select-all truncate drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">rgb(0, 0, 0)</div>
+            <div id="detailChannelsBreakdown" class="flex items-center gap-2.5 sm:gap-3 mt-1.5 text-[11px] sm:text-xs drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
               <span class="text-rose-300 font-bold">R <strong id="detailRVal" class="text-white">0</strong></span>
               <span class="text-emerald-300 font-bold">G <strong id="detailGVal" class="text-white">0</strong></span>
               <span class="text-sky-300 font-bold">B <strong id="detailBVal" class="text-white">0</strong></span>
             </div>
           </div>
 
-          <div id="detailMetaCard" class="rounded-2xl px-4 py-3 border border-white/15 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.85)] flex items-center justify-between text-xs sm:text-sm gap-2">
-            <span id="detailHslVal" class="text-zinc-200">0°, 0%, 0%</span>
-            <span id="detailFamilyVal" class="text-zinc-100 font-semibold">Neutri · #1</span>
+          <div id="detailMetaCard" class="rounded-xl px-3 py-2.5 sm:px-4 border border-white/15 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.85)] flex flex-col sm:flex-row sm:items-center justify-between text-[10px] sm:text-xs gap-0.5 sm:gap-2">
+            <span id="detailHslVal" class="text-zinc-200 leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">0°, 0%, 0%</span>
+            <span id="detailFamilyVal" class="text-zinc-100 font-semibold leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">Neutri · #1</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- SCHERMATA PROFILO ACCOUNT A SCHERMO INTERO CON CARD SFUMATA E COLORE PREFERITO 3D -->
-    <div id="accountProfileModal" style="display: none;" class="fixed inset-0 z-50 bg-[#06060a]/[0.96] backdrop-blur-2xl p-4 sm:p-8 flex-col justify-between overflow-y-auto">
+    <!-- SCHERMATA PROFILO ACCOUNT A SCHERMO INTERO CON CARD SFUMATA, STATISTICHE AVANZATE E GRADUATORIE GLOBALI -->
+    <div id="accountProfileModal" style="display: none;" class="fixed inset-0 z-50 bg-[#06060a]/[0.96] backdrop-blur-2xl p-4 sm:p-8 flex-col justify-between overflow-y-auto vault-scroll">
       <!-- Barra Superiore -->
       <div class="flex items-center justify-between shrink-0 pb-3 border-b border-white/10 max-w-4xl w-full mx-auto">
         <div class="flex items-center gap-2">
@@ -1294,9 +1301,9 @@
         </button>
       </div>
 
-      <!-- Corpo Centrale: Card Account Sfumata -->
-      <div class="flex-1 flex items-center justify-center py-4 max-w-4xl w-full mx-auto min-h-0">
-        <div id="accountHeroCard" class="w-full rounded-3xl p-5 sm:p-8 border border-white/20 shadow-[0_28px_65px_-12px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.28)] relative overflow-hidden transition-all duration-500" style="background: linear-gradient(135deg, #09090e 0%, #12121a 55%, #1d1d29 100%);">
+      <!-- Corpo Centrale: Card Account Sfumata + Statistiche + Graduatorie -->
+      <div class="flex-1 flex flex-col items-center justify-start py-4 gap-4 max-w-4xl w-full mx-auto min-h-0">
+        <div id="accountHeroCard" class="w-full rounded-3xl p-5 sm:p-7 border border-white/20 shadow-[0_28px_65px_-12px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.28)] relative overflow-hidden transition-all duration-500 shrink-0" style="background: linear-gradient(135deg, #09090e 0%, #12121a 55%, #1d1d29 100%);">
           <div class="flex flex-col md:flex-row items-center md:items-stretch justify-between gap-6 sm:gap-8 relative z-10">
             <!-- Colonna Sinistra: Identità, Email e Statistiche -->
             <div class="flex-1 w-full flex flex-col justify-between min-w-0">
@@ -1344,27 +1351,55 @@
                   </div>
                 </div>
 
-                <!-- Griglia delle 3 Statistiche Chiave -->
-                <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 mt-6">
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-3 sm:p-4 shadow-inner">
-                    <div class="font-mono-code text-[9px] sm:text-[10px] uppercase tracking-widest text-zinc-400">Record</div>
-                    <div id="profileStatBest" class="font-mono-code text-base sm:text-2xl font-extrabold text-amber-300 mt-1 truncate">-</div>
+                <!-- Griglia Estesa delle 8 Statistiche Personali -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 mt-5">
+                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
+                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Record</div>
+                    <div id="profileStatBest" class="font-mono-code text-sm sm:text-lg font-extrabold text-amber-300 mt-0.5 truncate">-</div>
                   </div>
 
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-3 sm:p-4 shadow-inner">
-                    <div class="font-mono-code text-[9px] sm:text-[10px] uppercase tracking-widest text-zinc-400">Sbloccati</div>
-                    <div id="profileStatUnlocked" class="font-mono-code text-base sm:text-2xl font-extrabold text-white mt-1 truncate">0</div>
+                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
+                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Precisione Media</div>
+                    <div id="profileStatAvg" class="font-mono-code text-sm sm:text-lg font-extrabold text-sky-300 mt-0.5 truncate">-</div>
                   </div>
 
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-3 sm:p-4 shadow-inner">
-                    <div class="font-mono-code text-[9px] sm:text-[10px] uppercase tracking-widest text-zinc-400">Streak</div>
-                    <div id="profileStatStreak" class="font-mono-code text-base sm:text-2xl font-extrabold text-emerald-300 mt-1 truncate">0 🔥</div>
+                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
+                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Sbloccati</div>
+                    <div id="profileStatUnlocked" class="font-mono-code text-sm sm:text-lg font-extrabold text-white mt-0.5 truncate">0</div>
+                  </div>
+
+                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
+                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Round Giocati</div>
+                    <div id="profileStatRounds" class="font-mono-code text-sm sm:text-lg font-extrabold text-zinc-200 mt-0.5 truncate">0</div>
+                  </div>
+
+                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
+                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Record Streak</div>
+                    <div id="profileStatBestStreak" class="font-mono-code text-sm sm:text-lg font-extrabold text-emerald-300 mt-0.5 truncate">0 🔥</div>
+                  </div>
+
+                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
+                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Perfetti 100%</div>
+                    <div id="profileStatPerfects" class="font-mono-code text-sm sm:text-lg font-extrabold text-yellow-300 mt-0.5 truncate">0 ★</div>
+                  </div>
+
+                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
+                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Famiglia Top</div>
+                    <div id="profileStatTopFamily" class="font-mono-code text-xs sm:text-sm font-extrabold text-zinc-100 mt-1 truncate flex items-center gap-1.5">
+                      <span id="profileStatTopFamilyDot" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+                      <span id="profileStatTopFamilyName">-</span>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
+                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Spettro 16.7M</div>
+                    <div id="profileStatSpectrumPct" class="font-mono-code text-xs sm:text-sm font-extrabold text-purple-300 mt-1 truncate">0.0000%</div>
                   </div>
                 </div>
               </div>
 
               <!-- Pulsanti Azione Account in basso a sinistra -->
-              <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5">
                 <div class="flex flex-wrap items-center gap-2">
                   <button type="button" id="profileGoogleLoginBtn" class="glass-btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer inline-flex items-center gap-2">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
@@ -1445,6 +1480,56 @@
             <div id="favPickerGrid" class="vault-scroll max-h-40 overflow-y-auto grid grid-cols-6 sm:grid-cols-10 gap-2 p-2 rounded-2xl bg-black/55 border border-white/10"></div>
             <div id="favPickerEmptyMsg" class="hidden font-mono-code text-xs text-zinc-400 text-center py-4">
               Non hai ancora sbloccato nessun colore. Gioca un round e raggiungi almeno il 90% di precisione!
+            </div>
+          </div>
+        </div>
+
+        <!-- SEZIONE GRADUATORIE GLOBALI (CLASSIFICA UTENTI IN TEMPO REALE) -->
+        <div id="globalLeaderboardPanel" class="w-full glass-panel rounded-3xl p-4 sm:p-6 border border-white/15 shrink-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div>
+              <div class="font-mono-code text-[9px] sm:text-[10px] uppercase tracking-widest text-zinc-400 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full rainbow-dot"></span>
+                <span>Classifica Community</span>
+              </div>
+              <h3 class="text-base sm:text-xl font-extrabold tracking-tight text-white">Graduatorie Globali</h3>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="leaderboardMyRankBadge" class="hidden glass-pill px-2.5 py-1 rounded-full font-mono-code text-[10px] sm:text-xs font-bold text-amber-300 border-amber-400/30">
+                La tua pos: #1
+              </span>
+              <button type="button" id="refreshLeaderboardBtn" title="Aggiorna classifica" class="glass-pill px-2.5 py-1.5 rounded-xl font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-200 hover:text-white hover:border-white/35 active:scale-95 transition cursor-pointer inline-flex items-center gap-1.5">
+                <svg id="refreshLeaderboardIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Aggiorna</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Schede Categorie Classifica -->
+          <div class="grid grid-cols-3 gap-1.5 sm:gap-2 my-3 bg-black/55 p-1 rounded-2xl border border-white/10">
+            <button type="button" data-lb-tab="unlocked" class="lb-tab-btn py-1.5 sm:py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-bold text-white bg-white/15 border border-white/25 transition cursor-pointer truncate">
+              Colori Sbloccati
+            </button>
+            <button type="button" data-lb-tab="accuracy" class="lb-tab-btn py-1.5 sm:py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer truncate">
+              Precisione Media
+            </button>
+            <button type="button" data-lb-tab="streak" class="lb-tab-btn py-1.5 sm:py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer truncate">
+              Record Streak
+            </button>
+          </div>
+
+          <!-- Nota criterio Precisione Media -->
+          <div id="leaderboardCriterionHint" class="hidden font-mono-code text-[10px] text-zinc-400 mb-2 px-1">
+            Requisito minimo: almeno 3 round completati per entrare nella classifica Precisione Media.
+          </div>
+
+          <!-- Contenitore Lista Giocatori -->
+          <div id="leaderboardListContainer" class="space-y-1.5 max-h-72 overflow-y-auto vault-scroll pr-0.5">
+            <div class="py-6 text-center font-mono-code text-xs text-zinc-400">
+              Caricamento graduatoria in corso...
             </div>
           </div>
         </div>
@@ -1617,6 +1702,7 @@
     window.getUnlockedSet = window.getUnlockedSet || function () { return new Set(); };
     window.getPlayerStatsSnapshot = window.getPlayerStatsSnapshot || function () { return {}; };
     window.getProfilePrefsSnapshot = window.getProfilePrefsSnapshot || function () { return {}; };
+    window.refreshGlobalLeaderboard = window.refreshGlobalLeaderboard || function () {};
   </script>
 
   <!-- Firebase Auth & Cloud Firestore Sync -->
@@ -1624,7 +1710,7 @@
     import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDRvw2nfEAqhPbbqrEYhJOPpUMSNNC_IS4",
@@ -1645,6 +1731,10 @@
 
     let currentCloudUser = null;
     let cloudSaveTimeout = null;
+    let activeLeaderboardTab = "unlocked";
+    let cachedLeaderboardEntries = [];
+    let leaderboardUnsubscribe = null;
+    let leaderboardPermissionError = false;
 
     function setSyncBadgeText(text, isConnected = false) {
       const labelEl = document.getElementById("accountSyncLabel");
@@ -1656,6 +1746,280 @@
           : "w-2 h-2 rounded-full bg-zinc-500";
       }
     }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function buildUserCloudPayload(user) {
+      const unlockedList = Array.from(window.getUnlockedSet());
+      const st = window.getPlayerStatsSnapshot();
+      const prefs = window.getProfilePrefsSnapshot();
+      const avgAccuracy = st.rounds > 0 ? Number((st.totalScore / st.rounds).toFixed(2)) : 0;
+
+      return {
+        uid: user.uid,
+        customDisplayName: prefs.customDisplayName || user.displayName || "Giocatore RGB",
+        photoURL: user.photoURL || null,
+        favoriteColor: Number.isInteger(prefs.favoriteColor) ? prefs.favoriteColor : null,
+        unlockedColors: unlockedList,
+        unlockedCount: unlockedList.length,
+        stats: {
+          rounds: st.rounds || 0,
+          totalScore: st.totalScore || 0,
+          avgAccuracy,
+          bestScore: st.bestScore ?? null,
+          currentStreak: st.currentStreak || 0,
+          bestStreak: st.bestStreak || 0,
+          perfectCount: st.perfectCount || 0
+        },
+        updatedAt: Date.now()
+      };
+    }
+
+    function renderLeaderboardUI() {
+      const container = document.getElementById("leaderboardListContainer");
+      const myRankBadge = document.getElementById("leaderboardMyRankBadge");
+      const criterionHint = document.getElementById("leaderboardCriterionHint");
+      if (!container) return;
+
+      if (criterionHint) {
+        if (activeLeaderboardTab === "accuracy") {
+          criterionHint.classList.remove("hidden");
+        } else {
+          criterionHint.classList.add("hidden");
+        }
+      }
+
+      // Costruisce una lista unendo i documenti Firestore e l'utente corrente (anche se non ancora salvato su cloud)
+      const entriesMap = new Map();
+      cachedLeaderboardEntries.forEach((item) => {
+        if (item && item.uid) {
+          entriesMap.set(item.uid, item);
+        }
+      });
+
+      if (currentCloudUser) {
+        const selfPayload = buildUserCloudPayload(currentCloudUser);
+        const existing = entriesMap.get(currentCloudUser.uid);
+        entriesMap.set(currentCloudUser.uid, {
+          ...existing,
+          ...selfPayload,
+          stats: {
+            ...(existing?.stats || {}),
+            ...selfPayload.stats
+          }
+        });
+      }
+
+      let list = Array.from(entriesMap.values());
+
+      // Filtra e ordina in base alla scheda selezionata
+      if (activeLeaderboardTab === "unlocked") {
+        list.sort((a, b) => {
+          const ua = Number.isFinite(a.unlockedCount) ? a.unlockedCount : (Array.isArray(a.unlockedColors) ? a.unlockedColors.length : 0);
+          const ub = Number.isFinite(b.unlockedCount) ? b.unlockedCount : (Array.isArray(b.unlockedColors) ? b.unlockedColors.length : 0);
+          if (ub !== ua) return ub - ua;
+          return (b.stats?.perfectCount || 0) - (a.stats?.perfectCount || 0);
+        });
+      } else if (activeLeaderboardTab === "accuracy") {
+        list = list.filter((u) => (u.stats?.rounds || 0) >= 3);
+        list.sort((a, b) => {
+          const aa = Number.isFinite(a.stats?.avgAccuracy)
+            ? a.stats.avgAccuracy
+            : ((a.stats?.rounds || 0) > 0 ? (a.stats.totalScore / a.stats.rounds) : 0);
+          const ab = Number.isFinite(b.stats?.avgAccuracy)
+            ? b.stats.avgAccuracy
+            : ((b.stats?.rounds || 0) > 0 ? (b.stats.totalScore / b.stats.rounds) : 0);
+          if (ab !== aa) return ab - aa;
+          return (b.stats?.rounds || 0) - (a.stats?.rounds || 0);
+        });
+      } else if (activeLeaderboardTab === "streak") {
+        list.sort((a, b) => {
+          const sa = a.stats?.bestStreak || 0;
+          const sb = b.stats?.bestStreak || 0;
+          if (sb !== sa) return sb - sa;
+          return (b.stats?.currentStreak || 0) - (a.stats?.currentStreak || 0);
+        });
+      }
+
+      // Calcola posizione utente loggato
+      if (myRankBadge) {
+        if (currentCloudUser) {
+          const myIdx = list.findIndex((u) => u.uid === currentCloudUser.uid);
+          if (myIdx >= 0) {
+            myRankBadge.textContent = `La tua pos: #${myIdx + 1}`;
+            myRankBadge.classList.remove("hidden");
+          } else if (activeLeaderboardTab === "accuracy") {
+            myRankBadge.textContent = "Completa 3 round";
+            myRankBadge.classList.remove("hidden");
+          } else {
+            myRankBadge.classList.add("hidden");
+          }
+        } else {
+          myRankBadge.classList.add("hidden");
+        }
+      }
+
+      if (list.length === 0) {
+        if (leaderboardPermissionError && !currentCloudUser) {
+          container.innerHTML = `
+            <div class="py-6 px-3 text-center space-y-1.5">
+              <div class="font-mono-code text-xs font-bold text-zinc-200">Accedi con Google per partecipare</div>
+              <div class="font-mono-code text-[11px] text-zinc-400">Connettiti con il tuo account Google per visualizzare la classifica globale e confrontare i tuoi record.</div>
+            </div>
+          `;
+        } else if (activeLeaderboardTab === "accuracy") {
+          container.innerHTML = `
+            <div class="py-6 px-3 text-center font-mono-code text-xs text-zinc-400">
+              Nessun giocatore ha ancora completato almeno 3 round in questa classifica.
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="py-6 px-3 text-center font-mono-code text-xs text-zinc-400">
+              Nessun punteggio registrato al momento. Gioca un round per inaugurare la classifica!
+            </div>
+          `;
+        }
+        return;
+      }
+
+      const topList = list.slice(0, 25);
+      container.innerHTML = topList.map((entry, idx) => {
+        const rank = idx + 1;
+        const isMe = currentCloudUser && entry.uid === currentCloudUser.uid;
+        const displayName = escapeHtml(entry.customDisplayName || "Giocatore RGB");
+        const favInt = Number.isInteger(entry.favoriteColor) && entry.favoriteColor >= 0 && entry.favoriteColor < 16777216
+          ? entry.favoriteColor
+          : null;
+        const r = favInt !== null ? (favInt >> 16) & 255 : null;
+        const g = favInt !== null ? (favInt >> 8) & 255 : null;
+        const b = favInt !== null ? favInt & 255 : null;
+        const hexStr = favInt !== null
+          ? `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`.toUpperCase()
+          : null;
+
+        let rankBadgeHtml = `<span class="font-mono-code text-xs font-bold text-zinc-400 w-6 text-center shrink-0">#${rank}</span>`;
+        if (rank === 1) {
+          rankBadgeHtml = `<span class="w-6 h-6 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-300 font-mono-code text-[11px] font-black flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(251,191,36,0.35)]">1°</span>`;
+        } else if (rank === 2) {
+          rankBadgeHtml = `<span class="w-6 h-6 rounded-full bg-zinc-300/20 border border-zinc-300/50 text-zinc-200 font-mono-code text-[11px] font-black flex items-center justify-center shrink-0">2°</span>`;
+        } else if (rank === 3) {
+          rankBadgeHtml = `<span class="w-6 h-6 rounded-full bg-orange-400/20 border border-orange-400/50 text-orange-300 font-mono-code text-[11px] font-black flex items-center justify-center shrink-0">3°</span>`;
+        }
+
+        let metricValueStr = "0";
+        let metricSubStr = "";
+        if (activeLeaderboardTab === "unlocked") {
+          const count = Number.isFinite(entry.unlockedCount)
+            ? entry.unlockedCount
+            : (Array.isArray(entry.unlockedColors) ? entry.unlockedColors.length : 0);
+          metricValueStr = count.toLocaleString("it-IT");
+          metricSubStr = `${entry.stats?.perfectCount || 0} ★`;
+        } else if (activeLeaderboardTab === "accuracy") {
+          const avg = Number.isFinite(entry.stats?.avgAccuracy)
+            ? entry.stats.avgAccuracy
+            : ((entry.stats?.rounds || 0) > 0 ? (entry.stats.totalScore / entry.stats.rounds) : 0);
+          metricValueStr = `${avg.toFixed(1)}%`;
+          metricSubStr = `${entry.stats?.rounds || 0} round`;
+        } else {
+          const streak = entry.stats?.bestStreak || 0;
+          metricValueStr = `${streak} 🔥`;
+          metricSubStr = `Rec ${entry.stats?.bestScore != null ? Number(entry.stats.bestScore).toFixed(0) + "%" : "-"}`;
+        }
+
+        const rowStyle = favInt !== null
+          ? `background: linear-gradient(90deg, rgba(12, 12, 18, 0.92) 0%, rgba(${r}, ${g}, ${b}, ${isMe ? "0.28" : "0.14"}) 100%); border-color: rgba(${r}, ${g}, ${b}, ${isMe ? "0.65" : "0.28"});`
+          : "";
+
+        return `
+          <div style="${rowStyle}" class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-2xl border transition ${isMe ? "bg-white/[0.09] border-white/40 shadow-[0_6px_20px_rgba(0,0,0,0.6)]" : "bg-black/45 border-white/10"}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${rankBadgeHtml}
+              ${entry.photoURL
+                ? `<img src="${escapeHtml(entry.photoURL)}" alt="" class="w-7 h-7 rounded-xl object-cover border border-white/25 shrink-0" />`
+                : `<div class="w-7 h-7 rounded-xl bg-white/[0.08] border border-white/20 flex items-center justify-center font-mono-code text-[10px] font-black text-zinc-200 shrink-0">${displayName.slice(0, 2).toUpperCase()}</div>`
+              }
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-white truncate">${displayName}</span>
+                  ${isMe ? `<span class="font-mono-code text-[9px] uppercase tracking-wider px-1.5 py-0.2 rounded bg-white/20 text-white font-bold shrink-0">Tu</span>` : ""}
+                </div>
+                <div class="flex items-center gap-1.5 font-mono-code text-[9px] sm:text-[10px] text-zinc-400">
+                  ${favInt !== null
+                    ? `<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full border border-white/40 inline-block" style="background:rgb(${r},${g},${b});"></span>${hexStr}</span>`
+                    : `<span>Nessun colore preferito</span>`
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="text-right font-mono-code shrink-0">
+              <div class="text-xs sm:text-sm font-extrabold text-white">${metricValueStr}</div>
+              <div class="text-[9px] text-zinc-400">${metricSubStr}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function startLeaderboardRealtimeListener() {
+      if (!db) return;
+      if (leaderboardUnsubscribe) {
+        leaderboardUnsubscribe();
+        leaderboardUnsubscribe = null;
+      }
+
+      const usersCol = collection(db, "users");
+      leaderboardUnsubscribe = onSnapshot(
+        usersCol,
+        (snapshot) => {
+          leaderboardPermissionError = false;
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data() || {};
+            items.push({
+              uid: docSnap.id,
+              ...data
+            });
+          });
+          cachedLeaderboardEntries = items;
+          renderLeaderboardUI();
+        },
+        (error) => {
+          console.warn("Lettura graduatoria Firestore:", error?.code || error);
+          leaderboardPermissionError = true;
+          renderLeaderboardUI();
+        }
+      );
+    }
+
+    window.refreshGlobalLeaderboard = async function () {
+      if (!db) return;
+      const icon = document.getElementById("refreshLeaderboardIcon");
+      if (icon) icon.classList.add("animate-spin");
+      try {
+        const snap = await getDocs(collection(db, "users"));
+        const items = [];
+        snap.forEach((docSnap) => {
+          items.push({ uid: docSnap.id, ...(docSnap.data() || {}) });
+        });
+        leaderboardPermissionError = false;
+        cachedLeaderboardEntries = items;
+        renderLeaderboardUI();
+      } catch (err) {
+        leaderboardPermissionError = true;
+        renderLeaderboardUI();
+      } finally {
+        if (icon) setTimeout(() => icon.classList.remove("animate-spin"), 350);
+      }
+    };
 
     function applySignedInUI(user, modeLabel = "Cloud attivo · Sincronizzato") {
       currentCloudUser = user;
@@ -1706,24 +2070,20 @@
       if (typeof window.refreshAccountProfileUI === "function") {
         window.refreshAccountProfileUI();
       }
+      renderLeaderboardUI();
     }
 
     // Salva su Firestore con leggero debounce per evitare scritture superflue
     window.syncProgressToCloud = function () {
       if (!currentCloudUser || !db) return;
       setSyncBadgeText("Salvataggio cloud...", true);
+      renderLeaderboardUI();
       if (cloudSaveTimeout) clearTimeout(cloudSaveTimeout);
       cloudSaveTimeout = setTimeout(async () => {
         try {
           const userRef = doc(db, "users", currentCloudUser.uid);
-          const profilePrefs = window.getProfilePrefsSnapshot();
-          await setDoc(userRef, {
-            unlockedColors: Array.from(window.getUnlockedSet()),
-            stats: window.getPlayerStatsSnapshot(),
-            customDisplayName: profilePrefs.customDisplayName,
-            favoriteColor: profilePrefs.favoriteColor,
-            updatedAt: Date.now()
-          }, { merge: true });
+          const payload = buildUserCloudPayload(currentCloudUser);
+          await setDoc(userRef, payload, { merge: true });
           setSyncBadgeText("Cloud attivo · Sincronizzato", true);
         } catch (err) {
           console.error("Errore salvataggio cloud:", err);
@@ -1753,7 +2113,8 @@
             totalScore: Math.max(localStats.totalScore || 0, cloudStats.totalScore || 0),
             bestScore: Math.max(localStats.bestScore ?? -1, cloudStats.bestScore ?? -1),
             currentStreak: Math.max(localStats.currentStreak || 0, cloudStats.currentStreak || 0),
-            bestStreak: Math.max(localStats.bestStreak || 0, cloudStats.bestStreak || 0)
+            bestStreak: Math.max(localStats.bestStreak || 0, cloudStats.bestStreak || 0),
+            perfectCount: Math.max(localStats.perfectCount || 0, cloudStats.perfectCount || 0)
           };
           if (mergedStats.bestScore < 0) mergedStats.bestScore = null;
 
@@ -1768,15 +2129,10 @@
           window.setCustomDisplayName(user.displayName, false);
         }
 
-        const latestPrefs = window.getProfilePrefsSnapshot();
-        await setDoc(userRef, {
-          unlockedColors: Array.from(window.getUnlockedSet()),
-          stats: window.getPlayerStatsSnapshot(),
-          customDisplayName: latestPrefs.customDisplayName,
-          favoriteColor: latestPrefs.favoriteColor,
-          updatedAt: Date.now()
-        }, { merge: true });
+        const payload = buildUserCloudPayload(user);
+        await setDoc(userRef, payload, { merge: true });
         setSyncBadgeText("Cloud attivo · Sincronizzato", true);
+        startLeaderboardRealtimeListener();
       } catch (err) {
         console.error("Errore lettura cloud:", err);
         setSyncBadgeText("Connesso (controlla regole Firestore)", true);
@@ -1799,6 +2155,7 @@
         db = getFirestore(app);
 
         getRedirectResult(auth).catch(() => {});
+        startLeaderboardRealtimeListener();
 
         onAuthStateChanged(auth, async (user) => {
           if (user) {
@@ -1824,11 +2181,33 @@
       const noticeBox = document.getElementById("firebaseAuthNoticeBox");
       const noticeText = document.getElementById("firebaseAuthNoticeText");
       const closeNoticeBtn = document.getElementById("closeFirebaseNoticeBtn");
+      const refreshLbBtn = document.getElementById("refreshLeaderboardBtn");
+
+      document.querySelectorAll(".lb-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeLeaderboardTab = btn.dataset.lbTab || "unlocked";
+          document.querySelectorAll(".lb-tab-btn").forEach((b) => {
+            if (b.dataset.lbTab === activeLeaderboardTab) {
+              b.className = "lb-tab-btn py-1.5 sm:py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-bold text-white bg-white/15 border border-white/25 transition cursor-pointer truncate";
+            } else {
+              b.className = "lb-tab-btn py-1.5 sm:py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer truncate";
+            }
+          });
+          renderLeaderboardUI();
+        });
+      });
+
+      if (refreshLbBtn) {
+        refreshLbBtn.addEventListener("click", () => {
+          window.refreshGlobalLeaderboard();
+        });
+      }
 
       if (authBtn && accountModal) {
         authBtn.addEventListener("click", (e) => {
           e.stopPropagation();
           window.refreshAccountProfileUI();
+          renderLeaderboardUI();
           accountModal.style.display = "flex";
         });
       }
@@ -1941,6 +2320,7 @@
     let bestScore = null;
     let currentStreak = 0;
     let bestStreak = 0;
+    let perfectCount = 0;
     let currentDeviceMode = "desktop";
 
     // =========================================================================
@@ -2000,7 +2380,7 @@
 
     // Espone funzioni di bridge per la sincronizzazione Cloud Firebase e Profilo Account
     window.getUnlockedSet = () => unlockedSet;
-    window.getPlayerStatsSnapshot = () => ({ rounds, totalScore, bestScore, currentStreak, bestStreak });
+    window.getPlayerStatsSnapshot = () => ({ rounds, totalScore, bestScore, currentStreak, bestStreak, perfectCount });
     window.getProfilePrefsSnapshot = () => ({
       customDisplayName: customDisplayName || null,
       favoriteColor: Number.isInteger(favoriteColorInt) ? favoriteColorInt : null
@@ -2055,11 +2435,53 @@
       const bestEl = document.getElementById("profileStatBest");
       if (bestEl) bestEl.textContent = bestScore !== null ? `${bestScore.toFixed(1)}%` : "-";
 
+      const avgEl = document.getElementById("profileStatAvg");
+      if (avgEl) avgEl.textContent = rounds > 0 ? `${(totalScore / rounds).toFixed(1)}%` : "-";
+
       const unlockedEl = document.getElementById("profileStatUnlocked");
       if (unlockedEl) unlockedEl.textContent = unlockedSet.size.toLocaleString("it-IT");
 
-      const streakEl = document.getElementById("profileStatStreak");
-      if (streakEl) streakEl.textContent = `${currentStreak} 🔥`;
+      const roundsProfileEl = document.getElementById("profileStatRounds");
+      if (roundsProfileEl) roundsProfileEl.textContent = rounds.toLocaleString("it-IT");
+
+      const bestStreakProfileEl = document.getElementById("profileStatBestStreak");
+      if (bestStreakProfileEl) bestStreakProfileEl.textContent = `${bestStreak} 🔥`;
+
+      const perfectsEl = document.getElementById("profileStatPerfects");
+      if (perfectsEl) perfectsEl.textContent = `${perfectCount} ★`;
+
+      const spectrumPctEl = document.getElementById("profileStatSpectrumPct");
+      if (spectrumPctEl) {
+        const pct = (unlockedSet.size / 16777216) * 100;
+        spectrumPctEl.textContent = pct === 0 ? "0.0000%" : (pct < 0.01 ? `${pct.toFixed(5)}%` : `${pct.toFixed(3)}%`);
+      }
+
+      const topFamNameEl = document.getElementById("profileStatTopFamilyName");
+      const topFamDotEl = document.getElementById("profileStatTopFamilyDot");
+      if (topFamNameEl && topFamDotEl) {
+        if (unlockedSet.size === 0) {
+          topFamNameEl.textContent = "-";
+          topFamDotEl.style.backgroundColor = "#71717a";
+        } else {
+          const famCounts = {};
+          unlockedSet.forEach((v) => {
+            const { r, g, b } = intToRgb(v);
+            const fid = classifyRgb24(r, g, b);
+            famCounts[fid] = (famCounts[fid] || 0) + 1;
+          });
+          let bestFamId = "red";
+          let maxC = -1;
+          Object.entries(famCounts).forEach(([fid, cnt]) => {
+            if (cnt > maxC) {
+              maxC = cnt;
+              bestFamId = fid;
+            }
+          });
+          const famObj = COLOR_FAMILIES.find((f) => f.id === bestFamId) || COLOR_FAMILIES[0];
+          topFamNameEl.textContent = `${famObj.name} (${maxC})`;
+          topFamDotEl.style.backgroundColor = famObj.accent;
+        }
+      }
 
       // Aggiorna pulsante e stato della sezione Colore Preferito in base al login
       const openFavBtn = document.getElementById("openFavColorPickerBtn");
@@ -2201,6 +2623,7 @@
       bestScore = mergedStats.bestScore ?? null;
       currentStreak = mergedStats.currentStreak || 0;
       bestStreak = mergedStats.bestStreak || 0;
+      perfectCount = mergedStats.perfectCount || 0;
       if (mergedPrefs) {
         if (mergedPrefs.customDisplayName) customDisplayName = mergedPrefs.customDisplayName;
         if (Number.isInteger(mergedPrefs.favoriteColor)) favoriteColorInt = mergedPrefs.favoriteColor;
@@ -2238,7 +2661,8 @@
           totalScore,
           bestScore,
           currentStreak,
-          bestStreak
+          bestStreak,
+          perfectCount
         }));
       } catch (e) {}
       if (triggerCloud && typeof window.syncProgressToCloud === "function") {
@@ -2256,6 +2680,7 @@
           bestScore = st.bestScore ?? null;
           currentStreak = st.currentStreak || 0;
           bestStreak = st.bestStreak || 0;
+          perfectCount = st.perfectCount || 0;
         }
       } catch (e) {}
       try {
@@ -3380,6 +3805,9 @@
       if (bestScore === null || accuracy > bestScore) {
         bestScore = accuracy;
       }
+      if (accuracy >= 99.95) {
+        perfectCount++;
+      }
       if (accuracy >= 90) {
         currentStreak++;
         if (currentStreak > bestStreak) bestStreak = currentStreak;
@@ -3611,9 +4039,13 @@
         });
       }
 
-      document.getElementById("closeDetailModalBtn").addEventListener("click", () => {
-        document.getElementById("colorDetailModal").style.display = "none";
-      });
+      const closeDetailBtn = document.getElementById("closeDetailModalBtn");
+      if (closeDetailBtn) {
+        closeDetailBtn.addEventListener("click", () => {
+          const detailModal = document.getElementById("colorDetailModal");
+          if (detailModal) detailModal.style.display = "none";
+        });
+      }
 
       const modeHexBtn = document.getElementById("searchModeHexBtn");
       const modeRgbBtn = document.getElementById("searchModeRgbBtn");
