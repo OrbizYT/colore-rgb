@@ -1710,14 +1710,20 @@
                 </div>
               </div>
 
-              <div class="shrink-0 rounded-xl bg-black/45 border border-white/10 p-2.5 font-mono-code space-y-1.5">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="text-zinc-400">RGB</span>
-                  <span id="lobbyRgbText" class="text-white font-bold">239, 68, 68</span>
-                </div>
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="text-zinc-400">HSL</span>
-                  <span id="lobbyHslText" class="text-zinc-200">0°, 84%, 60%</span>
+              <div class="shrink-0 space-y-2">
+                <button type="button" id="lobbyDevObtainBtn" class="hidden smooth-action-btn w-full py-2 px-3 rounded-xl font-mono-code text-[11px] font-extrabold uppercase tracking-wider bg-amber-300 hover:bg-amber-200 text-zinc-950 shadow-[0_6px_18px_rgba(251,191,36,0.32)] cursor-pointer items-center justify-center gap-1.5">
+                  <span>⚡ Ottieni Colore (Dev)</span>
+                </button>
+
+                <div class="rounded-xl bg-black/45 border border-white/10 p-2.5 font-mono-code space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="text-zinc-400">RGB</span>
+                    <span id="lobbyRgbText" class="text-white font-bold">239, 68, 68</span>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="text-zinc-400">HSL</span>
+                    <span id="lobbyHslText" class="text-zinc-200">0°, 84%, 60%</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2000,7 +2006,7 @@
                   <div id="officialDevToolsSection" class="hidden rounded-2xl bg-amber-500/10 border border-amber-300/35 p-3.5 space-y-3">
                     <div class="flex items-center justify-between gap-2">
                       <div>
-                        <div class="text-xs font-extrabold text-amber-200 flex items-center gap-1.5">
+                        <div class="text-xs font-extrabold text-amber-200 flex items-center gap-1.5 flex-wrap">
                           <span>Strumenti Sviluppatore Ufficiali</span>
                           <span class="px-1.5 py-0.2 rounded bg-amber-400/20 border border-amber-300/40 font-mono-code text-[9px] text-amber-100">simone.senini.10@gmail.com</span>
                         </div>
@@ -2030,6 +2036,48 @@
                       <button type="button" id="devAddPerfectRoundBtn" class="smooth-action-btn px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/25 font-bold cursor-pointer text-left">
                         +1 Round 100%
                       </button>
+                    </div>
+
+                    <div class="rounded-xl bg-black/55 border border-amber-300/20 p-2.5 space-y-2 font-mono-code text-[10px]">
+                      <div class="text-[9px] uppercase tracking-wider text-amber-200/90 font-bold">
+                        Controllo Fine Streak e Statistiche
+                      </div>
+                      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <label class="space-y-1">
+                          <span class="text-zinc-400 block text-[9px]">Streak Attuale</span>
+                          <input type="number" id="devSetCurrentStreakInput" min="0" max="9999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-amber-300" />
+                        </label>
+                        <label class="space-y-1">
+                          <span class="text-zinc-400 block text-[9px]">Record Streak</span>
+                          <input type="number" id="devSetBestStreakInput" min="0" max="9999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-amber-300" />
+                        </label>
+                        <label class="space-y-1">
+                          <span class="text-zinc-400 block text-[9px]">Round Giocati</span>
+                          <input type="number" id="devSetRoundsInput" min="0" max="999999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-amber-300" />
+                        </label>
+                        <label class="space-y-1">
+                          <span class="text-zinc-400 block text-[9px]">Perfetti 100%</span>
+                          <input type="number" id="devSetPerfectsInput" min="0" max="999999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-amber-300" />
+                        </label>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <label class="space-y-1">
+                          <span class="text-zinc-400 block text-[9px]">Precisione Media (0–100%)</span>
+                          <input type="number" id="devSetAvgAccuracyInput" min="0" max="100" step="0.1" placeholder="es. 94.5" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-amber-300" />
+                        </label>
+                        <label class="space-y-1">
+                          <span class="text-zinc-400 block text-[9px]">Record Punteggio (0–100%)</span>
+                          <input type="number" id="devSetBestScoreInput" min="0" max="100" step="0.1" placeholder="es. 100" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-amber-300" />
+                        </label>
+                      </div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <button type="button" id="devResetStreakBtn" class="smooth-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30 font-bold cursor-pointer">
+                          Azzera Streak
+                        </button>
+                        <button type="button" id="devApplyExactStatsBtn" class="smooth-action-btn px-3 py-1.5 rounded-lg bg-amber-300 hover:bg-amber-200 text-zinc-950 font-extrabold cursor-pointer">
+                          Applica Statistiche Esatte
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -2882,6 +2930,27 @@
       }
     }
 
+    function syncDevStatInputsFromSnapshot(snap) {
+      if (!snap) return;
+      const curStreakInp = document.getElementById("devSetCurrentStreakInput");
+      const bestStreakInp = document.getElementById("devSetBestStreakInput");
+      const roundsInp = document.getElementById("devSetRoundsInput");
+      const perfectsInp = document.getElementById("devSetPerfectsInput");
+      const avgInp = document.getElementById("devSetAvgAccuracyInput");
+      const bestScoreInp = document.getElementById("devSetBestScoreInput");
+
+      if (curStreakInp && document.activeElement !== curStreakInp) curStreakInp.value = String(snap.currentStreak ?? 0);
+      if (bestStreakInp && document.activeElement !== bestStreakInp) bestStreakInp.value = String(snap.bestStreak ?? 0);
+      if (roundsInp && document.activeElement !== roundsInp) roundsInp.value = String(snap.rounds ?? 0);
+      if (perfectsInp && document.activeElement !== perfectsInp) perfectsInp.value = String(snap.perfectCount ?? 0);
+      if (avgInp && document.activeElement !== avgInp) {
+        avgInp.value = snap.rounds > 0 ? String(Number((snap.totalScore / snap.rounds).toFixed(1))) : "";
+      }
+      if (bestScoreInp && document.activeElement !== bestScoreInp) {
+        bestScoreInp.value = snap.bestScore !== null && snap.bestScore !== undefined ? String(Number(Number(snap.bestScore).toFixed(1))) : "";
+      }
+    }
+
     function updateProfileAccountUI() {
       const headerIconWrap = document.getElementById("headerAccountIconWrap");
       const headerAvatar = document.getElementById("headerAccountAvatar");
@@ -2900,6 +2969,7 @@
       const devBadgeEl = document.getElementById("officialDevBadge");
       const devToolsSectionEl = document.getElementById("officialDevToolsSection");
       const tempToggleBtnEl = document.getElementById("tempToggleUnlockBtn");
+      const lobbyDevObtainBtnEl = document.getElementById("lobbyDevObtainBtn");
 
       const isSignedIn = Boolean(currentCloudUser);
       const isDev = isOfficialDevAccount();
@@ -2909,6 +2979,10 @@
       if (tempToggleBtnEl) {
         tempToggleBtnEl.classList.toggle("hidden", !isDev);
         tempToggleBtnEl.classList.toggle("flex", isDev);
+      }
+      if (lobbyDevObtainBtnEl) {
+        lobbyDevObtainBtnEl.classList.toggle("hidden", !isDev);
+        lobbyDevObtainBtnEl.classList.toggle("flex", isDev);
       }
 
       if (editNameBtnEl) {
@@ -2926,6 +3000,10 @@
       const snap = typeof window.getGameStatsSnapshot === "function"
         ? window.getGameStatsSnapshot()
         : { rounds: 0, totalScore: 0, bestScore: null, currentStreak: 0, bestStreak: 0, perfectCount: 0, unlockedCount: 0, unlockedColors: [] };
+
+      if (isDev) {
+        syncDevStatInputsFromSnapshot(snap);
+      }
 
       const avgVal = snap.rounds > 0 ? (snap.totalScore / snap.rounds) : null;
       const accBestEl = document.getElementById("accountStatBest");
@@ -4087,6 +4165,8 @@
       const devUnlockSampleBatchBtn = document.getElementById("devUnlockSampleBatchBtn");
       const devBoostStreakBtn = document.getElementById("devBoostStreakBtn");
       const devAddPerfectRoundBtn = document.getElementById("devAddPerfectRoundBtn");
+      const devResetStreakBtn = document.getElementById("devResetStreakBtn");
+      const devApplyExactStatsBtn = document.getElementById("devApplyExactStatsBtn");
 
       function parseDevHexInput() {
         if (!isOfficialDevAccount()) {
@@ -4156,6 +4236,47 @@
             await window.devAdjustStats({ perfectDelta: 1, score: 100 });
             showAccountNotice("Aggiunto 1 round perfetto (100%) in modalità Dev.");
           }
+        });
+      }
+
+      if (devResetStreakBtn) {
+        devResetStreakBtn.addEventListener("click", async () => {
+          if (!isOfficialDevAccount()) {
+            showAccountNotice("Accesso Dev negato: riservato a simone.senini.10@gmail.com.", true);
+            return;
+          }
+          if (typeof window.devSetExactStats === "function") {
+            await window.devSetExactStats({ currentStreak: 0 });
+            showAccountNotice("Streak attuale azzerata a 0 in modalità Dev.");
+          }
+        });
+      }
+
+      if (devApplyExactStatsBtn) {
+        devApplyExactStatsBtn.addEventListener("click", async () => {
+          if (!isOfficialDevAccount()) {
+            showAccountNotice("Accesso Dev negato: riservato a simone.senini.10@gmail.com.", true);
+            return;
+          }
+          if (typeof window.devSetExactStats !== "function") return;
+
+          const curStreakVal = document.getElementById("devSetCurrentStreakInput")?.value;
+          const bestStreakVal = document.getElementById("devSetBestStreakInput")?.value;
+          const roundsVal = document.getElementById("devSetRoundsInput")?.value;
+          const perfectsVal = document.getElementById("devSetPerfectsInput")?.value;
+          const avgVal = document.getElementById("devSetAvgAccuracyInput")?.value;
+          const bestScoreVal = document.getElementById("devSetBestScoreInput")?.value;
+
+          const payload = {};
+          if (curStreakVal !== "") payload.currentStreak = Number(curStreakVal);
+          if (bestStreakVal !== "") payload.bestStreak = Number(bestStreakVal);
+          if (roundsVal !== "") payload.rounds = Number(roundsVal);
+          if (perfectsVal !== "") payload.perfectCount = Number(perfectsVal);
+          if (avgVal !== "") payload.avgAccuracy = Number(avgVal);
+          if (bestScoreVal !== "") payload.bestScore = Number(bestScoreVal);
+
+          await window.devSetExactStats(payload);
+          showAccountNotice("Statistiche e streak aggiornate in modalità Dev.");
         });
       }
 
@@ -5566,12 +5687,13 @@
       if (typeof window.loadLocalPlayerStats !== "function") return;
       const saved = window.loadLocalPlayerStats();
       if (!saved) return;
-      if (Number.isFinite(saved.rounds) && saved.rounds > rounds) rounds = saved.rounds;
-      if (Number.isFinite(saved.totalScore) && saved.totalScore > totalScore) totalScore = saved.totalScore;
-      if (Number.isFinite(saved.bestScore) && (bestScore === null || saved.bestScore > bestScore)) bestScore = saved.bestScore;
-      if (Number.isFinite(saved.currentStreak) && saved.currentStreak > currentStreak) currentStreak = saved.currentStreak;
-      if (Number.isFinite(saved.bestStreak) && saved.bestStreak > bestStreak) bestStreak = saved.bestStreak;
-      if (Number.isFinite(saved.perfectCount) && saved.perfectCount > perfectCount) perfectCount = saved.perfectCount;
+      if (Number.isFinite(saved.rounds)) rounds = Math.max(0, Math.floor(saved.rounds));
+      if (Number.isFinite(saved.totalScore)) totalScore = Math.max(0, Number(saved.totalScore));
+      if (saved.bestScore === null || saved.bestScore === undefined) bestScore = null;
+      else if (Number.isFinite(Number(saved.bestScore))) bestScore = Math.max(0, Math.min(100, Number(saved.bestScore)));
+      if (Number.isFinite(saved.currentStreak)) currentStreak = Math.max(0, Math.floor(saved.currentStreak));
+      if (Number.isFinite(saved.bestStreak)) bestStreak = Math.max(0, Math.floor(saved.bestStreak));
+      if (Number.isFinite(saved.perfectCount)) perfectCount = Math.max(0, Math.floor(saved.perfectCount));
     }
 
     function refreshOpenCollectionViews() {
@@ -5594,7 +5716,13 @@
             if (subEl) subEl.textContent = `${unlockedInFam.toLocaleString("it-IT")} / ${bucket.length.toLocaleString("it-IT")} sbloccati`;
           }
         }
-        selectLobbyColor(selectedLobbyColorInt, selectedLobbyBucketIdx);
+        const activeBucket = getActiveBucket();
+        if (activeBucket.length > 0 && !Array.from(activeBucket).includes(selectedLobbyColorInt)) {
+          selectLobbyColor(activeBucket[0], 0);
+        } else {
+          selectLobbyColor(selectedLobbyColorInt, selectedLobbyBucketIdx);
+        }
+        updateFilterTabsUI();
         renderVirtualShades();
       }
     }
@@ -5654,6 +5782,48 @@
         rounds += 1;
         totalScore += clamped;
         if (bestScore === null || clamped > bestScore) bestScore = clamped;
+      }
+      persistLocalStatsNow();
+      updatePlayerStatsUI();
+      if (typeof window.syncGameProgressToCloud === "function") {
+        await window.syncGameProgressToCloud();
+      }
+      return true;
+    };
+
+    window.devSetExactStats = async (patch = {}) => {
+      if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) {
+        return false;
+      }
+      if (Number.isFinite(patch.currentStreak)) {
+        currentStreak = Math.max(0, Math.floor(patch.currentStreak));
+        if (currentStreak > bestStreak && !Number.isFinite(patch.bestStreak)) {
+          bestStreak = currentStreak;
+        }
+      }
+      if (Number.isFinite(patch.bestStreak)) {
+        bestStreak = Math.max(0, Math.floor(patch.bestStreak));
+      }
+      if (Number.isFinite(patch.rounds)) {
+        rounds = Math.max(0, Math.floor(patch.rounds));
+        if (rounds === 0) {
+          totalScore = 0;
+        } else if (Number.isFinite(patch.avgAccuracy)) {
+          totalScore = Math.max(0, Math.min(100, patch.avgAccuracy)) * rounds;
+        } else {
+          const prevAvg = rounds > 0 ? (totalScore / Math.max(1, rounds)) : 0;
+          totalScore = Math.max(0, prevAvg * rounds);
+        }
+      } else if (Number.isFinite(patch.avgAccuracy)) {
+        const clampedAvg = Math.max(0, Math.min(100, patch.avgAccuracy));
+        if (rounds <= 0) rounds = 1;
+        totalScore = clampedAvg * rounds;
+      }
+      if (Number.isFinite(patch.perfectCount)) {
+        perfectCount = Math.max(0, Math.floor(patch.perfectCount));
+      }
+      if (Number.isFinite(patch.bestScore)) {
+        bestScore = Math.max(0, Math.min(100, Number(patch.bestScore)));
       }
       persistLocalStatsNow();
       updatePlayerStatsUI();
@@ -5961,6 +6131,7 @@
       const hsl = rgbToHslValues(r, g, b);
       const isUnlocked = unlockedSet.has(colorInt);
       const rarity = getColorRarity(r, g, b);
+      const isDev = typeof window.isOfficialDevAccount === "function" && window.isOfficialDevAccount();
       const lum = 0.2126 * (r / 255) + 0.7152 * (g / 255) + 0.0722 * (b / 255);
       const contrastColor = lum > 0.56 ? "#09090d" : "#ffffff";
 
@@ -5974,6 +6145,7 @@
       const lobbyVeil = document.getElementById("lobbyLockedVeil");
       const lobbyRgbText = document.getElementById("lobbyRgbText");
       const lobbyHslText = document.getElementById("lobbyHslText");
+      const lobbyDevObtainBtn = document.getElementById("lobbyDevObtainBtn");
 
       if (lobbyPane) lobbyPane.style.background = `radial-gradient(circle at 50% 42%, rgba(${r}, ${g}, ${b}, 0.28) 0%, rgba(10, 10, 15, 0.94) 76%)`;
       if (lobbyCard) {
@@ -5997,6 +6169,11 @@
         if (isUnlocked) lobbyVeil.classList.add("hidden");
         else lobbyVeil.classList.remove("hidden");
       }
+      if (lobbyDevObtainBtn) {
+        const showObtainBtn = Boolean(isDev && !isUnlocked);
+        lobbyDevObtainBtn.classList.toggle("hidden", !showObtainBtn);
+        lobbyDevObtainBtn.classList.toggle("flex", showObtainBtn);
+      }
       if (lobbyRgbText) lobbyRgbText.textContent = `${r}, ${g}, ${b}`;
       if (lobbyHslText) lobbyHslText.textContent = `${Math.round(hsl.h)}°, ${Math.round(hsl.s * 100)}%, ${Math.round(hsl.l * 100)}%`;
     }
@@ -6019,8 +6196,8 @@
       document.querySelectorAll(".filter-tab-btn").forEach((btn) => {
         const isActive = btn.dataset.filterMode === activeFilterMode;
         btn.className = isActive
-          ? "filter-tab-btn py-1 px-2 sm:px-2.5 rounded-lg font-mono-code text-[10px] font-bold text-white cursor-pointer"
-          : "filter-tab-btn py-1 px-2 sm:px-2.5 rounded-lg font-mono-code text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer";
+          ? "filter-tab-btn py-1 px-1.5 sm:px-2.5 rounded-lg font-mono-code text-[9px] sm:text-[10px] font-bold text-white cursor-pointer truncate"
+          : "filter-tab-btn py-1 px-1.5 sm:px-2.5 rounded-lg font-mono-code text-[9px] sm:text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer truncate";
       });
     }
 
@@ -6050,7 +6227,7 @@
     function openFamilyShades(familyId) {
       activeFamilyId = familyId;
       const isMyAll = familyId === "my_all";
-      activeFilterMode = isMyAll ? "all" : "unlocked";
+      activeFilterMode = "all";
       activeRarityFilter = "all";
       filteredBucketCache.list = null;
       const fam = isMyAll ? { id: "my_all", name: "Tutti i miei colori" } : (COLOR_FAMILIES.find((f) => f.id === familyId) || COLOR_FAMILIES[0]);
@@ -6589,6 +6766,99 @@
       showPhase("phaseCollection");
       openNewlyUnlockedShowcaseIfNeeded();
     });
+
+    const openAllMyColorsBtn = document.getElementById("openAllMyColorsBtn");
+    if (openAllMyColorsBtn) {
+      openAllMyColorsBtn.addEventListener("click", () => {
+        openFamilyShades("my_all");
+        syncCollectionCenterButton();
+      });
+    }
+
+    document.querySelectorAll(".filter-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextMode = btn.dataset.filterMode;
+        if (!nextMode || nextMode === activeFilterMode) return;
+        activeFilterMode = nextMode;
+        filteredBucketCache.list = null;
+        updateFilterTabsUI();
+        const viewport = document.getElementById("shadesViewport");
+        if (viewport) viewport.scrollTop = 0;
+        const scrubber = document.getElementById("shadesScrubberSlider");
+        const scrubberLabel = document.getElementById("shadesScrubberLabel");
+        if (scrubber) scrubber.value = 0;
+        if (scrubberLabel) scrubberLabel.textContent = "0%";
+        const activeBucket = getActiveBucket();
+        if (activeBucket.length > 0) {
+          selectLobbyColor(activeBucket[0], 0);
+        }
+        renderVirtualShades();
+      });
+    });
+
+    const shadesViewportEl = document.getElementById("shadesViewport");
+    const shadesScrubberSliderEl = document.getElementById("shadesScrubberSlider");
+    if (shadesViewportEl) {
+      shadesViewportEl.addEventListener("scroll", () => {
+        renderVirtualShades();
+      }, { passive: true });
+    }
+    if (shadesScrubberSliderEl && shadesViewportEl) {
+      shadesScrubberSliderEl.addEventListener("input", () => {
+        const ratio = Math.min(1, Math.max(0, Number(shadesScrubberSliderEl.value) / 1000));
+        const maxScroll = Math.max(0, shadesViewportEl.scrollHeight - shadesViewportEl.clientHeight);
+        shadesViewportEl.scrollTop = Math.round(ratio * maxScroll);
+        const scrubberLabel = document.getElementById("shadesScrubberLabel");
+        if (scrubberLabel) scrubberLabel.textContent = `${Math.round(ratio * 100)}%`;
+        renderVirtualShades();
+      });
+    }
+
+    const rarityDropdownBtn = document.getElementById("rarityDropdownBtn");
+    const rarityDropdownMenu = document.getElementById("rarityDropdownMenu");
+    if (rarityDropdownBtn && rarityDropdownMenu) {
+      rarityDropdownBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = rarityDropdownMenu.classList.toggle("is-open");
+        rarityDropdownBtn.classList.toggle("is-open", isOpen);
+        rarityDropdownBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#rarityDropdownWrapper")) {
+          rarityDropdownMenu.classList.remove("is-open");
+          rarityDropdownBtn.classList.remove("is-open");
+          rarityDropdownBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    const avgStatsBadgeBtn = document.getElementById("avgStatsBadgeBtn");
+    const statsQuickDropdown = document.getElementById("statsQuickDropdown");
+    if (avgStatsBadgeBtn && statsQuickDropdown) {
+      avgStatsBadgeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isHidden = statsQuickDropdown.classList.toggle("hidden");
+        avgStatsBadgeBtn.setAttribute("aria-expanded", String(!isHidden));
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#statsQuickDropdown") && !e.target.closest("#avgStatsBadgeBtn")) {
+          statsQuickDropdown.classList.add("hidden");
+          avgStatsBadgeBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    const lobbyDevObtainBtn = document.getElementById("lobbyDevObtainBtn");
+    if (lobbyDevObtainBtn) {
+      lobbyDevObtainBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) return;
+        if (!Number.isInteger(selectedLobbyColorInt)) return;
+        if (typeof window.devSetColorUnlockedState === "function") {
+          await window.devSetColorUnlockedState(selectedLobbyColorInt, true);
+        }
+      });
+    }
 
     const newlyUnlockedNextBtn = document.getElementById("newlyUnlockedNextBtn");
     if (newlyUnlockedNextBtn) {
