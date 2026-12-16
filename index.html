@@ -3467,11 +3467,11 @@
         id: "unique",
         name: "Unico",
         shortLabel: "Unico",
-        desc: "Max/Min saturazione o Bianco/Nero puri",
-        spawnRate: "0,000095% (16 colori)",
-        countLabel: "16 colori su 16.777.216",
-        dedicatedTo: "Dedicato ai 16 colori Unico: per ciascuna delle 7 famiglie cromatiche (Rosso, Arancione, Giallo, Verde, Ciano, Blu, Viola) i colori a massima e minima saturazione della famiglia, e per i Neutri il Bianco puro (#FFFFFF) e il Nero puro (#000000).",
-        examples: "#FFFFFF · #000000 · Estremi saturazione per famiglia",
+        desc: "1 per famiglia · 2 Neutri",
+        spawnRate: "0,000054% (9 colori)",
+        countLabel: "9 colori su 16.777.216",
+        dedicatedTo: "Dedicato a esattamente 1 colore Unico per ciascuna delle 7 famiglie cromatiche (Rosso #FF0000, Arancione #FF8000, Giallo #FFFF00, Verde #00FF00, Ciano #00FFFF, Blu #0000FF, Viola #8000FF) e 2 colori Unico per i Neutri (Bianco #FFFFFF e Nero #000000), per un totale di 9 colori Unico.",
+        examples: "#FF0000 · #FF8000 · #FFFF00 · #00FF00 · #00FFFF · #0000FF · #8000FF · #FFFFFF · #000000",
         cardBg: "linear-gradient(135deg, rgba(255,255,255,0.22), rgba(168,85,247,0.18), rgba(14,165,233,0.18))",
         cardBorder: "rgba(255,255,255,0.92)",
         underGlow: "radial-gradient(ellipse at center, rgba(255, 255, 255, 0.95) 0%, rgba(168, 85, 247, 0.55) 45%, rgba(56, 189, 248, 0.4) 68%, transparent 85%)",
@@ -3482,7 +3482,7 @@
       }
     };
 
-    // Set mutuamente esclusivi (costruiti all'avvio): 16 Unico e 240 Mitico (30 per famiglia)
+    // Set mutuamente esclusivi (costruiti all'avvio): Unico (solo i colori puri indicati) e 240 Mitico (30 per famiglia)
     let UNIQUE_COLOR_SET = new Set();
     let uniqueColorSet = UNIQUE_COLOR_SET;
     let mythicColorSet = new Set();
@@ -3593,36 +3593,11 @@
       if (h >= 345 || h < 15) return "red";
       if (h < 45) return "orange";
       if (h < 75) return "yellow";
-      if (h < 160) return "green";
+      if (h <= 165) return "green";
       if (h < 200) return "cyan";
       if (h < 260) return "blue";
       return "purple";
     }
-
-    function computeTopFamilyForColors(colorInts) {
-      if (!Array.isArray(colorInts) || colorInts.length === 0) return null;
-      const counts = { red: 0, orange: 0, yellow: 0, green: 0, cyan: 0, blue: 0, purple: 0, neutral: 0 };
-      for (let i = 0; i < colorInts.length; i++) {
-        const val = colorInts[i];
-        const r = (val >> 16) & 255;
-        const g = (val >> 8) & 255;
-        const b = val & 255;
-        counts[classifyRgb24(r, g, b)]++;
-      }
-      let bestId = "red";
-      let bestCount = -1;
-      for (const fam of COLOR_FAMILIES) {
-        if (counts[fam.id] > bestCount) {
-          bestCount = counts[fam.id];
-          bestId = fam.id;
-        }
-      }
-      if (bestCount <= 0) return null;
-      const famObj = COLOR_FAMILIES.find((f) => f.id === bestId) || COLOR_FAMILIES[0];
-      return { id: famObj.id, name: famObj.name, accent: famObj.accent, count: bestCount };
-    }
-
-    window.computeTopFamilyForColors = computeTopFamilyForColors;
 
     function initAll16MillionBuckets() {
       const counts = { red: 0, orange: 0, yellow: 0, green: 0, cyan: 0, blue: 0, purple: 0, neutral: 0 };
@@ -3637,84 +3612,48 @@
         tempBuckets[fid].push(i);
       }
 
-      // Costruisce UNIQUE_COLOR_SET (16 colori esatti):
-      // - 2 per ciascuna delle 7 famiglie cromatiche: massima e minima saturazione (spareggio: luminosità/valore maggiore, poi indice RGB minore)
-      // - 2 per i Neutri: Bianco puro (#FFFFFF / rgb(255,255,255)) e Nero puro (#000000 / rgb(0,0,0))
+      // Costruisce UNIQUE_COLOR_SET: 1 colore Unico per ciascuna delle 7 famiglie cromatiche + 2 per i Neutri (9 totali)
       UNIQUE_COLOR_SET = new Set();
       uniqueColorSet = UNIQUE_COLOR_SET;
       mythicColorSet = new Set();
 
-      const purityScore = (colorInt) => {
-        const r = (colorInt >> 16) & 255;
-        const g = (colorInt >> 8) & 255;
-        const b = colorInt & 255;
-        const hsl = rgbToHslValues(r, g, b);
-        const maxCh = Math.max(r, g, b);
-        const minCh = Math.min(r, g, b);
-        const chroma = maxCh - minCh;
-        // Combina saturazione HSL e croma RGB per un ordinamento netto e deterministico
-        return hsl.s * 1000 + chroma / 255;
+      const pickedByFam = {};
+      for (const fam of COLOR_FAMILIES) {
+        pickedByFam[fam.id] = new Set();
+      }
+
+      const addToUnique = (cInt, expectedFamId) => {
+        const { r, g, b } = intToRgb(cInt);
+        const fid = classifyRgb24(r, g, b);
+        const targetFamId = expectedFamId || fid;
+        const arr = tempBuckets[targetFamId];
+        UNIQUE_COLOR_SET.add(cInt);
+        if (arr) {
+          const idx = arr.indexOf(cInt);
+          if (idx >= 0) pickedByFam[targetFamId].add(idx);
+        }
       };
 
-      const brightnessScore = (colorInt) => {
-        const r = (colorInt >> 16) & 255;
-        const g = (colorInt >> 8) & 255;
-        const b = colorInt & 255;
-        const hsl = rgbToHslValues(r, g, b);
-        const maxCh = Math.max(r, g, b);
-        return hsl.l * 1000 + maxCh / 255;
-      };
+      const familyUniques = [
+        { cInt: rgbToInt(255, 0, 0), famId: "red" },        // 1 per Rosso
+        { cInt: rgbToInt(255, 128, 0), famId: "orange" },   // 1 per Arancione
+        { cInt: rgbToInt(255, 255, 0), famId: "yellow" },   // 1 per Giallo
+        { cInt: rgbToInt(0, 255, 0), famId: "green" },      // 1 per Verde puro (R=0, G=255, B=0)
+        { cInt: rgbToInt(0, 255, 255), famId: "cyan" },     // 1 per Ciano
+        { cInt: rgbToInt(0, 0, 255), famId: "blue" },       // 1 per Blu
+        { cInt: rgbToInt(128, 0, 255), famId: "purple" },   // 1 per Viola
+        { cInt: rgbToInt(255, 255, 255), famId: "neutral" }, // 1° dei 2 Neutri: Bianco puro
+        { cInt: rgbToInt(0, 0, 0), famId: "neutral" }       // 2° dei 2 Neutri: Nero puro
+      ];
+      familyUniques.forEach(({ cInt, famId }) => addToUnique(cInt, famId));
 
       for (const fam of COLOR_FAMILIES) {
         const arr = tempBuckets[fam.id];
         const len = arr.length;
         if (len === 0) continue;
 
-        const pickedInFam = new Set();
-
-        if (fam.id === "neutral") {
-          const pureBlack = rgbToInt(0, 0, 0);
-          const pureWhite = rgbToInt(255, 255, 255);
-          [pureBlack, pureWhite].forEach((cInt) => {
-            UNIQUE_COLOR_SET.add(cInt);
-            const idx = arr.indexOf(cInt);
-            if (idx >= 0) pickedInFam.add(idx);
-          });
-        } else {
-          let bestMaxIdx = 0;
-          let bestMinIdx = 0;
-
-          for (let i = 1; i < len; i++) {
-            const cur = arr[i];
-            const bestMax = arr[bestMaxIdx];
-            const curPurity = purityScore(cur);
-            const maxPurity = purityScore(bestMax);
-            if (
-              curPurity > maxPurity ||
-              (curPurity === maxPurity && (brightnessScore(cur) > brightnessScore(bestMax) || (brightnessScore(cur) === brightnessScore(bestMax) && cur < bestMax)))
-            ) {
-              bestMaxIdx = i;
-            }
-
-            const bestMin = arr[bestMinIdx];
-            const minPurity = purityScore(bestMin);
-            if (
-              curPurity < minPurity ||
-              (curPurity === minPurity && (brightnessScore(cur) > brightnessScore(bestMin) || (brightnessScore(cur) === brightnessScore(bestMin) && cur < bestMin)))
-            ) {
-              bestMinIdx = i;
-            }
-          }
-
-          UNIQUE_COLOR_SET.add(arr[bestMaxIdx]);
-          pickedInFam.add(bestMaxIdx);
-          if (!UNIQUE_COLOR_SET.has(arr[bestMinIdx])) {
-            UNIQUE_COLOR_SET.add(arr[bestMinIdx]);
-            pickedInFam.add(bestMinIdx);
-          }
-        }
-
         // 30 colori Mitico per famiglia distribuiti sullo spettro senza sovrapporsi a UNIQUE_COLOR_SET
+        const pickedInFam = pickedByFam[fam.id];
         const mythicPerFam = 30;
         for (let m = 0; m < mythicPerFam; m++) {
           let idx = Math.floor(((m + 0.5) * len) / mythicPerFam);
@@ -3769,6 +3708,30 @@
         familyBuckets[fid][cursors[fid]++] = i;
       }
     }
+
+    function computeTopFamilyForColors(colorInts) {
+      if (!Array.isArray(colorInts) || colorInts.length === 0) return null;
+      const counts = { red: 0, orange: 0, yellow: 0, green: 0, cyan: 0, blue: 0, purple: 0, neutral: 0 };
+      for (let i = 0; i < colorInts.length; i++) {
+        const val = colorInts[i];
+        if (!Number.isInteger(val) || val < 0 || val >= 16777216) continue;
+        const { r, g, b } = intToRgb(val);
+        counts[classifyRgb24(r, g, b)]++;
+      }
+      let bestId = null;
+      let bestCount = 0;
+      for (const fam of COLOR_FAMILIES) {
+        if (counts[fam.id] > bestCount) {
+          bestCount = counts[fam.id];
+          bestId = fam.id;
+        }
+      }
+      if (bestCount <= 0) return null;
+      const famObj = COLOR_FAMILIES.find((f) => f.id === bestId) || COLOR_FAMILIES[0];
+      return { id: famObj.id, name: famObj.name, accent: famObj.accent, count: bestCount };
+    }
+
+    window.computeTopFamilyForColors = computeTopFamilyForColors;
 
     function loadUnlockedColors() {
       let raw = null;
@@ -4427,9 +4390,6 @@
                 <p class="font-mono-code text-[10px] sm:text-xs text-zinc-200/90 mt-2.5 pt-2 border-t border-white/10 leading-relaxed">
                   ${t.dedicatedTo}
                 </p>
-                <div class="font-mono-code text-[9px] sm:text-[10px] text-zinc-300/80 mt-1.5">
-                  Esempi: <span class="text-white font-semibold">${t.examples}</span>
-                </div>
               </div>
             </div>
           </div>
