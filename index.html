@@ -2083,10 +2083,10 @@
 
               <!-- Griglia Colori Sbloccati da Offrire -->
               <div>
-                <div class="font-mono-code text-[10px] uppercase tracking-wider text-zinc-300/80 mb-2">
-                  I tuoi colori sbloccati da offrire (<span id="myOfferColorsGridCount">0</span>)
+                <div class="font-mono-code text-[10px] uppercase tracking-wider text-zinc-300/80 font-bold mb-2">Proposte Inviate</div>
+                <div id="outgoingTradesContainer" class="space-y-2">
+                  <div class="py-3 text-center font-mono-code text-xs text-zinc-400">Nessuna proposta inviata.</div>
                 </div>
-                <div id="myOfferColorsGrid" class="grid grid-cols-8 sm:grid-cols-12 gap-1.5 max-h-40 overflow-y-auto vault-scroll p-2.5 rounded-2xl bg-white/[0.025] border border-white/10"></div>
               </div>
             </div>
           </div>
@@ -3009,6 +3009,7 @@
       const roundsVal = fr.rounds || 0;
       return {
         uid: fr.uid,
+        isFriend: true,
         customDisplayName: fr.name || "Giocatore RGB",
         photoURL: fr.photoURL || null,
         favoriteColor: Number.isInteger(fr.favoriteColor) ? fr.favoriteColor : null,
@@ -3280,7 +3281,7 @@
 
       if (feedbackEl) feedbackEl.classList.add("hidden");
 
-      const isFriend = !isMe && Boolean(currentCloudUser);
+      const isFriend = !isMe && Boolean(currentCloudUser) && Boolean(entry.isFriend || myFriendsUids.has(entry.uid));
       if (!isFriend) {
         activePublicTradeTarget = null;
         section.classList.add("hidden");
@@ -3904,8 +3905,6 @@
       const refreshFriendsBtn = document.getElementById("refreshFriendsDataBtn");
       const sendFriendReqBtn = document.getElementById("sendFriendRequestBtn");
       const friendSearchInput = document.getElementById("friendSearchInput");
-      const closeFriendVaultBtn = document.getElementById("closeFriendVaultBtn");
-      const submitColorTradeBtn = document.getElementById("submitColorTradeBtn");
 
       let activeFriendsTab = "list";
       let allUsersMap = new Map();
@@ -4124,7 +4123,7 @@
                 : `<div class="w-9 h-9 rounded-xl bg-white/[0.08] flex items-center justify-center font-mono-code text-[11px] font-black text-zinc-100 shrink-0" style="border: 2px solid rgb(${r}, ${g}, ${b}); box-shadow: 0 0 12px rgba(${r}, ${g}, ${b}, 0.45);">${escapeHtml(fr.name.slice(0, 2).toUpperCase())}</div>`;
 
               return `
-                <div role="button" tabindex="0" data-friend-strip="${escapeHtml(fr.uid)}" style="${cardBgStyle}" class="friend-strip-row flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/[0.035] hover:bg-white/[0.06] border border-white/10 transition cursor-pointer">
+                <div role="button" tabindex="0" data-friend-strip="${escapeHtml(fr.uid)}" style="${cardBgStyle}" class="friend-strip-row flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/[0.035] hover:bg-white/[0.06] border border-white/10 transition cursor-pointer">
                   <div class="flex items-center gap-3 min-w-0">
                     ${avatarHtml}
                     <div class="min-w-0">
@@ -4139,13 +4138,13 @@
                         }
                       </div>
                       <div class="font-mono-code text-[10px] text-zinc-300/80 truncate mt-0.5">
-                        ${fr.unlockedCount.toLocaleString("it-IT")} colori sbloccati · Media ${Number(fr.avgAccuracy || 0).toFixed(1)}% · Tocca per la scheda
+                        ${fr.unlockedCount.toLocaleString("it-IT")} colori sbloccati · Media ${Number(fr.avgAccuracy || 0).toFixed(1)}%
                       </div>
                     </div>
                   </div>
-                  <button type="button" data-inspect-friend="${escapeHtml(fr.uid)}" class="smooth-action-btn px-3 py-1.5 rounded-xl bg-white/[0.1] hover:bg-white/[0.18] border border-white/15 text-zinc-100 font-mono-code text-[10px] sm:text-xs font-bold cursor-pointer shrink-0">
-                    Collezione & Scambia
-                  </button>
+                  <span class="font-mono-code text-[10px] sm:text-xs font-bold text-zinc-300 shrink-0">
+                    Scheda &amp; Scambia ›
+                  </span>
                 </div>
               `;
             }).join("");
@@ -4155,23 +4154,12 @@
                 const fr = allUsersMap.get(stripEl.dataset.friendStrip);
                 if (fr) openPublicPlayerProfile(buildPublicEntryFromFriend(fr), null);
               };
-              stripEl.addEventListener("click", (e) => {
-                if (e.target.closest("[data-inspect-friend]")) return;
-                openProfile();
-              });
+              stripEl.addEventListener("click", openProfile);
               stripEl.addEventListener("keydown", (e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
                   openProfile();
                 }
-              });
-            });
-
-            listContainer.querySelectorAll("[data-inspect-friend]").forEach((btn) => {
-              btn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                const fr = allUsersMap.get(btn.dataset.inspectFriend);
-                if (fr) openFriendVaultInspector(fr);
               });
             });
           }
@@ -4387,135 +4375,6 @@
         await loadFriendsAndTradesData();
       }
 
-      function updateTradeSelectionUI() {
-        const offerBox = document.getElementById("tradeOfferSelectedPreview");
-        const wantBox = document.getElementById("tradeWantSelectedPreview");
-        const submitBtn = document.getElementById("submitColorTradeBtn");
-
-        if (offerBox) {
-          if (selectedOfferColorInt !== null) {
-            const hex = hexFromColorInt(selectedOfferColorInt);
-            const rgb = `rgb(${(selectedOfferColorInt >> 16) & 255}, ${(selectedOfferColorInt >> 8) & 255}, ${selectedOfferColorInt & 255})`;
-            offerBox.innerHTML = `<span class="w-7 h-7 rounded-lg border border-white/40 shrink-0" style="background:${rgb};"></span><span class="font-mono-code text-xs font-bold text-white">${hex}</span>`;
-          } else {
-            offerBox.innerHTML = `<span class="w-7 h-7 rounded-lg bg-zinc-800 border border-white/20 shrink-0"></span><span class="font-mono-code text-xs text-zinc-400">Tocca un tuo colore sotto</span>`;
-          }
-        }
-
-        if (wantBox) {
-          if (selectedWantColorInt !== null) {
-            const hex = hexFromColorInt(selectedWantColorInt);
-            const rgb = `rgb(${(selectedWantColorInt >> 16) & 255}, ${(selectedWantColorInt >> 8) & 255}, ${selectedWantColorInt & 255})`;
-            wantBox.innerHTML = `<span class="w-7 h-7 rounded-lg border border-white/40 shrink-0" style="background:${rgb};"></span><span class="font-mono-code text-xs font-bold text-white">${hex}</span>`;
-          } else {
-            wantBox.innerHTML = `<span class="w-7 h-7 rounded-lg bg-zinc-800 border border-white/20 shrink-0"></span><span class="font-mono-code text-xs text-zinc-400">Tocca un colore dell'amico</span>`;
-          }
-        }
-
-        if (submitBtn) {
-          submitBtn.disabled = !(inspectedFriendEntry && selectedOfferColorInt !== null && selectedWantColorInt !== null);
-        }
-      }
-
-      function openFriendVaultInspector(friendEntry) {
-        inspectedFriendEntry = friendEntry;
-        selectedOfferColorInt = null;
-        selectedWantColorInt = null;
-
-        const inspector = document.getElementById("friendVaultInspector");
-        const nameEl = document.getElementById("inspectedFriendName");
-        const avEl = document.getElementById("inspectedFriendAvatar");
-        const statsEl = document.getElementById("inspectedFriendStats");
-        const friendGrid = document.getElementById("friendUnlockedColorsGrid");
-        const myGrid = document.getElementById("myOfferColorsGrid");
-        const fCount = document.getElementById("friendUnlockedGridCount");
-        const mCount = document.getElementById("myOfferColorsGridCount");
-
-        if (nameEl) nameEl.textContent = friendEntry.name;
-        if (avEl) {
-          const hasFav = Number.isInteger(friendEntry.favoriteColor) && friendEntry.favoriteColor >= 0 && friendEntry.favoriteColor < 16777216;
-          const r = hasFav ? ((friendEntry.favoriteColor >> 16) & 255) : 125;
-          const g = hasFav ? ((friendEntry.favoriteColor >> 8) & 255) : 211;
-          const b = hasFav ? (friendEntry.favoriteColor & 255) : 252;
-          avEl.textContent = friendEntry.name.slice(0, 2).toUpperCase();
-          avEl.style.borderColor = `rgb(${r}, ${g}, ${b})`;
-          avEl.style.boxShadow = `0 0 12px rgba(${r}, ${g}, ${b}, 0.45)`;
-        }
-        if (statsEl) statsEl.textContent = `${friendEntry.unlockedCount.toLocaleString("it-IT")} colori sbloccati · Media ${Number(friendEntry.avgAccuracy || 0).toFixed(1)}%`;
-
-        const friendColors = Array.isArray(friendEntry.unlockedColors) ? friendEntry.unlockedColors : [];
-        if (fCount) fCount.textContent = friendColors.length.toLocaleString("it-IT");
-
-        if (friendGrid) {
-          if (friendColors.length === 0) {
-            friendGrid.innerHTML = `<div class="col-span-full py-4 text-center font-mono-code text-xs text-zinc-500">Questo amico non ha ancora colori sbloccati.</div>`;
-          } else {
-            friendGrid.innerHTML = friendColors.slice(0, 240).map((cInt) => {
-              const rgb = `rgb(${(cInt >> 16) & 255}, ${(cInt >> 8) & 255}, ${cInt & 255})`;
-              return `<button type="button" data-want-color="${cInt}" title="${hexFromColorInt(cInt)}" class="w-full aspect-square rounded-lg border border-white/25 hover:scale-110 transition cursor-pointer" style="background:${rgb};"></button>`;
-            }).join("");
-
-            friendGrid.querySelectorAll("[data-want-color]").forEach((btn) => {
-              btn.addEventListener("click", () => {
-                selectedWantColorInt = Number(btn.dataset.wantColor);
-                friendGrid.querySelectorAll("[data-want-color]").forEach((b) => b.classList.remove("ring-2", "ring-amber-300", "scale-110"));
-                btn.classList.add("ring-2", "ring-amber-300", "scale-110");
-                updateTradeSelectionUI();
-              });
-            });
-          }
-        }
-
-        const myColors = typeof window.getGameStatsSnapshot === "function"
-          ? (window.getGameStatsSnapshot().unlockedColors || [])
-          : [];
-        if (mCount) mCount.textContent = myColors.length.toLocaleString("it-IT");
-
-        if (myGrid) {
-          if (myColors.length === 0) {
-            myGrid.innerHTML = `<div class="col-span-full py-4 text-center font-mono-code text-xs text-zinc-500">Non hai ancora colori sbloccati da offrire.</div>`;
-          } else {
-            myGrid.innerHTML = myColors.slice(0, 240).map((cInt) => {
-              const rgb = `rgb(${(cInt >> 16) & 255}, ${(cInt >> 8) & 255}, ${cInt & 255})`;
-              return `<button type="button" data-offer-color="${cInt}" title="${hexFromColorInt(cInt)}" class="w-full aspect-square rounded-lg border border-white/25 hover:scale-110 transition cursor-pointer" style="background:${rgb};"></button>`;
-            }).join("");
-
-            myGrid.querySelectorAll("[data-offer-color]").forEach((btn) => {
-              btn.addEventListener("click", () => {
-                selectedOfferColorInt = Number(btn.dataset.offerColor);
-                myGrid.querySelectorAll("[data-offer-color]").forEach((b) => b.classList.remove("ring-2", "ring-sky-300", "scale-110"));
-                btn.classList.add("ring-2", "ring-sky-300", "scale-110");
-                updateTradeSelectionUI();
-              });
-            });
-          }
-        }
-
-        updateTradeSelectionUI();
-        if (inspector) inspector.classList.remove("hidden");
-      }
-
-      async function submitColorTrade() {
-        if (!currentCloudUser || !firebaseDb || !inspectedFriendEntry) return;
-        if (selectedOfferColorInt === null || selectedWantColorInt === null) return;
-
-        const tradeRef = doc(collection(firebaseDb, "colorTrades"));
-        await setDoc(tradeRef, {
-          fromUid: currentCloudUser.uid,
-          toUid: inspectedFriendEntry.uid,
-          offerColorInt: selectedOfferColorInt,
-          wantColorInt: selectedWantColorInt,
-          status: "pending",
-          createdAt: serverTimestamp()
-        });
-
-        selectedOfferColorInt = null;
-        selectedWantColorInt = null;
-        updateTradeSelectionUI();
-        showFriendsNotice(`Proposta di scambio inviata a ${inspectedFriendEntry.name}!`);
-        await loadFriendsAndTradesData();
-      }
-
       async function acceptColorTrade(tradeId) {
         if (!currentCloudUser || !firebaseDb || !tradeId) return;
         const tradeRef = doc(firebaseDb, "colorTrades", tradeId);
@@ -4633,16 +4492,6 @@
       document.querySelectorAll(".friends-tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => setFriendsTab(btn.dataset.friendsTab));
       });
-      if (closeFriendVaultBtn) {
-        closeFriendVaultBtn.addEventListener("click", () => {
-          inspectedFriendEntry = null;
-          const inspector = document.getElementById("friendVaultInspector");
-          if (inspector) inspector.classList.add("hidden");
-        });
-      }
-      if (submitColorTradeBtn) {
-        submitColorTradeBtn.addEventListener("click", submitColorTrade);
-      }
       const dismissTradeObtainedBtn = document.getElementById("dismissTradeObtainedBtn");
       if (dismissTradeObtainedBtn) {
         dismissTradeObtainedBtn.addEventListener("click", () => {
