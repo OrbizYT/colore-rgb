@@ -18,6 +18,14 @@
       --text: #f5f5f7;
       --muted: #86868b;
       --radius: 22px;
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     * {
@@ -109,6 +117,201 @@
         0 10px 30px -10px rgba(0, 0, 0, 0.75),
         inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
         inset 1px 0 0 0 rgba(255, 255, 255, 0.07);
+      transition: transform 0.34s var(--ease-fluid),
+                  background 0.32s var(--ease-fluid),
+                  border-color 0.32s var(--ease-fluid),
+                  box-shadow 0.34s var(--ease-fluid);
+    }
+
+    .glass-pill {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+      );
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+        0 4px 12px rgba(0, 0, 0, 0.5);
+      transition: transform 0.28s var(--ease-spring),
+                  background 0.28s var(--ease-fluid),
+                  border-color 0.28s var(--ease-fluid),
+                  color 0.24s ease,
+                  box-shadow 0.28s var(--ease-fluid);
+    }
+
+    .glass-btn-primary {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(225, 225, 232, 0.92) 100%
+      );
+      color: #050507;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow:
+        0 12px 28px -6px rgba(255, 255, 255, 0.18),
+        inset 0 1px 0 0 #ffffff;
+      transition: transform 0.32s var(--ease-spring),
+                  box-shadow 0.34s var(--ease-fluid),
+                  background 0.28s var(--ease-fluid);
+    }
+
+    .glass-btn-primary:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow:
+        0 18px 38px -6px rgba(255, 255, 255, 0.28),
+        inset 0 1px 0 0 #ffffff;
+    }
+
+    .glass-btn-primary:active {
+      transform: translateY(0) scale(0.975);
+      transition-duration: 0.12s;
+    }
+
+    .glass-btn-secondary {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.075) 0%,
+        rgba(255, 255, 255, 0.025) 100%
+      );
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+        0 8px 20px rgba(0, 0, 0, 0.55);
+      transition: transform 0.3s var(--ease-spring),
+                  background 0.28s var(--ease-fluid),
+                  border-color 0.28s var(--ease-fluid),
+                  box-shadow 0.3s var(--ease-fluid);
+    }
+
+    .glass-btn-secondary:hover {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.04) 100%
+      );
+      transform: translateY(-1.5px);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .glass-btn-secondary:active {
+      transform: translateY(0) scale(0.975);
+      transition-duration: 0.12s;
+    }
+
+    /* Gestione Fasi con Transizioni Fluide */
+    .phase {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+      filter: blur(4px);
+      transition: opacity 0.44s var(--ease-fluid),
+                  transform 0.46s var(--ease-fluid),
+                  filter 0.4s var(--ease-fluid);
+    }
+
+    .phase.active {
+      display: flex;
+    }
+
+    .phase.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0px);
+    }
+
+    /* Ingresso a cascata fluido per le card della Home e della Collezione */
+    @keyframes fluidItemEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.975);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .phase.visible .home-stagger-1 {
+      animation: fluidItemEnter 0.5s var(--ease-fluid) 0.03s both;
+    }
+    .phase.visible .home-stagger-2 {
+      animation: fluidItemEnter 0.52s var(--ease-fluid) 0.09s both;
+    }
+    .phase.visible .home-stagger-3 {
+      animation: fluidItemEnter 0.54s var(--ease-fluid) 0.15s both;
+    }
+
+    /* Animazione Modali e Overlay (Account, Profilo Pubblico, Dettaglio Colore) */
+    .fluid-modal {
+      opacity: 0;
+      transform: scale(0.965) translateY(12px);
+      transition: opacity 0.36s var(--ease-fluid),
+                  transform 0.38s var(--ease-fluid);
+    }
+
+    .fluid-modal.modal-open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Animazione Sotto-viste Collezione e Drawer */
+    @keyframes fluidViewSlide {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .fluid-subview-enter {
+      animation: fluidViewSlide 0.38s var(--ease-fluid) both;
+    }
+
+    /* Animazione Selettore Spazio Colore con Indicatore Scorrevole */
+    .gamut-selector-track {
+      position: relative;
+    }
+    .gamut-sliding-pill {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
+      width: calc((100% - 20px) / 3);
+      border-radius: 0.75rem;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+      z-index: 0;
+      transition: transform 0.42s var(--ease-spring);
+      will-change: transform;
+    }
+    .gamut-option {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.24s var(--ease-spring),
+                  opacity 0.28s var(--ease-fluid),
+                  color 0.24s ease;
+    }
+    .gamut-option:hover {
+      transform: translateY(-1px);
+    }
+    .gamut-option:active {
+      transform: scale(0.96);
     }
 
     .glass-pill {
@@ -503,7 +706,35 @@
         0 4px 8px -2px rgba(0, 0, 0, 0.75),
         inset 0 1px 0 rgba(255, 255, 255, 0.24),
         inset 0 -1px 0 rgba(0, 0, 0, 0.6);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.32s var(--ease-spring),
+                  box-shadow 0.32s var(--ease-fluid),
+                  border-color 0.3s var(--ease-fluid);
+    }
+    .family-card-btn:hover {
+      transform: translateY(-3px) scale(1.018);
+      box-shadow:
+        0 20px 34px -8px rgba(0, 0, 0, 0.94),
+        0 8px 16px -4px rgba(0, 0, 0, 0.82),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+    .family-card-btn:active {
+      transform: translateY(1px) scale(0.98);
+      border-bottom-width: 1px;
+      transition-duration: 0.12s;
+    }
+
+    /* Righe Graduatoria Globale */
+    .lb-player-row {
+      transition: transform 0.28s var(--ease-spring),
+                  filter 0.28s var(--ease-fluid),
+                  border-color 0.28s var(--ease-fluid),
+                  box-shadow 0.28s var(--ease-fluid);
+    }
+    .lb-player-row:hover {
+      transform: translateX(3px);
+    }
+    .lb-player-row:active {
+      transform: scale(0.985);
     }
     .family-card-btn:hover {
       transform: translateY(-3px) scale(1.015);
@@ -614,6 +845,38 @@
       transform: scale(0.95);
     }
 
+    /* Pillola Account Espandibile Fluida al passaggio cursore / tocco */
+    .account-pill-btn {
+      padding: 4px;
+      transition: padding 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.25s ease,
+                  border-color 0.25s ease,
+                  transform 0.18s ease;
+    }
+    .account-pill-btn:hover,
+    .account-pill-btn:focus-visible,
+    .account-pill-btn.touch-expanded {
+      padding-right: 12px;
+    }
+    .account-pill-label {
+      display: inline-block;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-left: 0;
+      transition: max-width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.24s ease,
+                  margin-left 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .account-pill-btn:hover .account-pill-label,
+    .account-pill-btn:focus-visible .account-pill-label,
+    .account-pill-btn.touch-expanded .account-pill-label {
+      max-width: 120px;
+      opacity: 1;
+      margin-left: 7px;
+    }
+
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -633,24 +896,9 @@
   <div id="goldParticlesContainer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
 
   <div class="liquid-glass">
-    <!-- 1. INTESTAZIONE -->
+    <!-- 1. INTESTAZIONE PULITA -->
     <header class="flex items-center justify-between gap-2 pb-2.5 sm:pb-3.5 border-b border-white/[0.08] shrink-0">
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-        <a
-          href="https://linktr.ee/orbiz_official"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Visita Orbiz Official"
-          class="brand-logo-link shrink-0 inline-flex items-center justify-center"
-        >
-          <img
-            src="https://drive.google.com/thumbnail?id=1sVGjZbd0qh_I80a-kjkeJ_d21pugAe9h&sz=w200"
-            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://lh3.googleusercontent.com/d/1sVGjZbd0qh_I80a-kjkeJ_d21pugAe9h=s200';}else{this.style.display='none';}"
-            alt="Logo Orbiz"
-            class="w-7 h-7 sm:w-8 sm:h-8 object-contain"
-          />
-        </a>
-
         <h1 class="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-1.5 sm:gap-2 truncate">
           <span class="w-2 h-2 rounded-full rainbow-dot shrink-0"></span>
           <span class="rainbow-rgb-text">Colore RGB</span>
@@ -665,39 +913,15 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Selettore Rapido Spazio Colore -->
+        <!-- Badge Percentuale Media + Streak Attiva (alla sinistra dell'account) -->
         <div class="relative">
-          <button type="button" id="activeGamutBadge" aria-haspopup="true" aria-expanded="false" title="Cambia modalità colore" class="glass-pill px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-200 hover:text-white hover:border-white/30 active:scale-95 transition cursor-pointer inline-flex items-center gap-1">
-            <span id="activeGamutBadgeText">8-bit</span>
-            <svg class="w-2.5 h-2.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-
-          <div id="gamutQuickDropdown" class="hidden absolute right-0 mt-1.5 w-44 rounded-xl bg-[#0e0e14]/[0.98] backdrop-blur-2xl border border-white/20 shadow-[0_16px_36px_rgba(0,0,0,0.9)] p-1.5 z-50 font-mono-code">
-            <div class="text-[9px] uppercase tracking-widest text-zinc-500 px-2 py-1">Modalità Colore</div>
-            <button type="button" data-quick-gamut="srgb" class="quick-gamut-item w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between text-[11px] font-semibold text-white bg-white/15 border border-white/20 transition cursor-pointer">
-              <span>8-bit sRGB</span>
-              <span class="text-[9px] text-zinc-400">0–255</span>
-            </button>
-            <button type="button" data-quick-gamut="p3" class="quick-gamut-item w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.06] border border-transparent transition cursor-pointer mt-0.5">
-              <span>Display P3</span>
-              <span class="text-[9px] text-zinc-400">HDR</span>
-            </button>
-            <button type="button" data-quick-gamut="deep10" class="quick-gamut-item w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.06] border border-transparent transition cursor-pointer mt-0.5">
-              <span>10-bit Studio</span>
-              <span class="text-[9px] text-zinc-400">0–1023</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Badge Statistiche Rapide -->
-        <div class="relative">
-          <button type="button" id="avgStatsBadgeBtn" aria-haspopup="true" aria-expanded="false" title="Statistiche e record personali" class="glass-pill px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-mono-code text-[10px] sm:text-xs text-zinc-400 hover:text-white hover:border-white/30 active:scale-95 transition cursor-pointer inline-flex items-center gap-1">
+          <button type="button" id="avgStatsBadgeBtn" aria-haspopup="true" aria-expanded="false" title="Media precisione e streak attiva" class="glass-pill px-2.5 py-1 rounded-full font-mono-code text-[10px] sm:text-xs text-zinc-300 hover:text-white hover:border-white/30 active:scale-95 transition cursor-pointer inline-flex items-center gap-2">
             <span>Ø <strong id="avgScore" class="text-white font-bold">-</strong></span>
-            <svg class="w-2.5 h-2.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
+            <span class="w-px h-3 bg-white/15"></span>
+            <span id="headerStreakPill" class="inline-flex items-center gap-0.5 text-zinc-500 transition-colors">
+              <strong id="headerStreakVal" class="font-bold">0</strong>
+              <span id="headerStreakFlame" class="grayscale opacity-50 transition-all">🔥</span>
+            </span>
           </button>
 
           <div id="statsQuickDropdown" class="hidden absolute right-0 mt-1.5 w-56 rounded-xl bg-[#0e0e14]/[0.98] backdrop-blur-2xl border border-white/20 shadow-[0_16px_36px_rgba(0,0,0,0.9)] p-2.5 z-50 font-mono-code">
@@ -730,76 +954,97 @@
           </div>
         </div>
 
-        <!-- Pulsante Profilo Account & Graduatorie -->
-        <button type="button" id="openAccountModalBtn" title="Profilo Account e Graduatorie" class="glass-pill px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-200 hover:text-white hover:border-white/35 active:scale-95 transition cursor-pointer inline-flex items-center gap-1.5">
-          <span id="headerAccountDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
-          <img id="headerAccountAvatar" src="" alt="" class="hidden w-4 h-4 rounded-full object-cover border border-white/30" />
-          <span id="headerAccountLabel" class="max-w-[78px] sm:max-w-[110px] truncate">Accedi</span>
+        <!-- Icona Account con Espansione Fluida al passaggio cursore / tocco -->
+        <button type="button" id="openAccountModalBtn" title="Profilo Account e Graduatorie" class="account-pill-btn glass-pill rounded-full font-mono-code text-[11px] sm:text-xs font-semibold text-zinc-200 hover:text-white hover:border-white/35 active:scale-95 cursor-pointer inline-flex items-center justify-center">
+          <span id="headerAccountIconWrap" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/[0.08] border border-white/20 flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5 text-zinc-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="3.5" />
+              <path stroke-linecap="round" d="M5 19.5c1.6-3.2 4.1-4.8 7-4.8s5.4 1.6 7 4.8" />
+            </svg>
+          </span>
+          <img id="headerAccountAvatar" src="" alt="" class="hidden w-6 h-6 sm:w-7 sm:h-7 rounded-full object-cover border border-white/30 shrink-0" />
+          <span id="headerAccountLabel" class="account-pill-label">Accedi</span>
         </button>
       </div>
     </header>
 
-    <!-- 2. SCHERMATA INIZIALE -->
+    <!-- 2. SCHERMATA INIZIALE ESSENZIALE (START A SINISTRA + COLLEZIONE LATERALE A DESTRA) -->
     <section id="phaseStart" class="phase active visible">
-      <div class="flex-1 flex flex-col justify-between py-2 sm:py-4 max-w-2xl w-full mx-auto">
-        <div class="flex items-end justify-between px-0.5">
-          <div>
-            <div class="text-[10px] font-mono-code uppercase tracking-widest text-zinc-500">Configurazione</div>
-            <h2 class="text-lg sm:text-2xl font-bold tracking-tight text-white">Spazio Colore</h2>
+      <div class="flex-1 flex flex-col justify-center py-3 sm:py-6 max-w-3xl w-full mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+          <!-- Colonna Sinistra: Pulsante Start Principale + Selettore Spazio Colore Compatto -->
+          <div class="sm:col-span-7 flex flex-col justify-between gap-2.5">
+            <button id="startBtn" class="home-stagger-1 flex-1 min-h-[140px] sm:min-h-[190px] w-full p-5 sm:p-6 rounded-3xl glass-btn-primary cursor-pointer flex flex-col justify-between text-left group">
+              <div class="flex items-center justify-between w-full">
+                <span id="startBtnMeta" class="font-mono-code text-[10px] sm:text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/10 text-zinc-800 transition-all duration-300">
+                  8-bit sRGB
+                </span>
+                <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-black/10 flex items-center justify-center transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-hover:scale-105">
+                  <svg class="w-5 h-5 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="mt-4">
+                <div class="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950 leading-none">
+                  Gioca
+                </div>
+                <div class="font-mono-code text-[11px] sm:text-xs font-semibold text-zinc-600 mt-1.5">
+                  Memorizza e ricrea il colore
+                </div>
+              </div>
+            </button>
+
+            <!-- Selettore Tipo di Colore Compatto con Riquadro Scorrevole -->
+            <div class="home-stagger-2 gamut-selector-track glass-panel p-1.5 rounded-2xl grid grid-cols-3 gap-1">
+              <div id="gamutSlidingPill" class="gamut-sliding-pill" style="transform: translateX(0px);"></div>
+
+              <button type="button" data-gamut="srgb" class="gamut-option py-2 px-2 rounded-xl text-center cursor-pointer">
+                <div class="font-bold text-[11px] sm:text-xs text-white leading-tight">sRGB</div>
+                <div class="font-mono-code text-[9px] text-zinc-400">8-bit</div>
+              </button>
+
+              <button type="button" data-gamut="p3" class="gamut-option py-2 px-2 rounded-xl text-center cursor-pointer opacity-70 hover:opacity-100">
+                <div class="font-bold text-[11px] sm:text-xs text-white leading-tight">Display P3</div>
+                <div class="font-mono-code text-[9px] text-zinc-400">HDR</div>
+              </button>
+
+              <button type="button" data-gamut="deep10" class="gamut-option py-2 px-2 rounded-xl text-center cursor-pointer opacity-70 hover:opacity-100">
+                <div class="font-bold text-[11px] sm:text-xs text-white leading-tight">Studio</div>
+                <div class="font-mono-code text-[9px] text-zinc-400">10-bit</div>
+              </button>
+            </div>
           </div>
-          <span id="gamutRangeHint" class="font-mono-code text-[10px] sm:text-xs text-zinc-400">0 – 255</span>
-        </div>
 
-        <div class="grid grid-cols-3 gap-2 sm:gap-3 my-2">
-          <button type="button" data-gamut="srgb" class="gamut-option glass-panel p-2.5 sm:p-4 rounded-2xl text-left cursor-pointer border-white/40 bg-white/[0.08] transition">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="font-mono-code text-[10px] font-bold uppercase text-zinc-300">8-bit</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#fff]"></span>
+          <!-- Colonna Destra (Laterale): Card Collezione 16.7M Colori -->
+          <button type="button" id="openCollectionBtn" class="home-stagger-3 sm:col-span-5 glass-panel hover:border-white/30 hover:-translate-y-0.5 active:scale-[0.985] p-4 sm:p-5 rounded-3xl cursor-pointer flex flex-row sm:flex-col items-center sm:items-stretch justify-between text-left group">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110">
+                <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full rainbow-dot"></span>
+              </span>
+              <span class="hidden sm:inline-flex w-8 h-8 rounded-full bg-white/[0.05] items-center justify-center text-zinc-400 group-hover:text-white group-hover:translate-x-1 transition-all duration-300">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
             </div>
-            <div class="font-bold text-xs sm:text-base text-white">sRGB</div>
-            <div class="font-mono-code text-[9px] sm:text-xs text-zinc-400 mt-0.5">0 – 255</div>
-          </button>
 
-          <button type="button" data-gamut="p3" class="gamut-option glass-panel p-2.5 sm:p-4 rounded-2xl text-left cursor-pointer opacity-75 hover:opacity-100 transition">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="font-mono-code text-[10px] font-bold uppercase text-zinc-300">Wide</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+            <div class="flex-1 sm:flex-none px-3 sm:px-0 sm:mt-6 min-w-0">
+              <div class="text-sm sm:text-lg font-extrabold text-white tracking-tight">
+                Collezione
+              </div>
+              <div id="menuUnlockedBadge" class="font-mono-code text-[11px] sm:text-xs font-bold text-zinc-300 mt-0.5 truncate">
+                0 / 16.777.216
+              </div>
+              <div class="w-full h-1.5 bg-black/70 rounded-full overflow-hidden mt-2.5 border border-white/10">
+                <div id="menuCollectionProgressBar" class="h-full rounded-full bg-gradient-to-r from-rose-400 via-amber-300 to-emerald-400 transition-all duration-700 ease-out" style="width: 0%;"></div>
+              </div>
             </div>
-            <div class="font-bold text-xs sm:text-base text-white">Display P3</div>
-            <div class="font-mono-code text-[9px] sm:text-xs text-zinc-400 mt-0.5">0 – 255 HDR</div>
-          </button>
 
-          <button type="button" data-gamut="deep10" class="gamut-option glass-panel p-2.5 sm:p-4 rounded-2xl text-left cursor-pointer opacity-75 hover:opacity-100 transition">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="font-mono-code text-[10px] font-bold uppercase text-zinc-300">10-bit</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
-            </div>
-            <div class="font-bold text-xs sm:text-base text-white">Studio</div>
-            <div class="font-mono-code text-[9px] sm:text-xs text-zinc-400 mt-0.5">0 – 1023</div>
-          </button>
-        </div>
-
-        <div class="pt-1 space-y-2.5">
-          <button id="startBtn" class="w-full py-3.5 sm:py-4 px-4 rounded-2xl glass-btn-primary active:scale-[0.985] font-bold text-xs sm:text-sm cursor-pointer flex items-center justify-between group">
-            <span class="flex flex-col text-left">
-              <span class="leading-tight">Avvia Calibrazione</span>
-              <span id="startBtnMeta" class="font-mono-code text-[9px] sm:text-[10px] font-medium text-zinc-600">8-bit sRGB · 0 – 255</span>
-            </span>
-            <span class="w-7 h-7 rounded-lg bg-black/10 flex items-center justify-center transition-transform group-hover:translate-x-0.5">
-              <svg class="w-3.5 h-3.5 text-zinc-900" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-              </svg>
-            </span>
-          </button>
-
-          <button type="button" id="openCollectionBtn" class="w-full py-2.5 sm:py-3 px-4 rounded-2xl glass-btn-secondary active:scale-[0.985] font-semibold text-xs sm:text-sm cursor-pointer flex items-center justify-between">
-            <span class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full rainbow-dot shrink-0"></span>
-              <span>Collezione 16.7M Colori</span>
-            </span>
-            <span id="menuUnlockedBadge" class="font-mono-code text-[10px] sm:text-xs text-zinc-300 bg-white/[0.06] px-2.5 py-0.5 rounded-md border border-white/10">
-              0 / 16.777.216
-            </span>
+            <svg class="w-4 h-4 text-zinc-400 sm:hidden shrink-0 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
           </button>
         </div>
       </div>
@@ -949,7 +1194,7 @@
     </section>
 
     <!-- Scheda Dettaglio Colore -->
-    <div id="colorDetailModal" style="display: none;" class="fixed inset-0 z-40 bg-[#08080c]/[0.96] backdrop-blur-2xl p-4 sm:p-8 flex-col justify-between">
+    <div id="colorDetailModal" style="display: none;" class="fluid-modal fixed inset-0 z-40 bg-[#08080c]/[0.96] backdrop-blur-2xl p-4 sm:p-8 flex-col justify-between">
       <div class="flex items-center justify-between shrink-0 pb-2.5 border-b border-white/10 max-w-2xl w-full mx-auto">
         <span id="detailStatusBadge" class="glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300">
           Bloccato
@@ -1001,12 +1246,17 @@
             <span id="detailHslVal" class="text-zinc-200 leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">0°, 0%, 0%</span>
             <span id="detailFamilyVal" class="text-zinc-100 font-semibold leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">Neutri · #1</span>
           </div>
+
+          <!-- Controllo Temporaneo Admin per Sblocco Manuale -->
+          <button type="button" id="tempToggleUnlockBtn" class="mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-extrabold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-black shadow-[0_8px_20px_rgba(251,191,36,0.35)] active:scale-[0.98] transition cursor-pointer flex items-center justify-center gap-1.5">
+            <span>⚡ Sblocca Ora (Temp)</span>
+          </button>
         </div>
       </div>
     </div>
 
     <!-- SCHERMATA ACCOUNT PERSONALE E GRADUATORIE -->
-    <div id="accountProfileModal" style="display: none;" class="fixed inset-0 z-50 bg-[#050509]/[0.96] backdrop-blur-2xl flex-col overflow-hidden">
+    <div id="accountProfileModal" style="display: none;" class="fluid-modal fixed inset-0 z-50 bg-[#050509]/[0.96] backdrop-blur-2xl flex-col overflow-hidden">
       <!-- Barra Superiore Fissa -->
       <div class="flex items-center justify-between shrink-0 px-3.5 py-2.5 sm:px-8 sm:py-3.5 border-b border-white/10 max-w-4xl w-full mx-auto bg-[#050509]/90 backdrop-blur-xl z-20">
         <div class="flex items-center gap-2 min-w-0">
@@ -1234,7 +1484,7 @@
     </div>
 
     <!-- SCHEDA PROFILO PUBBLICO ALTRO GIOCATORE (EMAIL NASCOSTA, SOLO NOME UTENTE) -->
-    <div id="publicPlayerModal" style="display: none;" class="fixed inset-0 z-[60] bg-[#050509]/[0.96] backdrop-blur-2xl flex-col overflow-hidden">
+    <div id="publicPlayerModal" style="display: none;" class="fluid-modal fixed inset-0 z-[60] bg-[#050509]/[0.96] backdrop-blur-2xl flex-col overflow-hidden">
       <!-- Barra Superiore Fissa -->
       <div class="flex items-center justify-between shrink-0 px-3.5 py-2.5 sm:px-8 sm:py-3.5 border-b border-white/10 max-w-3xl w-full mx-auto bg-[#050509]/90 backdrop-blur-xl z-20">
         <div class="flex items-center gap-2 min-w-0">
@@ -1656,7 +1906,7 @@
     }
 
     function updateProfileAccountUI() {
-      const headerDot = document.getElementById("headerAccountDot");
+      const headerIconWrap = document.getElementById("headerAccountIconWrap");
       const headerAvatar = document.getElementById("headerAccountAvatar");
       const headerLabel = document.getElementById("headerAccountLabel");
       const avatarImg = document.getElementById("accountAvatarImg");
@@ -1669,12 +1919,15 @@
       const resolvedName = customDisplayName || (currentCloudUser && currentCloudUser.displayName) || "Giocatore Ospite";
 
       if (currentCloudUser) {
-        if (headerDot) headerDot.classList.add("hidden");
-        if (headerAvatar && currentCloudUser.photoURL) {
+        if (currentCloudUser.photoURL && headerAvatar) {
           headerAvatar.src = currentCloudUser.photoURL;
           headerAvatar.classList.remove("hidden");
+          if (headerIconWrap) headerIconWrap.classList.add("hidden");
+        } else {
+          if (headerAvatar) headerAvatar.classList.add("hidden");
+          if (headerIconWrap) headerIconWrap.classList.remove("hidden");
         }
-        if (headerLabel) headerLabel.textContent = resolvedName.split(" ")[0];
+        if (headerLabel) headerLabel.textContent = resolvedName;
         if (nameEl) nameEl.textContent = resolvedName;
         if (emailEl) emailEl.textContent = currentCloudUser.email || "Account Google collegato";
         if (avatarImg && currentCloudUser.photoURL) {
@@ -1685,12 +1938,9 @@
         if (signInBtn) signInBtn.classList.add("hidden");
         if (signOutBtn) signOutBtn.classList.remove("hidden");
       } else {
-        if (headerDot) {
-          headerDot.classList.remove("hidden");
-          headerDot.className = "w-2 h-2 rounded-full bg-zinc-500";
-        }
+        if (headerIconWrap) headerIconWrap.classList.remove("hidden");
         if (headerAvatar) headerAvatar.classList.add("hidden");
-        if (headerLabel) headerLabel.textContent = customDisplayName ? resolvedName.split(" ")[0] : "Accedi";
+        if (headerLabel) headerLabel.textContent = customDisplayName ? resolvedName : "Accedi";
         if (nameEl) nameEl.textContent = resolvedName;
         if (emailEl) emailEl.textContent = "Accedi con Google per sincronizzare e sbloccare il colore preferito";
         if (avatarImg) avatarImg.classList.add("hidden");
@@ -2001,26 +2251,46 @@
                 </div>
               </div>
             </div>
-
             <div class="text-right font-mono-code shrink-0">
               <div class="text-xs sm:text-sm font-extrabold text-white">${metricValueStr}</div>
-              <div class="text-[9px] text-zinc-400">${metricSubStr}</div>
+              <div class="text-[9px] sm:text-[10px] text-zinc-400">${metricSubStr}</div>
             </div>
           </button>
         `;
       }).join("");
 
-      container.querySelectorAll(".lb-player-row").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const targetUid = btn.dataset.lbUid;
-          const targetRank = Number(btn.dataset.lbRank) || null;
-          const playerEntry = entriesMap.get(targetUid);
-          if (playerEntry) {
-            openPublicPlayerProfile(playerEntry, targetRank);
-          }
+      container.querySelectorAll(".lb-player-row").forEach((rowBtn) => {
+        rowBtn.addEventListener("click", () => {
+          const entry = entriesMap.get(rowBtn.dataset.lbUid);
+          const rankNum = Number(rowBtn.dataset.lbRank) || null;
+          if (entry) openPublicPlayerProfile(entry, rankNum);
         });
       });
     }
+
+    function openFluidModal(modalEl) {
+      if (!modalEl) return;
+      modalEl.style.display = "flex";
+      modalEl.classList.remove("modal-open");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          modalEl.classList.add("modal-open");
+        });
+      });
+    }
+
+    function closeFluidModal(modalEl) {
+      if (!modalEl) return;
+      modalEl.classList.remove("modal-open");
+      setTimeout(() => {
+        if (!modalEl.classList.contains("modal-open")) {
+          modalEl.style.display = "none";
+        }
+      }, 340);
+    }
+
+    window.openFluidModal = openFluidModal;
+    window.closeFluidModal = closeFluidModal;
 
     function openPublicPlayerProfile(entry, rank = null) {
       const modal = document.getElementById("publicPlayerModal");
@@ -2147,7 +2417,7 @@
         if (filledFooter) filledFooter.classList.add("hidden");
       }
 
-      modal.style.display = "flex";
+      openFluidModal(modal);
     }
 
     function initFirebaseService() {
@@ -2188,16 +2458,25 @@
       const noticeBox = document.getElementById("accountNoticeBox");
 
       if (openAccountBtn && accountModal) {
+        let touchExpandTimer = null;
+        openAccountBtn.addEventListener("touchstart", () => {
+          openAccountBtn.classList.add("touch-expanded");
+          if (touchExpandTimer) clearTimeout(touchExpandTimer);
+          touchExpandTimer = setTimeout(() => {
+            openAccountBtn.classList.remove("touch-expanded");
+          }, 1800);
+        }, { passive: true });
+
         openAccountBtn.addEventListener("click", () => {
           updateProfileAccountUI();
-          accountModal.style.display = "flex";
+          openFluidModal(accountModal);
           fetchGlobalLeaderboardData();
         });
       }
 
       if (closeAccountBtn && accountModal) {
         closeAccountBtn.addEventListener("click", () => {
-          accountModal.style.display = "none";
+          closeFluidModal(accountModal);
           if (noticeBox) noticeBox.classList.add("hidden");
           const drawer = document.getElementById("favPickerDrawer");
           if (drawer) drawer.classList.add("hidden");
@@ -2208,7 +2487,7 @@
       const publicPlayerModal = document.getElementById("publicPlayerModal");
       if (closePublicPlayerBtn && publicPlayerModal) {
         closePublicPlayerBtn.addEventListener("click", () => {
-          publicPlayerModal.style.display = "none";
+          closeFluidModal(publicPlayerModal);
         });
       }
 
@@ -2286,6 +2565,9 @@
         if (!favDrawer) return;
         renderFavoriteSwatchesDrawer();
         favDrawer.classList.remove("hidden");
+        favDrawer.classList.remove("fluid-subview-enter");
+        void favDrawer.offsetWidth;
+        favDrawer.classList.add("fluid-subview-enter");
       };
 
       if (openFavBtn) openFavBtn.addEventListener("click", openFavDrawer);
@@ -2389,6 +2671,8 @@
     let activeSearchMode = "hex";
     let filteredBucketCache = { familyId: null, mode: null, size: -1, list: null };
     let liveSearchBucket = null;
+    let currentInspectedColorInt = null;
+    let currentInspectedBucketIdx = 0;
 
     function rgbToInt(r, g, b) {
       return ((r & 255) << 16) | ((g & 255) << 8) | (b & 255);
@@ -2581,9 +2865,14 @@
       const menuBadge = document.getElementById("menuUnlockedBadge");
       const totalStat = document.getElementById("collectionTotalStat");
       const myColorsBadge = document.getElementById("allMyColorsCountBadge");
+      const menuProgBar = document.getElementById("menuCollectionProgressBar");
       if (menuBadge) menuBadge.textContent = totalStr;
       if (totalStat) totalStat.textContent = totalStr;
       if (myColorsBadge) myColorsBadge.textContent = unlockedSet.size.toLocaleString("it-IT");
+      if (menuProgBar) {
+        const pct = unlockedSet.size === 0 ? 0 : Math.max(2, Math.min(100, (unlockedSet.size / 16777216) * 100));
+        menuProgBar.style.width = `${pct}%`;
+      }
       const statUnlockedEl = document.getElementById("statUnlockedTotal");
       if (statUnlockedEl) statUnlockedEl.textContent = unlockedSet.size.toLocaleString("it-IT");
     }
@@ -2593,6 +2882,9 @@
       const bestText = bestScore !== null ? `${bestScore.toFixed(1)}%` : "-";
 
       const avgHeaderEl = document.getElementById("avgScore");
+      const headerStreakPill = document.getElementById("headerStreakPill");
+      const headerStreakVal = document.getElementById("headerStreakVal");
+      const headerStreakFlame = document.getElementById("headerStreakFlame");
       const roundsEl = document.getElementById("statRoundsCount");
       const avgDetailEl = document.getElementById("statAvgDetail");
       const bestEl = document.getElementById("statBestScore");
@@ -2600,6 +2892,16 @@
       const bestStreakEl = document.getElementById("statBestStreak");
 
       if (avgHeaderEl) avgHeaderEl.textContent = avgText;
+      if (headerStreakVal) headerStreakVal.textContent = `${currentStreak}`;
+      if (headerStreakPill && headerStreakFlame) {
+        if (currentStreak > 0) {
+          headerStreakPill.className = "inline-flex items-center gap-0.5 text-amber-300 transition-colors";
+          headerStreakFlame.className = "opacity-100 scale-110 transition-all";
+        } else {
+          headerStreakPill.className = "inline-flex items-center gap-0.5 text-zinc-500 transition-colors";
+          headerStreakFlame.className = "grayscale opacity-45 transition-all";
+        }
+      }
       if (roundsEl) roundsEl.textContent = `${rounds} round`;
       if (avgDetailEl) avgDetailEl.textContent = avgText;
       if (bestEl) bestEl.textContent = bestText;
@@ -2670,9 +2972,15 @@
 
       document.getElementById("collectionFamiliesView").classList.add("hidden");
       const shadesView = document.getElementById("collectionShadesView");
-      shadesView.classList.remove("hidden");
+      shadesView.classList.remove("hidden", "fluid-subview-enter");
       shadesView.classList.add("flex");
-      document.getElementById("colorDetailModal").style.display = "none";
+      void shadesView.offsetWidth;
+      shadesView.classList.add("fluid-subview-enter");
+      const detailModal = document.getElementById("colorDetailModal");
+      if (detailModal) {
+        detailModal.classList.remove("modal-open");
+        detailModal.style.display = "none";
+      }
 
       const viewport = document.getElementById("shadesViewport");
       viewport.scrollTop = 0;
@@ -2856,6 +3164,9 @@
     }
 
     function openColorDetailCard(intVal, bucketIdx) {
+      currentInspectedColorInt = intVal;
+      currentInspectedBucketIdx = Number.isInteger(bucketIdx) && bucketIdx >= 0 ? bucketIdx : 0;
+
       const { r, g, b } = intToRgb(intVal);
       const isUnlocked = unlockedSet.has(intVal);
       const hex = formatHex(r, g, b, "srgb");
@@ -2867,8 +3178,9 @@
       const badge = document.getElementById("detailStatusBadge");
       const swatch = document.getElementById("detailSwatchBox");
       const veil = document.getElementById("detailLockedVeil");
-      const validIndex = Number.isInteger(bucketIdx) && bucketIdx >= 0 ? bucketIdx : 0;
+      const validIndex = currentInspectedBucketIdx;
       const contrastCol = getContrastColor(r, g, b, "srgb");
+      const tempToggleBtn = document.getElementById("tempToggleUnlockBtn");
 
       swatch.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
       const bottomHexEl = document.getElementById("detailCardBottomHex");
@@ -2901,13 +3213,25 @@
         badge.textContent = "Sbloccato";
         badge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-300 border-emerald-400/40";
         veil.style.display = "none";
+        if (tempToggleBtn) {
+          tempToggleBtn.innerHTML = "<span>🔒 Riblocca Colore (Temp)</span>";
+          tempToggleBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-bold uppercase tracking-wider bg-white/15 hover:bg-white/25 text-zinc-200 border border-white/25 active:scale-[0.98] transition cursor-pointer flex items-center justify-center gap-1.5";
+        }
       } else {
         badge.textContent = "Bloccato";
         badge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300";
         veil.style.display = "flex";
+        if (tempToggleBtn) {
+          tempToggleBtn.innerHTML = "<span>⚡ Sblocca Colore (Temp)</span>";
+          tempToggleBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-extrabold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-black shadow-[0_8px_20px_rgba(251,191,36,0.35)] active:scale-[0.98] transition cursor-pointer flex items-center justify-center gap-1.5";
+        }
       }
 
-      modal.style.display = "flex";
+      if (typeof window.openFluidModal === "function") {
+        window.openFluidModal(modal);
+      } else {
+        modal.style.display = "flex";
+      }
     }
 
     function openCollectionScreen() {
@@ -2928,11 +3252,18 @@
       if (rgbPreview) rgbPreview.style.backgroundColor = "rgb(0, 0, 0)";
       resetLiveSearchResults();
 
-      document.getElementById("collectionFamiliesView").classList.remove("hidden");
+      const famView = document.getElementById("collectionFamiliesView");
+      famView.classList.remove("hidden", "fluid-subview-enter");
+      void famView.offsetWidth;
+      famView.classList.add("fluid-subview-enter");
       const shadesView = document.getElementById("collectionShadesView");
       shadesView.classList.add("hidden");
       shadesView.classList.remove("flex");
-      document.getElementById("colorDetailModal").style.display = "none";
+      const detailModal = document.getElementById("colorDetailModal");
+      if (detailModal) {
+        detailModal.classList.remove("modal-open");
+        detailModal.style.display = "none";
+      }
       switchPhase("phaseCollection");
     }
 
@@ -3221,34 +3552,24 @@
       activeGamut = gamutId;
       const cfg = GAMUTS[gamutId];
 
-      const badgeText = document.getElementById("activeGamutBadgeText");
-      if (badgeText) badgeText.textContent = cfg.badge;
-
-      const rangeHint = document.getElementById("gamutRangeHint");
-      if (rangeHint) rangeHint.textContent = cfg.rangeHint;
-
       const startBtnMeta = document.getElementById("startBtnMeta");
-      if (startBtnMeta) startBtnMeta.textContent = `${cfg.label} · ${cfg.rangeHint}`;
+      if (startBtnMeta) startBtnMeta.textContent = cfg.label;
+
+      const slidingPill = document.getElementById("gamutSlidingPill");
+      const activeBtn = document.querySelector(`.gamut-option[data-gamut="${gamutId}"]`);
+      if (slidingPill && activeBtn) {
+        const offsetPx = activeBtn.offsetLeft - 6;
+        slidingPill.style.width = `${activeBtn.offsetWidth}px`;
+        slidingPill.style.transform = `translateX(${offsetPx}px)`;
+      }
 
       document.querySelectorAll(".gamut-option").forEach((btn) => {
         const isSelected = btn.dataset.gamut === gamutId;
-        const dot = btn.querySelector("span.rounded-full");
         if (isSelected) {
-          btn.classList.add("border-white/40", "bg-white/[0.08]");
-          btn.classList.remove("opacity-75");
-          if (dot) dot.className = "w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#fff]";
+          btn.classList.remove("opacity-70");
         } else {
-          btn.classList.remove("border-white/40", "bg-white/[0.08]");
-          btn.classList.add("opacity-75");
-          if (dot) dot.className = "w-1.5 h-1.5 rounded-full bg-zinc-600";
+          btn.classList.add("opacity-70");
         }
-      });
-
-      document.querySelectorAll(".quick-gamut-item").forEach((item) => {
-        const isSelected = item.dataset.quickGamut === gamutId;
-        item.className = isSelected
-          ? "quick-gamut-item w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between text-[11px] font-semibold text-white bg-white/15 border border-white/20 transition cursor-pointer"
-          : "quick-gamut-item w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.06] border border-transparent transition cursor-pointer mt-0.5";
       });
 
       ["R", "G", "B"].forEach((ch) => {
@@ -3529,11 +3850,18 @@
         });
       });
 
+      // Dropdown statistiche e streak nell'header
       if (statsBadgeBtn && statsDropdown) {
         statsBadgeBtn.addEventListener("click", (e) => {
           e.stopPropagation();
           if (gamutDropdown) gamutDropdown.classList.add("hidden");
+          const willOpen = statsDropdown.classList.contains("hidden");
           statsDropdown.classList.toggle("hidden");
+          if (willOpen) {
+            statsDropdown.classList.remove("fluid-dropdown-enter");
+            void statsDropdown.offsetWidth;
+            statsDropdown.classList.add("fluid-dropdown-enter");
+          }
         });
       }
 
@@ -3579,7 +3907,10 @@
         const shadesView = document.getElementById("collectionShadesView");
         shadesView.classList.add("hidden");
         shadesView.classList.remove("flex");
-        document.getElementById("collectionFamiliesView").classList.remove("hidden");
+        const famView = document.getElementById("collectionFamiliesView");
+        famView.classList.remove("hidden", "fluid-subview-enter");
+        void famView.offsetWidth;
+        famView.classList.add("fluid-subview-enter");
       });
 
       document.querySelectorAll(".filter-tab-btn").forEach((btn) => {
@@ -3620,8 +3951,40 @@
       }
 
       document.getElementById("closeDetailModalBtn").addEventListener("click", () => {
-        document.getElementById("colorDetailModal").style.display = "none";
+        const detailModal = document.getElementById("colorDetailModal");
+        if (typeof window.closeFluidModal === "function") {
+          window.closeFluidModal(detailModal);
+        } else if (detailModal) {
+          detailModal.style.display = "none";
+        }
       });
+
+      const tempToggleUnlockBtn = document.getElementById("tempToggleUnlockBtn");
+      if (tempToggleUnlockBtn) {
+        tempToggleUnlockBtn.addEventListener("click", () => {
+          if (currentInspectedColorInt === null) return;
+          if (unlockedSet.has(currentInspectedColorInt)) {
+            unlockedSet.delete(currentInspectedColorInt);
+          } else {
+            unlockedSet.add(currentInspectedColorInt);
+          }
+          filteredBucketCache.list = null;
+          saveUnlockedColors();
+          renderFamiliesGrid();
+          const shadesView = document.getElementById("collectionShadesView");
+          if (shadesView && !shadesView.classList.contains("hidden")) {
+            renderVirtualShadesGrid();
+          }
+          const liveBox = document.getElementById("liveSearchResultsContainer");
+          if (liveBox && !liveBox.classList.contains("hidden")) {
+            renderLiveSearchGrid();
+          }
+          if (typeof window.syncGameProgressToCloud === "function") {
+            window.syncGameProgressToCloud();
+          }
+          openColorDetailCard(currentInspectedColorInt, currentInspectedBucketIdx);
+        });
+      }
 
       const modeHexBtn = document.getElementById("searchModeHexBtn");
       const modeRgbBtn = document.getElementById("searchModeRgbBtn");
@@ -3707,6 +4070,12 @@
       if (searchBtnEl) searchBtnEl.addEventListener("click", executeCollectionColorSearch);
 
       window.addEventListener("resize", () => {
+        const slidingPill = document.getElementById("gamutSlidingPill");
+        const activeBtn = document.querySelector(`.gamut-option[data-gamut="${activeGamut}"]`);
+        if (slidingPill && activeBtn) {
+          slidingPill.style.width = `${activeBtn.offsetWidth}px`;
+          slidingPill.style.transform = `translateX(${activeBtn.offsetLeft - 6}px)`;
+        }
         const shadesView = document.getElementById("collectionShadesView");
         if (shadesView && !shadesView.classList.contains("hidden")) renderVirtualShadesGrid();
         const liveBox = document.getElementById("liveSearchResultsContainer");
