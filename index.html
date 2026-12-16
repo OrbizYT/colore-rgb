@@ -3774,6 +3774,62 @@
       openFluidModal(modal);
     }
 
+    async function submitPublicColorTradeProposal() {
+      const feedbackEl = document.getElementById("publicTradeFeedback");
+      const sendBtn = document.getElementById("publicTradeSendBtn");
+      const showTradeMsg = (text, isErr = false) => {
+        if (!feedbackEl) return;
+        feedbackEl.textContent = text;
+        feedbackEl.className = isErr
+          ? "rounded-xl px-3 py-2 font-mono-code text-[11px] bg-rose-500/15 text-rose-200 border border-rose-400/40"
+          : "rounded-xl px-3 py-2 font-mono-code text-[11px] bg-emerald-500/15 text-emerald-200 border border-emerald-400/40";
+        feedbackEl.classList.remove("hidden");
+      };
+
+      if (!currentCloudUser || !firebaseDb) {
+        showTradeMsg("Accedi con Google per proporre uno scambio.", true);
+        return;
+      }
+      if (!activePublicTradeTarget || !activePublicTradeTarget.uid) {
+        showTradeMsg("Destinatario dello scambio non valido.", true);
+        return;
+      }
+      if (!Number.isInteger(selectedTradeOfferInt) || !Number.isInteger(selectedTradeWantInt)) {
+        showTradeMsg("Seleziona sia il colore da offrire sia quello da ricevere.", true);
+        return;
+      }
+      if (selectedTradeOfferInt === selectedTradeWantInt) {
+        showTradeMsg("Scegli due colori differenti per lo scambio.", true);
+        return;
+      }
+
+      if (sendBtn) sendBtn.disabled = true;
+      try {
+        const tradeId = `${currentCloudUser.uid}_${activePublicTradeTarget.uid}_${Date.now()}`;
+        await setDoc(doc(firebaseDb, "colorTrades", tradeId), {
+          fromUid: currentCloudUser.uid,
+          fromName: customDisplayName || currentCloudUser.displayName || "Giocatore RGB",
+          toUid: activePublicTradeTarget.uid,
+          toName: activePublicTradeTarget.customDisplayName || "Giocatore RGB",
+          offerColorInt: selectedTradeOfferInt,
+          wantColorInt: selectedTradeWantInt,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+
+        showTradeMsg(`Proposta inviata a ${activePublicTradeTarget.customDisplayName}: offri ${hexFromColorInt(selectedTradeOfferInt)} per ${hexFromColorInt(selectedTradeWantInt)}.`);
+        selectedTradeOfferInt = null;
+        selectedTradeWantInt = null;
+        syncPublicTradeControls();
+        if (typeof loadFriendsAndTradesData === "function") {
+          await loadFriendsAndTradesData();
+        }
+      } catch (err) {
+        showTradeMsg("Impossibile inviare la proposta di scambio al momento.", true);
+        syncPublicTradeControls();
+      }
+    }
+
     function initFirebaseService() {
       try {
         firebaseApp = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
@@ -3817,6 +3873,33 @@
       const refreshLbBtn = document.getElementById("refreshLeaderboardBtn");
       const publicPlayerModal = document.getElementById("publicPlayerModal");
       const closePublicPlayerBtn = document.getElementById("closePublicPlayerModalBtn");
+
+      const publicTradeOfferTrigger = document.getElementById("publicTradeOfferTrigger");
+      const publicTradeWantTrigger = document.getElementById("publicTradeWantTrigger");
+      const publicTradeSendBtn = document.getElementById("publicTradeSendBtn");
+
+      if (publicTradeOfferTrigger) {
+        publicTradeOfferTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openSoftTradeDropdown("offer", publicTradeOfferTrigger);
+        });
+      }
+      if (publicTradeWantTrigger) {
+        publicTradeWantTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openSoftTradeDropdown("want", publicTradeWantTrigger);
+        });
+      }
+      if (publicTradeSendBtn) {
+        publicTradeSendBtn.addEventListener("click", submitPublicColorTradeProposal);
+      }
+      document.addEventListener("click", (e) => {
+        if (!activeTradeDropdownKind) return;
+        const menu = ensureSoftTradeMenuElement();
+        if (!menu.contains(e.target) && !e.target.closest("#publicTradeOfferTrigger") && !e.target.closest("#publicTradeWantTrigger")) {
+          closeSoftTradeDropdown();
+        }
+      });
 
       if (openAccountBtn && accountModal) {
         openAccountBtn.addEventListener("click", () => {
@@ -5048,6 +5131,40 @@
           rgbToInt(22), rgbToInt(76, 196), rgbToInt(28, 94, 224), rgbToInt(36, 112, 244), rgbToInt(10, 36, 118), rgbToInt(14, 52, 148),
           rgbToInt(20, 70, 180), rgbToInt(26, 88, 210), rgbToInt(34, 106, 234), rgbToInt(8, 32, 106), rgbToInt(12, 48, 138)
         ]
+      };
+      const allMythicInts = Object.values(mythicPoolByFamily).flat();
+      mythicColorSet = new Set(allMythicInts);
+
+      const tempBuckets = {
+        red: [],
+        orange: [],
+        yellow: [],
+        green: [],
+        cyan: [],
+        blue: [],
+        purple: [],
+        neutral: []
+      };
+
+      for (let val = 0; val < 16777216; val++) {
+        const r = (val >> 16) & 255;
+        const g = (val >> 8) & 255;
+        const b = val & 255;
+        const famId = classifyRgb24(r, g, b);
+        if (tempBuckets[famId]) {
+          tempBuckets[famId].push(val);
+        }
+      }
+
+      familyBuckets = {
+        red: new Uint32Array(tempBuckets.red),
+        orange: new Uint32Array(tempBuckets.orange),
+        yellow: new Uint32Array(tempBuckets.yellow),
+        green: new Uint32Array(tempBuckets.green),
+        cyan: new Uint32Array(tempBuckets.cyan),
+        blue: new Uint32Array(tempBuckets.blue),
+        purple: new Uint32Array(tempBuckets.purple),
+        neutral: new Uint32Array(tempBuckets.neutral)
       };
     }
 
