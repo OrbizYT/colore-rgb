@@ -1006,223 +1006,227 @@
     </div>
 
     <!-- SCHERMATA ACCOUNT PERSONALE E GRADUATORIE -->
-    <div id="accountProfileModal" style="display: none;" class="fixed inset-0 z-50 bg-[#050509]/[0.94] backdrop-blur-2xl p-4 sm:p-8 flex-col justify-between overflow-y-auto vault-scroll">
-      <div class="flex items-center justify-between shrink-0 pb-3 border-b border-white/10 max-w-4xl w-full mx-auto">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full rainbow-dot"></span>
-          <span class="font-mono-code text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-300">
+    <div id="accountProfileModal" style="display: none;" class="fixed inset-0 z-50 bg-[#050509]/[0.96] backdrop-blur-2xl flex-col overflow-hidden">
+      <!-- Barra Superiore Fissa -->
+      <div class="flex items-center justify-between shrink-0 px-3.5 py-2.5 sm:px-8 sm:py-3.5 border-b border-white/10 max-w-4xl w-full mx-auto bg-[#050509]/90 backdrop-blur-xl z-20">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full rainbow-dot shrink-0"></span>
+          <span class="font-mono-code text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-300 truncate">
             Account & Classifiche Globali
           </span>
         </div>
-        <button type="button" id="closeAccountModalBtn" aria-label="Chiudi profilo account" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer">
+        <button type="button" id="closeAccountModalBtn" aria-label="Chiudi profilo account" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
           ✕
         </button>
       </div>
 
-      <div class="flex-1 flex flex-col gap-4 py-4 max-w-4xl w-full mx-auto min-h-0">
-        <!-- Scheda Hero Profilo Personale -->
-        <div id="profileHeroCard" class="w-full rounded-3xl p-5 sm:p-6 border border-white/20 shadow-[0_28px_65px_-12px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.28)] relative overflow-hidden transition-all duration-500" style="background: linear-gradient(135deg, #09090e 0%, #12121a 55%, #1d1d29 100%);">
-          <div class="flex flex-col md:flex-row items-center md:items-stretch justify-between gap-5 sm:gap-7 relative z-10">
-            <div class="flex-1 w-full flex flex-col justify-between min-w-0">
+      <!-- Area Scorrevole Mobile/Desktop -->
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll px-3.5 pt-3 pb-10 sm:px-8 sm:py-5">
+        <div class="flex flex-col gap-3.5 sm:gap-4 max-w-4xl w-full mx-auto">
+          <!-- Scheda Hero Profilo Personale -->
+          <div id="profileHeroCard" class="w-full rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-white/20 shadow-[0_28px_65px_-12px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.28)] relative overflow-hidden transition-all duration-500" style="background: linear-gradient(135deg, #09090e 0%, #12121a 55%, #1d1d29 100%);">
+            <div class="flex flex-col md:flex-row items-stretch justify-between gap-4 sm:gap-7 relative z-10">
+              <div class="flex-1 w-full flex flex-col justify-between min-w-0">
+                <div>
+                  <div class="flex items-center gap-3 sm:gap-4">
+                    <div class="relative shrink-0">
+                      <img id="accountAvatarImg" src="" alt="Avatar Utente" class="hidden w-12 h-12 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/30 shadow-lg" />
+                      <div id="accountAvatarFallback" class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-white/[0.08] border border-white/20 flex items-center justify-center text-lg sm:text-2xl font-black text-white shadow-lg">
+                        RGB
+                      </div>
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+                      <div id="profileNameDisplayRow" class="flex items-center gap-2">
+                        <h2 id="accountDisplayName" class="text-lg sm:text-2xl font-extrabold tracking-tight text-white truncate drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
+                          Giocatore Ospite
+                        </h2>
+                        <button type="button" id="editProfileNameBtn" title="Modifica nome utente" class="glass-pill w-7 h-7 rounded-lg flex items-center justify-center text-zinc-200 hover:text-white active:scale-90 transition cursor-pointer shrink-0">
+                          ✎
+                        </button>
+                      </div>
+
+                      <div id="profileNameEditRow" class="hidden flex-wrap items-center gap-1.5 mt-0.5">
+                        <input type="text" id="profileNameInput" maxlength="24" placeholder="Il tuo nome utente..." class="w-full max-w-[200px] sm:max-w-[230px] bg-black/75 text-white border border-white/35 rounded-xl px-2.5 py-1 text-xs sm:text-sm font-bold focus:outline-none focus:border-white" />
+                        <button type="button" id="saveProfileNameBtn" class="px-2.5 py-1 rounded-xl bg-white text-black font-bold text-xs cursor-pointer hover:bg-zinc-200 transition">
+                          Salva
+                        </button>
+                        <button type="button" id="cancelProfileNameBtn" class="glass-pill px-2 py-1 rounded-xl text-xs text-zinc-300 hover:text-white cursor-pointer">
+                          ✕
+                        </button>
+                      </div>
+
+                      <div id="accountEmailText" class="font-mono-code text-[10px] sm:text-xs text-zinc-300/85 break-words sm:truncate mt-0.5 sm:mt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                        Accedi con Google per sincronizzare e sbloccare il colore preferito
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 8 Statistiche Personali -->
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2.5 mt-3.5 sm:mt-4">
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Record</div>
+                      <div id="accountStatBest" class="font-mono-code text-xs sm:text-base font-extrabold text-amber-300 mt-0.5 truncate">-</div>
+                    </div>
+
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Precisione Media</div>
+                      <div id="accountStatAvg" class="font-mono-code text-xs sm:text-base font-extrabold text-sky-300 mt-0.5 truncate">-</div>
+                    </div>
+
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Sbloccati</div>
+                      <div id="accountStatUnlocked" class="font-mono-code text-xs sm:text-base font-extrabold text-white mt-0.5 truncate">0</div>
+                    </div>
+
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Round Giocati</div>
+                      <div id="accountStatRounds" class="font-mono-code text-xs sm:text-base font-extrabold text-zinc-200 mt-0.5 truncate">0</div>
+                    </div>
+
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Record Streak</div>
+                      <div id="accountStatBestStreak" class="font-mono-code text-xs sm:text-base font-extrabold text-emerald-300 mt-0.5 truncate">0 🔥</div>
+                    </div>
+
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Perfetti 100%</div>
+                      <div id="accountStatPerfects" class="font-mono-code text-xs sm:text-base font-extrabold text-yellow-300 mt-0.5 truncate">0 ★</div>
+                    </div>
+
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Famiglia Top</div>
+                      <div class="font-mono-code text-[11px] sm:text-sm font-extrabold text-zinc-100 mt-0.5 sm:mt-1 truncate flex items-center gap-1.5">
+                        <span id="accountStatTopFamilyDot" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+                        <span id="accountStatTopFamilyName">-</span>
+                      </div>
+                    </div>
+
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Spettro 16.7M</div>
+                      <div id="accountStatSpectrumPct" class="font-mono-code text-[11px] sm:text-sm font-extrabold text-purple-300 mt-0.5 sm:mt-1 truncate">0.0000%</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pulsanti Accesso Google / Colore Preferito -->
+                <div class="flex flex-wrap items-center gap-2 mt-3.5 sm:mt-4">
+                  <button type="button" id="googleSignInBtn" class="px-3.5 py-2 rounded-xl bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-xs shadow-lg active:scale-[0.98] transition cursor-pointer inline-flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                      <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.02v3.14C3.05 21.2 7.24 24 12 24Z"/>
+                      <path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.02C.37 7.47 0 8.93 0 10.48s.37 3.01 1.02 4.3l4.01-3.14Z"/>
+                      <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.02 6.82l4.01 3.14c.98-2.94 3.73-5.21 6.97-5.21Z"/>
+                    </svg>
+                    <span>Accedi con Google</span>
+                  </button>
+
+                  <button type="button" id="googleSignOutBtn" class="hidden px-3.5 py-2 rounded-xl bg-black/60 hover:bg-black/80 text-zinc-200 border border-white/20 font-semibold text-xs active:scale-[0.98] transition cursor-pointer">
+                    Esci
+                  </button>
+
+                  <button type="button" id="openFavPickerBtn" class="px-3.5 py-2 rounded-xl bg-black/60 hover:bg-black/80 text-white border border-white/25 font-semibold text-xs active:scale-[0.98] transition cursor-pointer inline-flex items-center gap-1.5">
+                    <span id="favBtnDot" class="w-2.5 h-2.5 rounded-full bg-zinc-500 border border-white/40 shrink-0"></span>
+                    <span id="favBtnLabel">Accedi per colore preferito</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mini Card 3D Colore Preferito (compatta su mobile, verticale su desktop) -->
+              <div class="w-full md:w-[195px] shrink-0 flex flex-col items-center justify-center">
+                <div class="swatch-3d-stage w-full md:max-w-[195px]">
+                  <div class="swatch-3d-shadow-base"></div>
+                  <button type="button" id="favMiniCardBtn" title="Imposta il tuo colore preferito (richiede accesso Google)" class="swatch-3d-card w-full h-[96px] sm:h-[120px] md:h-[195px] rounded-2xl overflow-hidden flex flex-row md:flex-col items-center md:items-stretch justify-between p-3 sm:p-3.5 text-left cursor-pointer bg-[#121218] gap-3">
+                    <div class="swatch-3d-depth-content flex items-center justify-between gap-1 shrink-0">
+                      <span class="font-mono-code text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-black/65 text-zinc-200 border border-white/20">
+                        Preferito
+                      </span>
+                    </div>
+
+                    <div id="favCardEmptyHint" class="swatch-3d-depth-content my-auto text-right md:text-center px-1">
+                      <div id="favCardEmptyHintText" class="font-mono-code text-[10px] text-zinc-300 leading-snug">
+                        Accedi con Google per impostare il preferito
+                      </div>
+                    </div>
+
+                    <div id="favCardFilledFooter" class="hidden swatch-3d-depth-content flex flex-col items-end md:items-start gap-0.5">
+                      <span id="favCardHexText" class="font-mono-code text-sm font-extrabold tracking-tight">#000000</span>
+                      <span id="favCardRgbText" class="font-mono-code text-[10px] opacity-85 truncate">rgb(0, 0, 0)</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selettore Colore Preferito (solo utenti loggati) -->
+          <div id="favPickerDrawer" class="hidden rounded-2xl bg-[#0d0d13]/95 border border-white/20 p-3.5 sm:p-4 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="text-xs sm:text-sm font-bold text-white">Scegli il tuo Colore Preferito</h3>
+                <p class="font-mono-code text-[10px] text-zinc-400">Seleziona dai tuoi colori sbloccati oppure inserisci un #HEX</p>
+              </div>
+              <button type="button" id="closeFavPickerBtn" class="glass-pill px-2.5 py-1 rounded-lg font-mono-code text-[10px] text-zinc-300 hover:text-white cursor-pointer shrink-0">
+                Chiudi
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" id="favHexCustomInput" value="#" maxlength="7" placeholder="#FF5733" class="w-28 bg-black/75 text-white border border-white/20 rounded-xl px-2.5 py-1.5 font-mono-code text-xs uppercase focus:outline-none focus:border-white/50" />
+              <button type="button" id="applyFavHexBtn" class="px-3 py-1.5 rounded-xl bg-white text-black font-bold text-xs cursor-pointer hover:bg-zinc-200 transition">
+                Imposta #HEX
+              </button>
+              <button type="button" id="clearFavColorBtn" class="glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[11px] text-zinc-300 hover:text-white cursor-pointer">
+                Rimuovi preferito
+              </button>
+            </div>
+
+            <div>
+              <div class="font-mono-code text-[10px] uppercase tracking-wider text-zinc-400 mb-1.5">
+                I tuoi colori sbloccati (<span id="favUnlockedCountLabel">0</span>)
+              </div>
+              <div id="favUnlockedSwatchesGrid" class="grid grid-cols-8 sm:grid-cols-12 gap-1.5 max-h-36 overflow-y-auto vault-scroll p-1.5 rounded-xl bg-black/50 border border-white/10"></div>
+            </div>
+          </div>
+
+          <!-- Messaggi di Stato -->
+          <div id="accountNoticeBox" class="hidden rounded-2xl px-3.5 py-2.5 font-mono-code text-[11px] border"></div>
+
+          <!-- GRADUATORIE GLOBALI UTENTI -->
+          <div class="rounded-2xl sm:rounded-3xl bg-[#0b0b11]/90 border border-white/15 p-3.5 sm:p-5 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <div class="flex items-center gap-3.5 sm:gap-4">
-                  <div class="relative shrink-0">
-                    <img id="accountAvatarImg" src="" alt="Avatar Utente" class="hidden w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/30 shadow-lg" />
-                    <div id="accountAvatarFallback" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/[0.08] border border-white/20 flex items-center justify-center text-xl sm:text-2xl font-black text-white shadow-lg">
-                      RGB
-                    </div>
-                  </div>
-
-                  <div class="min-w-0 flex-1">
-                    <div id="profileNameDisplayRow" class="flex items-center gap-2">
-                      <h2 id="accountDisplayName" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white truncate drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
-                        Giocatore Ospite
-                      </h2>
-                      <button type="button" id="editProfileNameBtn" title="Modifica nome utente" class="glass-pill w-7 h-7 rounded-lg flex items-center justify-center text-zinc-200 hover:text-white active:scale-90 transition cursor-pointer shrink-0">
-                        ✎
-                      </button>
-                    </div>
-
-                    <div id="profileNameEditRow" class="hidden items-center gap-1.5 mt-0.5">
-                      <input type="text" id="profileNameInput" maxlength="24" placeholder="Il tuo nome utente..." class="w-full max-w-[230px] bg-black/75 text-white border border-white/35 rounded-xl px-2.5 py-1 text-sm font-bold focus:outline-none focus:border-white" />
-                      <button type="button" id="saveProfileNameBtn" class="px-2.5 py-1 rounded-xl bg-white text-black font-bold text-xs cursor-pointer hover:bg-zinc-200 transition">
-                        Salva
-                      </button>
-                      <button type="button" id="cancelProfileNameBtn" class="glass-pill px-2 py-1 rounded-xl text-xs text-zinc-300 hover:text-white cursor-pointer">
-                        ✕
-                      </button>
-                    </div>
-
-                    <div id="accountEmailText" class="font-mono-code text-[11px] sm:text-xs text-zinc-300/80 truncate mt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
-                      Accedi con Google per sincronizzare e sbloccare il colore preferito
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 8 Statistiche Personali -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 mt-4">
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Record</div>
-                    <div id="accountStatBest" class="font-mono-code text-sm sm:text-base font-extrabold text-amber-300 mt-0.5 truncate">-</div>
-                  </div>
-
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Precisione Media</div>
-                    <div id="accountStatAvg" class="font-mono-code text-sm sm:text-base font-extrabold text-sky-300 mt-0.5 truncate">-</div>
-                  </div>
-
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Sbloccati</div>
-                    <div id="accountStatUnlocked" class="font-mono-code text-sm sm:text-base font-extrabold text-white mt-0.5 truncate">0</div>
-                  </div>
-
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Round Giocati</div>
-                    <div id="accountStatRounds" class="font-mono-code text-sm sm:text-base font-extrabold text-zinc-200 mt-0.5 truncate">0</div>
-                  </div>
-
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Record Streak</div>
-                    <div id="accountStatBestStreak" class="font-mono-code text-sm sm:text-base font-extrabold text-emerald-300 mt-0.5 truncate">0 🔥</div>
-                  </div>
-
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Perfetti 100%</div>
-                    <div id="accountStatPerfects" class="font-mono-code text-sm sm:text-base font-extrabold text-yellow-300 mt-0.5 truncate">0 ★</div>
-                  </div>
-
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Famiglia Top</div>
-                    <div class="font-mono-code text-xs sm:text-sm font-extrabold text-zinc-100 mt-1 truncate flex items-center gap-1.5">
-                      <span id="accountStatTopFamilyDot" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
-                      <span id="accountStatTopFamilyName">-</span>
-                    </div>
-                  </div>
-
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Spettro 16.7M</div>
-                    <div id="accountStatSpectrumPct" class="font-mono-code text-xs sm:text-sm font-extrabold text-purple-300 mt-1 truncate">0.0000%</div>
-                  </div>
-                </div>
+                <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Community RGB · Clicca un giocatore per il profilo</div>
+                <h3 class="text-sm sm:text-base font-extrabold text-white flex flex-wrap items-center gap-2">
+                  <span>Graduatorie Globali</span>
+                  <span id="leaderboardMyRankBadge" class="hidden font-mono-code text-[10px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-300/35">
+                    La tua pos: #-
+                  </span>
+                </h3>
               </div>
 
-              <!-- Pulsanti Accesso Google / Colore Preferito -->
-              <div class="flex flex-wrap items-center gap-2 mt-4">
-                <button type="button" id="googleSignInBtn" class="px-4 py-2 rounded-xl bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-xs shadow-lg active:scale-[0.98] transition cursor-pointer inline-flex items-center gap-2">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
-                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-                    <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.02v3.14C3.05 21.2 7.24 24 12 24Z"/>
-                    <path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.02C.37 7.47 0 8.93 0 10.48s.37 3.01 1.02 4.3l4.01-3.14Z"/>
-                    <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.02 6.82l4.01 3.14c.98-2.94 3.73-5.21 6.97-5.21Z"/>
-                  </svg>
-                  <span>Accedi con Google</span>
-                </button>
+              <button type="button" id="refreshLeaderboardBtn" class="glass-pill px-2.5 py-1 rounded-xl font-mono-code text-[10px] font-semibold text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer">
+                ↻ Aggiorna
+              </button>
+            </div>
 
-                <button type="button" id="googleSignOutBtn" class="hidden px-3.5 py-2 rounded-xl bg-black/60 hover:bg-black/80 text-zinc-200 border border-white/20 font-semibold text-xs active:scale-[0.98] transition cursor-pointer">
-                  Esci
-                </button>
+            <!-- Schede Categoria Classifica -->
+            <div class="grid grid-cols-3 gap-1 sm:gap-1.5 mb-3 bg-black/55 p-1 rounded-xl border border-white/10">
+              <button type="button" data-lb-tab="unlocked" class="lb-tab-btn py-1.5 px-1.5 sm:px-2 rounded-lg font-mono-code text-[10px] sm:text-xs font-bold text-white bg-white/15 border border-white/25 transition cursor-pointer truncate">
+                Colori Sbloccati
+              </button>
+              <button type="button" data-lb-tab="accuracy" class="lb-tab-btn py-1.5 px-1.5 sm:px-2 rounded-lg font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer truncate">
+                Precisione Media
+              </button>
+              <button type="button" data-lb-tab="streak" class="lb-tab-btn py-1.5 px-1.5 sm:px-2 rounded-lg font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer truncate">
+                Record Streak
+              </button>
+            </div>
 
-                <button type="button" id="openFavPickerBtn" class="px-3.5 py-2 rounded-xl bg-black/60 hover:bg-black/80 text-white border border-white/25 font-semibold text-xs active:scale-[0.98] transition cursor-pointer inline-flex items-center gap-1.5">
-                  <span id="favBtnDot" class="w-2.5 h-2.5 rounded-full bg-zinc-500 border border-white/40"></span>
-                  <span id="favBtnLabel">Accedi per colore preferito</span>
-                </button>
+            <div id="leaderboardListContainer" class="space-y-1.5 max-h-64 overflow-y-auto vault-scroll pr-0.5">
+              <div class="py-6 text-center font-mono-code text-xs text-zinc-400">
+                Caricamento graduatoria in corso...
               </div>
-            </div>
-
-            <!-- Mini Card 3D Colore Preferito -->
-            <div class="w-full md:w-[195px] shrink-0 flex flex-col items-center justify-center">
-              <div class="swatch-3d-stage w-full max-w-[195px]">
-                <div class="swatch-3d-shadow-base"></div>
-                <button type="button" id="favMiniCardBtn" title="Imposta il tuo colore preferito (richiede accesso Google)" class="swatch-3d-card w-full h-[165px] sm:h-[195px] rounded-2xl overflow-hidden flex flex-col justify-between p-3.5 text-left cursor-pointer bg-[#121218]">
-                  <div class="swatch-3d-depth-content flex items-center justify-between gap-1">
-                    <span class="font-mono-code text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-black/65 text-zinc-200 border border-white/20">
-                      Preferito
-                    </span>
-                  </div>
-
-                  <div id="favCardEmptyHint" class="swatch-3d-depth-content my-auto text-center px-1">
-                    <div id="favCardEmptyHintText" class="font-mono-code text-[10px] text-zinc-300 leading-snug">
-                      Accedi con Google per impostare il preferito
-                    </div>
-                  </div>
-
-                  <div id="favCardFilledFooter" class="hidden swatch-3d-depth-content flex flex-col gap-0.5">
-                    <span id="favCardHexText" class="font-mono-code text-sm font-extrabold tracking-tight">#000000</span>
-                    <span id="favCardRgbText" class="font-mono-code text-[10px] opacity-85 truncate">rgb(0, 0, 0)</span>
-                  </div>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Selettore Colore Preferito (solo utenti loggati) -->
-        <div id="favPickerDrawer" class="hidden rounded-2xl bg-[#0d0d13]/95 border border-white/20 p-4 space-y-3 shadow-2xl">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-white">Scegli il tuo Colore Preferito</h3>
-              <p class="font-mono-code text-[10px] text-zinc-400">Seleziona dai tuoi colori sbloccati oppure inserisci un #HEX</p>
-            </div>
-            <button type="button" id="closeFavPickerBtn" class="glass-pill px-2.5 py-1 rounded-lg font-mono-code text-[10px] text-zinc-300 hover:text-white cursor-pointer">
-              Chiudi
-            </button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <input type="text" id="favHexCustomInput" value="#" maxlength="7" placeholder="#FF5733" class="w-28 bg-black/75 text-white border border-white/20 rounded-xl px-2.5 py-1.5 font-mono-code text-xs uppercase focus:outline-none focus:border-white/50" />
-            <button type="button" id="applyFavHexBtn" class="px-3 py-1.5 rounded-xl bg-white text-black font-bold text-xs cursor-pointer hover:bg-zinc-200 transition">
-              Imposta #HEX
-            </button>
-            <button type="button" id="clearFavColorBtn" class="glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[11px] text-zinc-300 hover:text-white cursor-pointer">
-              Rimuovi preferito
-            </button>
-          </div>
-
-          <div>
-            <div class="font-mono-code text-[10px] uppercase tracking-wider text-zinc-400 mb-1.5">
-              I tuoi colori sbloccati (<span id="favUnlockedCountLabel">0</span>)
-            </div>
-            <div id="favUnlockedSwatchesGrid" class="grid grid-cols-8 sm:grid-cols-12 gap-1.5 max-h-36 overflow-y-auto vault-scroll p-1.5 rounded-xl bg-black/50 border border-white/10"></div>
-          </div>
-        </div>
-
-        <!-- Messaggi di Stato -->
-        <div id="accountNoticeBox" class="hidden rounded-2xl px-4 py-2.5 font-mono-code text-[11px] border"></div>
-
-        <!-- GRADUATORIE GLOBALI UTENTI -->
-        <div class="rounded-3xl bg-[#0b0b11]/90 border border-white/15 p-4 sm:p-5 shadow-xl">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Community RGB · Clicca un giocatore per il profilo</div>
-              <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
-                <span>Graduatorie Globali</span>
-                <span id="leaderboardMyRankBadge" class="hidden font-mono-code text-[10px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-300/35">
-                  La tua pos: #-
-                </span>
-              </h3>
-            </div>
-
-            <button type="button" id="refreshLeaderboardBtn" class="glass-pill px-2.5 py-1 rounded-xl font-mono-code text-[10px] font-semibold text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer">
-              ↻ Aggiorna
-            </button>
-          </div>
-
-          <!-- Schede Categoria Classifica -->
-          <div class="grid grid-cols-3 gap-1.5 mb-3 bg-black/55 p-1 rounded-xl border border-white/10">
-            <button type="button" data-lb-tab="unlocked" class="lb-tab-btn py-1.5 px-2 rounded-lg font-mono-code text-[10px] sm:text-xs font-bold text-white bg-white/15 border border-white/25 transition cursor-pointer">
-              Colori Sbloccati
-            </button>
-            <button type="button" data-lb-tab="accuracy" class="lb-tab-btn py-1.5 px-2 rounded-lg font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer">
-              Precisione Media
-            </button>
-            <button type="button" data-lb-tab="streak" class="lb-tab-btn py-1.5 px-2 rounded-lg font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer">
-              Record Streak
-            </button>
-          </div>
-
-          <div id="leaderboardListContainer" class="space-y-1.5 max-h-64 overflow-y-auto vault-scroll pr-0.5">
-            <div class="py-6 text-center font-mono-code text-xs text-zinc-400">
-              Caricamento graduatoria in corso...
             </div>
           </div>
         </div>
@@ -1230,116 +1234,120 @@
     </div>
 
     <!-- SCHEDA PROFILO PUBBLICO ALTRO GIOCATORE (EMAIL NASCOSTA, SOLO NOME UTENTE) -->
-    <div id="publicPlayerModal" style="display: none;" class="fixed inset-0 z-[60] bg-[#050509]/[0.94] backdrop-blur-2xl p-4 sm:p-8 flex-col justify-between overflow-y-auto vault-scroll">
-      <div class="flex items-center justify-between shrink-0 pb-3 border-b border-white/10 max-w-3xl w-full mx-auto">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full rainbow-dot"></span>
-          <span id="publicPlayerHeaderBadge" class="font-mono-code text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-300">
+    <div id="publicPlayerModal" style="display: none;" class="fixed inset-0 z-[60] bg-[#050509]/[0.96] backdrop-blur-2xl flex-col overflow-hidden">
+      <!-- Barra Superiore Fissa -->
+      <div class="flex items-center justify-between shrink-0 px-3.5 py-2.5 sm:px-8 sm:py-3.5 border-b border-white/10 max-w-3xl w-full mx-auto bg-[#050509]/90 backdrop-blur-xl z-20">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full rainbow-dot shrink-0"></span>
+          <span id="publicPlayerHeaderBadge" class="font-mono-code text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-300 truncate">
             Scheda Giocatore
           </span>
         </div>
-        <button type="button" id="closePublicPlayerModalBtn" aria-label="Chiudi scheda giocatore" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer">
+        <button type="button" id="closePublicPlayerModalBtn" aria-label="Chiudi scheda giocatore" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
           ✕
         </button>
       </div>
 
-      <div class="flex-1 flex flex-col items-center justify-center py-4 max-w-3xl w-full mx-auto min-h-0">
-        <div id="publicPlayerHeroCard" class="w-full rounded-3xl p-5 sm:p-7 border border-white/20 shadow-[0_28px_65px_-12px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.28)] relative overflow-hidden transition-all duration-500" style="background: linear-gradient(135deg, #09090e 0%, #12121a 55%, #1d1d29 100%);">
-          <div class="flex flex-col md:flex-row items-center md:items-stretch justify-between gap-6 sm:gap-8 relative z-10">
-            <!-- Colonna Sinistra: Solo Nome Utente (senza email) e Statistiche -->
-            <div class="flex-1 w-full flex flex-col justify-between min-w-0">
-              <div>
-                <div class="flex items-center gap-3.5 sm:gap-4">
-                  <div class="relative shrink-0">
-                    <img id="publicPlayerAvatar" src="" alt="" class="hidden w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/30 shadow-lg" />
-                    <div id="publicPlayerAvatarFallback" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/[0.08] border border-white/20 flex items-center justify-center text-xl sm:text-2xl font-black text-white shadow-lg">
-                      RGB
+      <!-- Area Scorrevole Mobile/Desktop -->
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll px-3.5 pt-3 pb-10 sm:px-8 sm:py-6 flex flex-col md:justify-center">
+        <div class="max-w-3xl w-full mx-auto">
+          <div id="publicPlayerHeroCard" class="w-full rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-white/20 shadow-[0_28px_65px_-12px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.28)] relative overflow-hidden transition-all duration-500" style="background: linear-gradient(135deg, #09090e 0%, #12121a 55%, #1d1d29 100%);">
+            <div class="flex flex-col md:flex-row items-stretch justify-between gap-4 sm:gap-8 relative z-10">
+              <!-- Colonna Sinistra: Solo Nome Utente (senza email) e Statistiche -->
+              <div class="flex-1 w-full flex flex-col justify-between min-w-0">
+                <div>
+                  <div class="flex items-center gap-3 sm:gap-4">
+                    <div class="relative shrink-0">
+                      <img id="publicPlayerAvatar" src="" alt="" class="hidden w-12 h-12 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/30 shadow-lg" />
+                      <div id="publicPlayerAvatarFallback" class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-white/[0.08] border border-white/20 flex items-center justify-center text-lg sm:text-2xl font-black text-white shadow-lg">
+                        RGB
+                      </div>
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-2">
+                        <h2 id="publicPlayerName" class="text-lg sm:text-3xl font-extrabold tracking-tight text-white truncate drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
+                          Giocatore RGB
+                        </h2>
+                        <span id="publicPlayerYouTag" class="hidden font-mono-code text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 text-white font-bold shrink-0">
+                          Tu
+                        </span>
+                      </div>
+                      <div id="publicPlayerRankSubtitle" class="font-mono-code text-[10px] sm:text-xs text-zinc-300/85 truncate mt-0.5 sm:mt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                        Profilo Community · Nome utente pubblico
+                      </div>
                     </div>
                   </div>
 
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-2">
-                      <h2 id="publicPlayerName" class="text-xl sm:text-3xl font-extrabold tracking-tight text-white truncate drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
-                        Giocatore RGB
-                      </h2>
-                      <span id="publicPlayerYouTag" class="hidden font-mono-code text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 text-white font-bold shrink-0">
-                        Tu
-                      </span>
+                  <!-- Griglia 8 Statistiche Pubbliche -->
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2.5 mt-4 sm:mt-5">
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-3 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Record</div>
+                      <div id="publicStatBest" class="font-mono-code text-xs sm:text-lg font-extrabold text-amber-300 mt-0.5 truncate">-</div>
                     </div>
-                    <div id="publicPlayerRankSubtitle" class="font-mono-code text-[11px] sm:text-xs text-zinc-300/85 truncate mt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
-                      Profilo Community · Nome utente pubblico
+
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-3 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Precisione Media</div>
+                      <div id="publicStatAvg" class="font-mono-code text-xs sm:text-lg font-extrabold text-sky-300 mt-0.5 truncate">-</div>
                     </div>
-                  </div>
-                </div>
 
-                <!-- Griglia 8 Statistiche Pubbliche -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 mt-5">
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Record</div>
-                    <div id="publicStatBest" class="font-mono-code text-sm sm:text-lg font-extrabold text-amber-300 mt-0.5 truncate">-</div>
-                  </div>
-
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Precisione Media</div>
-                    <div id="publicStatAvg" class="font-mono-code text-sm sm:text-lg font-extrabold text-sky-300 mt-0.5 truncate">-</div>
-                  </div>
-
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Sbloccati</div>
-                    <div id="publicStatUnlocked" class="font-mono-code text-sm sm:text-lg font-extrabold text-white mt-0.5 truncate">0</div>
-                  </div>
-
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Round Giocati</div>
-                    <div id="publicStatRounds" class="font-mono-code text-sm sm:text-lg font-extrabold text-zinc-200 mt-0.5 truncate">0</div>
-                  </div>
-
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Record Streak</div>
-                    <div id="publicStatBestStreak" class="font-mono-code text-sm sm:text-lg font-extrabold text-emerald-300 mt-0.5 truncate">0 🔥</div>
-                  </div>
-
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Perfetti 100%</div>
-                    <div id="publicStatPerfects" class="font-mono-code text-sm sm:text-lg font-extrabold text-yellow-300 mt-0.5 truncate">0 ★</div>
-                  </div>
-
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Famiglia Top</div>
-                    <div class="font-mono-code text-xs sm:text-sm font-extrabold text-zinc-100 mt-1 truncate flex items-center gap-1.5">
-                      <span id="publicStatTopFamilyDot" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
-                      <span id="publicStatTopFamilyName">-</span>
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-3 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Sbloccati</div>
+                      <div id="publicStatUnlocked" class="font-mono-code text-xs sm:text-lg font-extrabold text-white mt-0.5 truncate">0</div>
                     </div>
-                  </div>
 
-                  <div class="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2.5 sm:p-3 shadow-inner">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Spettro 16.7M</div>
-                    <div id="publicStatSpectrumPct" class="font-mono-code text-xs sm:text-sm font-extrabold text-purple-300 mt-1 truncate">0.0000%</div>
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-3 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Round Giocati</div>
+                      <div id="publicStatRounds" class="font-mono-code text-xs sm:text-lg font-extrabold text-zinc-200 mt-0.5 truncate">0</div>
+                    </div>
+
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-3 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Record Streak</div>
+                      <div id="publicStatBestStreak" class="font-mono-code text-xs sm:text-lg font-extrabold text-emerald-300 mt-0.5 truncate">0 🔥</div>
+                    </div>
+
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-3 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Perfetti 100%</div>
+                      <div id="publicStatPerfects" class="font-mono-code text-xs sm:text-lg font-extrabold text-yellow-300 mt-0.5 truncate">0 ★</div>
+                    </div>
+
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-3 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Famiglia Top</div>
+                      <div class="font-mono-code text-[11px] sm:text-sm font-extrabold text-zinc-100 mt-0.5 sm:mt-1 truncate flex items-center gap-1.5">
+                        <span id="publicStatTopFamilyDot" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+                        <span id="publicStatTopFamilyName">-</span>
+                      </div>
+                    </div>
+
+                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-3 shadow-inner">
+                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Spettro 16.7M</div>
+                      <div id="publicStatSpectrumPct" class="font-mono-code text-[11px] sm:text-sm font-extrabold text-purple-300 mt-0.5 sm:mt-1 truncate">0.0000%</div>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Colonna Destra: Mini Card 3D Colore Preferito del Giocatore -->
-            <div class="w-full md:w-[210px] shrink-0 flex flex-col items-center justify-center">
-              <div class="swatch-3d-stage w-full max-w-[210px]">
-                <div class="swatch-3d-shadow-base"></div>
-                <div id="publicFavMiniCardBox" class="swatch-3d-card w-full h-[175px] sm:h-[205px] rounded-2xl overflow-hidden flex flex-col justify-between p-4 text-left bg-[#121218]">
-                  <div class="swatch-3d-depth-content flex items-center justify-between gap-1">
-                    <span class="font-mono-code text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-black/65 text-zinc-200 border border-white/20">
-                      Preferito
-                    </span>
-                  </div>
-
-                  <div id="publicFavEmptyHint" class="swatch-3d-depth-content my-auto text-center px-2">
-                    <div class="font-mono-code text-[10px] text-zinc-400 leading-snug">
-                      Nessun colore preferito impostato
+              <!-- Colonna Destra: Mini Card 3D Colore Preferito del Giocatore (compatta su mobile) -->
+              <div class="w-full md:w-[210px] shrink-0 flex flex-col items-center justify-center">
+                <div class="swatch-3d-stage w-full md:max-w-[210px]">
+                  <div class="swatch-3d-shadow-base"></div>
+                  <div id="publicFavMiniCardBox" class="swatch-3d-card w-full h-[96px] sm:h-[120px] md:h-[205px] rounded-2xl overflow-hidden flex flex-row md:flex-col items-center md:items-stretch justify-between p-3.5 sm:p-4 text-left bg-[#121218] gap-3">
+                    <div class="swatch-3d-depth-content flex items-center justify-between gap-1 shrink-0">
+                      <span class="font-mono-code text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-black/65 text-zinc-200 border border-white/20">
+                        Preferito
+                      </span>
                     </div>
-                  </div>
 
-                  <div id="publicFavFilledFooter" class="hidden swatch-3d-depth-content flex flex-col gap-0.5">
-                    <span id="publicFavHexText" class="font-mono-code text-sm sm:text-base font-extrabold tracking-tight">#000000</span>
-                    <span id="publicFavRgbText" class="font-mono-code text-[10px] opacity-85 truncate">rgb(0, 0, 0)</span>
+                    <div id="publicFavEmptyHint" class="swatch-3d-depth-content my-auto text-right md:text-center px-1">
+                      <div class="font-mono-code text-[10px] text-zinc-400 leading-snug">
+                        Nessun colore preferito impostato
+                      </div>
+                    </div>
+
+                    <div id="publicFavFilledFooter" class="hidden swatch-3d-depth-content flex flex-col items-end md:items-start gap-0.5">
+                      <span id="publicFavHexText" class="font-mono-code text-sm sm:text-base font-extrabold tracking-tight">#000000</span>
+                      <span id="publicFavRgbText" class="font-mono-code text-[10px] opacity-85 truncate">rgb(0, 0, 0)</span>
+                    </div>
                   </div>
                 </div>
               </div>
