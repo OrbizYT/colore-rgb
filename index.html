@@ -4937,6 +4937,10 @@
         if (rCountEl) rCountEl.textContent = String(incomingFriendReqs.length);
         if (tCountEl) tCountEl.textContent = String(pendingTradesToMe.length);
         if (sentBadgeEl) sentBadgeEl.textContent = String(sentTradesByMe.length);
+
+        const listContainer = document.getElementById("friendsListContainer");
+        if (listContainer) {
+          const friendEntries = Array.from(myFriendsUids).map((uid) => allUsersMap.get(uid) || {
             uid,
             name: "Giocatore RGB",
             photoURL: null,
@@ -5304,27 +5308,46 @@
           }
 
           const updatedMyDoc = await getDoc(doc(firebaseDb, "users", currentCloudUser.uid));
-      function setFriendsTab(tabName) {
-        activeFriendsTab = tabName;
-        document.querySelectorAll(".friends-tab-btn").forEach((btn) => {
-          const isAct = btn.dataset.friendsTab === tabName;
-          btn.className = isAct
-            ? "friends-tab-btn py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-bold text-white bg-white/15 border border-white/25 transition cursor-pointer truncate"
-            : "friends-tab-btn py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer truncate";
-        });
+          if (updatedMyDoc.exists() && typeof window.mergeCloudDataIntoGame === "function") {
+            window.mergeCloudDataIntoGame(updatedMyDoc.data());
+          }
+          await syncProgressToCloud();
 
-        const pList = document.getElementById("friendsPanelList");
-        const pReq = document.getElementById("friendsPanelRequests");
-        const pTrd = document.getElementById("friendsPanelTrades");
-        if (pList) pList.classList.toggle("hidden", tabName !== "list");
-        if (pReq) pReq.classList.toggle("hidden", tabName !== "requests");
-        if (pTrd) pTrd.classList.toggle("hidden", tabName !== "trades");
-        if (tabName === "trades") {
-          const mainTradesView = document.getElementById("tradesMainActiveView");
-          const sentArchiveView = document.getElementById("tradesSentArchiveView");
-          if (mainTradesView) mainTradesView.classList.remove("hidden");
-          if (sentArchiveView) sentArchiveView.classList.add("hidden");
+          const senderUser = allUsersMap.get(completedPayload.fromUid);
+          triggerObtainedColorAnimation(
+            completedPayload.receivedColorInt,
+            completedPayload.givenColorInt,
+            senderUser ? senderUser.name : "il tuo amico",
+            tradeId
+          );
+          showFriendsNotice(`Scambio completato! Hai ricevuto ${hexFromColorInt(completedPayload.receivedColorInt)} e ceduto ${hexFromColorInt(completedPayload.givenColorInt)}.`);
+          await loadFriendsAndTradesData();
+        } catch (err) {
+          showFriendsNotice("Impossibile completare lo scambio: verifica che entrambi abbiate ancora i colori selezionati.", true);
         }
+      }
+
+      const dismissTradeObtainedBtn = document.getElementById("dismissTradeObtainedBtn");
+      if (dismissTradeObtainedBtn) {
+        dismissTradeObtainedBtn.addEventListener("click", () => {
+          const banner = document.getElementById("tradeObtainedBanner");
+          const activeId = banner ? banner.dataset.activeTradeId : "";
+          if (currentCloudUser && activeId) {
+            const dismissedKey = `rgb_dismissed_trades_${currentCloudUser.uid}`;
+            try {
+              const prev = JSON.parse(window.localStorage.getItem(dismissedKey) || "[]");
+              const nextSet = new Set(Array.isArray(prev) ? prev : []);
+              nextSet.add(activeId);
+              window.localStorage.setItem(dismissedKey, JSON.stringify(Array.from(nextSet)));
+            } catch (e) {}
+          }
+          if (banner) {
+            banner.classList.add("hidden");
+            banner.dataset.activeTradeId = "";
+          }
+          clearTimeout(tradeObtainedTimer);
+          renderFriendsSystemUI();
+        });
       }
 
       async function rejectColorTrade(tradeId) {
