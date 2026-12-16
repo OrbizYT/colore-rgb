@@ -1606,6 +1606,7 @@
   <!-- Firebase Auth & Cloud Firestore Sync -->
   <script type="module">
     import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
@@ -1613,9 +1614,13 @@
     const LOCAL_ACCOUNT_STORAGE_KEY = "rgb_calib_local_google_profile_v1";
 
     const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDummyKeyForPreview",
-      authDomain: "colore-rgb-game.firebaseapp.com",
-      projectId: "colore-rgb-game"
+      apiKey: "AIzaSyDRvw2nfEAqhPbbqrEYhJOPpUMSNNC_IS4",
+      authDomain: "colore-rgb.firebaseapp.com",
+      projectId: "colore-rgb",
+      storageBucket: "colore-rgb.firebasestorage.app",
+      messagingSenderId: "795572360077",
+      appId: "1:795572360077:web:21933bb8827904f1a0a3c4",
+      measurementId: "G-Y7E5YJLMMH"
     };
 
     function getStoredFirebaseConfig() {
@@ -1623,7 +1628,7 @@
         const raw = window.localStorage.getItem(FB_CONFIG_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && parsed.apiKey && parsed.authDomain && parsed.projectId) {
+          if (parsed && parsed.apiKey && parsed.authDomain && parsed.projectId && !parsed.apiKey.includes("DummyKey")) {
             return parsed;
           }
         }
@@ -1637,6 +1642,7 @@
 
     let activeFbConfig = getStoredFirebaseConfig();
     let app = null;
+    let analytics = null;
     let auth = null;
     let db = null;
     const googleProvider = new GoogleAuthProvider();
@@ -1787,6 +1793,11 @@
           await deleteApp(a);
         }
         app = initializeApp(cfg);
+        try {
+          if (cfg.measurementId) {
+            analytics = getAnalytics(app);
+          }
+        } catch (analyticsErr) {}
         auth = getAuth(app);
         db = getFirestore(app);
 
