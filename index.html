@@ -858,6 +858,23 @@
       100% { transform: translate(var(--tx), var(--ty)) scale(1.15); opacity: 0; }
     }
 
+    /* Animazione celebrazione colore ottenuto da scambio */
+    @keyframes tradeRevealPop {
+      0% { opacity: 0; transform: scale(0.55) rotate(-8deg); }
+      65% { opacity: 1; transform: scale(1.12) rotate(3deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes tradeRingPulse {
+      0% { transform: scale(0.82); opacity: 0.9; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+    .trade-obtained-swatch {
+      animation: tradeRevealPop 0.62s var(--ease-spring) both;
+    }
+    .trade-obtained-pulse {
+      animation: tradeRingPulse 1.35s var(--ease-fluid) infinite;
+    }
+
     /* Scrollbar e Quadratini Griglia Collezione */
     .vault-scroll::-webkit-scrollbar { width: 5px; }
     .vault-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); border-radius: 999px; }
@@ -1961,6 +1978,24 @@
 
             <!-- Pannello 3: Proposte di Scambio Colori -->
             <div id="friendsPanelTrades" class="hidden rounded-2xl bg-white/[0.025] border border-white/10 p-3 space-y-4">
+              <!-- Banner animato per il colore appena ricevuto da uno scambio -->
+              <div id="tradeObtainedBanner" class="hidden rounded-2xl bg-gradient-to-r from-emerald-500/20 via-white/[0.08] to-sky-500/20 border border-emerald-300/45 p-3.5 flex items-center justify-between gap-3 shadow-lg">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+                    <span id="tradeObtainedPulseRing" class="trade-obtained-pulse absolute inset-0 rounded-2xl border-2 border-emerald-300/80 pointer-events-none"></span>
+                    <div id="tradeObtainedSwatchBox" class="trade-obtained-swatch relative w-12 h-12 rounded-2xl border border-white/60 shadow-[0_0_20px_rgba(255,255,255,0.35)]"></div>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-emerald-200 font-extrabold">Colore Ottenuto nello Scambio!</div>
+                    <div id="tradeObtainedTitle" class="text-xs sm:text-sm font-extrabold text-white truncate mt-0.5">#000000</div>
+                    <div id="tradeObtainedSubtitle" class="font-mono-code text-[10px] text-zinc-300 truncate">Aggiunto alla tua Collezione</div>
+                  </div>
+                </div>
+                <button type="button" id="dismissTradeObtainedBtn" class="glass-pill px-2.5 py-1 rounded-xl font-mono-code text-[10px] font-bold text-zinc-200 hover:text-white cursor-pointer shrink-0">
+                  OK
+                </button>
+              </div>
+
               <div>
                 <div class="font-mono-code text-[10px] uppercase tracking-wider text-emerald-200/90 font-bold mb-2">Proposte Ricevute da Rispondere</div>
                 <div id="incomingTradesContainer" class="space-y-2">
@@ -3713,6 +3748,47 @@
         return `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`.toUpperCase();
       }
 
+      let tradeObtainedTimer = null;
+      function triggerObtainedColorAnimation(receivedColorInt, givenColorInt, partnerName = "il tuo amico") {
+        const banner = document.getElementById("tradeObtainedBanner");
+        const swatchBox = document.getElementById("tradeObtainedSwatchBox");
+        const pulseRing = document.getElementById("tradeObtainedPulseRing");
+        const titleEl = document.getElementById("tradeObtainedTitle");
+        const subEl = document.getElementById("tradeObtainedSubtitle");
+        if (!banner || !swatchBox) return;
+
+        const r = (receivedColorInt >> 16) & 255;
+        const g = (receivedColorInt >> 8) & 255;
+        const b = receivedColorInt & 255;
+        const recHex = hexFromColorInt(receivedColorInt);
+        const givenHex = hexFromColorInt(givenColorInt);
+
+        swatchBox.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+        swatchBox.style.boxShadow = `0 0 24px rgba(${r}, ${g}, ${b}, 0.85)`;
+        if (pulseRing) {
+          pulseRing.style.borderColor = `rgba(${r}, ${g}, ${b}, 0.85)`;
+        }
+        if (titleEl) {
+          titleEl.textContent = `${recHex} · rgb(${r}, ${g}, ${b})`;
+        }
+        if (subEl) {
+          subEl.textContent = `Ricevuto da ${partnerName} in cambio di ${givenHex} (aggiornato in Collezione)`;
+        }
+
+        // Riavvia l'animazione pop anche se era già visibile
+        swatchBox.classList.remove("trade-obtained-swatch");
+        if (pulseRing) pulseRing.classList.remove("trade-obtained-pulse");
+        void swatchBox.offsetWidth;
+        swatchBox.classList.add("trade-obtained-swatch");
+        if (pulseRing) pulseRing.classList.add("trade-obtained-pulse");
+
+        banner.classList.remove("hidden");
+        clearTimeout(tradeObtainedTimer);
+        tradeObtainedTimer = setTimeout(() => {
+          banner.classList.add("hidden");
+        }, 7000);
+      }
+
       function setFriendsTab(tabName) {
         activeFriendsTab = tabName;
         document.querySelectorAll(".friends-tab-btn").forEach((btn) => {
@@ -4275,10 +4351,19 @@
             const myColors = new Set(Array.isArray(mySnap.data().unlockedColors) ? mySnap.data().unlockedColors : []);
             const otherColors = new Set(Array.isArray(otherSnap.data().unlockedColors) ? otherSnap.data().unlockedColors : []);
 
-            // Trasferimento colore sbloccato: l'amico riceve offerColorInt e cede wantColorInt
-            otherColors.add(tr.offerColorInt);
-            otherColors.delete(tr.wantColorInt);
-            myColors.add(tr.wantColorInt);
+            // Se l'accettante non possiede il colore offerto (wantColorInt), non può cederlo
+            if (!myColors.has(tr.wantColorInt)) {
+              throw new Error("MISSING_WANT_COLOR");
+            }
+
+            // Scambio reale:
+            // - Chi accetta (toUid) riceve offerColorInt e cede wantColorInt
+            // - Chi ha inviato la proposta (fromUid) riceve wantColorInt e cede offerColorInt
+            myColors.delete(tr.wantColorInt);
+            myColors.add(tr.offerColorInt);
+
+            otherColors.delete(tr.offerColorInt);
+            otherColors.add(tr.wantColorInt);
 
             tx.set(otherRef, {
               unlockedColors: Array.from(otherColors),
@@ -4300,10 +4385,22 @@
           if (updatedMyDoc.exists() && typeof window.mergeCloudDataIntoGame === "function") {
             window.mergeCloudDataIntoGame(updatedMyDoc.data());
           }
-          showFriendsNotice("Scambio completato! Il colore è stato aggiunto alla tua collezione.");
+          const completedTrade = allTradesList.find((item) => item.id === tradeId);
+          if (completedTrade) {
+            const senderUser = allUsersMap.get(completedTrade.fromUid);
+            triggerObtainedColorAnimation(
+              completedTrade.offerColorInt,
+              completedTrade.wantColorInt,
+              senderUser ? senderUser.name : "il tuo amico"
+            );
+          }
+          showFriendsNotice("Scambio completato! Il colore è stato trasferito nella tua Collezione.");
           await loadFriendsAndTradesData();
         } catch (err) {
-          showFriendsNotice("Impossibile completare lo scambio (verifica che il colore sia ancora disponibile).", true);
+          const msg = err && err.message === "MISSING_WANT_COLOR"
+            ? "Non possiedi più nella tua collezione il colore richiesto per completare lo scambio."
+            : "Impossibile completare lo scambio (verifica che il colore sia ancora disponibile).";
+          showFriendsNotice(msg, true);
         }
       }
 
@@ -4359,6 +4456,13 @@
       }
       if (submitColorTradeBtn) {
         submitColorTradeBtn.addEventListener("click", submitColorTrade);
+      }
+      const dismissTradeObtainedBtn = document.getElementById("dismissTradeObtainedBtn");
+      if (dismissTradeObtainedBtn) {
+        dismissTradeObtainedBtn.addEventListener("click", () => {
+          clearTimeout(tradeObtainedTimer);
+          document.getElementById("tradeObtainedBanner")?.classList.add("hidden");
+        });
       }
     });
   </script>
