@@ -284,130 +284,97 @@
     /* Animazione Selettore Spazio Colore con Indicatore Scorrevole */
     .gamut-selector-track {
       position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 1rem;
+      background: rgba(5, 5, 8, 0.14);
+      border: 1px solid rgba(5, 5, 8, 0.12);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
     }
     .gamut-sliding-pill {
       position: absolute;
-      top: 6px;
-      bottom: 6px;
-      left: 6px;
-      width: calc((100% - 20px) / 3);
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 16px) / 3);
       border-radius: 0.75rem;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      background: #09090d;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
       pointer-events: none;
       z-index: 0;
-      transition: transform 0.42s var(--ease-spring);
+      transition: transform 0.42s var(--ease-spring), width 0.3s var(--ease-fluid);
       will-change: transform;
     }
     .gamut-option {
       position: relative;
       z-index: 1;
+      color: #3f3f46;
       transition: transform 0.24s var(--ease-spring),
-                  opacity 0.28s var(--ease-fluid),
-                  color 0.24s ease;
+                  color 0.28s var(--ease-fluid);
     }
-    .gamut-option:hover {
-      transform: translateY(-1px);
+    .gamut-option.is-selected {
+      color: #ffffff;
+    }
+    .gamut-option:not(.is-selected):hover {
+      color: #09090d;
     }
     .gamut-option:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
-    .glass-pill {
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.07) 0%,
-        rgba(255, 255, 255, 0.02) 100%
-      );
-      backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
-        0 4px 12px rgba(0, 0, 0, 0.5);
-    }
-
-    .glass-btn-primary {
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.96) 0%,
-        rgba(225, 225, 232, 0.92) 100%
-      );
+    /* Riquadro Unico Principale "Gioca" + Selettore Modalità Integrato */
+    .play-hero-card {
+      background-color: #f4f4f6;
       color: #050507;
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.75);
       box-shadow:
-        0 12px 28px -6px rgba(255, 255, 255, 0.18),
+        0 18px 42px -8px rgba(255, 255, 255, 0.16),
         inset 0 1px 0 0 #ffffff;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.32s var(--ease-spring),
+                  box-shadow 0.34s var(--ease-fluid),
+                  background-color 0.25s ease;
     }
-
-    .glass-btn-primary:hover {
-      background: #ffffff;
+    .play-hero-card:hover {
+      background-color: #ffffff;
+      transform: translateY(-2px);
       box-shadow:
-        0 16px 34px -6px rgba(255, 255, 255, 0.26),
+        0 24px 50px -8px rgba(255, 255, 255, 0.26),
         inset 0 1px 0 0 #ffffff;
     }
-
-    .glass-btn-secondary {
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.075) 0%,
-        rgba(255, 255, 255, 0.025) 100%
-      );
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-        0 8px 20px rgba(0, 0, 0, 0.55);
-      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    .play-hero-card:active {
+      transform: scale(0.988);
+      transition-duration: 0.12s;
     }
 
-    .glass-btn-secondary:hover {
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.12) 0%,
-        rgba(255, 255, 255, 0.04) 100%
-      );
-      border-color: rgba(255, 255, 255, 0.24);
+    /* Righe Graduatoria Globale */
+    .lb-player-row {
+      transition: transform 0.28s var(--ease-spring),
+                  filter 0.28s var(--ease-fluid),
+                  border-color 0.28s var(--ease-fluid),
+                  box-shadow 0.28s var(--ease-fluid);
+    }
+    .lb-player-row:hover {
+      transform: translateX(3px);
+    }
+    .lb-player-row:active {
+      transform: scale(0.985);
     }
 
-    /* Gestione Fasi con Transizioni Fluide */
-    .phase {
-      display: none;
-      flex: 1;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 0;
-      opacity: 0;
-      transform: translateY(16px) scale(0.985);
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .phase.active {
-      display: flex;
-    }
-
-    .phase.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* Carta 3D Flip per Memorizzazione */
+    /* Carta 3D Flip per Memorizzazione del Colore */
     .flip-scene {
       perspective: 1100px;
       width: 100%;
       flex: 1;
-      min-height: 180px;
+      min-height: 200px;
       margin-bottom: 14px;
     }
 
     @media (min-width: 640px) {
       .flip-scene {
-        min-height: 240px;
+        min-height: 260px;
         margin-bottom: 20px;
       }
     }
@@ -461,7 +428,7 @@
       transform: rotateY(180deg);
     }
 
-    /* Stile personalizzato per gli slider RGB */
+    /* Slider RGB */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -591,20 +558,14 @@
     }
 
     body.victory-100 .liquid-glass {
-      background: radial-gradient(
-        circle at 50% 0%,
-        rgba(255, 215, 0, 0.22) 0%,
-        rgba(38, 27, 6, 0.96) 52%,
-        #0c0802 100%
+      border-color: rgba(255, 215, 0, 0.65);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 215, 0, 0.18) 0%,
+        rgba(42, 30, 8, 0.82) 48%,
+        rgba(18, 13, 4, 0.92) 100%
       );
       transition: all 0.6s ease;
-    }
-
-    body.victory-100 .glass-panel {
-      border-color: rgba(255, 215, 0, 0.35);
-      box-shadow:
-        0 10px 30px -10px rgba(0, 0, 0, 0.75),
-        inset 0 1px 0 0 rgba(255, 223, 100, 0.35);
     }
 
     body.victory-100 .score-gradient {
@@ -635,32 +596,19 @@
       100% { transform: translate(var(--tx), var(--ty)) scale(1.15); opacity: 0; }
     }
 
-    /* Scrollbar sottile */
-    .vault-scroll::-webkit-scrollbar {
-      width: 5px;
-    }
-    .vault-scroll::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.02);
-      border-radius: 999px;
-    }
-    .vault-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-    }
-    .vault-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
+    /* Scrollbar e Quadratini Griglia Collezione */
+    .vault-scroll::-webkit-scrollbar { width: 5px; }
+    .vault-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); border-radius: 999px; }
+    .vault-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+    .vault-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
 
-    /* Quadratino singolo nella griglia dei 16.777.216 colori */
     .color-tile {
       position: relative;
       border-radius: 7px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-bottom: 2px solid rgba(0, 0, 0, 0.72);
-      box-shadow:
-        0 3px 6px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       cursor: pointer;
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.14s ease, box-shadow 0.14s ease;
     }
@@ -668,17 +616,12 @@
       transform: translateY(-2px) scale(1.09);
       z-index: 5;
       border-color: rgba(255, 255, 255, 0.58);
-      box-shadow:
-        0 8px 16px rgba(0, 0, 0, 0.85),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
     .color-tile.unlocked {
       border-color: rgba(255, 255, 255, 0.5);
       border-bottom: 2.5px solid rgba(0, 0, 0, 0.8);
-      box-shadow:
-        0 5px 12px rgba(0, 0, 0, 0.78),
-        0 0 12px rgba(255, 255, 255, 0.2),
-        inset 0 1px 1px rgba(255, 255, 255, 0.48);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.78), 0 0 12px rgba(255, 255, 255, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.48);
     }
     .color-tile-veil {
       position: absolute;
@@ -689,11 +632,8 @@
       justify-content: center;
       transition: background 0.15s ease;
     }
-    .color-tile:hover .color-tile-veil {
-      background: rgba(5, 5, 8, 0.44);
-    }
+    .color-tile:hover .color-tile-veil { background: rgba(5, 5, 8, 0.44); }
 
-    /* Schede 3D delle 8 Famiglie nella Collezione */
     .family-card-btn {
       position: relative;
       transform-style: preserve-3d;
@@ -701,40 +641,8 @@
       border-left: 1px solid rgba(255, 255, 255, 0.14);
       border-right: 1px solid rgba(255, 255, 255, 0.08);
       border-bottom: 3px solid rgba(0, 0, 0, 0.88);
-      box-shadow:
-        0 12px 24px -6px rgba(0, 0, 0, 0.88),
-        0 4px 8px -2px rgba(0, 0, 0, 0.75),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.6);
-      transition: transform 0.32s var(--ease-spring),
-                  box-shadow 0.32s var(--ease-fluid),
-                  border-color 0.3s var(--ease-fluid);
-    }
-    .family-card-btn:hover {
-      transform: translateY(-3px) scale(1.018);
-      box-shadow:
-        0 20px 34px -8px rgba(0, 0, 0, 0.94),
-        0 8px 16px -4px rgba(0, 0, 0, 0.82),
-        inset 0 1px 0 rgba(255, 255, 255, 0.34);
-    }
-    .family-card-btn:active {
-      transform: translateY(1px) scale(0.98);
-      border-bottom-width: 1px;
-      transition-duration: 0.12s;
-    }
-
-    /* Righe Graduatoria Globale */
-    .lb-player-row {
-      transition: transform 0.28s var(--ease-spring),
-                  filter 0.28s var(--ease-fluid),
-                  border-color 0.28s var(--ease-fluid),
-                  box-shadow 0.28s var(--ease-fluid);
-    }
-    .lb-player-row:hover {
-      transform: translateX(3px);
-    }
-    .lb-player-row:active {
-      transform: scale(0.985);
+      box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.88), 0 4px 8px -2px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .family-card-btn:hover {
       transform: translateY(-3px) scale(1.015);
@@ -913,6 +821,14 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Pulsante Dedicato Classifiche Globali (a sinistra di media e streak) -->
+        <button type="button" id="openLeaderboardModalBtn" title="Classifiche Globali Community" class="glass-pill px-2.5 py-1 rounded-full font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-200 hover:text-amber-300 hover:border-amber-300/40 active:scale-95 transition cursor-pointer inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-17h10v5a5 5 0 01-10 0V4zM4 6h3v3a3 3 0 01-3-3zm16 0h-3v3a3 3 0 003-3z" />
+          </svg>
+          <span class="hidden sm:inline">Classifiche</span>
+        </button>
+
         <!-- Badge Percentuale Media + Streak Attiva (alla sinistra dell'account) -->
         <div class="relative">
           <button type="button" id="avgStatsBadgeBtn" aria-haspopup="true" aria-expanded="false" title="Media precisione e streak attiva" class="glass-pill px-2.5 py-1 rounded-full font-mono-code text-[10px] sm:text-xs text-zinc-300 hover:text-white hover:border-white/30 active:scale-95 transition cursor-pointer inline-flex items-center gap-2">
@@ -972,48 +888,50 @@
     <section id="phaseStart" class="phase active visible">
       <div class="flex-1 flex flex-col justify-center py-3 sm:py-6 max-w-3xl w-full mx-auto">
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-stretch">
-          <!-- Colonna Sinistra: Pulsante Start Principale + Selettore Spazio Colore Compatto -->
-          <div class="sm:col-span-7 flex flex-col justify-between gap-2.5">
-            <button id="startBtn" class="home-stagger-1 flex-1 min-h-[140px] sm:min-h-[190px] w-full p-5 sm:p-6 rounded-3xl glass-btn-primary cursor-pointer flex flex-col justify-between text-left group">
-              <div class="flex items-center justify-between w-full">
-                <span id="startBtnMeta" class="font-mono-code text-[10px] sm:text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/10 text-zinc-800 transition-all duration-300">
-                  8-bit sRGB
-                </span>
-                <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-black/10 flex items-center justify-center transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-hover:scale-105">
-                  <svg class="w-5 h-5 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                  </svg>
-                </span>
-              </div>
-
-              <div class="mt-4">
-                <div class="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950 leading-none">
+          <!-- Colonna Sinistra: Unico Grande Riquadro "Gioca" con Selettore Spazio Colore Integrato -->
+          <div id="startBtn" role="button" tabindex="0" class="home-stagger-1 play-hero-card sm:col-span-7 min-h-[210px] sm:min-h-[260px] w-full p-5 sm:p-6 rounded-3xl cursor-pointer flex flex-col justify-between text-left group select-none">
+            <div class="flex items-start justify-between w-full gap-3">
+              <div>
+                <div class="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 leading-none">
                   Gioca
                 </div>
                 <div class="font-mono-code text-[11px] sm:text-xs font-semibold text-zinc-600 mt-1.5">
                   Memorizza e ricrea il colore
                 </div>
               </div>
-            </button>
 
-            <!-- Selettore Tipo di Colore Compatto con Riquadro Scorrevole -->
-            <div class="home-stagger-2 gamut-selector-track glass-panel p-1.5 rounded-2xl grid grid-cols-3 gap-1">
-              <div id="gamutSlidingPill" class="gamut-sliding-pill" style="transform: translateX(0px);"></div>
+              <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-black/10 flex items-center justify-center shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:scale-105">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </span>
+            </div>
 
-              <button type="button" data-gamut="srgb" class="gamut-option py-2 px-2 rounded-xl text-center cursor-pointer">
-                <div class="font-bold text-[11px] sm:text-xs text-white leading-tight">sRGB</div>
-                <div class="font-mono-code text-[9px] text-zinc-400">8-bit</div>
-              </button>
+            <!-- Selettore Spazio Colore Integrato in basso con Indicatore Scorrevole -->
+            <div class="mt-6 pt-3 border-t border-black/10">
+              <div class="flex items-center justify-between mb-1.5 px-0.5">
+                <span class="font-mono-code text-[9px] font-bold uppercase tracking-widest text-zinc-500">Modalità</span>
+                <span id="startBtnMeta" class="font-mono-code text-[10px] font-bold text-zinc-700">8-bit sRGB</span>
+              </div>
 
-              <button type="button" data-gamut="p3" class="gamut-option py-2 px-2 rounded-xl text-center cursor-pointer opacity-70 hover:opacity-100">
-                <div class="font-bold text-[11px] sm:text-xs text-white leading-tight">Display P3</div>
-                <div class="font-mono-code text-[9px] text-zinc-400">HDR</div>
-              </button>
+              <div class="gamut-selector-track">
+                <div id="gamutSlidingPill" class="gamut-sliding-pill" style="transform: translateX(0px);"></div>
 
-              <button type="button" data-gamut="deep10" class="gamut-option py-2 px-2 rounded-xl text-center cursor-pointer opacity-70 hover:opacity-100">
-                <div class="font-bold text-[11px] sm:text-xs text-white leading-tight">Studio</div>
-                <div class="font-mono-code text-[9px] text-zinc-400">10-bit</div>
-              </button>
+                <button type="button" data-gamut="srgb" class="gamut-option is-selected py-2 px-1.5 rounded-xl text-center cursor-pointer">
+                  <div class="font-extrabold text-[11px] sm:text-xs leading-tight">sRGB</div>
+                  <div class="font-mono-code text-[9px] opacity-75">8-bit</div>
+                </button>
+
+                <button type="button" data-gamut="p3" class="gamut-option py-2 px-1.5 rounded-xl text-center cursor-pointer">
+                  <div class="font-extrabold text-[11px] sm:text-xs leading-tight">Display P3</div>
+                  <div class="font-mono-code text-[9px] opacity-75">HDR</div>
+                </button>
+
+                <button type="button" data-gamut="deep10" class="gamut-option py-2 px-1.5 rounded-xl text-center cursor-pointer">
+                  <div class="font-extrabold text-[11px] sm:text-xs leading-tight">Studio</div>
+                  <div class="font-mono-code text-[9px] opacity-75">10-bit</div>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1247,22 +1165,21 @@
             <span id="detailFamilyVal" class="text-zinc-100 font-semibold leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">Neutri · #1</span>
           </div>
 
-          <!-- Controllo Temporaneo Admin per Sblocco Manuale -->
           <button type="button" id="tempToggleUnlockBtn" class="mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-extrabold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-black shadow-[0_8px_20px_rgba(251,191,36,0.35)] active:scale-[0.98] transition cursor-pointer flex items-center justify-center gap-1.5">
-            <span>⚡ Sblocca Ora (Temp)</span>
+            <span>⚡ Sblocca Colore (Temp)</span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- SCHERMATA ACCOUNT PERSONALE E GRADUATORIE -->
+    <!-- SCHERMATA ACCOUNT PERSONALE (STILE MORBIDO, ESSENZIALE E CON SELETTORE COLORE INTEGRATO) -->
     <div id="accountProfileModal" style="display: none;" class="fluid-modal fixed inset-0 z-50 bg-[#050509]/[0.96] backdrop-blur-2xl flex-col overflow-hidden">
       <!-- Barra Superiore Fissa -->
-      <div class="flex items-center justify-between shrink-0 px-3.5 py-2.5 sm:px-8 sm:py-3.5 border-b border-white/10 max-w-4xl w-full mx-auto bg-[#050509]/90 backdrop-blur-xl z-20">
+      <div class="flex items-center justify-between shrink-0 px-4 py-3 sm:px-8 sm:py-4 border-b border-white/10 max-w-3xl w-full mx-auto bg-[#050509]/90 backdrop-blur-xl z-20">
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-2 h-2 rounded-full rainbow-dot shrink-0"></span>
           <span class="font-mono-code text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-300 truncate">
-            Account & Classifiche Globali
+            Il Tuo Profilo RGB
           </span>
         </div>
         <button type="button" id="closeAccountModalBtn" aria-label="Chiudi profilo account" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
@@ -1271,27 +1188,27 @@
       </div>
 
       <!-- Area Scorrevole Mobile/Desktop -->
-      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll px-3.5 pt-3 pb-10 sm:px-8 sm:py-5">
-        <div class="flex flex-col gap-3.5 sm:gap-4 max-w-4xl w-full mx-auto">
-          <!-- Scheda Hero Profilo Personale -->
-          <div id="profileHeroCard" class="w-full rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-white/20 shadow-[0_28px_65px_-12px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.28)] relative overflow-hidden transition-all duration-500" style="background: linear-gradient(135deg, #09090e 0%, #12121a 55%, #1d1d29 100%);">
-            <div class="flex flex-col md:flex-row items-stretch justify-between gap-4 sm:gap-7 relative z-10">
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll px-4 pt-4 pb-10 sm:px-8 sm:py-6 flex flex-col md:justify-center">
+        <div class="flex flex-col gap-3.5 max-w-3xl w-full mx-auto">
+          <!-- Scheda Hero Unica con Selettore Colore Integrato all'Interno -->
+          <div id="profileHeroCard" class="w-full rounded-[28px] p-5 sm:p-7 border border-white/20 shadow-[0_28px_65px_-12px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.28)] relative overflow-hidden transition-all duration-500" style="background: linear-gradient(135deg, #09090e 0%, #12121a 55%, #1d1d29 100%);">
+            <div class="flex flex-col md:flex-row items-stretch justify-between gap-5 sm:gap-7 relative z-10">
               <div class="flex-1 w-full flex flex-col justify-between min-w-0">
                 <div>
-                  <div class="flex items-center gap-3 sm:gap-4">
+                  <div class="flex items-center gap-3.5 sm:gap-4">
                     <div class="relative shrink-0">
-                      <img id="accountAvatarImg" src="" alt="Avatar Utente" class="hidden w-12 h-12 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/30 shadow-lg" />
-                      <div id="accountAvatarFallback" class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-white/[0.08] border border-white/20 flex items-center justify-center text-lg sm:text-2xl font-black text-white shadow-lg">
+                      <img id="accountAvatarImg" src="" alt="Avatar Utente" class="hidden w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/30 shadow-lg" />
+                      <div id="accountAvatarFallback" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/[0.08] border border-white/20 flex items-center justify-center text-xl sm:text-2xl font-black text-white shadow-lg">
                         RGB
                       </div>
                     </div>
 
                     <div class="min-w-0 flex-1">
                       <div id="profileNameDisplayRow" class="flex items-center gap-2">
-                        <h2 id="accountDisplayName" class="text-lg sm:text-2xl font-extrabold tracking-tight text-white truncate drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
+                        <h2 id="accountDisplayName" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white truncate drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
                           Giocatore Ospite
                         </h2>
-                        <button type="button" id="editProfileNameBtn" title="Modifica nome utente" class="glass-pill w-7 h-7 rounded-lg flex items-center justify-center text-zinc-200 hover:text-white active:scale-90 transition cursor-pointer shrink-0">
+                        <button type="button" id="editProfileNameBtn" title="Modifica nome utente" class="glass-pill w-7 h-7 rounded-xl flex items-center justify-center text-zinc-200 hover:text-white active:scale-90 transition cursor-pointer shrink-0">
                           ✎
                         </button>
                       </div>
@@ -1306,45 +1223,45 @@
                         </button>
                       </div>
 
-                      <div id="accountEmailText" class="font-mono-code text-[10px] sm:text-xs text-zinc-300/85 break-words sm:truncate mt-0.5 sm:mt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
-                        Accedi con Google per sincronizzare e sbloccare il colore preferito
+                      <div id="accountEmailText" class="font-mono-code text-[10px] sm:text-xs text-zinc-300/85 break-words sm:truncate mt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                        Accedi con Google per sincronizzare i progressi e personalizzare il colore
                       </div>
                     </div>
                   </div>
 
                   <!-- 8 Statistiche Personali -->
-                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2.5 mt-3.5 sm:mt-4">
-                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 mt-4 sm:mt-5">
+                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
                       <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Record</div>
                       <div id="accountStatBest" class="font-mono-code text-xs sm:text-base font-extrabold text-amber-300 mt-0.5 truncate">-</div>
                     </div>
 
-                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
                       <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Precisione Media</div>
                       <div id="accountStatAvg" class="font-mono-code text-xs sm:text-base font-extrabold text-sky-300 mt-0.5 truncate">-</div>
                     </div>
 
-                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
                       <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Sbloccati</div>
                       <div id="accountStatUnlocked" class="font-mono-code text-xs sm:text-base font-extrabold text-white mt-0.5 truncate">0</div>
                     </div>
 
-                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
                       <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Round Giocati</div>
                       <div id="accountStatRounds" class="font-mono-code text-xs sm:text-base font-extrabold text-zinc-200 mt-0.5 truncate">0</div>
                     </div>
 
-                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
                       <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Record Streak</div>
                       <div id="accountStatBestStreak" class="font-mono-code text-xs sm:text-base font-extrabold text-emerald-300 mt-0.5 truncate">0 🔥</div>
                     </div>
 
-                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
                       <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Perfetti 100%</div>
                       <div id="accountStatPerfects" class="font-mono-code text-xs sm:text-base font-extrabold text-yellow-300 mt-0.5 truncate">0 ★</div>
                     </div>
 
-                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
                       <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Famiglia Top</div>
                       <div class="font-mono-code text-[11px] sm:text-sm font-extrabold text-zinc-100 mt-0.5 sm:mt-1 truncate flex items-center gap-1.5">
                         <span id="accountStatTopFamilyDot" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
@@ -1352,16 +1269,16 @@
                       </div>
                     </div>
 
-                    <div class="rounded-xl sm:rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-2 sm:p-2.5 shadow-inner">
+                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
                       <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Spettro 16.7M</div>
                       <div id="accountStatSpectrumPct" class="font-mono-code text-[11px] sm:text-sm font-extrabold text-purple-300 mt-0.5 sm:mt-1 truncate">0.0000%</div>
                     </div>
                   </div>
                 </div>
 
-                <!-- Pulsanti Accesso Google / Colore Preferito -->
-                <div class="flex flex-wrap items-center gap-2 mt-3.5 sm:mt-4">
-                  <button type="button" id="googleSignInBtn" class="px-3.5 py-2 rounded-xl bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-xs shadow-lg active:scale-[0.98] transition cursor-pointer inline-flex items-center gap-2">
+                <!-- Pulsanti Accesso Google / Attiva Selezione Colore -->
+                <div class="flex flex-wrap items-center gap-2 mt-4">
+                  <button type="button" id="googleSignInBtn" class="px-4 py-2 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-xs shadow-lg active:scale-[0.98] transition cursor-pointer inline-flex items-center gap-2">
                     <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
                       <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
                       <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.02v3.14C3.05 21.2 7.24 24 12 24Z"/>
@@ -1371,24 +1288,24 @@
                     <span>Accedi con Google</span>
                   </button>
 
-                  <button type="button" id="googleSignOutBtn" class="hidden px-3.5 py-2 rounded-xl bg-black/60 hover:bg-black/80 text-zinc-200 border border-white/20 font-semibold text-xs active:scale-[0.98] transition cursor-pointer">
+                  <button type="button" id="googleSignOutBtn" class="hidden px-4 py-2 rounded-2xl bg-black/55 hover:bg-black/80 text-zinc-200 border border-white/20 font-semibold text-xs active:scale-[0.98] transition cursor-pointer">
                     Esci
                   </button>
 
-                  <button type="button" id="openFavPickerBtn" class="px-3.5 py-2 rounded-xl bg-black/60 hover:bg-black/80 text-white border border-white/25 font-semibold text-xs active:scale-[0.98] transition cursor-pointer inline-flex items-center gap-1.5">
+                  <button type="button" id="openFavPickerBtn" class="px-4 py-2 rounded-2xl bg-black/55 hover:bg-black/80 text-white border border-white/25 font-semibold text-xs active:scale-[0.98] transition cursor-pointer inline-flex items-center gap-2">
                     <span id="favBtnDot" class="w-2.5 h-2.5 rounded-full bg-zinc-500 border border-white/40 shrink-0"></span>
                     <span id="favBtnLabel">Accedi per colore preferito</span>
                   </button>
                 </div>
               </div>
 
-              <!-- Mini Card 3D Colore Preferito (compatta su mobile, verticale su desktop) -->
-              <div class="w-full md:w-[195px] shrink-0 flex flex-col items-center justify-center">
-                <div class="swatch-3d-stage w-full md:max-w-[195px]">
+              <!-- Mini Card 3D Colore Preferito -->
+              <div class="w-full md:w-[200px] shrink-0 flex flex-col items-center justify-center">
+                <div class="swatch-3d-stage w-full md:max-w-[200px]">
                   <div class="swatch-3d-shadow-base"></div>
-                  <button type="button" id="favMiniCardBtn" title="Imposta il tuo colore preferito (richiede accesso Google)" class="swatch-3d-card w-full h-[96px] sm:h-[120px] md:h-[195px] rounded-2xl overflow-hidden flex flex-row md:flex-col items-center md:items-stretch justify-between p-3 sm:p-3.5 text-left cursor-pointer bg-[#121218] gap-3">
+                  <button type="button" id="favMiniCardBtn" title="Tocca per scegliere il tuo colore preferito" class="swatch-3d-card w-full h-[96px] sm:h-[120px] md:h-[205px] rounded-2xl overflow-hidden flex flex-row md:flex-col items-center md:items-stretch justify-between p-3.5 text-left cursor-pointer bg-[#121218] gap-3">
                     <div class="swatch-3d-depth-content flex items-center justify-between gap-1 shrink-0">
-                      <span class="font-mono-code text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-black/65 text-zinc-200 border border-white/20">
+                      <span class="font-mono-code text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-black/65 text-zinc-200 border border-white/20">
                         Preferito
                       </span>
                     </div>
@@ -1407,76 +1324,94 @@
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Selettore Colore Preferito (solo utenti loggati) -->
-          <div id="favPickerDrawer" class="hidden rounded-2xl bg-[#0d0d13]/95 border border-white/20 p-3.5 sm:p-4 space-y-3 shadow-2xl">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <h3 class="text-xs sm:text-sm font-bold text-white">Scegli il tuo Colore Preferito</h3>
-                <p class="font-mono-code text-[10px] text-zinc-400">Seleziona dai tuoi colori sbloccati oppure inserisci un #HEX</p>
+            <!-- Selezione Colore Integrata Direttamente dentro il Riquadro Profilo -->
+            <div id="favPickerDrawer" class="hidden relative z-10 mt-5 pt-4 border-t border-white/15 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-bold text-white">Colore Preferito del Profilo</div>
+                  <div class="font-mono-code text-[10px] text-zinc-300/80">Scegli dai tuoi colori sbloccati oppure inserisci un #HEX</div>
+                </div>
+                <button type="button" id="closeFavPickerBtn" class="glass-pill px-3 py-1 rounded-xl font-mono-code text-[10px] text-zinc-200 hover:text-white cursor-pointer shrink-0">
+                  Chiudi
+                </button>
               </div>
-              <button type="button" id="closeFavPickerBtn" class="glass-pill px-2.5 py-1 rounded-lg font-mono-code text-[10px] text-zinc-300 hover:text-white cursor-pointer shrink-0">
-                Chiudi
-              </button>
-            </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <input type="text" id="favHexCustomInput" value="#" maxlength="7" placeholder="#FF5733" class="w-28 bg-black/75 text-white border border-white/20 rounded-xl px-2.5 py-1.5 font-mono-code text-xs uppercase focus:outline-none focus:border-white/50" />
-              <button type="button" id="applyFavHexBtn" class="px-3 py-1.5 rounded-xl bg-white text-black font-bold text-xs cursor-pointer hover:bg-zinc-200 transition">
-                Imposta #HEX
-              </button>
-              <button type="button" id="clearFavColorBtn" class="glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[11px] text-zinc-300 hover:text-white cursor-pointer">
-                Rimuovi preferito
-              </button>
-            </div>
-
-            <div>
-              <div class="font-mono-code text-[10px] uppercase tracking-wider text-zinc-400 mb-1.5">
-                I tuoi colori sbloccati (<span id="favUnlockedCountLabel">0</span>)
+              <div class="flex flex-wrap items-center gap-2">
+                <input type="text" id="favHexCustomInput" value="#" maxlength="7" placeholder="#FF5733" class="w-28 bg-black/70 text-white border border-white/25 rounded-xl px-3 py-1.5 font-mono-code text-xs uppercase focus:outline-none focus:border-white/60" />
+                <button type="button" id="applyFavHexBtn" class="px-3.5 py-1.5 rounded-xl bg-white text-black font-bold text-xs cursor-pointer hover:bg-zinc-200 transition">
+                  Applica #HEX
+                </button>
+                <button type="button" id="clearFavColorBtn" class="glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[11px] text-zinc-200 hover:text-white cursor-pointer">
+                  Rimuovi
+                </button>
               </div>
-              <div id="favUnlockedSwatchesGrid" class="grid grid-cols-8 sm:grid-cols-12 gap-1.5 max-h-36 overflow-y-auto vault-scroll p-1.5 rounded-xl bg-black/50 border border-white/10"></div>
+
+              <div>
+                <div class="font-mono-code text-[10px] uppercase tracking-wider text-zinc-300/75 mb-1.5">
+                  I tuoi colori sbloccati (<span id="favUnlockedCountLabel">0</span>)
+                </div>
+                <div id="favUnlockedSwatchesGrid" class="grid grid-cols-8 sm:grid-cols-12 gap-1.5 max-h-32 overflow-y-auto vault-scroll p-2 rounded-2xl bg-black/45 border border-white/15"></div>
+              </div>
             </div>
           </div>
 
           <!-- Messaggi di Stato -->
-          <div id="accountNoticeBox" class="hidden rounded-2xl px-3.5 py-2.5 font-mono-code text-[11px] border"></div>
+          <div id="accountNoticeBox" class="hidden rounded-2xl px-4 py-2.5 font-mono-code text-[11px] border"></div>
+        </div>
+      </div>
+    </div>
 
-          <!-- GRADUATORIE GLOBALI UTENTI -->
-          <div class="rounded-2xl sm:rounded-3xl bg-[#0b0b11]/90 border border-white/15 p-3.5 sm:p-5 shadow-xl">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div>
-                <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Community RGB · Clicca un giocatore per il profilo</div>
-                <h3 class="text-sm sm:text-base font-extrabold text-white flex flex-wrap items-center gap-2">
-                  <span>Graduatorie Globali</span>
-                  <span id="leaderboardMyRankBadge" class="hidden font-mono-code text-[10px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-300/35">
-                    La tua pos: #-
-                  </span>
-                </h3>
-              </div>
+    <!-- SCHERMATA DEDICATA CLASSIFICHE GLOBALI (APRIBILE DALL'ICONA TROFEO IN ALTO A DESTRA) -->
+    <div id="leaderboardModal" style="display: none;" class="fluid-modal fixed inset-0 z-50 bg-[#050509]/[0.96] backdrop-blur-2xl flex-col overflow-hidden">
+      <!-- Barra Superiore Fissa -->
+      <div class="flex items-center justify-between shrink-0 px-4 py-3 sm:px-8 sm:py-4 border-b border-white/10 max-w-3xl w-full mx-auto bg-[#050509]/90 backdrop-blur-xl z-20">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24] shrink-0"></span>
+          <span class="font-mono-code text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-300 truncate">
+            Classifiche Globali Community
+          </span>
+        </div>
+        <button type="button" id="closeLeaderboardModalBtn" aria-label="Chiudi classifiche" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
 
-              <button type="button" id="refreshLeaderboardBtn" class="glass-pill px-2.5 py-1 rounded-xl font-mono-code text-[10px] font-semibold text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer">
-                ↻ Aggiorna
-              </button>
+      <!-- Contenuto Classifiche -->
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll px-4 pt-4 pb-10 sm:px-8 sm:py-6">
+        <div class="max-w-3xl w-full mx-auto rounded-[28px] bg-[#0b0b11]/90 border border-white/15 p-4 sm:p-6 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Tocca un giocatore per vedere il profilo pubblico</div>
+              <h3 class="text-base sm:text-xl font-extrabold text-white flex flex-wrap items-center gap-2 mt-0.5">
+                <span>Graduatorie Globali</span>
+                <span id="leaderboardMyRankBadge" class="hidden font-mono-code text-[10px] px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-300/35">
+                  La tua pos: #-
+                </span>
+              </h3>
             </div>
 
-            <!-- Schede Categoria Classifica -->
-            <div class="grid grid-cols-3 gap-1 sm:gap-1.5 mb-3 bg-black/55 p-1 rounded-xl border border-white/10">
-              <button type="button" data-lb-tab="unlocked" class="lb-tab-btn py-1.5 px-1.5 sm:px-2 rounded-lg font-mono-code text-[10px] sm:text-xs font-bold text-white bg-white/15 border border-white/25 transition cursor-pointer truncate">
-                Colori Sbloccati
-              </button>
-              <button type="button" data-lb-tab="accuracy" class="lb-tab-btn py-1.5 px-1.5 sm:px-2 rounded-lg font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer truncate">
-                Precisione Media
-              </button>
-              <button type="button" data-lb-tab="streak" class="lb-tab-btn py-1.5 px-1.5 sm:px-2 rounded-lg font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer truncate">
-                Record Streak
-              </button>
-            </div>
+            <button type="button" id="refreshLeaderboardBtn" class="glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer">
+              ↻ Aggiorna
+            </button>
+          </div>
 
-            <div id="leaderboardListContainer" class="space-y-1.5 max-h-64 overflow-y-auto vault-scroll pr-0.5">
-              <div class="py-6 text-center font-mono-code text-xs text-zinc-400">
-                Caricamento graduatoria in corso...
-              </div>
+          <!-- Schede Categoria Classifica -->
+          <div class="grid grid-cols-3 gap-1.5 mb-4 bg-black/55 p-1 rounded-2xl border border-white/10">
+            <button type="button" data-lb-tab="unlocked" class="lb-tab-btn py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-bold text-white bg-white/15 border border-white/25 transition cursor-pointer truncate">
+              Colori Sbloccati
+            </button>
+            <button type="button" data-lb-tab="accuracy" class="lb-tab-btn py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer truncate">
+              Precisione Media
+            </button>
+            <button type="button" data-lb-tab="streak" class="lb-tab-btn py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer truncate">
+              Record Streak
+            </button>
+          </div>
+
+          <div id="leaderboardListContainer" class="space-y-2 max-h-[58dvh] overflow-y-auto vault-scroll pr-0.5">
+            <div class="py-8 text-center font-mono-code text-xs text-zinc-400">
+              Caricamento graduatoria in corso...
             </div>
           </div>
         </div>
@@ -2457,6 +2392,23 @@
       const closeAccountBtn = document.getElementById("closeAccountModalBtn");
       const noticeBox = document.getElementById("accountNoticeBox");
 
+      const leaderboardModal = document.getElementById("leaderboardModal");
+      const openLeaderboardBtn = document.getElementById("openLeaderboardModalBtn");
+      const closeLeaderboardBtn = document.getElementById("closeLeaderboardModalBtn");
+
+      if (openLeaderboardBtn && leaderboardModal) {
+        openLeaderboardBtn.addEventListener("click", () => {
+          openFluidModal(leaderboardModal);
+          fetchGlobalLeaderboardData();
+        });
+      }
+
+      if (closeLeaderboardBtn && leaderboardModal) {
+        closeLeaderboardBtn.addEventListener("click", () => {
+          closeFluidModal(leaderboardModal);
+        });
+      }
+
       if (openAccountBtn && accountModal) {
         let touchExpandTimer = null;
         openAccountBtn.addEventListener("touchstart", () => {
@@ -2470,7 +2422,6 @@
         openAccountBtn.addEventListener("click", () => {
           updateProfileAccountUI();
           openFluidModal(accountModal);
-          fetchGlobalLeaderboardData();
         });
       }
 
@@ -2563,6 +2514,11 @@
           return;
         }
         if (!favDrawer) return;
+        const isHidden = favDrawer.classList.contains("hidden");
+        if (!isHidden) {
+          favDrawer.classList.add("hidden");
+          return;
+        }
         renderFavoriteSwatchesDrawer();
         favDrawer.classList.remove("hidden");
         favDrawer.classList.remove("fluid-subview-enter");
@@ -3558,7 +3514,7 @@
       const slidingPill = document.getElementById("gamutSlidingPill");
       const activeBtn = document.querySelector(`.gamut-option[data-gamut="${gamutId}"]`);
       if (slidingPill && activeBtn) {
-        const offsetPx = activeBtn.offsetLeft - 6;
+        const offsetPx = activeBtn.offsetLeft - 4;
         slidingPill.style.width = `${activeBtn.offsetWidth}px`;
         slidingPill.style.transform = `translateX(${offsetPx}px)`;
       }
@@ -3566,9 +3522,9 @@
       document.querySelectorAll(".gamut-option").forEach((btn) => {
         const isSelected = btn.dataset.gamut === gamutId;
         if (isSelected) {
-          btn.classList.remove("opacity-70");
+          btn.classList.add("is-selected");
         } else {
-          btn.classList.add("opacity-70");
+          btn.classList.remove("is-selected");
         }
       });
 
@@ -3826,51 +3782,22 @@
       }
 
       document.querySelectorAll(".gamut-option").forEach((btn) => {
-        btn.addEventListener("click", () => selectGamut(btn.dataset.gamut));
-      });
-
-      const gamutBadgeBtn = document.getElementById("activeGamutBadge");
-      const gamutDropdown = document.getElementById("gamutQuickDropdown");
-      const statsBadgeBtn = document.getElementById("avgStatsBadgeBtn");
-      const statsDropdown = document.getElementById("statsQuickDropdown");
-
-      if (gamutBadgeBtn && gamutDropdown) {
-        gamutBadgeBtn.addEventListener("click", (e) => {
+        btn.addEventListener("click", (e) => {
           e.stopPropagation();
-          if (statsDropdown) statsDropdown.classList.add("hidden");
-          gamutDropdown.classList.toggle("hidden");
-        });
-      }
-
-      document.querySelectorAll(".quick-gamut-item").forEach((item) => {
-        item.addEventListener("click", (e) => {
-          e.stopPropagation();
-          selectGamut(item.dataset.quickGamut);
-          if (gamutDropdown) gamutDropdown.classList.add("hidden");
+          selectGamut(btn.dataset.gamut);
         });
       });
 
-      // Dropdown statistiche e streak nell'header
-      if (statsBadgeBtn && statsDropdown) {
-        statsBadgeBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          if (gamutDropdown) gamutDropdown.classList.add("hidden");
-          const willOpen = statsDropdown.classList.contains("hidden");
-          statsDropdown.classList.toggle("hidden");
-          if (willOpen) {
-            statsDropdown.classList.remove("fluid-dropdown-enter");
-            void statsDropdown.offsetWidth;
-            statsDropdown.classList.add("fluid-dropdown-enter");
+      const startBtnEl = document.getElementById("startBtn");
+      if (startBtnEl) {
+        startBtnEl.addEventListener("click", startNewRound);
+        startBtnEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            startNewRound();
           }
         });
       }
-
-      document.addEventListener("click", () => {
-        if (gamutDropdown) gamutDropdown.classList.add("hidden");
-        if (statsDropdown) statsDropdown.classList.add("hidden");
-      });
-
-      document.getElementById("startBtn").addEventListener("click", startNewRound);
       document.getElementById("skipBtn").addEventListener("click", goToGuessPhase);
       document.getElementById("confirmBtn").addEventListener("click", evaluateRound);
       document.getElementById("nextRoundBtn").addEventListener("click", startNewRound);
@@ -3883,6 +3810,18 @@
 
       document.getElementById("headerMenuBtn").addEventListener("click", backToMenu);
       document.getElementById("changeGamutBtn").addEventListener("click", backToMenu);
+
+      const statsBadgeBtn = document.getElementById("avgStatsBadgeBtn");
+      const statsDropdown = document.getElementById("statsQuickDropdown");
+      if (statsBadgeBtn && statsDropdown) {
+        statsBadgeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          statsDropdown.classList.toggle("hidden");
+        });
+        document.addEventListener("click", () => {
+          statsDropdown.classList.add("hidden");
+        });
+      }
 
       ["R", "G", "B"].forEach((ch) => {
         const rangeEl = document.getElementById(`range${ch}`);
@@ -4074,7 +4013,7 @@
         const activeBtn = document.querySelector(`.gamut-option[data-gamut="${activeGamut}"]`);
         if (slidingPill && activeBtn) {
           slidingPill.style.width = `${activeBtn.offsetWidth}px`;
-          slidingPill.style.transform = `translateX(${activeBtn.offsetLeft - 6}px)`;
+          slidingPill.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
         }
         const shadesView = document.getElementById("collectionShadesView");
         if (shadesView && !shadesView.classList.contains("hidden")) renderVirtualShadesGrid();
