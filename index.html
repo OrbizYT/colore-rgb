@@ -815,6 +815,15 @@
     <!-- 2. SCHERMATA INIZIALE -->
     <section id="phaseStart" class="phase active visible">
       <div class="flex-1 flex flex-col justify-between py-2 sm:py-3">
+        <!-- INIZIO BADGE TEMPORANEO ALFA 1.0 (da rimuovere in seguito) -->
+        <div id="alfaVersionBanner" class="flex items-center justify-center mb-1">
+          <span class="glass-pill inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full font-mono-code text-[10px] sm:text-xs font-bold tracking-wider uppercase text-amber-300 border-amber-400/35">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            Alfa 1.0
+          </span>
+        </div>
+        <!-- FINE BADGE TEMPORANEO ALFA 1.0 -->
+
         <!-- Intestazione Sezione -->
         <div class="flex items-end justify-between px-0.5">
           <div>
@@ -1331,10 +1340,6 @@
     // =========================================================================
     // MOTORE COLLEZIONE COMPLETA 16.777.216 COLORI (24-BIT RGB PARTIZIONATI)
     // =========================================================================
-    // Tutte le 16.777.216 combinazioni (256^3) sono partizionate in 8 famiglie
-    // cromatiche esatte e disgiunte. Ogni colore ha un indice intero univoco
-    // all'interno della propria famiglia, così l'intera griglia da milioni di
-    // quadratini è esplorabile istantaneamente senza consumare memoria.
     const COLOR_FAMILIES = [
       { id: "red",     name: "Rosso",     accent: "#ef4444", desc: "345° – 15°" },
       { id: "orange",  name: "Arancione", accent: "#f97316", desc: "15° – 45°" },
@@ -1347,15 +1352,14 @@
     ];
 
     const STORAGE_KEY = "rgb_calib_16m_unlocked_v1";
-    let unlockedSet = new Set(); // Contiene gli interi 24-bit (r<<16 | g<<8 | b)
-    let familyBuckets = {};      // familyId -> Uint32Array con tutti i colori esatti della famiglia
+    let unlockedSet = new Set();
+    let familyBuckets = {};
     let activeFamilyId = "red";
-    let activeFilterMode = "all"; // "all" | "unlocked" | "locked"
-    let activeSearchMode = "hex"; // "hex" | "rgb"
+    let activeFilterMode = "all";
+    let activeSearchMode = "hex";
     let filteredBucketCache = { familyId: null, mode: null, size: -1, list: null };
-    let liveSearchBucket = null; // Uint32Array dei colori che corrispondono alla ricerca live
+    let liveSearchBucket = null;
 
-    // Converte (r,g,b) in intero 24-bit e viceversa
     function rgbToInt(r, g, b) {
       return ((r & 255) << 16) | ((g & 255) << 8) | (b & 255);
     }
@@ -1368,7 +1372,6 @@
       };
     }
 
-    // Calcolo veloce HSL (h in [0,360), s in [0,1], l in [0,1])
     function rgbToHslValues(r, g, b) {
       const rn = r / 255;
       const gn = g / 255;
@@ -1386,12 +1389,10 @@
       return { h, s, l };
     }
 
-    // Classificazione deterministica di ciascuno dei 16.777.216 colori
     function classifyRgb24(r, g, b) {
       const max = Math.max(r, g, b);
       const min = Math.min(r, g, b);
       const delta = max - min;
-      // Colori acromatici (neri, grigi, bianchi quasi puri)
       if (delta < 16 || max < 18 || (min > 238 && delta < 22)) {
         return "neutral";
       }
@@ -1410,7 +1411,6 @@
       return "purple";
     }
 
-    // Partiziona tutti i 16.777.216 colori nelle 8 famiglie (eseguito in ~140ms)
     function initAll16MillionBuckets() {
       const counts = {
         red: 0, orange: 0, yellow: 0, green: 0,
@@ -1439,7 +1439,6 @@
       }
     }
 
-    // Persistenza locale compatibile con Google Sites (localStorage + window.name fallback)
     function loadUnlockedColors() {
       let raw = null;
       try {
@@ -1467,18 +1466,13 @@
       const serialized = JSON.stringify(Array.from(unlockedSet));
       try {
         window.localStorage.setItem(STORAGE_KEY, serialized);
-      } catch (e) {
-        // Fallback silenzioso in caso di iframe con storage ristretto
-      }
+      } catch (e) {}
       try {
         window.name = "RGB16M:" + serialized;
-      } catch (e) {
-        // Ignora
-      }
+      } catch (e) {}
       updateCollectionCounters();
     }
 
-    // Sblocca il singolo colore originale (1x1) se precisione >= 90%
     function unlockOriginalTargetColor(r, g, b, gamutId) {
       const r8 = gamutId === "deep10" ? Math.round((r / 1023) * 255) : Math.round(r);
       const g8 = gamutId === "deep10" ? Math.round((g / 1023) * 255) : Math.round(g);
@@ -1523,7 +1517,6 @@
       if (bestStreakEl) bestStreakEl.textContent = `${bestStreak}`;
     }
 
-    // Renderizza le 8 famiglie cromatiche nel pannello principale della collezione
     function renderFamiliesGrid() {
       const grid = document.getElementById("familiesGrid");
       if (!grid) return;
@@ -1561,7 +1554,6 @@
       });
     }
 
-    // Apre la griglia virtualizzata dei quadratini per la famiglia scelta (o per "all_mine")
     function openFamilyShades(familyId, scrollToIndex = null, filterMode = null) {
       activeFamilyId = familyId;
       if (filterMode) activeFilterMode = filterMode;
@@ -1606,7 +1598,6 @@
       if (scrubber) scrubber.value = "0";
       if (scrubberLabel) scrubberLabel.textContent = "0%";
 
-      // Attende la fine della transizione della fase prima di misurare il viewport
       setTimeout(() => {
         requestAnimationFrame(() => {
           renderVirtualShadesGrid();
@@ -1669,7 +1660,6 @@
       }
 
       if (mode === "all") {
-        // Nella scheda "Tutti", manda in cima i colori già sbloccati seguiti da quelli bloccati
         const unlockedInFam = [];
         unlockedSet.forEach((intVal) => {
           const { r, g, b } = intToRgb(intVal);
@@ -1678,7 +1668,6 @@
           }
         });
 
-        // Se non ci sono colori sbloccati in questa famiglia, restituisci direttamente il bucket base
         if (unlockedInFam.length === 0) {
           filteredBucketCache = {
             familyId,
@@ -1739,7 +1728,6 @@
       return result;
     }
 
-    // Rendering virtualizzato ad altissime prestazioni: disegna solo i quadratini visibili nello schermo
     function renderVirtualShadesGrid() {
       const viewport = document.getElementById("shadesViewport");
       const spacer = document.getElementById("shadesSpacer");
@@ -1773,7 +1761,6 @@
       const rowHeight = window.innerWidth >= 640 ? 44 : 38;
       const totalRows = Math.ceil(bucket.length / cols);
 
-      // Altezza virtuale proporzionale con clamping sicuro per evitare RangeError
       const maxBrowserHeight = 4000000;
       const rawHeight = totalRows * rowHeight;
       const scale = rawHeight > maxBrowserHeight ? maxBrowserHeight / rawHeight : 1;
@@ -1796,7 +1783,6 @@
       const viewH = Math.min(800, Math.max(viewport.clientHeight || 340, 340));
 
       const startRow = Math.max(0, Math.min(totalRows - 1, Math.floor(scrollTop / rowHeight) - 1));
-      // Limite rigido: massimo 28 righe per frame per prevenire qualsiasi string overflow
       const endRow = Math.min(
         totalRows - 1,
         startRow + 28,
@@ -1848,7 +1834,6 @@
       layer.innerHTML = chunks.join("");
     }
 
-    // Apre la card con tutte le caratteristiche del singolo quadratino cliccato
     function openColorDetailCard(intVal, bucketIdx) {
       const { r, g, b } = intToRgb(intVal);
       const isUnlocked = unlockedSet.has(intVal);
@@ -1864,9 +1849,6 @@
       const validIndex = Number.isInteger(bucketIdx) && bucketIdx >= 0 ? bucketIdx : 0;
       const contrastCol = getContrastColor(r, g, b, "srgb");
 
-      // Sfondo della schermata con sfumatura marcata del colore specifico da destra verso il nero a sinistra
-      modal.style.background = `linear-gradient(270deg, rgba(${r}, ${g}, ${b}, 0.56) 0%, rgba(${r}, ${g}, ${b}, 0.24) 44%, rgba(8, 8, 12, 0.97) 82%, rgba(6, 6, 9, 0.99) 100%)`;
-
       swatch.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
       const bottomHexEl = document.getElementById("detailCardBottomHex");
       if (bottomHexEl) {
@@ -1874,7 +1856,6 @@
         bottomHexEl.style.color = contrastCol;
       }
 
-      // Sfondo schermata e blocchi laterali con sfumatura pura da destra (esatto colore) verso sinistra (nero)
       modal.style.background = `linear-gradient(270deg, rgba(${r}, ${g}, ${b}, 0.42) 0%, rgba(${r}, ${g}, ${b}, 0.14) 48%, #07070b 100%)`;
 
       const cardGradient = `linear-gradient(270deg, rgb(${r}, ${g}, ${b}) 0%, rgba(${r}, ${g}, ${b}, 0.52) 48%, #0c0c10 100%)`;
@@ -1999,7 +1980,6 @@
       return { r, g, b };
     }
 
-    // Genera in tempo reale tutti i colori compatibili con i caratteri/canali digitati
     function buildLiveMatchingColors() {
       if (activeSearchMode === "hex") {
         const inputEl = document.getElementById("collectionColorSearchInput");
@@ -2495,7 +2475,6 @@
       }
       updatePlayerStatsUI();
 
-      // Aggiorna card Target e Tuo
       document.getElementById("origSwatch").style.backgroundColor = formatCssColor(target.r, target.g, target.b, activeGamut);
       document.getElementById("origHex").textContent = formatHex(target.r, target.g, target.b, activeGamut);
       document.getElementById("origRgb").textContent = `rgb(${target.r}, ${target.g}, ${target.b})`;
@@ -2541,7 +2520,6 @@
       setTimeout(() => origCard.classList.add("reveal"), 80);
       setTimeout(() => userCard.classList.add("reveal"), 180);
 
-      // Animazione anello SVG e conteggio percentuale
       const ring = document.getElementById("scoreRingProgress");
       const scoreDisplay = document.getElementById("scoreDisplay");
       const radius = 74;
@@ -2589,12 +2567,10 @@
       updatePlayerStatsUI();
       selectGamut("srgb");
 
-      // Selettori modalità nella schermata iniziale
       document.querySelectorAll(".gamut-option").forEach((btn) => {
         btn.addEventListener("click", () => selectGamut(btn.dataset.gamut));
       });
 
-      // Dropdown rapido spazio colore nell'header
       const gamutBadgeBtn = document.getElementById("activeGamutBadge");
       const gamutDropdown = document.getElementById("gamutQuickDropdown");
       const statsBadgeBtn = document.getElementById("avgStatsBadgeBtn");
@@ -2616,7 +2592,6 @@
         });
       });
 
-      // Dropdown statistiche e streak nell'header
       if (statsBadgeBtn && statsDropdown) {
         statsBadgeBtn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -2630,7 +2605,6 @@
         if (statsDropdown) statsDropdown.classList.add("hidden");
       });
 
-      // Pulsanti navigazione principale
       document.getElementById("startBtn").addEventListener("click", startNewRound);
       document.getElementById("skipBtn").addEventListener("click", goToGuessPhase);
       document.getElementById("confirmBtn").addEventListener("click", evaluateRound);
@@ -2648,7 +2622,6 @@
       document.getElementById("headerMenuBtn").addEventListener("click", backToMenu);
       document.getElementById("changeGamutBtn").addEventListener("click", backToMenu);
 
-      // Controlli Slider, Input numerici e Pulsanti +/-
       ["R", "G", "B"].forEach((ch) => {
         const rangeEl = document.getElementById(`range${ch}`);
         const numEl = document.getElementById(`num${ch}`);
@@ -2669,7 +2642,6 @@
         });
       });
 
-      // Collezione 16.777.216 Colori
       document.getElementById("openCollectionBtn").addEventListener("click", openCollectionScreen);
       document.getElementById("openAllMyColorsBtn").addEventListener("click", () => openFamilyShades("all_mine"));
 
@@ -2692,7 +2664,6 @@
         });
       });
 
-      // Griglia virtualizzata: scroll e scrubber
       const shadesViewport = document.getElementById("shadesViewport");
       const shadesScrubber = document.getElementById("shadesScrubberSlider");
       const shadesGridLayer = document.getElementById("shadesGridLayer");
@@ -2727,7 +2698,6 @@
         document.getElementById("colorDetailModal").style.display = "none";
       });
 
-      // Ricerca per #HEX o tre box singoli R, G, B
       const modeHexBtn = document.getElementById("searchModeHexBtn");
       const modeRgbBtn = document.getElementById("searchModeRgbBtn");
       if (modeHexBtn) modeHexBtn.addEventListener("click", () => setCollectionSearchMode("hex"));
