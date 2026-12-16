@@ -1894,7 +1894,7 @@
                         </button>
                       </div>
 
-                      <div id="accountEmailText" class="font-mono-code text-[10px] sm:text-xs text-zinc-300/85 break-words sm:truncate mt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                      <div id="accountEmailText" class="font-mono-code text-[10px] sm:text-xs text-zinc-300/85 break-words whitespace-normal mt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
                         Accedi con Google per sincronizzare i progressi e personalizzare il colore
                       </div>
                     </div>
@@ -1960,6 +1960,39 @@
                   <button type="button" id="googleSignOutBtn" class="smooth-action-btn hidden px-4 py-2 rounded-2xl bg-black/55 hover:bg-black/80 text-zinc-200 border border-white/20 font-semibold text-xs cursor-pointer">
                     Esci
                   </button>
+
+                  <button type="button" id="toggleAccountSettingsBtn" aria-expanded="false" class="smooth-action-btn px-3.5 py-2 rounded-2xl bg-white/[0.08] hover:bg-white/[0.15] text-zinc-100 border border-white/20 font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-zinc-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <span id="accountSettingsBtnLabel">Impostazioni</span>
+                  </button>
+                </div>
+
+                <div id="accountSettingsDrawer" class="hidden mt-4 pt-4 border-t border-white/15 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <div id="settingsTitleText" class="text-xs sm:text-sm font-extrabold text-white">Impostazioni di Gioco</div>
+                      <div id="settingsSubtitleText" class="font-mono-code text-[10px] text-zinc-300/80">Lingua interfaccia (pronto per future opzioni come audio e volumi)</div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl bg-black/50 border border-white/15 p-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div id="languageSettingLabel" class="text-xs font-bold text-white">Lingua / Language</div>
+                      <div id="languageSettingDesc" class="font-mono-code text-[10px] text-zinc-400">Passa tra Italiano e Inglese</div>
+                    </div>
+
+                    <div class="inline-flex items-center rounded-xl bg-black/70 border border-white/15 p-0.5 shrink-0 font-mono-code text-[10px] font-bold">
+                      <button type="button" id="langSelectItBtn" data-lang-choice="it" class="smooth-action-btn px-2.5 py-1 rounded-lg bg-white text-zinc-950 cursor-pointer">
+                        Italiano
+                      </button>
+                      <button type="button" id="langSelectEnBtn" data-lang-choice="en" class="smooth-action-btn px-2.5 py-1 rounded-lg text-zinc-300 hover:text-white cursor-pointer">
+                        English
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -2812,6 +2845,23 @@
       const signInBtn = document.getElementById("googleSignInBtn");
       const signOutBtn = document.getElementById("googleSignOutBtn");
       const resetAvatarBtn = document.getElementById("resetProfileAvatarBtn");
+      const editNameBtnEl = document.getElementById("editProfileNameBtn");
+      const editAvatarBtnEl = document.getElementById("editProfileAvatarBtn");
+      const nameEditRowEl = document.getElementById("profileNameEditRow");
+      const nameDisplayRowEl = document.getElementById("profileNameDisplayRow");
+
+      const isSignedIn = Boolean(currentCloudUser);
+      if (editNameBtnEl) {
+        editNameBtnEl.classList.toggle("hidden", !isSignedIn);
+      }
+      if (editAvatarBtnEl) {
+        editAvatarBtnEl.classList.toggle("hidden", !isSignedIn);
+      }
+      if (!isSignedIn && nameEditRowEl && nameDisplayRowEl) {
+        nameEditRowEl.classList.add("hidden");
+        nameEditRowEl.classList.remove("flex");
+        nameDisplayRowEl.classList.remove("hidden");
+      }
 
       const snap = typeof window.getGameStatsSnapshot === "function"
         ? window.getGameStatsSnapshot()
@@ -2832,7 +2882,7 @@
       if (accAvgEl) accAvgEl.textContent = avgVal !== null ? `${avgVal.toFixed(1)}%` : "-";
       if (accUnlockedEl) accUnlockedEl.textContent = Number(snap.unlockedCount || 0).toLocaleString("it-IT");
       if (accRoundsEl) accRoundsEl.textContent = Number(snap.rounds || 0).toLocaleString("it-IT");
-      if (accBestStreakEl) accBestStreakEl.textContent = `${snap.bestStreak || 0} 🔥 (${snap.currentStreak || 0} ora)`;
+      if (accBestStreakEl) accBestStreakEl.textContent = `${snap.bestStreak || 0} 🔥`;
       if (accPerfectsEl) accPerfectsEl.textContent = `${snap.perfectCount || 0} ★`;
       if (accSpectrumEl) {
         const uCount = Number(snap.unlockedCount || 0);
@@ -2851,11 +2901,15 @@
         }
       }
 
-      const resolvedName = customDisplayName || (currentCloudUser && currentCloudUser.displayName) || "Giocatore Ospite";
-      const resolvedPhoto = customPhotoDataUrl || (currentCloudUser && currentCloudUser.photoURL) || null;
+      const resolvedName = isSignedIn
+        ? (customDisplayName || currentCloudUser.displayName || "Giocatore RGB")
+        : "Giocatore Ospite";
+      const resolvedPhoto = isSignedIn
+        ? (customPhotoDataUrl || currentCloudUser.photoURL || null)
+        : null;
 
       if (resetAvatarBtn) {
-        if (customPhotoDataUrl) resetAvatarBtn.classList.remove("hidden");
+        if (isSignedIn && customPhotoDataUrl) resetAvatarBtn.classList.remove("hidden");
         else resetAvatarBtn.classList.add("hidden");
       }
 
@@ -2887,9 +2941,9 @@
         if (signInBtn) signInBtn.classList.add("hidden");
         if (signOutBtn) signOutBtn.classList.remove("hidden");
       } else {
-        if (headerLabel) headerLabel.textContent = customDisplayName ? resolvedName : "Accedi";
-        if (nameEl) nameEl.textContent = resolvedName;
-        if (emailEl) emailEl.textContent = "Accedi con Google per sincronizzare e sbloccare il colore preferito";
+        if (headerLabel) headerLabel.textContent = "Accedi";
+        if (nameEl) nameEl.textContent = "Giocatore Ospite";
+        if (emailEl) emailEl.textContent = "Accedi con Google per sincronizzare, personalizzare profilo e colore";
         if (signInBtn) signInBtn.classList.remove("hidden");
         if (signOutBtn) signOutBtn.classList.add("hidden");
       }
@@ -3858,6 +3912,113 @@
       const closeAccountBtn = document.getElementById("closeAccountModalBtn");
       const noticeBox = document.getElementById("accountNoticeBox");
 
+      const LANG_STORAGE_KEY = "rgb_calib_ui_lang_v1";
+      let currentUiLang = "it";
+      try {
+        const savedLang = window.localStorage.getItem(LANG_STORAGE_KEY);
+        if (savedLang === "en" || savedLang === "it") currentUiLang = savedLang;
+      } catch (e) {}
+
+      const UI_TRANSLATIONS = {
+        it: {
+          playTitle: "Gioca",
+          playSubtitle: "Memorizza e ricrea il colore",
+          collectionTitle: "Collezione",
+          memorizeLabel: "Memorizza",
+          skipBtn: "Ricrea ora",
+          confirmBtn: "Conferma",
+          changeGamutBtn: "Modalità",
+          nextRoundBtn: "Continua",
+          settingsBtn: "Impostazioni",
+          settingsTitle: "Impostazioni di Gioco",
+          settingsSubtitle: "Lingua interfaccia (pronto per future opzioni come audio e volumi)",
+          langLabel: "Lingua / Language",
+          langDesc: "Passa tra Italiano e Inglese"
+        },
+        en: {
+          playTitle: "Play",
+          playSubtitle: "Memorize and recreate the color",
+          collectionTitle: "Collection",
+          memorizeLabel: "Memorize",
+          skipBtn: "Recreate now",
+          confirmBtn: "Confirm",
+          changeGamutBtn: "Mode",
+          nextRoundBtn: "Continue",
+          settingsBtn: "Settings",
+          settingsTitle: "Game Settings",
+          settingsSubtitle: "Interface language (ready for future options like sound & volume)",
+          langLabel: "Language / Lingua",
+          langDesc: "Switch between Italian and English"
+        }
+      };
+
+      function applyUiLanguage(lang) {
+        currentUiLang = lang === "en" ? "en" : "it";
+        document.documentElement.lang = currentUiLang;
+        try { window.localStorage.setItem(LANG_STORAGE_KEY, currentUiLang); } catch (e) {}
+
+        const t = UI_TRANSLATIONS[currentUiLang];
+        const playTitleEl = document.querySelector("#startBtn .text-3xl");
+        const playSubEl = document.querySelector("#startBtn .font-mono-code.text-zinc-600");
+        const colTitleEl = document.querySelector("#openCollectionBtn .text-sm");
+        const memLabelEl = document.querySelector("#phaseMemorize .uppercase");
+        const skipBtnEl = document.getElementById("skipBtn");
+        const confirmBtnEl = document.getElementById("confirmBtn");
+        const changeGamutBtnEl = document.getElementById("changeGamutBtn");
+        const nextRoundBtnEl = document.getElementById("nextRoundBtn");
+        const settingsBtnLabelEl = document.getElementById("accountSettingsBtnLabel");
+        const settingsTitleEl = document.getElementById("settingsTitleText");
+        const settingsSubEl = document.getElementById("settingsSubtitleText");
+        const langLabelEl = document.getElementById("languageSettingLabel");
+        const langDescEl = document.getElementById("languageSettingDesc");
+        const itBtn = document.getElementById("langSelectItBtn");
+        const enBtn = document.getElementById("langSelectEnBtn");
+
+        if (playTitleEl) playTitleEl.textContent = t.playTitle;
+        if (playSubEl) playSubEl.textContent = t.playSubtitle;
+        if (colTitleEl) colTitleEl.textContent = t.collectionTitle;
+        if (memLabelEl) memLabelEl.textContent = t.memorizeLabel;
+        if (skipBtnEl) skipBtnEl.textContent = t.skipBtn;
+        if (confirmBtnEl) confirmBtnEl.textContent = t.confirmBtn;
+        if (changeGamutBtnEl) changeGamutBtnEl.textContent = t.changeGamutBtn;
+        if (nextRoundBtnEl) nextRoundBtnEl.textContent = t.nextRoundBtn;
+        if (settingsBtnLabelEl) settingsBtnLabelEl.textContent = t.settingsBtn;
+        if (settingsTitleEl) settingsTitleEl.textContent = t.settingsTitle;
+        if (settingsSubEl) settingsSubEl.textContent = t.settingsSubtitle;
+        if (langLabelEl) langLabelEl.textContent = t.langLabel;
+        if (langDescEl) langDescEl.textContent = t.langDesc;
+
+        if (itBtn && enBtn) {
+          if (currentUiLang === "it") {
+            itBtn.className = "smooth-action-btn px-2.5 py-1 rounded-lg bg-white text-zinc-950 cursor-pointer";
+            enBtn.className = "smooth-action-btn px-2.5 py-1 rounded-lg text-zinc-300 hover:text-white cursor-pointer";
+          } else {
+            enBtn.className = "smooth-action-btn px-2.5 py-1 rounded-lg bg-white text-zinc-950 cursor-pointer";
+            itBtn.className = "smooth-action-btn px-2.5 py-1 rounded-lg text-zinc-300 hover:text-white cursor-pointer";
+          }
+        }
+      }
+
+      const toggleSettingsBtn = document.getElementById("toggleAccountSettingsBtn");
+      const settingsDrawer = document.getElementById("accountSettingsDrawer");
+      const langSelectItBtn = document.getElementById("langSelectItBtn");
+      const langSelectEnBtn = document.getElementById("langSelectEnBtn");
+
+      if (toggleSettingsBtn && settingsDrawer) {
+        toggleSettingsBtn.addEventListener("click", () => {
+          const isHidden = settingsDrawer.classList.contains("hidden");
+          settingsDrawer.classList.toggle("hidden", !isHidden);
+          toggleSettingsBtn.setAttribute("aria-expanded", String(isHidden));
+        });
+      }
+      if (langSelectItBtn) {
+        langSelectItBtn.addEventListener("click", () => applyUiLanguage("it"));
+      }
+      if (langSelectEnBtn) {
+        langSelectEnBtn.addEventListener("click", () => applyUiLanguage("en"));
+      }
+      applyUiLanguage(currentUiLang);
+
       const leaderboardModal = document.getElementById("leaderboardModal");
       const openLeaderboardBtn = document.getElementById("openLeaderboardModalBtn");
       const closeLeaderboardBtn = document.getElementById("closeLeaderboardModalBtn");
@@ -3970,11 +4131,19 @@
 
       if (editAvatarBtn && avatarFileInput) {
         editAvatarBtn.addEventListener("click", () => {
+          if (!currentCloudUser) {
+            showAccountNotice("Accedi con Google per modificare l'immagine del profilo.", true);
+            return;
+          }
           avatarFileInput.value = "";
           avatarFileInput.click();
         });
 
         avatarFileInput.addEventListener("change", async (e) => {
+          if (!currentCloudUser) {
+            showAccountNotice("Accedi con Google per modificare l'immagine del profilo.", true);
+            return;
+          }
           const file = e.target.files && e.target.files[0];
           if (!file) return;
           if (!file.type.startsWith("image/")) {
@@ -3997,6 +4166,10 @@
 
       if (editNameBtn && nameDisplayRow && nameEditRow && nameInput) {
         editNameBtn.addEventListener("click", () => {
+          if (!currentCloudUser) {
+            showAccountNotice("Accedi con Google per personalizzare il tuo nome utente.", true);
+            return;
+          }
           nameInput.value = customDisplayName || (currentCloudUser && currentCloudUser.displayName) || "";
           nameDisplayRow.classList.add("hidden");
           nameEditRow.classList.remove("hidden");
@@ -4013,6 +4186,13 @@
       }
       if (saveNameBtn && nameInput && nameDisplayRow && nameEditRow) {
         const commitName = async () => {
+          if (!currentCloudUser) {
+            showAccountNotice("Accedi con Google per salvare un nome utente personalizzato.", true);
+            nameEditRow.classList.add("hidden");
+            nameEditRow.classList.remove("flex");
+            nameDisplayRow.classList.remove("hidden");
+            return;
+          }
           const val = nameInput.value.trim().replace(/\s+/g, " ").slice(0, 24);
           if (!val) {
             if (currentCloudUser && activeClaimedUsernameKey) {
@@ -4049,11 +4229,7 @@
           nameDisplayRow.classList.remove("hidden");
           await syncProgressToCloud();
           renderLeaderboard();
-          showAccountNotice(
-            currentCloudUser
-              ? `Nome utente "${val}" assegnato in esclusiva al tuo account!`
-              : `Nome utente "${val}" salvato in locale. Accedi con Google per bloccarlo in esclusiva.`
-          );
+          showAccountNotice(`Nome utente "${val}" assegnato in esclusiva al tuo account!`);
         };
         saveNameBtn.addEventListener("click", commitName);
         nameInput.addEventListener("keydown", (e) => {
@@ -6010,7 +6186,10 @@
       const iconEl = document.getElementById("collectionCenterBtnIcon");
       const btnEl = document.getElementById("collectionCenterMenuBtn");
       const shadesView = document.getElementById("collectionShadesView");
-      const isInsideFamily = shadesView && !shadesView.classList.contains("hidden");
+      const famView = document.getElementById("collectionFamiliesView");
+      const shadesVisible = shadesView && window.getComputedStyle(shadesView).display !== "none" && !shadesView.classList.contains("hidden");
+      const famVisible = famView && window.getComputedStyle(famView).display !== "none" && !famView.classList.contains("hidden");
+      const isInsideFamily = Boolean(shadesVisible && !famVisible);
       if (labelEl) {
         labelEl.textContent = isInsideFamily ? "Famiglie" : "Menù";
       }
@@ -6257,7 +6436,13 @@
         activeRarityFilter = btn.dataset.rarityFilter;
         filteredBucketCache.list = null;
         updateRarityFilterUI();
-        closeRarityMenu();
+        const rarityMenuEl = document.getElementById("rarityDropdownMenu");
+        const rarityBtnEl = document.getElementById("rarityDropdownBtn");
+        if (rarityMenuEl) rarityMenuEl.classList.remove("is-open");
+        if (rarityBtnEl) {
+          rarityBtnEl.classList.remove("is-open");
+          rarityBtnEl.setAttribute("aria-expanded", "false");
+        }
         const viewport = document.getElementById("shadesViewport");
         if (viewport) viewport.scrollTop = 0;
         const scrubber = document.getElementById("shadesScrubberSlider");
@@ -6271,7 +6456,8 @@
       });
     });
 
-    function renderVirtualShades() {
+    function triggerShadesRefreshAfterFilter() {
+      const viewport = document.getElementById("shadesViewport");
       if (viewport) viewport.scrollTop = 0;
       const scrubber = document.getElementById("shadesScrubberSlider");
       const scrubberLabel = document.getElementById("shadesScrubberLabel");
@@ -6332,15 +6518,19 @@
 
     const handleCollectionCenterAction = () => {
       const shadesView = document.getElementById("collectionShadesView");
-      const isInsideFamily = shadesView && !shadesView.classList.contains("hidden");
+      const famView = document.getElementById("collectionFamiliesView");
+      const shadesVisible = shadesView && window.getComputedStyle(shadesView).display !== "none" && !shadesView.classList.contains("hidden");
+      const famVisible = famView && window.getComputedStyle(famView).display !== "none" && !famView.classList.contains("hidden");
+      const isInsideFamily = Boolean(shadesVisible && !famVisible);
       if (isInsideFamily) {
         renderFamiliesGrid();
         shadesView.classList.add("hidden");
         shadesView.classList.remove("flex", "fluid-subview-enter");
-        const famView = document.getElementById("collectionFamiliesView");
-        famView.classList.remove("hidden", "fluid-subview-enter");
-        void famView.offsetWidth;
-        famView.classList.add("fluid-subview-enter");
+        if (famView) {
+          famView.classList.remove("hidden", "fluid-subview-enter");
+          void famView.offsetWidth;
+          famView.classList.add("fluid-subview-enter");
+        }
         syncCollectionCenterButton();
       } else {
         returnToMainMenu();
