@@ -3280,7 +3280,7 @@
 
       if (feedbackEl) feedbackEl.classList.add("hidden");
 
-      const isFriend = !isMe && Boolean(currentCloudUser && myFriendsUids.has(entry.uid));
+      const isFriend = !isMe && Boolean(currentCloudUser);
       if (!isFriend) {
         activePublicTradeTarget = null;
         section.classList.add("hidden");
