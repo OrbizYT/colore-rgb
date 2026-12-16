@@ -1,0 +1,2843 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indovina il Colore RGB</title>
+  <!-- Caricamento Tailwind CSS e Font Inter / JetBrains Mono -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #030305;
+      --bg-obsidian: #09090d;
+      --glass-surface: rgba(255, 255, 255, 0.032);
+      --glass-elevated: rgba(255, 255, 255, 0.055);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-specular: rgba(255, 255, 255, 0.28);
+      --text: #f5f5f7;
+      --muted: #86868b;
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html, body {
+      background: transparent !important;
+    }
+
+    body {
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 4px 4px 32px;
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        justify-content: center;
+        padding: 12px;
+      }
+    }
+
+    /* Bagliore ambientale disattivato per mantenere lo sfondo esterno trasparente */
+    .ambient-orb {
+      display: none;
+    }
+
+    /* Contenitore Principale Liquid Glass */
+    .liquid-glass {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 640px;
+      height: 515px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: linear-gradient(
+        145deg,
+        rgba(24, 24, 30, 0.92) 0%,
+        rgba(12, 12, 16, 0.95) 45%,
+        rgba(6, 6, 9, 0.98) 100%
+      );
+      backdrop-filter: blur(32px) saturate(180%);
+      -webkit-backdrop-filter: blur(32px) saturate(180%);
+      border-radius: 22px;
+      padding: 12px 13px 14px;
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 0 var(--glass-specular),
+        inset 1px 0 0 0 rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 640px) {
+      .liquid-glass {
+        height: 615px;
+        border-radius: 28px;
+        padding: 22px 26px;
+      }
+    }
+
+    /* Sotto-pannelli e Pillole Liquid Glass */
+    .glass-panel {
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.048) 0%,
+        rgba(255, 255, 255, 0.015) 100%
+      );
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow:
+        0 10px 30px -10px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+        inset 1px 0 0 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-pill {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+      );
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+        0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .glass-btn-primary {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(225, 225, 232, 0.92) 100%
+      );
+      color: #050507;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow:
+        0 12px 28px -6px rgba(255, 255, 255, 0.18),
+        inset 0 1px 0 0 #ffffff;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .glass-btn-primary:hover {
+      background: #ffffff;
+      box-shadow:
+        0 16px 34px -6px rgba(255, 255, 255, 0.26),
+        inset 0 1px 0 0 #ffffff;
+    }
+
+    .glass-btn-secondary {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.075) 0%,
+        rgba(255, 255, 255, 0.025) 100%
+      );
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+        0 8px 20px rgba(0, 0, 0, 0.55);
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glass-btn-secondary:hover {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.04) 100%
+      );
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Gestione Fasi con Transizioni Fluide */
+    .phase {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .phase.active {
+      display: flex;
+    }
+
+    .phase.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Carta 3D Flip per Memorizzazione */
+    .flip-scene {
+      perspective: 1100px;
+      width: 100%;
+      flex: 1;
+      min-height: 180px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .flip-scene {
+        min-height: 240px;
+        margin-bottom: 20px;
+      }
+    }
+
+    .flip-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .flip-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .card-back {
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.06), transparent 60%),
+        repeating-linear-gradient(
+          45deg,
+          #0a0a0e,
+          #0a0a0e 12px,
+          #050507 12px,
+          #050507 24px
+        );
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .card-front {
+      transform: rotateY(180deg);
+    }
+
+    /* Stile personalizzato per gli slider RGB */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+      border: 2px solid rgba(5, 5, 7, 0.85);
+      box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 #ffffff;
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.2);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+      border: 2px solid rgba(5, 5, 7, 0.85);
+      box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 #ffffff;
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+
+    /* Animazione Ingresso Sfalsato Schede Confronto */
+    .result-card {
+      opacity: 0;
+      transform: translateY(22px) scale(0.97);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .result-card.reveal {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .score-gradient {
+      background: linear-gradient(180deg, #ffffff 15%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Anello circolare SVG animato */
+    .score-ring-wrapper {
+      position: relative;
+      width: 174px;
+      height: 174px;
+      margin: 6px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-ring-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .score-ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 10;
+    }
+
+    .score-ring-progress {
+      fill: none;
+      stroke: #ef4444;
+      stroke-width: 10;
+      stroke-linecap: round;
+      transform-origin: 87px 87px;
+      transform: rotate(-90deg);
+      transition: stroke 0.12s linear, filter 0.2s ease;
+    }
+
+    .score-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    /* Celebrazione Oro al 100% */
+    .gold-victory-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 215, 0, 0.42) 0%, rgba(245, 158, 11, 0.22) 42%, rgba(120, 72, 0, 0.14) 75%, transparent 100%);
+      transition: opacity 0.65s ease;
+    }
+
+    body.victory-100 .gold-victory-overlay {
+      opacity: 1;
+      animation: goldPulseWave 2.4s ease-in-out infinite alternate;
+    }
+
+    body.victory-100 .liquid-glass {
+      border-color: rgba(255, 215, 0, 0.65);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 215, 0, 0.18) 0%,
+        rgba(42, 30, 8, 0.82) 48%,
+        rgba(18, 13, 4, 0.92) 100%
+      );
+      box-shadow:
+        0 0 85px rgba(255, 215, 0, 0.35),
+        0 32px 70px -15px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 0 rgba(255, 236, 139, 0.7),
+        inset 1px 0 0 0 rgba(255, 215, 0, 0.35);
+      transition: all 0.6s ease;
+    }
+
+    body.victory-100 .glass-panel {
+      border-color: rgba(255, 215, 0, 0.35);
+      box-shadow:
+        0 10px 30px -10px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 0 rgba(255, 223, 100, 0.35);
+    }
+
+    body.victory-100 .score-gradient {
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.55));
+    }
+
+    @keyframes goldPulseWave {
+      0% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+    }
+
+    .gold-particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 60;
+      background: radial-gradient(circle, #fffbeb 0%, #facc15 55%, #b45309 100%);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
+      animation: particleBurst var(--dur) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes particleBurst {
+      0% {
+        transform: translate(0, 0) scale(0.3);
+        opacity: 1;
+      }
+      75% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Scrollbar sottile e invisibile per la griglia virtualizzata dei 16.777.216 colori */
+    .vault-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .vault-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 999px;
+    }
+    .vault-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+    }
+    .vault-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Quadratino singolo nella griglia dei 16.777.216 colori */
+    .color-tile {
+      position: relative;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 2px solid rgba(0, 0, 0, 0.72);
+      box-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .color-tile:hover {
+      transform: translateY(-2px) scale(1.09);
+      z-index: 5;
+      border-color: rgba(255, 255, 255, 0.58);
+      box-shadow:
+        0 8px 16px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .color-tile.unlocked {
+      border-color: rgba(255, 255, 255, 0.5);
+      border-bottom: 2.5px solid rgba(0, 0, 0, 0.8);
+      box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.78),
+        0 0 12px rgba(255, 255, 255, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.48);
+    }
+    /* Velo quasi nero leggermente traslucido per mostrare la tinta bloccata sotto */
+    .color-tile-veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 5, 8, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+    .color-tile:hover .color-tile-veil {
+      background: rgba(5, 5, 8, 0.44);
+    }
+
+    /* Schede 3D delle 8 Famiglie nella Collezione */
+    .family-card-btn {
+      position: relative;
+      transform-style: preserve-3d;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 3px solid rgba(0, 0, 0, 0.88);
+      box-shadow:
+        0 12px 24px -6px rgba(0, 0, 0, 0.88),
+        0 4px 8px -2px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .family-card-btn:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow:
+        0 20px 34px -8px rgba(0, 0, 0, 0.94),
+        0 8px 16px -4px rgba(0, 0, 0, 0.82),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+    .family-card-btn:active {
+      transform: translateY(1px) scale(0.985);
+      border-bottom-width: 1px;
+    }
+
+    /* Card 3D Animata nel Dettaglio Colore con Spessore e Ombre Stratificate */
+    .swatch-3d-stage {
+      perspective: 820px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .swatch-3d-shadow-base {
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      bottom: -8px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 80%);
+      filter: blur(7px);
+      pointer-events: none;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      animation: card3dShadowPulse 4.6s ease-in-out infinite alternate;
+    }
+    .swatch-3d-card {
+      position: relative;
+      transform-style: preserve-3d;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.48);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.32);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 5px solid rgba(0, 0, 0, 0.78);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: card3dFloat 4.6s ease-in-out infinite alternate;
+      box-shadow:
+        0 26px 46px -8px rgba(0, 0, 0, 0.95),
+        0 12px 20px -6px rgba(0, 0, 0, 0.85),
+        0 2px 0 rgba(255, 255, 255, 0.12),
+        inset 0 2px 2px rgba(255, 255, 255, 0.45),
+        inset 0 -8px 18px rgba(0, 0, 0, 0.42),
+        inset 4px 0 10px rgba(255, 255, 255, 0.14),
+        inset -4px 0 12px rgba(0, 0, 0, 0.35);
+    }
+    .swatch-3d-depth-content {
+      transform: translateZ(18px);
+    }
+    @keyframes card3dFloat {
+      0% {
+        transform: rotateY(-9deg) rotateX(6deg) translateY(0px);
+        box-shadow:
+          14px 28px 46px -8px rgba(0, 0, 0, 0.95),
+          6px 12px 20px -6px rgba(0, 0, 0, 0.85),
+          inset 0 2px 2px rgba(255, 255, 255, 0.45),
+          inset 0 -8px 18px rgba(0, 0, 0, 0.42);
+      }
+      50% {
+        transform: rotateY(0deg) rotateX(-3deg) translateY(-5px);
+        box-shadow:
+          0px 32px 52px -8px rgba(0, 0, 0, 0.95),
+          0px 14px 24px -6px rgba(0, 0, 0, 0.85),
+          inset 0 2px 2px rgba(255, 255, 255, 0.5),
+          inset 0 -8px 18px rgba(0, 0, 0, 0.4);
+      }
+      100% {
+        transform: rotateY(9deg) rotateX(6deg) translateY(-2px);
+        box-shadow:
+          -14px 28px 46px -8px rgba(0, 0, 0, 0.95),
+          -6px 12px 20px -6px rgba(0, 0, 0, 0.85),
+          inset 0 2px 2px rgba(255, 255, 255, 0.45),
+          inset 0 -8px 18px rgba(0, 0, 0, 0.42);
+      }
+    }
+    @keyframes card3dShadowPulse {
+      0% {
+        transform: translateX(10px) scaleX(0.95);
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateX(0px) scaleX(1.04);
+        opacity: 0.72;
+      }
+      100% {
+        transform: translateX(-10px) scaleX(0.95);
+        opacity: 0.9;
+      }
+    }
+
+    /* Effetto Arcobaleno Dinamico Acceso e Saturo per Puntini e Titolo Colore RGB */
+    @keyframes vibrantRainbowFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes vibrantRainbowSpin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .rainbow-dot {
+      background: conic-gradient(
+        from 0deg,
+        #ff1744,
+        #ff6d00,
+        #ffd600,
+        #00e676,
+        #00e5ff,
+        #2979ff,
+        #d500f9,
+        #ff1744
+      );
+      box-shadow:
+        0 0 8px rgba(255, 23, 68, 0.8),
+        0 0 14px rgba(0, 229, 255, 0.55);
+      animation: vibrantRainbowSpin 2.6s linear infinite;
+    }
+
+    .rainbow-rgb-text {
+      background: linear-gradient(
+        90deg,
+        #ff1744 0%,
+        #ff6d00 16%,
+        #ffe600 32%,
+        #00e676 48%,
+        #00e5ff 64%,
+        #2979ff 80%,
+        #d500f9 92%,
+        #ff1744 100%
+      );
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: vibrantRainbowFlow 3.8s linear infinite;
+    }
+
+    /* Animazione hover per il logo personalizzato */
+    .brand-logo-link {
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.32s ease;
+    }
+    .brand-logo-link:hover {
+      transform: scale(1.18) rotate(-6deg);
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.7));
+    }
+    .brand-logo-link:active {
+      transform: scale(0.95);
+    }
+
+    /* Rimuove le freccette interne dei campi number per i box R G B */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body>
+  <!-- Bagliori ambientali reattivi ai colori -->
+  <div id="ambientOrbTop" class="ambient-orb -top-24 -left-24 bg-white"></div>
+  <div id="ambientOrbBottom" class="ambient-orb -bottom-28 -right-24 bg-zinc-400"></div>
+
+  <!-- Overlay e contenitore particelle per vittoria al 100% -->
+  <div id="goldVictoryOverlay" class="gold-victory-overlay"></div>
+  <div id="goldParticlesContainer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+  <div class="liquid-glass">
+    <!-- 1. INTESTAZIONE COMPATIBILE -->
+    <header class="flex items-center justify-between gap-2 pb-2.5 sm:pb-3.5 border-b border-white/[0.08]">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+        <!-- Logo Personalizzato PNG Trasparente con Link e Animazione Hover -->
+        <a
+          href="https://linktr.ee/orbiz_official"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Visita Orbiz Official"
+          class="brand-logo-link shrink-0 inline-flex items-center justify-center"
+        >
+          <img
+            src="https://drive.google.com/thumbnail?id=1sVGjZbd0qh_I80a-kjkeJ_d21pugAe9h&sz=w200"
+            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://lh3.googleusercontent.com/d/1sVGjZbd0qh_I80a-kjkeJ_d21pugAe9h=s200';}else{this.style.display='none';}"
+            alt="Logo Orbiz"
+            class="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+          />
+        </a>
+
+        <h1 class="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-1.5 sm:gap-2 truncate">
+          <span class="w-2 h-2 rounded-full rainbow-dot shrink-0"></span>
+          <span class="rainbow-rgb-text">Colore RGB</span>
+        </h1>
+
+        <button id="headerMenuBtn" class="hidden glass-pill px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold text-zinc-300 hover:text-white active:scale-95 transition cursor-pointer items-center gap-1 shrink-0">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Menù
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Selettore Rapido Spazio Colore (8-bit / P3 / 10-bit) -->
+        <div class="relative">
+          <button type="button" id="activeGamutBadge" aria-haspopup="true" aria-expanded="false" title="Cambia modalità colore" class="glass-pill px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-200 hover:text-white hover:border-white/30 active:scale-95 transition cursor-pointer inline-flex items-center gap-1">
+            <span id="activeGamutBadgeText">8-bit</span>
+            <svg class="w-2.5 h-2.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="gamutQuickDropdown" class="hidden absolute right-0 mt-1.5 w-44 rounded-xl bg-[#0e0e14]/[0.98] backdrop-blur-2xl border border-white/20 shadow-[0_16px_36px_rgba(0,0,0,0.9)] p-1.5 z-50 font-mono-code">
+            <div class="text-[9px] uppercase tracking-widest text-zinc-500 px-2 py-1">Modalità Colore</div>
+            <button type="button" data-quick-gamut="srgb" class="quick-gamut-item w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between text-[11px] font-semibold text-white bg-white/15 border border-white/20 transition cursor-pointer">
+              <span>8-bit sRGB</span>
+              <span class="text-[9px] text-zinc-400">0–255</span>
+            </button>
+            <button type="button" data-quick-gamut="p3" class="quick-gamut-item w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.06] border border-transparent transition cursor-pointer mt-0.5">
+              <span>Display P3</span>
+              <span class="text-[9px] text-zinc-400">HDR</span>
+            </button>
+            <button type="button" data-quick-gamut="deep10" class="quick-gamut-item w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.06] border border-transparent transition cursor-pointer mt-0.5">
+              <span>10-bit Studio</span>
+              <span class="text-[9px] text-zinc-400">0–1023</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Badge Statistiche e Record -->
+        <div class="relative">
+          <button type="button" id="avgStatsBadgeBtn" aria-haspopup="true" aria-expanded="false" title="Statistiche e record personali" class="glass-pill px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-mono-code text-[10px] sm:text-xs text-zinc-400 hover:text-white hover:border-white/30 active:scale-95 transition cursor-pointer inline-flex items-center gap-1">
+            <span>Ø <strong id="avgScore" class="text-white font-bold">-</strong></span>
+            <svg class="w-2.5 h-2.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- Menu a tendina Statistiche e Record -->
+          <div id="statsQuickDropdown" class="hidden absolute right-0 mt-1.5 w-56 rounded-xl bg-[#0e0e14]/[0.98] backdrop-blur-2xl border border-white/20 shadow-[0_16px_36px_rgba(0,0,0,0.9)] p-2.5 z-50 font-mono-code">
+            <div class="text-[9px] uppercase tracking-widest text-zinc-500 pb-1.5 mb-2 border-b border-white/10 flex items-center justify-between">
+              <span>Statistiche Sessione</span>
+              <span id="statRoundsCount" class="text-zinc-300 font-bold">0 round</span>
+            </div>
+
+            <div class="space-y-1.5 text-[11px]">
+              <div class="flex items-center justify-between">
+                <span class="text-zinc-400">Media precisione</span>
+                <strong id="statAvgDetail" class="text-white font-bold">-</strong>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-zinc-400">Punteggio migliore</span>
+                <strong id="statBestScore" class="text-amber-300 font-bold">-</strong>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-zinc-400">Streak attuale (≥90%)</span>
+                <strong id="statCurrentStreak" class="text-emerald-300 font-bold">0 🔥</strong>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-zinc-400">Record streak</span>
+                <strong id="statBestStreak" class="text-sky-300 font-bold">0</strong>
+              </div>
+              <div class="pt-1.5 mt-1 border-t border-white/10 flex items-center justify-between">
+                <span class="text-zinc-400">Colori sbloccati</span>
+                <strong id="statUnlockedTotal" class="text-white font-bold">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. SCHERMATA INIZIALE -->
+    <section id="phaseStart" class="phase active visible">
+      <div class="flex-1 flex flex-col justify-between py-2 sm:py-3">
+        <!-- Intestazione Sezione -->
+        <div class="flex items-end justify-between px-0.5">
+          <div>
+            <div class="text-[10px] font-mono-code uppercase tracking-widest text-zinc-500">Configurazione</div>
+            <h2 class="text-lg sm:text-2xl font-bold tracking-tight text-white">Spazio Colore</h2>
+          </div>
+          <span id="gamutRangeHint" class="font-mono-code text-[10px] sm:text-xs text-zinc-400">0 – 255</span>
+        </div>
+
+        <!-- Selettore Spazio Colore -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-2.5 my-2">
+          <button type="button" data-gamut="srgb" class="gamut-option glass-panel p-2.5 sm:p-3.5 rounded-xl text-left cursor-pointer border-white/40 bg-white/[0.08] transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono-code text-[10px] font-bold uppercase text-zinc-300">8-bit</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#fff]"></span>
+            </div>
+            <div class="font-bold text-xs sm:text-sm text-white">sRGB</div>
+            <div class="font-mono-code text-[9px] sm:text-[10px] text-zinc-400 mt-0.5">0 – 255</div>
+          </button>
+
+          <button type="button" data-gamut="p3" class="gamut-option glass-panel p-2.5 sm:p-3.5 rounded-xl text-left cursor-pointer opacity-75 hover:opacity-100 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono-code text-[10px] font-bold uppercase text-zinc-300">Wide</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+            </div>
+            <div class="font-bold text-xs sm:text-sm text-white">Display P3</div>
+            <div class="font-mono-code text-[9px] sm:text-[10px] text-zinc-400 mt-0.5">0 – 255 HDR</div>
+          </button>
+
+          <button type="button" data-gamut="deep10" class="gamut-option glass-panel p-2.5 sm:p-3.5 rounded-xl text-left cursor-pointer opacity-75 hover:opacity-100 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono-code text-[10px] font-bold uppercase text-zinc-300">10-bit</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+            </div>
+            <div class="font-bold text-xs sm:text-sm text-white">Studio</div>
+            <div class="font-mono-code text-[9px] sm:text-[10px] text-zinc-400 mt-0.5">0 – 1023</div>
+          </button>
+        </div>
+
+        <!-- Pulsante Avvio Sviluppato -->
+        <div class="pt-1 space-y-2">
+          <button id="startBtn" class="w-full py-3 sm:py-3.5 px-4 rounded-xl glass-btn-primary active:scale-[0.985] font-bold text-xs sm:text-sm cursor-pointer flex items-center justify-between group">
+            <span class="flex flex-col text-left">
+              <span class="leading-tight">Avvia Calibrazione</span>
+              <span id="startBtnMeta" class="font-mono-code text-[9px] sm:text-[10px] font-medium text-zinc-600">8-bit sRGB · 0 – 255</span>
+            </span>
+            <span class="w-7 h-7 rounded-lg bg-black/10 flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+              <svg class="w-3.5 h-3.5 text-zinc-900" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </span>
+          </button>
+
+          <!-- Pulsante Collezione 16.777.216 Colori -->
+          <button type="button" id="openCollectionBtn" class="w-full py-2.5 px-3.5 rounded-xl glass-btn-secondary active:scale-[0.985] font-semibold text-xs cursor-pointer flex items-center justify-between">
+            <span class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full rainbow-dot shrink-0"></span>
+              <span>Collezione 16.7M Colori</span>
+            </span>
+            <span id="menuUnlockedBadge" class="font-mono-code text-[10px] sm:text-xs text-zinc-300 bg-white/[0.06] px-2 py-0.5 rounded-md border border-white/10">
+              0 / 16.777.216
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. SCHERMATA COLLEZIONE DEI 16.777.216 COLORI -->
+    <section id="phaseCollection" class="phase min-h-0 overflow-hidden">
+      <!-- Vista 1: Griglia delle 8 Famiglie Cromatiche -->
+      <div id="collectionFamiliesView" class="flex-1 flex flex-col justify-between py-1 sm:py-2 min-h-0 overflow-hidden">
+        <div class="flex items-center justify-between px-0.5 mb-1.5">
+          <div>
+            <div class="text-[10px] font-mono-code uppercase tracking-widest text-zinc-500">Spettro Completo 24-bit</div>
+            <h2 class="text-base sm:text-xl font-bold tracking-tight text-white">16.777.216 Colori</h2>
+          </div>
+          <div class="text-right font-mono-code">
+            <div class="text-[10px] text-zinc-500 uppercase">Sbloccati</div>
+            <div id="collectionTotalStat" class="text-xs sm:text-sm font-bold text-white">0 / 16.777.216</div>
+          </div>
+        </div>
+
+        <!-- Barra di Ricerca per #HEX o RGB (con tre box singoli per R, G e B) -->
+        <div class="mb-2 shrink-0">
+          <div class="flex items-center gap-1.5">
+            <!-- Switch compatto #HEX / RGB -->
+            <div class="flex items-center bg-black/65 border border-white/15 rounded-xl p-0.5 shrink-0">
+              <button
+                type="button"
+                id="searchModeHexBtn"
+                class="px-2 py-1 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-bold text-white bg-white/15 transition cursor-pointer"
+              >
+                #HEX
+              </button>
+              <button
+                type="button"
+                id="searchModeRgbBtn"
+                class="px-2 py-1 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-semibold text-zinc-400 hover:text-white transition cursor-pointer"
+              >
+                RGB
+              </button>
+            </div>
+
+            <!-- Modalità 1: Input singolo #HEX -->
+            <div id="searchHexGroup" class="relative flex-1 flex items-center min-w-0">
+              <input
+                type="text"
+                id="collectionColorSearchInput"
+                value="#"
+                placeholder="#FF5733"
+                maxlength="7"
+                autocomplete="off"
+                spellcheck="false"
+                class="w-full bg-black/65 text-white placeholder-zinc-500 border border-white/15 focus:border-white/40 rounded-xl py-1.5 px-2.5 pr-8 font-mono-code text-[11px] sm:text-xs uppercase focus:outline-none transition"
+              />
+              <span id="collectionSearchSwatchPreview" class="hidden w-4 h-4 rounded-md border border-white/35 absolute right-2 pointer-events-none shadow-sm"></span>
+            </div>
+
+            <!-- Modalità 2: Tre box singoli per R, G e B -->
+            <div id="searchRgbGroup" class="hidden flex-1 items-center gap-1 min-w-0">
+              <div class="flex-1 flex items-center bg-black/65 border border-white/15 focus-within:border-rose-400/60 rounded-xl px-1.5 py-1 min-w-0">
+                <span class="font-mono-code text-[10px] font-bold text-rose-400 mr-1 select-none">R</span>
+                <input
+                  type="number"
+                  id="collectionSearchR"
+                  min="0"
+                  max="255"
+                  placeholder="0"
+                  class="w-full bg-transparent text-white placeholder-zinc-600 font-mono-code text-[11px] sm:text-xs font-bold text-center focus:outline-none"
+                />
+              </div>
+              <div class="flex-1 flex items-center bg-black/65 border border-white/15 focus-within:border-emerald-400/60 rounded-xl px-1.5 py-1 min-w-0">
+                <span class="font-mono-code text-[10px] font-bold text-emerald-400 mr-1 select-none">G</span>
+                <input
+                  type="number"
+                  id="collectionSearchG"
+                  min="0"
+                  max="255"
+                  placeholder="0"
+                  class="w-full bg-transparent text-white placeholder-zinc-600 font-mono-code text-[11px] sm:text-xs font-bold text-center focus:outline-none"
+                />
+              </div>
+              <div class="flex-1 flex items-center bg-black/65 border border-white/15 focus-within:border-sky-400/60 rounded-xl px-1.5 py-1 min-w-0">
+                <span class="font-mono-code text-[10px] font-bold text-sky-400 mr-1 select-none">B</span>
+                <input
+                  type="number"
+                  id="collectionSearchB"
+                  min="0"
+                  max="255"
+                  placeholder="0"
+                  class="w-full bg-transparent text-white placeholder-zinc-600 font-mono-code text-[11px] sm:text-xs font-bold text-center focus:outline-none"
+                />
+              </div>
+              <span id="collectionRgbSwatchPreview" class="w-5 h-5 rounded-md border border-white/35 shrink-0 shadow-sm" style="background-color: rgb(0, 0, 0);"></span>
+            </div>
+
+            <button
+              type="button"
+              id="collectionColorSearchBtn"
+              class="glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[11px] sm:text-xs font-bold text-white hover:border-white/35 active:scale-95 transition cursor-pointer shrink-0"
+            >
+              Cerca
+            </button>
+          </div>
+          <div id="collectionSearchError" class="hidden font-mono-code text-[10px] text-rose-400 mt-1 px-1">
+            Valore non valido: inserisci un codice #HEX (es. #3B82F6) oppure tre valori R, G, B tra 0 e 255.
+          </div>
+        </div>
+
+        <!-- Pulsante Rapido: Tutti i miei colori sbloccati -->
+        <button type="button" id="openAllMyColorsBtn" class="family-card-btn glass-panel w-full mb-2 px-3 py-2 sm:py-2.5 rounded-xl text-left cursor-pointer hover:border-white/35 active:scale-[0.985] transition flex items-center justify-between">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/40" style="background: conic-gradient(from 0deg, #ef4444, #f97316, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ef4444);"></span>
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-white truncate">Tutti i miei colori</div>
+              <div class="font-mono-code text-[9px] sm:text-[10px] text-zinc-400">Collezione completa sbloccata</div>
+            </div>
+          </div>
+          <span id="allMyColorsCountBadge" class="font-mono-code text-[10px] sm:text-xs font-bold text-white bg-white/10 px-2.5 py-0.5 rounded-lg border border-white/15 shrink-0">
+            0
+          </span>
+        </button>
+
+        <!-- Risultati Ricerca in Tempo Reale (appare mentre scrivi #HEX o R/G/B) -->
+        <div id="liveSearchResultsContainer" class="hidden flex-1 flex-col min-h-0 overflow-hidden">
+          <div class="flex items-center justify-between px-0.5 mb-1.5 shrink-0">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+              <span id="liveSearchResultsLabel" class="font-mono-code text-[10px] sm:text-xs font-bold text-zinc-200 truncate">Corrispondenze: 0</span>
+            </div>
+            <button type="button" id="clearLiveSearchBtn" class="glass-pill px-2 py-0.5 rounded-lg font-mono-code text-[10px] font-semibold text-zinc-300 hover:text-white transition cursor-pointer shrink-0">
+              Azzera ✕
+            </button>
+          </div>
+          <div id="liveSearchViewport" class="vault-scroll relative flex-1 min-h-0 overflow-y-auto rounded-xl bg-black/45 border border-white/15 p-1.5">
+            <div id="liveSearchSpacer" class="relative w-full">
+              <div id="liveSearchGridLayer" class="absolute top-0 left-0 right-0 grid grid-cols-8 sm:grid-cols-10 gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="familiesGrid" class="grid grid-cols-2 gap-2 sm:gap-2.5 flex-1 my-auto"></div>
+      </div>
+
+      <!-- Vista 2: Griglia Virtualizzata dei Quadratini della Famiglia Selezionata -->
+      <div id="collectionShadesView" class="hidden flex-1 h-full flex-col min-h-0 overflow-hidden py-1 sm:py-1.5 relative">
+        <div class="flex items-center justify-between gap-2 mb-2 shrink-0">
+          <button type="button" id="backToFamiliesBtn" class="glass-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer flex items-center gap-1">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            Categorie
+          </button>
+          <div class="text-center min-w-0">
+            <div id="familyViewTitle" class="text-xs sm:text-sm font-bold text-white truncate">Rosso</div>
+            <div id="familyViewSubtitle" class="font-mono-code text-[9px] sm:text-[10px] text-zinc-400">0 / 0 sbloccati</div>
+          </div>
+          <div class="w-14 shrink-0"></div>
+        </div>
+
+        <!-- Selettore Tre Categorie: Tutti, Sbloccati, Bloccati -->
+        <div id="shadesFilterTabsBar" class="grid grid-cols-3 gap-1.5 mb-2 shrink-0 bg-black/50 p-1 rounded-xl border border-white/10">
+          <button type="button" data-filter-mode="all" class="filter-tab-btn py-1 px-2 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-bold text-white bg-white/15 border border-white/25 transition cursor-pointer">
+            Tutti
+          </button>
+          <button type="button" data-filter-mode="unlocked" class="filter-tab-btn py-1 px-2 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer">
+            Sbloccati
+          </button>
+          <button type="button" data-filter-mode="locked" class="filter-tab-btn py-1 px-2 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer">
+            Bloccati
+          </button>
+        </div>
+
+        <!-- Viewport Griglia Virtualizzata Quadratini -->
+        <div id="shadesViewport" class="vault-scroll relative flex-1 min-h-0 overflow-y-auto rounded-xl bg-black/40 border border-white/10 p-1.5">
+          <div id="shadesSpacer" class="relative w-full">
+            <div id="shadesGridLayer" class="absolute top-0 left-0 right-0 grid grid-cols-8 sm:grid-cols-10 gap-1.5"></div>
+          </div>
+          <div id="emptyFilterState" class="hidden absolute inset-0 flex-col items-center justify-center text-center p-4">
+            <span class="font-mono-code text-xs text-zinc-400">Nessun colore in questa sezione</span>
+          </div>
+        </div>
+
+        <!-- Linea di Scorrimento Rapido sempre fissata in fondo al blocco -->
+        <div id="shadesScrubberBar" class="mt-2 shrink-0 glass-panel px-3 py-2 rounded-xl flex items-center gap-2.5 z-10">
+          <span class="font-mono-code text-[9px] sm:text-[10px] uppercase tracking-wider text-zinc-400 shrink-0">Scorri</span>
+          <input type="range" id="shadesScrubberSlider" min="0" max="1000" value="0" aria-label="Scorri tutti i colori della tipologia" class="flex-1 !h-1.5 bg-white/10" />
+          <span id="shadesScrubberLabel" class="font-mono-code text-[9px] sm:text-[10px] font-bold text-zinc-200 shrink-0 min-w-[42px] text-right">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scheda Dettaglio Colore con Card 3D Animata (ancorata al contenitore principale) -->
+    <div id="colorDetailModal" style="display: none;" class="absolute inset-0 z-40 bg-[#08080c]/[0.98] backdrop-blur-2xl rounded-[22px] sm:rounded-[28px] p-3.5 sm:p-5 flex-col justify-between border border-white/20">
+      <!-- Barra Superiore Modale -->
+      <div class="flex items-center justify-between shrink-0 pb-2.5 border-b border-white/10">
+        <span id="detailStatusBadge" class="glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300">
+          Bloccato
+        </span>
+        <button type="button" id="closeDetailModalBtn" class="glass-pill w-7 h-7 rounded-full flex items-center justify-center text-zinc-200 hover:text-white cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Layout Affiancato: Card 3D a sinistra + Valori #HEX e RGB a destra -->
+      <div class="flex-1 flex flex-row gap-3.5 sm:gap-4 items-center pt-3 pb-2 min-h-0">
+        <!-- Parte Sinistra: Card 3D Animata del Colore -->
+        <div class="w-[42%] shrink-0 swatch-3d-stage">
+          <div id="detailSwatchShadowBase" class="swatch-3d-shadow-base"></div>
+          <div id="detailSwatchBox" class="swatch-3d-card w-full h-[215px] sm:h-[268px] rounded-2xl overflow-hidden flex flex-col justify-end p-3 select-none">
+            <span id="detailCardBottomHex" class="swatch-3d-depth-content relative z-10 font-mono-code text-xs sm:text-sm font-extrabold tracking-tight">
+              #000000
+            </span>
+
+            <!-- Velo leggermente traslucido con lucchetto se bloccato -->
+            <div id="detailLockedVeil" class="absolute inset-0 z-20 bg-[#050508]/[0.55] flex flex-col items-center justify-center gap-1.5 p-2 text-center">
+              <div class="swatch-3d-depth-content w-9 h-9 rounded-full bg-black/80 border border-white/30 shadow-[0_8px_16px_rgba(0,0,0,0.85)] flex items-center justify-center">
+                <svg class="w-4 h-4 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 118 0v4" />
+                </svg>
+              </div>
+              <span class="swatch-3d-depth-content font-mono-code text-[9px] uppercase tracking-wider text-zinc-100 bg-black/80 px-2 py-0.5 rounded-full border border-white/20 shadow-[0_4px_10px_rgba(0,0,0,0.8)]">
+                ≥ 90% per sbloccare
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parte Destra: Valori Specifici #HEX e RGB -->
+        <div class="flex-1 flex flex-col justify-center gap-2.5 sm:gap-3 font-mono-code min-w-0">
+          <div id="detailHexCard" class="rounded-xl p-2.5 sm:p-3 border border-white/15 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.85)]">
+            <div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-zinc-300/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">Codice Esadecimale</div>
+            <div id="detailHexVal" class="text-base sm:text-2xl font-extrabold text-white tracking-wide mt-0.5 select-all truncate drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">#000000</div>
+          </div>
+
+          <div id="detailRgbCard" class="rounded-xl p-2.5 sm:p-3 border border-white/15 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.85)]">
+            <div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-zinc-300/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">Valori RGB</div>
+            <div id="detailRgbVal" class="text-xs sm:text-base font-bold text-white mt-0.5 select-all truncate drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">rgb(0, 0, 0)</div>
+            <div id="detailChannelsBreakdown" class="flex items-center gap-2.5 sm:gap-3 mt-1.5 text-[11px] sm:text-xs drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+              <span class="text-rose-300 font-bold">R <strong id="detailRVal" class="text-white">0</strong></span>
+              <span class="text-emerald-300 font-bold">G <strong id="detailGVal" class="text-white">0</strong></span>
+              <span class="text-sky-300 font-bold">B <strong id="detailBVal" class="text-white">0</strong></span>
+            </div>
+          </div>
+
+          <div id="detailMetaCard" class="rounded-xl px-2.5 py-2 sm:px-3 border border-white/15 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.85)] flex flex-col sm:flex-row sm:items-center justify-between text-[10px] sm:text-xs gap-0.5 sm:gap-2">
+            <span id="detailHslVal" class="text-zinc-200 leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">0°, 0%, 0%</span>
+            <span id="detailFamilyVal" class="text-zinc-100 font-semibold leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">Neutri · #1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. FASE 1 - MEMORIZZA (5 SECONDI) -->
+    <section id="phaseMemorize" class="phase">
+      <div class="mb-2.5 sm:mb-3">
+        <div class="flex justify-between items-center text-[11px] sm:text-xs mb-1.5">
+          <span class="text-zinc-400 uppercase tracking-wider font-medium">Memorizza</span>
+          <strong id="timerText" class="font-mono-code text-xs sm:text-sm text-white font-bold">5.0s</strong>
+        </div>
+        <div class="w-full h-1 bg-black/80 rounded-full overflow-hidden border border-white/10">
+          <div id="timerFill" class="h-full bg-white rounded-full transition-all duration-75 ease-linear" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="flip-scene">
+        <div id="memoryFlipCard" class="flip-card">
+          <div class="card-face card-back"></div>
+          <div id="targetCardFace" class="card-face card-front">
+            <span id="targetHintPill" class="hidden"></span>
+          </div>
+        </div>
+      </div>
+
+      <button id="skipBtn" class="w-full py-2.5 sm:py-3 px-4 rounded-xl glass-btn-secondary active:scale-[0.99] font-semibold text-xs sm:text-sm cursor-pointer">
+        Ricrea ora
+      </button>
+    </section>
+
+    <!-- 4. FASE 2 - RICREA IL COLORE -->
+    <section id="phaseGuess" class="phase">
+      <!-- Anteprima Grande in Tempo Reale con Badge Discreti -->
+      <div id="livePreview" class="w-full flex-1 min-h-[104px] sm:min-h-[168px] rounded-2xl mb-2 sm:mb-3 border border-white/20 shadow-[0_14px_32px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.28)] flex items-end justify-between p-2.5 sm:p-3.5 transition-colors duration-75" style="background-color: rgb(128, 128, 128);">
+        <span id="liveHexBadge" class="font-mono-code px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-bold backdrop-blur-xl border border-white/20">#808080</span>
+        <span id="liveRgbBadge" class="font-mono-code px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-medium backdrop-blur-xl border border-white/20">rgb(128, 128, 128)</span>
+      </div>
+
+      <!-- Tre Barre R, G, B Compatte -->
+      <div class="space-y-1.5 sm:space-y-2.5 mb-2.5 sm:mb-3.5">
+        <!-- Rosso (R) -->
+        <div class="glass-panel px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-xl">
+          <div class="flex justify-between items-center mb-1.5 gap-2">
+            <label for="rangeR" class="font-mono-code font-bold text-xs sm:text-sm text-zinc-200 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+              R
+            </label>
+            <div class="flex items-center gap-1">
+              <button type="button" data-step-ch="R" data-step-dir="-1" aria-label="Riduci Rosso" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">−</button>
+              <input type="number" id="numR" min="0" max="255" value="128" class="w-14 sm:w-16 bg-black/75 text-white border border-white/15 rounded-lg py-0.5 px-1 text-center font-mono-code font-bold text-xs focus:outline-none focus:border-white/50" />
+              <button type="button" data-step-ch="R" data-step-dir="1" aria-label="Aumenta Rosso" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">+</button>
+            </div>
+          </div>
+          <input type="range" id="rangeR" min="0" max="255" value="128" />
+        </div>
+
+        <!-- Verde (G) -->
+        <div class="glass-panel px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-xl">
+          <div class="flex justify-between items-center mb-1.5 gap-2">
+            <label for="rangeG" class="font-mono-code font-bold text-xs sm:text-sm text-zinc-200 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              G
+            </label>
+            <div class="flex items-center gap-1">
+              <button type="button" data-step-ch="G" data-step-dir="-1" aria-label="Riduci Verde" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">−</button>
+              <input type="number" id="numG" min="0" max="255" value="128" class="w-14 sm:w-16 bg-black/75 text-white border border-white/15 rounded-lg py-0.5 px-1 text-center font-mono-code font-bold text-xs focus:outline-none focus:border-white/50" />
+              <button type="button" data-step-ch="G" data-step-dir="1" aria-label="Aumenta Verde" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">+</button>
+            </div>
+          </div>
+          <input type="range" id="rangeG" min="0" max="255" value="128" />
+        </div>
+
+        <!-- Blu (B) -->
+        <div class="glass-panel px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-xl">
+          <div class="flex justify-between items-center mb-1.5 gap-2">
+            <label for="rangeB" class="font-mono-code font-bold text-xs sm:text-sm text-zinc-200 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              B
+            </label>
+            <div class="flex items-center gap-1">
+              <button type="button" data-step-ch="B" data-step-dir="-1" aria-label="Riduci Blu" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">−</button>
+              <input type="number" id="numB" min="0" max="255" value="128" class="w-14 sm:w-16 bg-black/75 text-white border border-white/15 rounded-lg py-0.5 px-1 text-center font-mono-code font-bold text-xs focus:outline-none focus:border-white/50" />
+              <button type="button" data-step-ch="B" data-step-dir="1" aria-label="Aumenta Blu" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">+</button>
+            </div>
+          </div>
+          <input type="range" id="rangeB" min="0" max="255" value="128" />
+        </div>
+      </div>
+
+      <button id="confirmBtn" class="w-full py-2.5 sm:py-3 px-4 rounded-xl glass-btn-primary active:scale-[0.99] font-bold text-xs sm:text-sm cursor-pointer">
+        Conferma
+      </button>
+    </section>
+
+    <!-- 5. FASE 3 - CONFRONTO FINALE -->
+    <section id="phaseResult" class="phase">
+      <!-- Due Schede Affiancate Compatte -->
+      <div class="grid grid-cols-2 gap-2 sm:gap-3.5 mb-2 sm:mb-3.5">
+        <div id="origResultCard" class="result-card glass-panel rounded-xl overflow-hidden">
+          <div id="origSwatch" class="h-14 sm:h-28 w-full border-b border-white/10"></div>
+          <div class="px-2.5 py-2 sm:p-3 flex items-baseline justify-between gap-1">
+            <div>
+              <div class="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-zinc-500">Target</div>
+              <div id="origHex" class="font-mono-code text-xs sm:text-base font-bold text-white truncate">#000000</div>
+            </div>
+            <div id="origRgb" class="font-mono-code text-[10px] sm:text-xs text-zinc-400 truncate">rgb(0, 0, 0)</div>
+          </div>
+        </div>
+
+        <div id="userResultCard" class="result-card glass-panel rounded-xl overflow-hidden">
+          <div id="userSwatch" class="h-14 sm:h-28 w-full border-b border-white/10"></div>
+          <div class="px-2.5 py-2 sm:p-3 flex items-baseline justify-between gap-1">
+            <div>
+              <div class="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-zinc-500">Tuo</div>
+              <div id="userHex" class="font-mono-code text-xs sm:text-base font-bold text-white truncate">#000000</div>
+            </div>
+            <div id="userRgb" class="font-mono-code text-[10px] sm:text-xs text-zinc-400 truncate">rgb(0, 0, 0)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pannello Risultato Pulito -->
+      <div class="glass-panel flex-1 flex flex-col justify-center rounded-xl p-2 sm:p-3.5 text-center mb-2 sm:mb-3.5 relative overflow-hidden">
+        <div id="perfectBadge" class="hidden mb-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-widest bg-amber-400/20 text-amber-200 border border-amber-300/50">
+            100% Perfetto
+          </span>
+        </div>
+        <div id="unlockedToastBadge" class="hidden mb-1">
+          <span id="unlockedToastText" class="inline-block px-2.5 py-0.5 rounded-full font-mono-code text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-emerald-400/15 text-emerald-200 border border-emerald-300/40">
+            Colore Sbloccato nella Collezione
+          </span>
+        </div>
+
+        <!-- Cerchio SVG di progresso -->
+        <div class="score-ring-wrapper !w-[116px] !h-[116px] sm:!w-[152px] sm:!h-[152px] !my-1 sm:!my-1.5">
+          <svg class="score-ring-svg" viewBox="0 0 174 174">
+            <circle class="score-ring-track" cx="87" cy="87" r="74"></circle>
+            <circle id="scoreRingProgress" class="score-ring-progress" cx="87" cy="87" r="74"></circle>
+          </svg>
+          <div class="score-ring-center">
+            <div id="scoreDisplay" class="font-mono-code text-xl sm:text-3xl font-extrabold score-gradient">0.0%</div>
+          </div>
+        </div>
+
+        <div class="flex justify-center gap-1.5 sm:gap-2 font-mono-code text-[10px] sm:text-xs font-semibold">
+          <span id="deltaR" class="glass-pill text-zinc-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">R 0</span>
+          <span id="deltaG" class="glass-pill text-zinc-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">G 0</span>
+          <span id="deltaB" class="glass-pill text-zinc-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">B 0</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button id="changeGamutBtn" class="col-span-1 py-2.5 sm:py-3 px-2 rounded-xl glass-btn-secondary active:scale-[0.99] font-semibold text-xs cursor-pointer">
+          Modalità
+        </button>
+        <button id="nextRoundBtn" class="col-span-2 py-2.5 sm:py-3 px-4 rounded-xl glass-btn-primary active:scale-[0.99] font-bold text-xs sm:text-sm cursor-pointer">
+          Continua
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Configurazioni degli spazi colore disponibili
+    const GAMUTS = {
+      srgb: {
+        id: "srgb",
+        label: "8-bit sRGB",
+        badge: "8-bit",
+        rangeHint: "0 – 255",
+        maxVal: 255,
+        defaultVal: 128
+      },
+      p3: {
+        id: "p3",
+        label: "Display P3",
+        badge: "P3",
+        rangeHint: "0 – 255 HDR",
+        maxVal: 255,
+        defaultVal: 128
+      },
+      deep10: {
+        id: "deep10",
+        label: "10-bit Deep",
+        badge: "10-bit",
+        rangeHint: "0 – 1023",
+        maxVal: 1023,
+        defaultVal: 512
+      }
+    };
+
+    // Stato globale del gioco
+    let activeGamut = "srgb";
+    let target = { r: 0, g: 0, b: 0 };
+    let guess = { r: 128, g: 128, b: 128 };
+    let timerInterval = null;
+    let rounds = 0;
+    let totalScore = 0;
+    let bestScore = null;
+    let currentStreak = 0;
+    let bestStreak = 0;
+
+    // =========================================================================
+    // MOTORE COLLEZIONE COMPLETA 16.777.216 COLORI (24-BIT RGB PARTIZIONATI)
+    // =========================================================================
+    // Tutte le 16.777.216 combinazioni (256^3) sono partizionate in 8 famiglie
+    // cromatiche esatte e disgiunte. Ogni colore ha un indice intero univoco
+    // all'interno della propria famiglia, così l'intera griglia da milioni di
+    // quadratini è esplorabile istantaneamente senza consumare memoria.
+    const COLOR_FAMILIES = [
+      { id: "red",     name: "Rosso",     accent: "#ef4444", desc: "345° – 15°" },
+      { id: "orange",  name: "Arancione", accent: "#f97316", desc: "15° – 45°" },
+      { id: "yellow",  name: "Giallo",    accent: "#eab308", desc: "45° – 75°" },
+      { id: "green",   name: "Verde",     accent: "#22c55e", desc: "75° – 160°" },
+      { id: "cyan",    name: "Ciano",     accent: "#06b6d4", desc: "160° – 200°" },
+      { id: "blue",    name: "Blu",       accent: "#3b82f6", desc: "200° – 260°" },
+      { id: "purple",  name: "Viola",     accent: "#a855f7", desc: "260° – 345°" },
+      { id: "neutral", name: "Neutri",    accent: "#a1a1aa", desc: "Bianchi, Grigi, Neri" }
+    ];
+
+    const STORAGE_KEY = "rgb_calib_16m_unlocked_v1";
+    let unlockedSet = new Set(); // Contiene gli interi 24-bit (r<<16 | g<<8 | b)
+    let familyBuckets = {};      // familyId -> Uint32Array con tutti i colori esatti della famiglia
+    let activeFamilyId = "red";
+    let activeFilterMode = "all"; // "all" | "unlocked" | "locked"
+    let activeSearchMode = "hex"; // "hex" | "rgb"
+    let filteredBucketCache = { familyId: null, mode: null, size: -1, list: null };
+    let liveSearchBucket = null; // Uint32Array dei colori che corrispondono alla ricerca live
+
+    // Converte (r,g,b) in intero 24-bit e viceversa
+    function rgbToInt(r, g, b) {
+      return ((r & 255) << 16) | ((g & 255) << 8) | (b & 255);
+    }
+
+    function intToRgb(val) {
+      return {
+        r: (val >> 16) & 255,
+        g: (val >> 8) & 255,
+        b: val & 255
+      };
+    }
+
+    // Calcolo veloce HSL (h in [0,360), s in [0,1], l in [0,1])
+    function rgbToHslValues(r, g, b) {
+      const rn = r / 255;
+      const gn = g / 255;
+      const bn = b / 255;
+      const max = Math.max(rn, gn, bn);
+      const min = Math.min(rn, gn, bn);
+      const l = (max + min) / 2;
+      const d = max - min;
+      if (d === 0) return { h: 0, s: 0, l };
+      const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      let h;
+      if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60;
+      else if (max === gn) h = ((bn - rn) / d + 2) * 60;
+      else h = ((rn - gn) / d + 4) * 60;
+      return { h, s, l };
+    }
+
+    // Classificazione deterministica di ciascuno dei 16.777.216 colori
+    function classifyRgb24(r, g, b) {
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      const delta = max - min;
+      // Colori acromatici (neri, grigi, bianchi quasi puri)
+      if (delta < 16 || max < 18 || (min > 238 && delta < 22)) {
+        return "neutral";
+      }
+      let h;
+      if (max === r) h = (((g - b) / delta) % 6) * 60;
+      else if (max === g) h = ((b - r) / delta + 2) * 60;
+      else h = ((r - g) / delta + 4) * 60;
+      if (h < 0) h += 360;
+
+      if (h >= 345 || h < 15) return "red";
+      if (h < 45) return "orange";
+      if (h < 75) return "yellow";
+      if (h < 160) return "green";
+      if (h < 200) return "cyan";
+      if (h < 260) return "blue";
+      return "purple";
+    }
+
+    // Partiziona tutti i 16.777.216 colori nelle 8 famiglie (eseguito in ~140ms)
+    function initAll16MillionBuckets() {
+      const counts = {
+        red: 0, orange: 0, yellow: 0, green: 0,
+        cyan: 0, blue: 0, purple: 0, neutral: 0
+      };
+
+      for (let i = 0; i < 16777216; i++) {
+        const r = (i >> 16) & 255;
+        const g = (i >> 8) & 255;
+        const b = i & 255;
+        counts[classifyRgb24(r, g, b)]++;
+      }
+
+      const cursors = {};
+      for (const fam of COLOR_FAMILIES) {
+        familyBuckets[fam.id] = new Uint32Array(counts[fam.id]);
+        cursors[fam.id] = 0;
+      }
+
+      for (let i = 0; i < 16777216; i++) {
+        const r = (i >> 16) & 255;
+        const g = (i >> 8) & 255;
+        const b = i & 255;
+        const fid = classifyRgb24(r, g, b);
+        familyBuckets[fid][cursors[fid]++] = i;
+      }
+    }
+
+    // Persistenza locale compatibile con Google Sites (localStorage + window.name fallback)
+    function loadUnlockedColors() {
+      let raw = null;
+      try {
+        raw = window.localStorage.getItem(STORAGE_KEY);
+      } catch (e) {
+        raw = null;
+      }
+      if (!raw && window.name && window.name.startsWith("RGB16M:")) {
+        raw = window.name.slice(7);
+      }
+      if (raw) {
+        try {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            unlockedSet = new Set(arr.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
+          }
+        } catch (e) {
+          unlockedSet = new Set();
+        }
+      }
+      updateCollectionCounters();
+    }
+
+    function saveUnlockedColors() {
+      const serialized = JSON.stringify(Array.from(unlockedSet));
+      try {
+        window.localStorage.setItem(STORAGE_KEY, serialized);
+      } catch (e) {
+        // Fallback silenzioso in caso di iframe con storage ristretto
+      }
+      try {
+        window.name = "RGB16M:" + serialized;
+      } catch (e) {
+        // Ignora
+      }
+      updateCollectionCounters();
+    }
+
+    // Sblocca il singolo colore originale (1x1) se precisione >= 90%
+    function unlockOriginalTargetColor(r, g, b, gamutId) {
+      const r8 = gamutId === "deep10" ? Math.round((r / 1023) * 255) : Math.round(r);
+      const g8 = gamutId === "deep10" ? Math.round((g / 1023) * 255) : Math.round(g);
+      const b8 = gamutId === "deep10" ? Math.round((b / 1023) * 255) : Math.round(b);
+      const intVal = rgbToInt(r8, g8, b8);
+      const isNew = !unlockedSet.has(intVal);
+      if (isNew) {
+        unlockedSet.add(intVal);
+        saveUnlockedColors();
+      }
+      return { intVal, r8, g8, b8, isNew };
+    }
+
+    function updateCollectionCounters() {
+      const totalStr = `${unlockedSet.size.toLocaleString("it-IT")} / 16.777.216`;
+      const menuBadge = document.getElementById("menuUnlockedBadge");
+      const totalStat = document.getElementById("collectionTotalStat");
+      const myColorsBadge = document.getElementById("allMyColorsCountBadge");
+      if (menuBadge) menuBadge.textContent = totalStr;
+      if (totalStat) totalStat.textContent = totalStr;
+      if (myColorsBadge) myColorsBadge.textContent = unlockedSet.size.toLocaleString("it-IT");
+      const statUnlockedEl = document.getElementById("statUnlockedTotal");
+      if (statUnlockedEl) statUnlockedEl.textContent = unlockedSet.size.toLocaleString("it-IT");
+    }
+
+    function updatePlayerStatsUI() {
+      const avgText = rounds > 0 ? `${(totalScore / rounds).toFixed(1)}%` : "-";
+      const bestText = bestScore !== null ? `${bestScore.toFixed(1)}%` : "-";
+
+      const avgHeaderEl = document.getElementById("avgScore");
+      const roundsEl = document.getElementById("statRoundsCount");
+      const avgDetailEl = document.getElementById("statAvgDetail");
+      const bestEl = document.getElementById("statBestScore");
+      const curStreakEl = document.getElementById("statCurrentStreak");
+      const bestStreakEl = document.getElementById("statBestStreak");
+
+      if (avgHeaderEl) avgHeaderEl.textContent = avgText;
+      if (roundsEl) roundsEl.textContent = `${rounds} ${rounds === 1 ? "round" : "round"}`;
+      if (avgDetailEl) avgDetailEl.textContent = avgText;
+      if (bestEl) bestEl.textContent = bestText;
+      if (curStreakEl) curStreakEl.textContent = `${currentStreak} 🔥`;
+      if (bestStreakEl) bestStreakEl.textContent = `${bestStreak}`;
+    }
+
+    // Renderizza le 8 famiglie cromatiche nel pannello principale della collezione
+    function renderFamiliesGrid() {
+      const grid = document.getElementById("familiesGrid");
+      if (!grid) return;
+
+      const unlockedByFam = {
+        red: 0, orange: 0, yellow: 0, green: 0,
+        cyan: 0, blue: 0, purple: 0, neutral: 0
+      };
+      unlockedSet.forEach((intVal) => {
+        const { r, g, b } = intToRgb(intVal);
+        unlockedByFam[classifyRgb24(r, g, b)]++;
+      });
+
+      grid.innerHTML = COLOR_FAMILIES.map((fam) => {
+        const total = familyBuckets[fam.id] ? familyBuckets[fam.id].length : 0;
+        const done = unlockedByFam[fam.id] || 0;
+        return `
+          <button type="button" data-family-id="${fam.id}" class="family-card-btn glass-panel p-2.5 sm:p-3 rounded-xl text-left cursor-pointer hover:border-white/30 active:scale-[0.98] transition flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="font-bold text-xs sm:text-sm text-white">${fam.name}</span>
+              <span class="w-3 h-3 rounded-full border border-white/30 shrink-0" style="background:${fam.accent}; box-shadow: 0 0 8px ${fam.accent}66;"></span>
+            </div>
+            <div class="mt-2">
+              <div class="font-mono-code text-[10px] sm:text-xs font-bold text-zinc-200">${done.toLocaleString("it-IT")} <span class="text-zinc-500 font-normal">/ ${total.toLocaleString("it-IT")}</span></div>
+              <div class="w-full h-1 bg-black/70 rounded-full overflow-hidden mt-1.5 border border-white/10">
+                <div class="h-full rounded-full" style="width:${total > 0 ? Math.min(100, (done / total) * 100) : 0}%; background:${fam.accent};"></div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".family-card-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openFamilyShades(btn.dataset.familyId));
+      });
+    }
+
+    // Apre la griglia virtualizzata dei quadratini per la famiglia scelta (o per "all_mine")
+    function openFamilyShades(familyId, scrollToIndex = null, filterMode = null) {
+      activeFamilyId = familyId;
+      if (filterMode) activeFilterMode = filterMode;
+      filteredBucketCache.list = null;
+
+      const filterTabsBar = document.getElementById("shadesFilterTabsBar");
+
+      if (familyId === "all_mine") {
+        activeFilterMode = "unlocked";
+        document.getElementById("familyViewTitle").textContent = "Tutti i miei colori";
+        document.getElementById("familyViewSubtitle").textContent =
+          `${unlockedSet.size.toLocaleString("it-IT")} sbloccati in totale`;
+        if (filterTabsBar) filterTabsBar.classList.add("hidden");
+      } else {
+        if (filterTabsBar) filterTabsBar.classList.remove("hidden");
+        const fam = COLOR_FAMILIES.find((f) => f.id === familyId) || COLOR_FAMILIES[0];
+        const bucket = familyBuckets[familyId];
+
+        let unlockedInFam = 0;
+        unlockedSet.forEach((v) => {
+          const { r, g, b } = intToRgb(v);
+          if (classifyRgb24(r, g, b) === familyId) unlockedInFam++;
+        });
+
+        document.getElementById("familyViewTitle").textContent = fam.name;
+        document.getElementById("familyViewSubtitle").textContent =
+          `${unlockedInFam.toLocaleString("it-IT")} / ${bucket.length.toLocaleString("it-IT")} sbloccati`;
+      }
+
+      updateFilterTabsUI();
+
+      document.getElementById("collectionFamiliesView").classList.add("hidden");
+      const shadesView = document.getElementById("collectionShadesView");
+      shadesView.classList.remove("hidden");
+      shadesView.classList.add("flex");
+      document.getElementById("colorDetailModal").style.display = "none";
+
+      const viewport = document.getElementById("shadesViewport");
+      viewport.scrollTop = 0;
+      const scrubber = document.getElementById("shadesScrubberSlider");
+      const scrubberLabel = document.getElementById("shadesScrubberLabel");
+      if (scrubber) scrubber.value = "0";
+      if (scrubberLabel) scrubberLabel.textContent = "0%";
+
+      // Attende la fine della transizione della fase prima di misurare il viewport
+      setTimeout(() => {
+        requestAnimationFrame(() => {
+          renderVirtualShadesGrid();
+          const activeList = getFilteredBucket(familyId, activeFilterMode);
+          if (scrollToIndex !== null && scrollToIndex >= 0 && activeList.length > 0) {
+            const cols = window.innerWidth >= 640 ? 10 : 8;
+            const rowHeight = window.innerWidth >= 640 ? 44 : 38;
+            const totalRows = Math.ceil(activeList.length / cols);
+            const maxBrowserHeight = 4000000;
+            const rawHeight = totalRows * rowHeight;
+            const scale = rawHeight > maxBrowserHeight ? maxBrowserHeight / rawHeight : 1;
+            const targetRow = Math.floor(scrollToIndex / cols);
+            viewport.scrollTop = Math.max(0, Math.round(targetRow * rowHeight * scale) - 60);
+            renderVirtualShadesGrid();
+          }
+        });
+      }, 340);
+    }
+
+    function updateFilterTabsUI() {
+      document.querySelectorAll(".filter-tab-btn").forEach((btn) => {
+        const isActive = btn.dataset.filterMode === activeFilterMode;
+        if (isActive) {
+          btn.className = "filter-tab-btn py-1 px-2 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-bold text-white bg-white/15 border border-white/25 transition cursor-pointer";
+        } else {
+          btn.className = "filter-tab-btn py-1 px-2 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer";
+        }
+      });
+    }
+
+    function getFilteredBucket(familyId, mode) {
+      if (familyId === "all_mine") {
+        if (
+          filteredBucketCache.list &&
+          filteredBucketCache.familyId === "all_mine" &&
+          filteredBucketCache.size === unlockedSet.size
+        ) {
+          return filteredBucketCache.list;
+        }
+        const allUnlocked = Array.from(unlockedSet).sort((a, b) => a - b);
+        filteredBucketCache = {
+          familyId: "all_mine",
+          mode: "unlocked",
+          size: unlockedSet.size,
+          list: allUnlocked
+        };
+        return allUnlocked;
+      }
+
+      const base = familyBuckets[familyId];
+      if (!base) return [];
+
+      if (
+        filteredBucketCache.list &&
+        filteredBucketCache.familyId === familyId &&
+        filteredBucketCache.mode === mode &&
+        filteredBucketCache.size === unlockedSet.size
+      ) {
+        return filteredBucketCache.list;
+      }
+
+      if (mode === "all") {
+        // Nella scheda "Tutti", manda in cima i colori già sbloccati seguiti da quelli bloccati
+        const unlockedInFam = [];
+        unlockedSet.forEach((intVal) => {
+          const { r, g, b } = intToRgb(intVal);
+          if (classifyRgb24(r, g, b) === familyId) {
+            unlockedInFam.push(intVal);
+          }
+        });
+
+        // Se non ci sono colori sbloccati in questa famiglia, restituisci direttamente il bucket base
+        if (unlockedInFam.length === 0) {
+          filteredBucketCache = {
+            familyId,
+            mode,
+            size: unlockedSet.size,
+            list: base
+          };
+          return base;
+        }
+
+        unlockedInFam.sort((a, b) => a - b);
+        const combined = new Uint32Array(base.length);
+        let writeIdx = 0;
+
+        for (let i = 0; i < unlockedInFam.length; i++) {
+          combined[writeIdx++] = unlockedInFam[i];
+        }
+        for (let i = 0; i < base.length; i++) {
+          const val = base[i];
+          if (!unlockedSet.has(val)) {
+            combined[writeIdx++] = val;
+          }
+        }
+
+        filteredBucketCache = {
+          familyId,
+          mode,
+          size: unlockedSet.size,
+          list: combined
+        };
+        return combined;
+      }
+
+      const result = [];
+      if (mode === "unlocked") {
+        unlockedSet.forEach((intVal) => {
+          const { r, g, b } = intToRgb(intVal);
+          if (classifyRgb24(r, g, b) === familyId) {
+            result.push(intVal);
+          }
+        });
+        result.sort((a, b) => a - b);
+      } else {
+        for (let i = 0; i < base.length; i++) {
+          const val = base[i];
+          if (!unlockedSet.has(val)) {
+            result.push(val);
+          }
+        }
+      }
+
+      filteredBucketCache = {
+        familyId,
+        mode,
+        size: unlockedSet.size,
+        list: result
+      };
+      return result;
+    }
+
+    // Rendering virtualizzato ad altissime prestazioni: disegna solo i quadratini visibili nello schermo
+    function renderVirtualShadesGrid() {
+      const viewport = document.getElementById("shadesViewport");
+      const spacer = document.getElementById("shadesSpacer");
+      const layer = document.getElementById("shadesGridLayer");
+      const emptyState = document.getElementById("emptyFilterState");
+      const baseBucket = activeFamilyId === "all_mine" ? null : familyBuckets[activeFamilyId];
+      const bucket = getFilteredBucket(activeFamilyId, activeFilterMode);
+      if (!viewport || !spacer || !layer || (activeFamilyId !== "all_mine" && !baseBucket)) return;
+
+      if (!bucket || bucket.length === 0) {
+        spacer.style.height = "0px";
+        layer.innerHTML = "";
+        const scrubberBar = document.getElementById("shadesScrubberBar");
+        if (scrubberBar) scrubberBar.classList.add("opacity-40", "pointer-events-none");
+        if (emptyState) {
+          emptyState.classList.remove("hidden");
+          emptyState.classList.add("flex");
+        }
+        return;
+      }
+
+      const scrubberBar = document.getElementById("shadesScrubberBar");
+      if (scrubberBar) scrubberBar.classList.remove("opacity-40", "pointer-events-none");
+
+      if (emptyState) {
+        emptyState.classList.add("hidden");
+        emptyState.classList.remove("flex");
+      }
+
+      const cols = window.innerWidth >= 640 ? 10 : 8;
+      const rowHeight = window.innerWidth >= 640 ? 44 : 38;
+      const totalRows = Math.ceil(bucket.length / cols);
+
+      // Altezza virtuale proporzionale con clamping sicuro per evitare RangeError
+      const maxBrowserHeight = 4000000;
+      const rawHeight = totalRows * rowHeight;
+      const scale = rawHeight > maxBrowserHeight ? maxBrowserHeight / rawHeight : 1;
+      const clampedSpacerHeight = Math.max(rowHeight, Math.round(rawHeight * scale));
+      spacer.style.height = `${clampedSpacerHeight}px`;
+
+      const maxScrollable = Math.max(1, clampedSpacerHeight - (viewport.clientHeight || 340));
+      const scrollRatio = Math.max(0, Math.min(1, (viewport.scrollTop || 0) / maxScrollable));
+      const scrubber = document.getElementById("shadesScrubberSlider");
+      const scrubberLabel = document.getElementById("shadesScrubberLabel");
+      if (scrubber && document.activeElement !== scrubber) {
+        scrubber.value = Math.round(scrollRatio * 1000);
+      }
+      if (scrubberLabel) {
+        scrubberLabel.textContent = `${Math.round(scrollRatio * 100)}%`;
+      }
+
+      const safeScrollTop = Math.max(0, Math.min(viewport.scrollTop || 0, clampedSpacerHeight));
+      const scrollTop = safeScrollTop / scale;
+      const viewH = Math.min(800, Math.max(viewport.clientHeight || 340, 340));
+
+      const startRow = Math.max(0, Math.min(totalRows - 1, Math.floor(scrollTop / rowHeight) - 1));
+      // Limite rigido: massimo 28 righe per frame per prevenire qualsiasi string overflow
+      const endRow = Math.min(
+        totalRows - 1,
+        startRow + 28,
+        Math.ceil((scrollTop + viewH) / rowHeight) + 2
+      );
+
+      const translateY = Math.min(
+        Math.max(0, clampedSpacerHeight - viewH),
+        Math.round(startRow * rowHeight * scale)
+      );
+      layer.style.transform = `translateY(${translateY}px)`;
+
+      const startIdx = startRow * cols;
+      const endIdx = Math.min(bucket.length - 1, (endRow + 1) * cols - 1);
+      if (endIdx < startIdx) return;
+
+      const tileH = rowHeight - 6;
+      const chunks = [];
+
+      for (let idx = startIdx; idx <= endIdx; idx++) {
+        const intVal = bucket[idx];
+        const { r, g, b } = intToRgb(intVal);
+        const isUnlocked = unlockedSet.has(intVal);
+        const hex = formatHex(r, g, b, "srgb");
+        const famBucket = baseBucket || familyBuckets[classifyRgb24(r, g, b)];
+        const familyIndex = famBucket ? famBucket.indexOf(intVal) : 0;
+        const contrastCol = isUnlocked ? getContrastColor(r, g, b, "srgb") : "#ffffff";
+
+        chunks.push(`
+          <button type="button" data-color-int="${intVal}" data-bucket-idx="${familyIndex}" aria-label="${hex}"
+            class="color-tile flex items-center justify-center px-0.5 ${isUnlocked ? "unlocked" : ""}"
+            style="height:${tileH}px; background-color:rgb(${r},${g},${b});">
+            ${isUnlocked ? `
+              <span class="font-mono-code text-[7px] sm:text-[8px] font-extrabold tracking-tighter leading-none select-none truncate" style="color:${contrastCol};">
+                ${hex}
+              </span>
+            ` : `
+              <span class="color-tile-veil">
+                <svg class="w-3.5 h-3.5 text-white/85 drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 118 0v4" />
+                </svg>
+              </span>
+            `}
+          </button>
+        `);
+      }
+
+      layer.innerHTML = chunks.join("");
+    }
+
+    // Apre la card con tutte le caratteristiche del singolo quadratino cliccato
+    function openColorDetailCard(intVal, bucketIdx) {
+      const { r, g, b } = intToRgb(intVal);
+      const isUnlocked = unlockedSet.has(intVal);
+      const hex = formatHex(r, g, b, "srgb");
+      const hsl = rgbToHslValues(r, g, b);
+      const famId = classifyRgb24(r, g, b);
+      const fam = COLOR_FAMILIES.find((f) => f.id === famId);
+
+      const modal = document.getElementById("colorDetailModal");
+      const badge = document.getElementById("detailStatusBadge");
+      const swatch = document.getElementById("detailSwatchBox");
+      const veil = document.getElementById("detailLockedVeil");
+      const validIndex = Number.isInteger(bucketIdx) && bucketIdx >= 0 ? bucketIdx : 0;
+      const contrastCol = getContrastColor(r, g, b, "srgb");
+
+      // Sfondo della schermata con sfumatura marcata del colore specifico da destra verso il nero a sinistra
+      modal.style.background = `linear-gradient(270deg, rgba(${r}, ${g}, ${b}, 0.56) 0%, rgba(${r}, ${g}, ${b}, 0.24) 44%, rgba(8, 8, 12, 0.97) 82%, rgba(6, 6, 9, 0.99) 100%)`;
+
+      swatch.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+      const bottomHexEl = document.getElementById("detailCardBottomHex");
+      if (bottomHexEl) {
+        bottomHexEl.textContent = hex;
+        bottomHexEl.style.color = contrastCol;
+      }
+
+      // Sfondo schermata e blocchi laterali con sfumatura pura da destra (esatto colore) verso sinistra (nero)
+      modal.style.background = `linear-gradient(270deg, rgba(${r}, ${g}, ${b}, 0.42) 0%, rgba(${r}, ${g}, ${b}, 0.14) 48%, #07070b 100%)`;
+
+      const cardGradient = `linear-gradient(270deg, rgb(${r}, ${g}, ${b}) 0%, rgba(${r}, ${g}, ${b}, 0.52) 48%, #0c0c10 100%)`;
+      const cardBorderColor = `rgba(${r}, ${g}, ${b}, 0.55)`;
+      ["detailHexCard", "detailRgbCard", "detailMetaCard"].forEach((cardId) => {
+        const cardEl = document.getElementById(cardId);
+        if (cardEl) {
+          cardEl.style.background = cardGradient;
+          cardEl.style.borderColor = cardBorderColor;
+        }
+      });
+
+      document.getElementById("detailHexVal").textContent = hex;
+      document.getElementById("detailRgbVal").textContent = `rgb(${r}, ${g}, ${b})`;
+      document.getElementById("detailRVal").textContent = r;
+      document.getElementById("detailGVal").textContent = g;
+      document.getElementById("detailBVal").textContent = b;
+      document.getElementById("detailHslVal").textContent =
+        `${Math.round(hsl.h)}°, ${Math.round(hsl.s * 100)}%, ${Math.round(hsl.l * 100)}%`;
+      document.getElementById("detailFamilyVal").textContent =
+        `${fam ? fam.name : famId} · #${(validIndex + 1).toLocaleString("it-IT")}`;
+
+      if (isUnlocked) {
+        badge.textContent = "Sbloccato";
+        badge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-300 border-emerald-400/40";
+        veil.style.display = "none";
+      } else {
+        badge.textContent = "Bloccato";
+        badge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300";
+        veil.style.display = "flex";
+      }
+
+      modal.style.display = "flex";
+    }
+
+    function openCollectionScreen() {
+      renderFamiliesGrid();
+      const searchInput = document.getElementById("collectionColorSearchInput");
+      const searchR = document.getElementById("collectionSearchR");
+      const searchG = document.getElementById("collectionSearchG");
+      const searchB = document.getElementById("collectionSearchB");
+      const searchError = document.getElementById("collectionSearchError");
+      const searchPreview = document.getElementById("collectionSearchSwatchPreview");
+      const rgbPreview = document.getElementById("collectionRgbSwatchPreview");
+      if (searchInput) searchInput.value = "#";
+      if (searchR) searchR.value = "";
+      if (searchG) searchG.value = "";
+      if (searchB) searchB.value = "";
+      if (searchError) searchError.classList.add("hidden");
+      if (searchPreview) searchPreview.classList.add("hidden");
+      if (rgbPreview) rgbPreview.style.backgroundColor = "rgb(0, 0, 0)";
+      resetLiveSearchResults();
+
+      document.getElementById("collectionFamiliesView").classList.remove("hidden");
+      const shadesView = document.getElementById("collectionShadesView");
+      shadesView.classList.add("hidden");
+      shadesView.classList.remove("flex");
+      document.getElementById("colorDetailModal").style.display = "none";
+      switchPhase("phaseCollection");
+    }
+
+    function setCollectionSearchMode(mode) {
+      activeSearchMode = mode;
+      const hexBtn = document.getElementById("searchModeHexBtn");
+      const rgbBtn = document.getElementById("searchModeRgbBtn");
+      const hexGroup = document.getElementById("searchHexGroup");
+      const rgbGroup = document.getElementById("searchRgbGroup");
+      const errEl = document.getElementById("collectionSearchError");
+      if (errEl) errEl.classList.add("hidden");
+
+      if (mode === "hex") {
+        if (hexBtn) hexBtn.className = "px-2 py-1 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-bold text-white bg-white/15 transition cursor-pointer";
+        if (rgbBtn) rgbBtn.className = "px-2 py-1 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-semibold text-zinc-400 hover:text-white transition cursor-pointer";
+        if (hexGroup) hexGroup.classList.remove("hidden");
+        if (rgbGroup) {
+          rgbGroup.classList.add("hidden");
+          rgbGroup.classList.remove("flex");
+        }
+      } else {
+        if (rgbBtn) rgbBtn.className = "px-2 py-1 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-bold text-white bg-white/15 transition cursor-pointer";
+        if (hexBtn) hexBtn.className = "px-2 py-1 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-semibold text-zinc-400 hover:text-white transition cursor-pointer";
+        if (hexGroup) hexGroup.classList.add("hidden");
+        if (rgbGroup) {
+          rgbGroup.classList.remove("hidden");
+          rgbGroup.classList.add("flex");
+        }
+      }
+      updateLiveSearchResults();
+    }
+
+    function parseCollectionHexQuery(raw) {
+      if (!raw) return null;
+      const cleaned = raw.trim().replace(/^#/, "");
+      if (!/^[0-9a-fA-F]{3}$|^[0-9a-fA-F]{6}$/.test(cleaned)) return null;
+      const full = cleaned.length === 3
+        ? cleaned.split("").map((c) => c + c).join("")
+        : cleaned;
+      const num = parseInt(full, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function parseCollectionRgbBoxes() {
+      const rEl = document.getElementById("collectionSearchR");
+      const gEl = document.getElementById("collectionSearchG");
+      const bEl = document.getElementById("collectionSearchB");
+      if (!rEl || !gEl || !bEl) return null;
+      if (rEl.value === "" && gEl.value === "" && bEl.value === "") return null;
+      const r = Number(rEl.value === "" ? 0 : rEl.value);
+      const g = Number(gEl.value === "" ? 0 : gEl.value);
+      const b = Number(bEl.value === "" ? 0 : bEl.value);
+      if (
+        !Number.isInteger(r) || r < 0 || r > 255 ||
+        !Number.isInteger(g) || g < 0 || g > 255 ||
+        !Number.isInteger(b) || b < 0 || b > 255
+      ) {
+        return null;
+      }
+      return { r, g, b };
+    }
+
+    // Genera in tempo reale tutti i colori compatibili con i caratteri/canali digitati
+    function buildLiveMatchingColors() {
+      if (activeSearchMode === "hex") {
+        const inputEl = document.getElementById("collectionColorSearchInput");
+        const prefix = (inputEl ? inputEl.value : "").replace(/[^0-9a-fA-F]/g, "").toUpperCase();
+        if (prefix.length === 0) return null;
+
+        const missingDigits = 6 - prefix.length;
+        const totalMatches = 1 << (missingDigits * 4);
+        const baseInt = parseInt(prefix.padEnd(6, "0"), 16);
+        const arr = new Uint32Array(totalMatches);
+        for (let i = 0; i < totalMatches; i++) {
+          arr[i] = baseInt | i;
+        }
+        return arr;
+      } else {
+        const rRaw = (document.getElementById("collectionSearchR") || {}).value ?? "";
+        const gRaw = (document.getElementById("collectionSearchG") || {}).value ?? "";
+        const bRaw = (document.getElementById("collectionSearchB") || {}).value ?? "";
+
+        if (rRaw === "" && gRaw === "" && bRaw === "") return null;
+
+        const parseChannel = (v) => {
+          if (v === "") return { fixed: false, val: 0 };
+          const n = Math.max(0, Math.min(255, Math.floor(Number(v))));
+          return Number.isFinite(n) ? { fixed: true, val: n } : { fixed: false, val: 0 };
+        };
+
+        const rSpec = parseChannel(rRaw);
+        const gSpec = parseChannel(gRaw);
+        const bSpec = parseChannel(bRaw);
+
+        const rCount = rSpec.fixed ? 1 : 256;
+        const gCount = gSpec.fixed ? 1 : 256;
+        const bCount = bSpec.fixed ? 1 : 256;
+        const total = rCount * gCount * bCount;
+        const arr = new Uint32Array(total);
+        let idx = 0;
+
+        const rStart = rSpec.fixed ? rSpec.val : 0;
+        const rEnd = rSpec.fixed ? rSpec.val : 255;
+        const gStart = gSpec.fixed ? gSpec.val : 0;
+        const gEnd = gSpec.fixed ? gSpec.val : 255;
+        const bStart = bSpec.fixed ? bSpec.val : 0;
+        const bEnd = bSpec.fixed ? bSpec.val : 255;
+
+        for (let r = rStart; r <= rEnd; r++) {
+          const rShift = r << 16;
+          for (let g = gStart; g <= gEnd; g++) {
+            const rgShift = rShift | (g << 8);
+            for (let b = bStart; b <= bEnd; b++) {
+              arr[idx++] = rgShift | b;
+            }
+          }
+        }
+        return arr;
+      }
+    }
+
+    function resetLiveSearchResults() {
+      liveSearchBucket = null;
+      const resultsBox = document.getElementById("liveSearchResultsContainer");
+      const familiesGrid = document.getElementById("familiesGrid");
+      const myColorsBtn = document.getElementById("openAllMyColorsBtn");
+      if (resultsBox) {
+        resultsBox.classList.add("hidden");
+        resultsBox.classList.remove("flex");
+      }
+      if (familiesGrid) familiesGrid.classList.remove("hidden");
+      if (myColorsBtn) myColorsBtn.classList.remove("hidden");
+    }
+
+    function updateLiveSearchResults() {
+      const matches = buildLiveMatchingColors();
+      const resultsBox = document.getElementById("liveSearchResultsContainer");
+      const familiesGrid = document.getElementById("familiesGrid");
+      const myColorsBtn = document.getElementById("openAllMyColorsBtn");
+      const labelEl = document.getElementById("liveSearchResultsLabel");
+      const viewport = document.getElementById("liveSearchViewport");
+
+      if (!matches) {
+        resetLiveSearchResults();
+        return;
+      }
+
+      liveSearchBucket = matches;
+      if (familiesGrid) familiesGrid.classList.add("hidden");
+      if (myColorsBtn) myColorsBtn.classList.add("hidden");
+      if (resultsBox) {
+        resultsBox.classList.remove("hidden");
+        resultsBox.classList.add("flex");
+      }
+      if (labelEl) {
+        labelEl.textContent = `${matches.length.toLocaleString("it-IT")} ${matches.length === 1 ? "colore trovato" : "colori trovati"}`;
+      }
+      if (viewport) viewport.scrollTop = 0;
+
+      requestAnimationFrame(() => {
+        renderLiveSearchGrid();
+      });
+    }
+
+    function renderLiveSearchGrid() {
+      const viewport = document.getElementById("liveSearchViewport");
+      const spacer = document.getElementById("liveSearchSpacer");
+      const layer = document.getElementById("liveSearchGridLayer");
+      if (!viewport || !spacer || !layer || !liveSearchBucket) return;
+
+      const total = liveSearchBucket.length;
+      if (total === 0) {
+        spacer.style.height = "0px";
+        layer.innerHTML = "";
+        return;
+      }
+
+      const cols = window.innerWidth >= 640 ? 10 : 8;
+      const rowHeight = window.innerWidth >= 640 ? 44 : 38;
+      const totalRows = Math.ceil(total / cols);
+
+      const maxBrowserHeight = 4000000;
+      const rawHeight = totalRows * rowHeight;
+      const scale = rawHeight > maxBrowserHeight ? maxBrowserHeight / rawHeight : 1;
+      const clampedSpacerHeight = Math.max(rowHeight, Math.round(rawHeight * scale));
+      spacer.style.height = `${clampedSpacerHeight}px`;
+
+      const safeScrollTop = Math.max(0, Math.min(viewport.scrollTop || 0, clampedSpacerHeight));
+      const scrollTop = safeScrollTop / scale;
+      const viewH = Math.min(800, Math.max(viewport.clientHeight || 300, 300));
+
+      const startRow = Math.max(0, Math.min(totalRows - 1, Math.floor(scrollTop / rowHeight) - 1));
+      const endRow = Math.min(
+        totalRows - 1,
+        startRow + 28,
+        Math.ceil((scrollTop + viewH) / rowHeight) + 2
+      );
+
+      const translateY = Math.min(
+        Math.max(0, clampedSpacerHeight - viewH),
+        Math.round(startRow * rowHeight * scale)
+      );
+      layer.style.transform = `translateY(${translateY}px)`;
+
+      const startIdx = startRow * cols;
+      const endIdx = Math.min(total - 1, (endRow + 1) * cols - 1);
+      if (endIdx < startIdx) return;
+
+      const tileH = rowHeight - 6;
+      const chunks = [];
+
+      for (let idx = startIdx; idx <= endIdx; idx++) {
+        const intVal = liveSearchBucket[idx];
+        const { r, g, b } = intToRgb(intVal);
+        const isUnlocked = unlockedSet.has(intVal);
+        const hex = formatHex(r, g, b, "srgb");
+        const famBucket = familyBuckets[classifyRgb24(r, g, b)];
+        const familyIndex = famBucket ? famBucket.indexOf(intVal) : 0;
+        const contrastCol = isUnlocked ? getContrastColor(r, g, b, "srgb") : "#ffffff";
+
+        chunks.push(`
+          <button type="button" data-color-int="${intVal}" data-bucket-idx="${familyIndex}" aria-label="${hex}"
+            class="color-tile flex items-center justify-center px-0.5 ${isUnlocked ? "unlocked" : ""}"
+            style="height:${tileH}px; background-color:rgb(${r},${g},${b});">
+            ${isUnlocked ? `
+              <span class="font-mono-code text-[7px] sm:text-[8px] font-extrabold tracking-tighter leading-none select-none truncate" style="color:${contrastCol};">
+                ${hex}
+              </span>
+            ` : `
+              <span class="color-tile-veil">
+                <svg class="w-3.5 h-3.5 text-white/85 drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 118 0v4" />
+                </svg>
+              </span>
+            `}
+          </button>
+        `);
+      }
+
+      layer.innerHTML = chunks.join("");
+    }
+
+    function executeCollectionColorSearch() {
+      const errEl = document.getElementById("collectionSearchError");
+      const parsed = activeSearchMode === "hex"
+        ? parseCollectionHexQuery((document.getElementById("collectionColorSearchInput") || {}).value)
+        : parseCollectionRgbBoxes();
+
+      if (!parsed) {
+        if (errEl) errEl.classList.remove("hidden");
+        return;
+      }
+      if (errEl) errEl.classList.add("hidden");
+
+      const intVal = rgbToInt(parsed.r, parsed.g, parsed.b);
+      const famId = classifyRgb24(parsed.r, parsed.g, parsed.b);
+      const bucket = familyBuckets[famId];
+      const bucketIdx = bucket ? bucket.indexOf(intVal) : 0;
+      openColorDetailCard(intVal, bucketIdx);
+    }
+
+    // =========================================================================
+    // LOGICA CORE DEL GIOCO E GESTIONE SPAZI COLORE
+    // =========================================================================
+
+    function formatCssColor(r, g, b, gamutId = activeGamut) {
+      const cfg = GAMUTS[gamutId] || GAMUTS.srgb;
+      if (gamutId === "p3") {
+        const rn = (r / cfg.maxVal).toFixed(4);
+        const gn = (g / cfg.maxVal).toFixed(4);
+        const bn = (b / cfg.maxVal).toFixed(4);
+        return `color(display-p3 ${rn} ${gn} ${bn})`;
+      }
+      if (gamutId === "deep10") {
+        const r8 = Math.round((r / 1023) * 255);
+        const g8 = Math.round((g / 1023) * 255);
+        const b8 = Math.round((b / 1023) * 255);
+        return `rgb(${r8}, ${g8}, ${b8})`;
+      }
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function formatHex(r, g, b, gamutId = activeGamut) {
+      if (gamutId === "deep10") {
+        return `#${r.toString(16).padStart(3, "0")}${g.toString(16).padStart(3, "0")}${b.toString(16).padStart(3, "0")}`.toUpperCase();
+      }
+      const toHex = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0").toUpperCase();
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+
+    function getContrastColor(r, g, b, gamutId = activeGamut) {
+      const cfg = GAMUTS[gamutId] || GAMUTS.srgb;
+      const rn = r / cfg.maxVal;
+      const gn = g / cfg.maxVal;
+      const bn = b / cfg.maxVal;
+      const luminance = 0.2126 * rn + 0.7152 * gn + 0.0722 * bn;
+      return luminance > 0.56 ? "#09090d" : "#ffffff";
+    }
+
+    function switchPhase(targetPhaseId) {
+      const phases = document.querySelectorAll(".phase");
+      phases.forEach((p) => {
+        if (p.id === targetPhaseId) {
+          p.classList.add("active");
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              p.classList.add("visible");
+            });
+          });
+        } else {
+          p.classList.remove("visible");
+          p.classList.remove("active");
+        }
+      });
+
+      const headerMenuBtn = document.getElementById("headerMenuBtn");
+      if (headerMenuBtn) {
+        if (targetPhaseId === "phaseStart") {
+          headerMenuBtn.classList.add("hidden");
+          headerMenuBtn.classList.remove("inline-flex");
+        } else {
+          headerMenuBtn.classList.remove("hidden");
+          headerMenuBtn.classList.add("inline-flex");
+        }
+      }
+    }
+
+    function selectGamut(gamutId) {
+      if (!GAMUTS[gamutId]) return;
+      activeGamut = gamutId;
+      const cfg = GAMUTS[gamutId];
+
+      const badgeText = document.getElementById("activeGamutBadgeText");
+      if (badgeText) badgeText.textContent = cfg.badge;
+
+      const rangeHint = document.getElementById("gamutRangeHint");
+      if (rangeHint) rangeHint.textContent = cfg.rangeHint;
+
+      const startBtnMeta = document.getElementById("startBtnMeta");
+      if (startBtnMeta) startBtnMeta.textContent = `${cfg.label} · ${cfg.rangeHint}`;
+
+      document.querySelectorAll(".gamut-option").forEach((btn) => {
+        const isSelected = btn.dataset.gamut === gamutId;
+        const dot = btn.querySelector("span.rounded-full");
+        if (isSelected) {
+          btn.classList.add("border-white/40", "bg-white/[0.08]");
+          btn.classList.remove("opacity-75");
+          if (dot) dot.className = "w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#fff]";
+        } else {
+          btn.classList.remove("border-white/40", "bg-white/[0.08]");
+          btn.classList.add("opacity-75");
+          if (dot) dot.className = "w-1.5 h-1.5 rounded-full bg-zinc-600";
+        }
+      });
+
+      document.querySelectorAll(".quick-gamut-item").forEach((item) => {
+        const isSelected = item.dataset.quickGamut === gamutId;
+        if (isSelected) {
+          item.className = "quick-gamut-item w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between text-[11px] font-semibold text-white bg-white/15 border border-white/20 transition cursor-pointer";
+        } else {
+          item.className = "quick-gamut-item w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.06] border border-transparent transition cursor-pointer mt-0.5";
+        }
+      });
+
+      ["R", "G", "B"].forEach((ch) => {
+        const rangeEl = document.getElementById(`range${ch}`);
+        const numEl = document.getElementById(`num${ch}`);
+        if (rangeEl) {
+          rangeEl.max = cfg.maxVal;
+          rangeEl.value = cfg.defaultVal;
+        }
+        if (numEl) {
+          numEl.max = cfg.maxVal;
+          numEl.value = cfg.defaultVal;
+        }
+      });
+
+      guess = { r: cfg.defaultVal, g: cfg.defaultVal, b: cfg.defaultVal };
+      updateGuessPreview();
+
+      const activePhase = document.querySelector(".phase.active");
+      if (activePhase && (activePhase.id === "phaseMemorize" || activePhase.id === "phaseGuess" || activePhase.id === "phaseResult")) {
+        startNewRound();
+      }
+    }
+
+    function clearVictoryEffects() {
+      document.body.classList.remove("victory-100");
+      const container = document.getElementById("goldParticlesContainer");
+      if (container) container.innerHTML = "";
+    }
+
+    function triggerGoldParticles() {
+      const container = document.getElementById("goldParticlesContainer");
+      if (!container) return;
+      container.innerHTML = "";
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      for (let i = 0; i < 42; i++) {
+        const p = document.createElement("div");
+        p.className = "gold-particle";
+        const size = 4 + Math.random() * 8;
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 80 + Math.random() * 260;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist - 40;
+        const dur = (0.9 + Math.random() * 1.1).toFixed(2) + "s";
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.left = `${cx}px`;
+        p.style.top = `${cy}px`;
+        p.style.setProperty("--tx", `${tx}px`);
+        p.style.setProperty("--ty", `${ty}px`);
+        p.style.setProperty("--dur", dur);
+        container.appendChild(p);
+      }
+    }
+
+    function startNewRound() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      clearVictoryEffects();
+
+      const cfg = GAMUTS[activeGamut];
+      target = {
+        r: Math.floor(Math.random() * (cfg.maxVal + 1)),
+        g: Math.floor(Math.random() * (cfg.maxVal + 1)),
+        b: Math.floor(Math.random() * (cfg.maxVal + 1))
+      };
+
+      const targetFace = document.getElementById("targetCardFace");
+      if (targetFace) {
+        targetFace.style.backgroundColor = formatCssColor(target.r, target.g, target.b, activeGamut);
+      }
+
+      const flipCard = document.getElementById("memoryFlipCard");
+      if (flipCard) flipCard.classList.remove("flipped");
+
+      const timerText = document.getElementById("timerText");
+      const timerFill = document.getElementById("timerFill");
+      if (timerText) timerText.textContent = "5.0s";
+      if (timerFill) timerFill.style.width = "100%";
+
+      switchPhase("phaseMemorize");
+
+      setTimeout(() => {
+        if (flipCard) flipCard.classList.add("flipped");
+      }, 140);
+
+      const durationMs = 5000;
+      const startTime = performance.now();
+
+      timerInterval = setInterval(() => {
+        const elapsed = performance.now() - startTime;
+        const remaining = Math.max(0, durationMs - elapsed);
+        if (timerText) timerText.textContent = `${(remaining / 1000).toFixed(1)}s`;
+        if (timerFill) timerFill.style.width = `${(remaining / durationMs) * 100}%`;
+
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          goToGuessPhase();
+        }
+      }, 50);
+    }
+
+    function goToGuessPhase() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      const cfg = GAMUTS[activeGamut];
+      guess = { r: cfg.defaultVal, g: cfg.defaultVal, b: cfg.defaultVal };
+      ["R", "G", "B"].forEach((ch) => {
+        const rangeEl = document.getElementById(`range${ch}`);
+        const numEl = document.getElementById(`num${ch}`);
+        if (rangeEl) rangeEl.value = cfg.defaultVal;
+        if (numEl) numEl.value = cfg.defaultVal;
+      });
+      updateGuessPreview();
+      switchPhase("phaseGuess");
+    }
+
+    function updateGuessPreview() {
+      const cfg = GAMUTS[activeGamut];
+      const cssColor = formatCssColor(guess.r, guess.g, guess.b, activeGamut);
+      const hexStr = formatHex(guess.r, guess.g, guess.b, activeGamut);
+      const contrastCol = getContrastColor(guess.r, guess.g, guess.b, activeGamut);
+
+      const preview = document.getElementById("livePreview");
+      const hexBadge = document.getElementById("liveHexBadge");
+      const rgbBadge = document.getElementById("liveRgbBadge");
+
+      if (preview) preview.style.backgroundColor = cssColor;
+      if (hexBadge) {
+        hexBadge.textContent = hexStr;
+        hexBadge.style.color = contrastCol;
+        hexBadge.style.backgroundColor = contrastCol === "#ffffff" ? "rgba(0,0,0,0.35)" : "rgba(255,255,255,0.45)";
+      }
+      if (rgbBadge) {
+        rgbBadge.textContent = `rgb(${guess.r}, ${guess.g}, ${guess.b})`;
+        rgbBadge.style.color = contrastCol;
+        rgbBadge.style.backgroundColor = contrastCol === "#ffffff" ? "rgba(0,0,0,0.35)" : "rgba(255,255,255,0.45)";
+      }
+
+      const rangeR = document.getElementById("rangeR");
+      const rangeG = document.getElementById("rangeG");
+      const rangeB = document.getElementById("rangeB");
+      if (rangeR) {
+        rangeR.style.background = `linear-gradient(90deg, ${formatCssColor(0, guess.g, guess.b)}, ${formatCssColor(cfg.maxVal, guess.g, guess.b)})`;
+      }
+      if (rangeG) {
+        rangeG.style.background = `linear-gradient(90deg, ${formatCssColor(guess.r, 0, guess.b)}, ${formatCssColor(guess.r, cfg.maxVal, guess.b)})`;
+      }
+      if (rangeB) {
+        rangeB.style.background = `linear-gradient(90deg, ${formatCssColor(guess.r, guess.g, 0)}, ${formatCssColor(guess.r, guess.g, cfg.maxVal)})`;
+      }
+    }
+
+    function setChannelValue(ch, rawVal) {
+      const cfg = GAMUTS[activeGamut];
+      const clamped = Math.max(0, Math.min(cfg.maxVal, Math.round(Number(rawVal) || 0)));
+      const key = ch.toLowerCase();
+      guess[key] = clamped;
+
+      const rangeEl = document.getElementById(`range${ch}`);
+      const numEl = document.getElementById(`num${ch}`);
+      if (rangeEl) rangeEl.value = clamped;
+      if (numEl) numEl.value = clamped;
+      updateGuessPreview();
+    }
+
+    function evaluateRound() {
+      const cfg = GAMUTS[activeGamut];
+      const dr = guess.r - target.r;
+      const dg = guess.g - target.g;
+      const db = guess.b - target.b;
+
+      const maxDist = Math.sqrt(3 * cfg.maxVal * cfg.maxVal);
+      const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+      const accuracy = Math.max(0, Math.min(100, (1 - dist / maxDist) * 100));
+
+      rounds++;
+      totalScore += accuracy;
+      if (bestScore === null || accuracy > bestScore) {
+        bestScore = accuracy;
+      }
+      if (accuracy >= 90) {
+        currentStreak++;
+        if (currentStreak > bestStreak) bestStreak = currentStreak;
+      } else {
+        currentStreak = 0;
+      }
+      updatePlayerStatsUI();
+
+      // Aggiorna card Target e Tuo
+      document.getElementById("origSwatch").style.backgroundColor = formatCssColor(target.r, target.g, target.b, activeGamut);
+      document.getElementById("origHex").textContent = formatHex(target.r, target.g, target.b, activeGamut);
+      document.getElementById("origRgb").textContent = `rgb(${target.r}, ${target.g}, ${target.b})`;
+
+      document.getElementById("userSwatch").style.backgroundColor = formatCssColor(guess.r, guess.g, guess.b, activeGamut);
+      document.getElementById("userHex").textContent = formatHex(guess.r, guess.g, guess.b, activeGamut);
+      document.getElementById("userRgb").textContent = `rgb(${guess.r}, ${guess.g}, ${guess.b})`;
+
+      const fmtDelta = (d) => (d > 0 ? `+${d}` : `${d}`);
+      document.getElementById("deltaR").textContent = `R ${fmtDelta(dr)}`;
+      document.getElementById("deltaG").textContent = `G ${fmtDelta(dg)}`;
+      document.getElementById("deltaB").textContent = `B ${fmtDelta(db)}`;
+
+      const perfectBadge = document.getElementById("perfectBadge");
+      const unlockedBadge = document.getElementById("unlockedToastBadge");
+      const unlockedText = document.getElementById("unlockedToastText");
+
+      if (accuracy >= 99.95) {
+        perfectBadge.classList.remove("hidden");
+        document.body.classList.add("victory-100");
+        triggerGoldParticles();
+      } else {
+        perfectBadge.classList.add("hidden");
+      }
+
+      if (accuracy >= 90) {
+        const unlockedInfo = unlockOriginalTargetColor(target.r, target.g, target.b, activeGamut);
+        unlockedBadge.classList.remove("hidden");
+        unlockedText.textContent = unlockedInfo.isNew
+          ? `Nuovo colore sbloccato: ${formatHex(unlockedInfo.r8, unlockedInfo.g8, unlockedInfo.b8, "srgb")}`
+          : `Già presente in collezione (${formatHex(unlockedInfo.r8, unlockedInfo.g8, unlockedInfo.b8, "srgb")})`;
+      } else {
+        unlockedBadge.classList.add("hidden");
+      }
+
+      const origCard = document.getElementById("origResultCard");
+      const userCard = document.getElementById("userResultCard");
+      origCard.classList.remove("reveal");
+      userCard.classList.remove("reveal");
+
+      switchPhase("phaseResult");
+
+      setTimeout(() => origCard.classList.add("reveal"), 80);
+      setTimeout(() => userCard.classList.add("reveal"), 180);
+
+      // Animazione anello SVG e conteggio percentuale
+      const ring = document.getElementById("scoreRingProgress");
+      const scoreDisplay = document.getElementById("scoreDisplay");
+      const radius = 74;
+      const circumference = 2 * Math.PI * radius;
+      ring.style.strokeDasharray = `${circumference}`;
+      ring.style.strokeDashoffset = `${circumference}`;
+
+      const animStart = performance.now();
+      const animDur = 900;
+
+      function stepScoreAnim(now) {
+        const t = Math.min(1, (now - animStart) / animDur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const curVal = accuracy * eased;
+
+        scoreDisplay.textContent = `${curVal.toFixed(1)}%`;
+        const offset = circumference * (1 - curVal / 100);
+        ring.style.strokeDashoffset = `${offset}`;
+
+        if (curVal >= 90) {
+          ring.style.stroke = curVal >= 99.95 ? "#facc15" : "#22c55e";
+        } else if (curVal >= 70) {
+          ring.style.stroke = "#38bdf8";
+        } else if (curVal >= 45) {
+          ring.style.stroke = "#f59e0b";
+        } else {
+          ring.style.stroke = "#ef4444";
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(stepScoreAnim);
+        } else {
+          scoreDisplay.textContent = `${accuracy.toFixed(1)}%`;
+        }
+      }
+      requestAnimationFrame(stepScoreAnim);
+    }
+
+    // =========================================================================
+    // INIZIALIZZAZIONE E COLLEGAMENTO EVENTI
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      initAll16MillionBuckets();
+      loadUnlockedColors();
+      updatePlayerStatsUI();
+      selectGamut("srgb");
+
+      // Selettori modalità nella schermata iniziale
+      document.querySelectorAll(".gamut-option").forEach((btn) => {
+        btn.addEventListener("click", () => selectGamut(btn.dataset.gamut));
+      });
+
+      // Dropdown rapido spazio colore nell'header
+      const gamutBadgeBtn = document.getElementById("activeGamutBadge");
+      const gamutDropdown = document.getElementById("gamutQuickDropdown");
+      const statsBadgeBtn = document.getElementById("avgStatsBadgeBtn");
+      const statsDropdown = document.getElementById("statsQuickDropdown");
+
+      if (gamutBadgeBtn && gamutDropdown) {
+        gamutBadgeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (statsDropdown) statsDropdown.classList.add("hidden");
+          gamutDropdown.classList.toggle("hidden");
+        });
+      }
+
+      document.querySelectorAll(".quick-gamut-item").forEach((item) => {
+        item.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectGamut(item.dataset.quickGamut);
+          if (gamutDropdown) gamutDropdown.classList.add("hidden");
+        });
+      });
+
+      // Dropdown statistiche e streak nell'header
+      if (statsBadgeBtn && statsDropdown) {
+        statsBadgeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (gamutDropdown) gamutDropdown.classList.add("hidden");
+          statsDropdown.classList.toggle("hidden");
+        });
+      }
+
+      document.addEventListener("click", () => {
+        if (gamutDropdown) gamutDropdown.classList.add("hidden");
+        if (statsDropdown) statsDropdown.classList.add("hidden");
+      });
+
+      // Pulsanti navigazione principale
+      document.getElementById("startBtn").addEventListener("click", startNewRound);
+      document.getElementById("skipBtn").addEventListener("click", goToGuessPhase);
+      document.getElementById("confirmBtn").addEventListener("click", evaluateRound);
+      document.getElementById("nextRoundBtn").addEventListener("click", startNewRound);
+
+      const backToMenu = () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        clearVictoryEffects();
+        switchPhase("phaseStart");
+      };
+
+      document.getElementById("headerMenuBtn").addEventListener("click", backToMenu);
+      document.getElementById("changeGamutBtn").addEventListener("click", backToMenu);
+
+      // Controlli Slider, Input numerici e Pulsanti +/-
+      ["R", "G", "B"].forEach((ch) => {
+        const rangeEl = document.getElementById(`range${ch}`);
+        const numEl = document.getElementById(`num${ch}`);
+        if (rangeEl) {
+          rangeEl.addEventListener("input", (e) => setChannelValue(ch, e.target.value));
+        }
+        if (numEl) {
+          numEl.addEventListener("input", (e) => setChannelValue(ch, e.target.value));
+        }
+      });
+
+      document.querySelectorAll(".step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ch = btn.dataset.stepCh;
+          const dir = Number(btn.dataset.stepDir) || 0;
+          const cur = guess[ch.toLowerCase()] || 0;
+          setChannelValue(ch, cur + dir);
+        });
+      });
+
+      // Collezione 16.777.216 Colori
+      document.getElementById("openCollectionBtn").addEventListener("click", openCollectionScreen);
+      document.getElementById("openAllMyColorsBtn").addEventListener("click", () => openFamilyShades("all_mine"));
+
+      document.getElementById("backToFamiliesBtn").addEventListener("click", () => {
+        renderFamiliesGrid();
+        const shadesView = document.getElementById("collectionShadesView");
+        shadesView.classList.add("hidden");
+        shadesView.classList.remove("flex");
+        document.getElementById("collectionFamiliesView").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".filter-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilterMode = btn.dataset.filterMode;
+          filteredBucketCache.list = null;
+          updateFilterTabsUI();
+          const viewport = document.getElementById("shadesViewport");
+          if (viewport) viewport.scrollTop = 0;
+          renderVirtualShadesGrid();
+        });
+      });
+
+      // Griglia virtualizzata: scroll e scrubber
+      const shadesViewport = document.getElementById("shadesViewport");
+      const shadesScrubber = document.getElementById("shadesScrubberSlider");
+      const shadesGridLayer = document.getElementById("shadesGridLayer");
+
+      if (shadesViewport) {
+        shadesViewport.addEventListener("scroll", renderVirtualShadesGrid, { passive: true });
+      }
+
+      if (shadesScrubber && shadesViewport) {
+        shadesScrubber.addEventListener("input", () => {
+          const spacer = document.getElementById("shadesSpacer");
+          const totalH = spacer ? spacer.offsetHeight : 0;
+          const maxScroll = Math.max(0, totalH - shadesViewport.clientHeight);
+          const ratio = Number(shadesScrubber.value) / 1000;
+          shadesViewport.scrollTop = Math.round(maxScroll * ratio);
+          const label = document.getElementById("shadesScrubberLabel");
+          if (label) label.textContent = `${Math.round(ratio * 100)}%`;
+        });
+      }
+
+      if (shadesGridLayer) {
+        shadesGridLayer.addEventListener("click", (e) => {
+          const tile = e.target.closest(".color-tile");
+          if (!tile) return;
+          const intVal = Number(tile.dataset.colorInt);
+          const bucketIdx = Number(tile.dataset.bucketIdx);
+          openColorDetailCard(intVal, bucketIdx);
+        });
+      }
+
+      document.getElementById("closeDetailModalBtn").addEventListener("click", () => {
+        document.getElementById("colorDetailModal").style.display = "none";
+      });
+
+      // Ricerca per #HEX o tre box singoli R, G, B
+      const modeHexBtn = document.getElementById("searchModeHexBtn");
+      const modeRgbBtn = document.getElementById("searchModeRgbBtn");
+      if (modeHexBtn) modeHexBtn.addEventListener("click", () => setCollectionSearchMode("hex"));
+      if (modeRgbBtn) modeRgbBtn.addEventListener("click", () => setCollectionSearchMode("rgb"));
+
+      const searchInputEl = document.getElementById("collectionColorSearchInput");
+      const searchErrorEl = document.getElementById("collectionSearchError");
+      const searchPreviewEl = document.getElementById("collectionSearchSwatchPreview");
+
+      if (searchInputEl) {
+        const ensureHashPrefix = () => {
+          const cleaned = searchInputEl.value.replace(/[^0-9a-fA-F]/g, "").slice(0, 6);
+          searchInputEl.value = "#" + cleaned;
+        };
+        searchInputEl.addEventListener("focus", () => {
+          if (!searchInputEl.value.startsWith("#")) {
+            ensureHashPrefix();
+          }
+          requestAnimationFrame(() => {
+            const len = searchInputEl.value.length;
+            searchInputEl.setSelectionRange(len, len);
+          });
+        });
+        searchInputEl.addEventListener("input", () => {
+          ensureHashPrefix();
+          if (searchErrorEl) searchErrorEl.classList.add("hidden");
+          const parsed = parseCollectionHexQuery(searchInputEl.value);
+          if (parsed && searchPreviewEl) {
+            searchPreviewEl.style.backgroundColor = `rgb(${parsed.r}, ${parsed.g}, ${parsed.b})`;
+            searchPreviewEl.classList.remove("hidden");
+          } else if (searchPreviewEl) {
+            searchPreviewEl.classList.add("hidden");
+          }
+          updateLiveSearchResults();
+        });
+        searchInputEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            executeCollectionColorSearch();
+          }
+        });
+      }
+
+      ["collectionSearchR", "collectionSearchG", "collectionSearchB"].forEach((id) => {
+        const box = document.getElementById(id);
+        if (!box) return;
+        box.addEventListener("input", () => {
+          if (searchErrorEl) searchErrorEl.classList.add("hidden");
+          const parsed = parseCollectionRgbBoxes();
+          const rgbPreview = document.getElementById("collectionRgbSwatchPreview");
+          if (parsed && rgbPreview) {
+            rgbPreview.style.backgroundColor = `rgb(${parsed.r}, ${parsed.g}, ${parsed.b})`;
+          }
+          updateLiveSearchResults();
+        });
+        box.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            executeCollectionColorSearch();
+          }
+        });
+      });
+
+      const liveSearchViewport = document.getElementById("liveSearchViewport");
+      const liveSearchGridLayer = document.getElementById("liveSearchGridLayer");
+      const clearLiveSearchBtn = document.getElementById("clearLiveSearchBtn");
+
+      if (liveSearchViewport) {
+        liveSearchViewport.addEventListener("scroll", renderLiveSearchGrid, { passive: true });
+      }
+      if (liveSearchGridLayer) {
+        liveSearchGridLayer.addEventListener("click", (e) => {
+          const tile = e.target.closest(".color-tile");
+          if (!tile) return;
+          const intVal = Number(tile.dataset.colorInt);
+          const bucketIdx = Number(tile.dataset.bucketIdx);
+          openColorDetailCard(intVal, bucketIdx);
+        });
+      }
+      if (clearLiveSearchBtn) {
+        clearLiveSearchBtn.addEventListener("click", () => {
+          if (searchInputEl) searchInputEl.value = "#";
+          if (searchPreviewEl) searchPreviewEl.classList.add("hidden");
+          ["collectionSearchR", "collectionSearchG", "collectionSearchB"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.value = "";
+          });
+          const rgbPreview = document.getElementById("collectionRgbSwatchPreview");
+          if (rgbPreview) rgbPreview.style.backgroundColor = "rgb(0, 0, 0)";
+          if (searchErrorEl) searchErrorEl.classList.add("hidden");
+          resetLiveSearchResults();
+        });
+      }
+
+      const searchBtnEl = document.getElementById("collectionColorSearchBtn");
+      if (searchBtnEl) {
+        searchBtnEl.addEventListener("click", executeCollectionColorSearch);
+      }
+
+      window.addEventListener("resize", () => {
+        const shadesView = document.getElementById("collectionShadesView");
+        if (shadesView && !shadesView.classList.contains("hidden")) {
+          renderVirtualShadesGrid();
+        }
+        const liveBox = document.getElementById("liveSearchResultsContainer");
+        if (liveBox && !liveBox.classList.contains("hidden")) {
+          renderLiveSearchGrid();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
