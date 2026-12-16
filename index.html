@@ -4280,7 +4280,7 @@
               throw new Error("COLOR_NOT_AVAILABLE");
             }
 
-            // Scambio reale: tu cedi wantColorInt e ricevi offerColorInt; l'amico cedi offerColorInt e riceve wantColorInt
+            // Scambio reale: tu cedi wantColorInt e ricevi offerColorInt; l'amico cede offerColorInt e riceve wantColorInt
             myColors.delete(tr.wantColorInt);
             myColors.add(tr.offerColorInt);
 
@@ -4324,6 +4324,78 @@
             showFriendsNotice("Impossibile completare lo scambio al momento.", true);
           }
         }
+      }
+
+      async function rejectColorTrade(tradeId) {
+        if (!currentCloudUser || !firebaseDb || !tradeId) return;
+        try {
+          await setDoc(doc(firebaseDb, "colorTrades", tradeId), {
+            status: "rejected",
+            respondedAt: serverTimestamp()
+          }, { merge: true });
+          showFriendsNotice("Proposta di scambio rifiutata.");
+          await loadFriendsAndTradesData();
+        } catch (err) {
+          showFriendsNotice("Impossibile rifiutare la proposta al momento.", true);
+        }
+      }
+
+      if (toggleAllowReqBtn) {
+        toggleAllowReqBtn.addEventListener("click", async () => {
+          allowFriendRequests = !allowFriendRequests;
+          updateFriendRequestsSwitchUI();
+          saveLocalProfilePrefs();
+          if (currentCloudUser && firebaseDb) {
+            try {
+              await setDoc(doc(firebaseDb, "users", currentCloudUser.uid), {
+                allowFriendRequests: Boolean(allowFriendRequests)
+              }, { merge: true });
+              showFriendsNotice(
+                allowFriendRequests
+                  ? "Richieste di amicizia in arrivo attivate."
+                  : "Richieste di amicizia in arrivo disattivate."
+              );
+            } catch (err) {
+              showFriendsNotice("Impossibile aggiornare la preferenza richieste sul cloud.", true);
+            }
+          }
+        });
+      }
+
+      if (refreshFriendsBtn) {
+        refreshFriendsBtn.addEventListener("click", () => loadFriendsAndTradesData());
+      }
+
+      if (sendFriendReqBtn) {
+        sendFriendReqBtn.addEventListener("click", () => sendFriendRequest());
+      }
+
+      if (friendSearchInput) {
+        friendSearchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            sendFriendRequest();
+          }
+        });
+      }
+
+      document.querySelectorAll(".friends-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setFriendsTab(btn.dataset.friendsTab));
+      });
+
+      if (closeFriendVaultBtn) {
+        closeFriendVaultBtn.addEventListener("click", () => {
+          inspectedFriendEntry = null;
+          selectedOfferColorInt = null;
+          selectedWantColorInt = null;
+          updateTradeSelectionUI();
+          const inspector = document.getElementById("friendVaultInspector");
+          if (inspector) inspector.classList.add("hidden");
+        });
+      }
+
+      if (submitColorTradeBtn) {
+        submitColorTradeBtn.addEventListener("click", () => submitColorTrade());
       }
 
       const visibleRows = Math.ceil(viewHeight / rowHeight) + 2;
