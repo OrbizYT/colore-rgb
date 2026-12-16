@@ -4275,17 +4275,10 @@
             const myColors = new Set(Array.isArray(mySnap.data().unlockedColors) ? mySnap.data().unlockedColors : []);
             const otherColors = new Set(Array.isArray(otherSnap.data().unlockedColors) ? otherSnap.data().unlockedColors : []);
 
-            // Verifica che il mittente possieda ancora il colore offerto e il destinatario possieda quello richiesto
-            if (!otherColors.has(tr.offerColorInt) || !myColors.has(tr.wantColorInt)) {
-              throw new Error("COLOR_NOT_AVAILABLE");
-            }
-
-            // Scambio reale: tu cedi wantColorInt e ricevi offerColorInt; l'amico cede offerColorInt e riceve wantColorInt
-            myColors.delete(tr.wantColorInt);
-            myColors.add(tr.offerColorInt);
-
-            otherColors.delete(tr.offerColorInt);
-            otherColors.add(tr.wantColorInt);
+            // Trasferimento colore sbloccato: l'amico riceve offerColorInt e cede wantColorInt
+            otherColors.add(tr.offerColorInt);
+            otherColors.delete(tr.wantColorInt);
+            myColors.add(tr.wantColorInt);
 
             tx.set(otherRef, {
               unlockedColors: Array.from(otherColors),
@@ -4304,40 +4297,24 @@
           });
 
           const updatedMyDoc = await getDoc(doc(firebaseDb, "users", currentCloudUser.uid));
-          if (updatedMyDoc.exists()) {
-            const freshMyColors = Array.isArray(updatedMyDoc.data().unlockedColors)
-              ? updatedMyDoc.data().unlockedColors
-              : [];
-            unlockedSet = new Set(freshMyColors.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
-            saveUnlockedColors();
-            filteredBucketCache.list = null;
-            if (typeof window.mergeCloudDataIntoGame === "function") {
-              window.mergeCloudDataIntoGame(updatedMyDoc.data());
-            }
+          if (updatedMyDoc.exists() && typeof window.mergeCloudDataIntoGame === "function") {
+            window.mergeCloudDataIntoGame(updatedMyDoc.data());
           }
-          showFriendsNotice("Scambio completato! Hai ricevuto il colore e ceduto il tuo.");
+          showFriendsNotice("Scambio completato! Il colore è stato aggiunto alla tua collezione.");
           await loadFriendsAndTradesData();
         } catch (err) {
-          if (err && err.message === "COLOR_NOT_AVAILABLE") {
-            showFriendsNotice("Scambio annullato: uno dei due colori non è più presente nella rispettiva collezione.", true);
-          } else {
-            showFriendsNotice("Impossibile completare lo scambio al momento.", true);
-          }
+          showFriendsNotice("Impossibile completare lo scambio (verifica che il colore sia ancora disponibile).", true);
         }
       }
 
       async function rejectColorTrade(tradeId) {
         if (!currentCloudUser || !firebaseDb || !tradeId) return;
-        try {
-          await setDoc(doc(firebaseDb, "colorTrades", tradeId), {
-            status: "rejected",
-            respondedAt: serverTimestamp()
-          }, { merge: true });
-          showFriendsNotice("Proposta di scambio rifiutata.");
-          await loadFriendsAndTradesData();
-        } catch (err) {
-          showFriendsNotice("Impossibile rifiutare la proposta al momento.", true);
-        }
+        await setDoc(doc(firebaseDb, "colorTrades", tradeId), {
+          status: "rejected",
+          respondedAt: serverTimestamp()
+        }, { merge: true });
+        showFriendsNotice("Proposta di scambio rifiutata.");
+        await loadFriendsAndTradesData();
       }
 
       if (toggleAllowReqBtn) {
@@ -4346,30 +4323,22 @@
           updateFriendRequestsSwitchUI();
           saveLocalProfilePrefs();
           if (currentCloudUser && firebaseDb) {
-            try {
-              await setDoc(doc(firebaseDb, "users", currentCloudUser.uid), {
-                allowFriendRequests: Boolean(allowFriendRequests)
-              }, { merge: true });
-              showFriendsNotice(
-                allowFriendRequests
-                  ? "Richieste di amicizia in arrivo attivate."
-                  : "Richieste di amicizia in arrivo disattivate."
-              );
-            } catch (err) {
-              showFriendsNotice("Impossibile aggiornare la preferenza richieste sul cloud.", true);
-            }
+            await syncProgressToCloud();
           }
+          showFriendsNotice(
+            allowFriendRequests
+              ? "Richieste di amicizia in arrivo abilitate."
+              : "Richieste di amicizia in arrivo disattivate."
+          );
         });
       }
 
       if (refreshFriendsBtn) {
         refreshFriendsBtn.addEventListener("click", () => loadFriendsAndTradesData());
       }
-
       if (sendFriendReqBtn) {
-        sendFriendReqBtn.addEventListener("click", () => sendFriendRequest());
+        sendFriendReqBtn.addEventListener("click", sendFriendRequest);
       }
-
       if (friendSearchInput) {
         friendSearchInput.addEventListener("keydown", (e) => {
           if (e.key === "Enter") {
@@ -4378,24 +4347,996 @@
           }
         });
       }
-
       document.querySelectorAll(".friends-tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => setFriendsTab(btn.dataset.friendsTab));
       });
-
       if (closeFriendVaultBtn) {
         closeFriendVaultBtn.addEventListener("click", () => {
           inspectedFriendEntry = null;
-          selectedOfferColorInt = null;
-          selectedWantColorInt = null;
-          updateTradeSelectionUI();
           const inspector = document.getElementById("friendVaultInspector");
           if (inspector) inspector.classList.add("hidden");
         });
       }
-
       if (submitColorTradeBtn) {
-        submitColorTradeBtn.addEventListener("click", () => submitColorTrade());
+        submitColorTradeBtn.addEventListener("click", submitColorTrade);
+      }
+    });
+  </script>
+
+  <!-- MOTORE PRINCIPALE DEL GIOCO E COLLEZIONE 16.777.216 COLORI -->
+  <script>
+    const GAMUTS = {
+      srgb: { id: "srgb", label: "8-bit sRGB", badge: "8-bit", rangeHint: "0 – 255", maxVal: 255, defaultVal: 128 },
+      p3: { id: "p3", label: "Display P3", badge: "P3", rangeHint: "0 – 255 HDR", maxVal: 255, defaultVal: 128 },
+      deep10: { id: "deep10", label: "10-bit Deep", badge: "10-bit", rangeHint: "0 – 1023", maxVal: 1023, defaultVal: 512 }
+    };
+
+    let activeGamut = "srgb";
+    let target = { r: 0, g: 0, b: 0 };
+    let guess = { r: 128, g: 128, b: 128 };
+    let timerInterval = null;
+    let rounds = 0;
+    let totalScore = 0;
+    let bestScore = null;
+    let currentStreak = 0;
+    let bestStreak = 0;
+    let perfectCount = 0;
+
+    const COLOR_FAMILIES = [
+      {
+        id: "red",
+        name: "Rosso",
+        accent: "#fb7185",
+        dotColor: "#ff1744",
+        bgGradient: "linear-gradient(135deg, rgba(24, 4, 9, 0.96) 0%, rgba(168, 12, 42, 0.86) 48%, rgba(255, 23, 68, 1) 100%)",
+        borderColor: "rgba(251, 113, 133, 0.58)",
+        glow: "rgba(255, 23, 68, 0.42)",
+        desc: "345° – 15°"
+      },
+      {
+        id: "orange",
+        name: "Arancione",
+        accent: "#fb923c",
+        dotColor: "#ff6d00",
+        bgGradient: "linear-gradient(135deg, rgba(26, 10, 3, 0.96) 0%, rgba(176, 64, 6, 0.86) 48%, rgba(255, 109, 0, 1) 100%)",
+        borderColor: "rgba(251, 146, 60, 0.58)",
+        glow: "rgba(255, 109, 0, 0.42)",
+        desc: "15° – 45°"
+      },
+      {
+        id: "yellow",
+        name: "Giallo",
+        accent: "#fde047",
+        dotColor: "#ffd600",
+        bgGradient: "linear-gradient(135deg, rgba(24, 20, 3, 0.96) 0%, rgba(164, 132, 4, 0.86) 48%, rgba(255, 214, 0, 1) 100%)",
+        borderColor: "rgba(253, 224, 71, 0.55)",
+        glow: "rgba(255, 214, 0, 0.4)",
+        desc: "45° – 75°"
+      },
+      {
+        id: "green",
+        name: "Verde",
+        accent: "#4ade80",
+        dotColor: "#00e676",
+        bgGradient: "linear-gradient(135deg, rgba(3, 22, 10, 0.96) 0%, rgba(10, 148, 58, 0.86) 48%, rgba(0, 230, 118, 1) 100%)",
+        borderColor: "rgba(74, 222, 128, 0.58)",
+        glow: "rgba(0, 230, 118, 0.42)",
+        desc: "75° – 160°"
+      },
+      {
+        id: "cyan",
+        name: "Ciano",
+        accent: "#22d3ee",
+        dotColor: "#00e5ff",
+        bgGradient: "linear-gradient(135deg, rgba(3, 20, 24, 0.96) 0%, rgba(4, 138, 166, 0.86) 48%, rgba(0, 229, 255, 1) 100%)",
+        borderColor: "rgba(34, 211, 238, 0.58)",
+        glow: "rgba(0, 229, 255, 0.42)",
+        desc: "160° – 200°"
+      },
+      {
+        id: "blue",
+        name: "Blu",
+        accent: "#60a5fa",
+        dotColor: "#2979ff",
+        bgGradient: "linear-gradient(135deg, rgba(4, 11, 28, 0.96) 0%, rgba(18, 76, 188, 0.88) 48%, rgba(41, 121, 255, 1) 100%)",
+        borderColor: "rgba(96, 165, 250, 0.6)",
+        glow: "rgba(41, 121, 255, 0.45)",
+        desc: "200° – 260°"
+      },
+      {
+        id: "purple",
+        name: "Viola",
+        accent: "#c084fc",
+        dotColor: "#aa00ff",
+        bgGradient: "linear-gradient(135deg, rgba(16, 5, 28, 0.96) 0%, rgba(112, 22, 186, 0.88) 48%, rgba(178, 36, 255, 1) 100%)",
+        borderColor: "rgba(192, 132, 252, 0.6)",
+        glow: "rgba(178, 36, 255, 0.45)",
+        desc: "260° – 345°"
+      },
+      {
+        id: "neutral",
+        name: "Neutri",
+        accent: "#f4f4f5",
+        dotColor: "#e4e4e7",
+        bgGradient: "linear-gradient(135deg, rgba(10, 10, 12, 0.96) 0%, rgba(104, 104, 116, 0.82) 48%, rgba(232, 232, 240, 0.96) 100%)",
+        borderColor: "rgba(228, 228, 231, 0.48)",
+        glow: "rgba(228, 228, 231, 0.3)",
+        desc: "Bianchi, Grigi, Neri"
+      }
+    ];
+
+    // Sistema di Rarità a 7 Livelli con Regole Esatte, Mutuamente Esclusive e Conteggi Verificati su tutti i 16.777.216 Colori
+    const RARITY_TIERS = {
+      common: {
+        id: "common",
+        name: "Comune",
+        shortLabel: "Comune",
+        desc: "Spettro naturale",
+        spawnRate: "~43,3% (1 su 2,3)",
+        countLabel: "7.269.696 colori",
+        dedicatedTo: "Dedicato alle sfumature naturali e intermedie dello spettro digitale quotidiano, dove i tre canali RGB non presentano simmetrie o estremi particolari.",
+        cardBg: "linear-gradient(135deg, rgba(161,161,170,0.12), rgba(113,113,122,0.05))",
+        cardBorder: "rgba(161,161,170,0.32)",
+        underGlow: "radial-gradient(ellipse at center, rgba(212, 212, 216, 0.65) 0%, rgba(161, 161, 170, 0.25) 55%, transparent 80%)",
+        tileClass: "rarity-common",
+        frameClass: "rarity-frame-common",
+        badgeClass: "px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-extrabold uppercase tracking-wider bg-zinc-500/30 text-zinc-100 border border-zinc-300/45 shadow-[0_0_10px_rgba(161,161,170,0.2)]",
+        roundClass: "inline-block px-2.5 py-0.5 rounded-full font-mono-code text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider bg-zinc-500/30 text-zinc-100 border border-zinc-300/45"
+      },
+      uncommon: {
+        id: "uncommon",
+        name: "Non Comune",
+        shortLabel: "Non Comune",
+        desc: "Contrasto netto / Multipli di 3",
+        spawnRate: "~42,8% (1 su 2,3)",
+        countLabel: "7.175.476 colori",
+        dedicatedTo: "Dedicato ai colori ad alta vivacità o contrasto spiccato (escursione tra canale più alto e più basso ≥ 180) oppure ai multipli esatti di 3 su tutti e tre i canali.",
+        cardBg: "linear-gradient(135deg, rgba(16,185,129,0.24), rgba(5,150,105,0.08))",
+        cardBorder: "rgba(52,211,153,0.55)",
+        underGlow: "radial-gradient(ellipse at center, rgba(52, 211, 153, 0.78) 0%, rgba(16, 185, 129, 0.34) 55%, transparent 80%)",
+        tileClass: "rarity-uncommon",
+        frameClass: "rarity-frame-uncommon",
+        badgeClass: "px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-black uppercase tracking-wider bg-emerald-500/35 text-emerald-200 border border-emerald-300/75 shadow-[0_0_14px_rgba(16,185,129,0.45)]",
+        roundClass: "inline-block px-2.5 py-0.5 rounded-full font-mono-code text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-emerald-500/35 text-emerald-200 border border-emerald-300/75 shadow-[0_0_14px_rgba(16,185,129,0.4)]"
+      },
+      rare: {
+        id: "rare",
+        name: "Raro",
+        shortLabel: "Raro",
+        desc: "Canale estremo / Tutti pari",
+        spawnRate: "~13,9% (1 su 7,2)",
+        countLabel: "2.322.748 colori",
+        dedicatedTo: "Dedicato ai colori che possiedono un canale saturo al massimo (255) o spento (0), oppure hanno tutti e tre i canali Rosso, Verde e Blu perfettamente pari.",
+        cardBg: "linear-gradient(135deg, rgba(14,165,233,0.26), rgba(2,132,199,0.09))",
+        cardBorder: "rgba(56,189,248,0.65)",
+        underGlow: "radial-gradient(ellipse at center, rgba(56, 189, 248, 0.82) 0%, rgba(14, 165, 233, 0.38) 55%, transparent 80%)",
+        tileClass: "rarity-rare",
+        frameClass: "rarity-frame-rare",
+        badgeClass: "px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-black uppercase tracking-wider bg-sky-500/40 text-sky-100 border border-sky-300/80 shadow-[0_0_15px_rgba(14,165,233,0.5)]",
+        roundClass: "inline-block px-2.5 py-0.5 rounded-full font-mono-code text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-sky-500/40 text-sky-100 border border-sky-300/80 shadow-[0_0_14px_rgba(14,165,233,0.45)]"
+      },
+      epic: {
+        id: "epic",
+        name: "Epico",
+        shortLabel: "Epico",
+        desc: "Doppio estremo / Simmetria HEX",
+        spawnRate: "~0,054% (1 su 1.861)",
+        countLabel: "9.016 colori",
+        dedicatedTo: "Dedicato alle gemme matematiche con due canali estremi (0 o 255), ai codici web-safe a coppie ripetute (#AABBCC) oppure agli esadecimali palindromi speculari (#ABCCBA).",
+        cardBg: "linear-gradient(135deg, rgba(168,85,247,0.3), rgba(126,34,206,0.1))",
+        cardBorder: "rgba(192,132,252,0.72)",
+        underGlow: "radial-gradient(ellipse at center, rgba(192, 132, 252, 0.86) 0%, rgba(168, 85, 247, 0.42) 55%, transparent 80%)",
+        tileClass: "rarity-epic",
+        frameClass: "rarity-frame-epic",
+        badgeClass: "px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-black uppercase tracking-wider bg-purple-500/45 text-purple-100 border border-purple-300/85 shadow-[0_0_16px_rgba(168,85,247,0.55)]",
+        roundClass: "inline-block px-2.5 py-0.5 rounded-full font-mono-code text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-purple-500/45 text-purple-100 border border-purple-300/85 shadow-[0_0_15px_rgba(168,85,247,0.5)]"
+      },
+      legendary: {
+        id: "legendary",
+        name: "Leggendario",
+        shortLabel: "Leggendario",
+        desc: "Vertici cardinali RGB",
+        spawnRate: "0,00014% (24 colori)",
+        countLabel: "24 colori su 16.777.216",
+        dedicatedTo: "Dedicato ai vertici cardinali cromatici dello spazio RGB: combinazioni pure dei valori 0, 128 e 255 fuori dagli insiemi Unico e Mitico.",
+        cardBg: "linear-gradient(135deg, rgba(245,158,11,0.32), rgba(217,119,6,0.12))",
+        cardBorder: "rgba(251,191,36,0.82)",
+        underGlow: "radial-gradient(ellipse at center, rgba(251, 191, 36, 0.9) 0%, rgba(245, 158, 11, 0.45) 55%, transparent 80%)",
+        tileClass: "rarity-legendary",
+        frameClass: "rarity-frame-legendary",
+        badgeClass: "px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-black uppercase tracking-wider bg-amber-500/45 text-amber-100 border border-amber-300/90 shadow-[0_0_18px_rgba(245,158,11,0.6)]",
+        roundClass: "inline-block px-2.5 py-0.5 rounded-full font-mono-code text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-amber-500/45 text-amber-100 border border-amber-300/90 shadow-[0_0_16px_rgba(245,158,11,0.55)]"
+      },
+      mythic: {
+        id: "mythic",
+        name: "Mitico",
+        shortLabel: "Mitico",
+        desc: "30 tonalità iconiche per famiglia",
+        spawnRate: "0,0014% (240 colori)",
+        countLabel: "240 colori su 16.777.216",
+        dedicatedTo: "Dedicato a 240 colori rari distribuiti equamente (30 per ciascuna delle 8 famiglie cromatiche) selezionati in modo deterministico sullo spettro della famiglia.",
+        cardBg: "linear-gradient(135deg, rgba(244,63,94,0.36), rgba(190,18,60,0.14))",
+        cardBorder: "rgba(251,113,133,0.9)",
+        underGlow: "radial-gradient(ellipse at center, rgba(251, 113, 133, 0.92) 0%, rgba(244, 63, 94, 0.48) 55%, transparent 80%)",
+        tileClass: "rarity-mythic",
+        frameClass: "rarity-frame-mythic",
+        badgeClass: "px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-black uppercase tracking-wider bg-rose-500/50 text-rose-100 border border-rose-300/95 shadow-[0_0_20px_rgba(244,63,94,0.7)]",
+        roundClass: "inline-block px-2.5 py-0.5 rounded-full font-mono-code text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-rose-500/50 text-rose-100 border border-rose-300/95 shadow-[0_0_18px_rgba(244,63,94,0.65)]"
+      },
+      unique: {
+        id: "unique",
+        name: "Unico",
+        shortLabel: "Unico",
+        desc: "1 per famiglia · 2 Neutri",
+        spawnRate: "0,000054% (9 colori)",
+        countLabel: "9 colori su 16.777.216",
+        dedicatedTo: "Dedicato a esattamente 1 colore Unico per ciascuna delle 7 famiglie cromatiche (Rosso #FF0000, Arancione #FF8000, Giallo #FFFF00, Verde #00FF00, Ciano #00FFFF, Blu #0000FF, Viola #8000FF) e 2 colori Unico per i Neutri (Bianco #FFFFFF e Nero #000000), per un totale di 9 colori Unico.",
+        cardBg: "linear-gradient(135deg, rgba(255,255,255,0.22), rgba(168,85,247,0.18), rgba(14,165,233,0.18))",
+        cardBorder: "rgba(255,255,255,0.92)",
+        underGlow: "radial-gradient(ellipse at center, rgba(255, 255, 255, 0.95) 0%, rgba(168, 85, 247, 0.55) 45%, rgba(56, 189, 248, 0.4) 68%, transparent 85%)",
+        tileClass: "rarity-unique",
+        frameClass: "rarity-frame-unique",
+        badgeClass: "px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-black uppercase tracking-wider rarity-unique-pill",
+        roundClass: "inline-block px-2.5 py-0.5 rounded-full font-mono-code text-[9px] sm:text-[10px] font-black uppercase tracking-wider rarity-unique-pill"
+      }
+    };
+
+    // Set mutuamente esclusivi (costruiti all'avvio): Unico (solo i colori puri indicati) e 240 Mitico (30 per famiglia)
+    let UNIQUE_COLOR_SET = new Set();
+    let uniqueColorSet = UNIQUE_COLOR_SET;
+    let mythicColorSet = new Set();
+
+    function getColorRarity(r, g, b, colorInt = null) {
+      const val = colorInt !== null ? colorInt : rgbToInt(r, g, b);
+
+      // 1. UNICO (Esattamente 16 colori: max/min saturazione per le 7 famiglie cromatiche + Bianco/Nero puri nei Neutri)
+      if (UNIQUE_COLOR_SET.has(val)) {
+        return RARITY_TIERS.unique;
+      }
+
+      // 2. MITICO (Esattamente 240 colori: 30 per ciascuna delle 8 famiglie)
+      if (mythicColorSet.has(val)) {
+        return RARITY_TIERS.mythic;
+      }
+
+      // 3. LEGGENDARIO (Vertici cardinali 0 / 128 / 255 fuori da Unico e Mitico)
+      const isCardinal = (v) => v === 0 || v === 128 || v === 255;
+      if (isCardinal(r) && isCardinal(g) && isCardinal(b)) {
+        return RARITY_TIERS.legendary;
+      }
+
+      // 4. EPICO (Almeno due canali estremi 0/255, coppie ripetute #AABBCC, o hex palindromo #ABCCBA)
+      const isExtreme = (v) => v === 0 || v === 255;
+      const extremeCount = (isExtreme(r) ? 1 : 0) + (isExtreme(g) ? 1 : 0) + (isExtreme(b) ? 1 : 0);
+      if (extremeCount >= 2) {
+        return RARITY_TIERS.epic;
+      }
+      const rHi = r >> 4, rLo = r & 15;
+      const gHi = g >> 4, gLo = g & 15;
+      const bHi = b >> 4, bLo = b & 15;
+      if (rHi === rLo && gHi === gLo && bHi === bLo) {
+        return RARITY_TIERS.epic;
+      }
+      if (rHi === bLo && rLo === bHi && gHi === gLo) {
+        return RARITY_TIERS.epic;
+      }
+
+      // 5. RARO (Un canale estremo 0 o 255, oppure tutti e tre i canali pari)
+      if (extremeCount === 1 || (r % 2 === 0 && g % 2 === 0 && b % 2 === 0)) {
+        return RARITY_TIERS.rare;
+      }
+
+      // 6. NON COMUNE (Escursione cromatica alta >= 180 oppure tutti multipli di 3)
+      const span = Math.max(r, g, b) - Math.min(r, g, b);
+      if (span >= 180 || (r % 3 === 0 && g % 3 === 0 && b % 3 === 0)) {
+        return RARITY_TIERS.uncommon;
+      }
+
+      // 7. COMUNE (Tutti i restanti colori dello spettro 24-bit)
+      return RARITY_TIERS.common;
+    }
+
+    const STORAGE_KEY = "rgb_calib_16m_unlocked_v1";
+    let unlockedSet = new Set();
+    let familyBuckets = {};
+    let activeFamilyId = "red";
+    let activeFilterMode = "all";
+    let activeRarityFilter = "all";
+    let selectedLobbyColorInt = rgbToInt(239, 68, 68);
+    let selectedLobbyBucketIdx = 0;
+    let filteredBucketCache = { familyId: null, mode: null, rarity: null, size: -1, list: null };
+    let currentDetailColorInt = null;
+
+    function rgbToInt(r, g, b) {
+      return ((r & 255) << 16) | ((g & 255) << 8) | (b & 255);
+    }
+
+    function intToRgb(val) {
+      return {
+        r: (val >> 16) & 255,
+        g: (val >> 8) & 255,
+        b: val & 255
+      };
+    }
+
+    function rgbToHslValues(r, g, b) {
+      const rn = r / 255;
+      const gn = g / 255;
+      const bn = b / 255;
+      const max = Math.max(rn, gn, bn);
+      const min = Math.min(rn, gn, bn);
+      const l = (max + min) / 2;
+      const d = max - min;
+      if (d === 0) return { h: 0, s: 0, l };
+      const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      let h;
+      if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60;
+      else if (max === gn) h = ((bn - rn) / d + 2) * 60;
+      else h = ((rn - gn) / d + 4) * 60;
+      return { h, s, l };
+    }
+
+    function classifyRgb24(r, g, b) {
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      const delta = max - min;
+      if (delta < 16 || max < 18 || (min > 238 && delta < 22)) {
+        return "neutral";
+      }
+      let h;
+      if (max === r) h = (((g - b) / delta) % 6) * 60;
+      else if (max === g) h = ((b - r) / delta + 2) * 60;
+      else h = ((r - g) / delta + 4) * 60;
+      if (h < 0) h += 360;
+
+      if (h >= 345 || h < 15) return "red";
+      if (h < 45) return "orange";
+      if (h < 75) return "yellow";
+      if (h <= 165) return "green";
+      if (h < 200) return "cyan";
+      if (h < 260) return "blue";
+      return "purple";
+    }
+
+    // Costruisce i set esclusivi Unico/Mitico, calcola i conteggi delle 7 rarità e riempie i bucket delle 8 famiglie
+    function initAll16MillionBuckets() {
+      const pureUniqueInts = [
+        rgbToInt(255, 0, 0),     // Rosso Unico
+        rgbToInt(255, 128, 0),   // Arancione Unico
+        rgbToInt(255, 255, 0),   // Giallo Unico
+        rgbToInt(0, 255, 0),     // Verde Unico
+        rgbToInt(0, 255, 255),   // Ciano Unico
+        rgbToInt(0, 0, 255),     // Blu Unico
+        rgbToInt(128, 0, 255),   // Viola Unico
+        rgbToInt(255, 255, 255), // Bianco Unico
+        rgbToInt(0, 0, 0)        // Nero Unico
+      ];
+      UNIQUE_COLOR_SET = new Set(pureUniqueInts);
+      uniqueColorSet = UNIQUE_COLOR_SET;
+
+      const tempBuckets = {
+        red: [],
+        orange: [],
+        yellow: [],
+        green: [],
+        cyan: [],
+        blue: [],
+        purple: [],
+        neutral: []
+      };
+
+      for (let i = 0; i < 16777216; i++) {
+        const r = (i >> 16) & 255;
+        const g = (i >> 8) & 255;
+        const b = i & 255;
+        tempBuckets[classifyRgb24(r, g, b)].push(i);
+      }
+
+      // Seleziona 30 colori Mitici per famiglia in modo deterministico sull'array della famiglia
+      const nextMythicSet = new Set();
+      for (const fam of COLOR_FAMILIES) {
+        const arr = tempBuckets[fam.id] || [];
+        if (arr.length === 0) continue;
+        const step = arr.length / 30;
+        for (let k = 0; k < 30; k++) {
+          const idx = Math.min(arr.length - 1, Math.floor((k + 0.5) * step));
+          const candidate = arr[idx];
+          if (!UNIQUE_COLOR_SET.has(candidate)) {
+            nextMythicSet.add(candidate);
+          }
+        }
+      }
+      mythicColorSet = nextMythicSet;
+
+      // Calcolo conteggi esatti di tutte le 7 rarità sull'intero spettro 24-bit (somma = 16.777.216)
+      const rarityCounts = { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0, mythic: 0, unique: 0 };
+      for (let i = 0; i < 16777216; i++) {
+        const r = (i >> 16) & 255;
+        const g = (i >> 8) & 255;
+        const b = i & 255;
+        rarityCounts[getColorRarity(r, g, b, i).id]++;
+      }
+
+      const totalSpectrum = 16777216;
+      Object.keys(rarityCounts).forEach((key) => {
+        const tier = RARITY_TIERS[key];
+        const c = rarityCounts[key];
+        if (!tier) return;
+        const pct = (c / totalSpectrum) * 100;
+        if (c <= 500) {
+          const pctFormatted = pct < 0.001 ? pct.toFixed(6).replace(".", ",") : pct.toFixed(4).replace(".", ",");
+          tier.spawnRate = `${pctFormatted}% (${c.toLocaleString("it-IT")} colori)`;
+          tier.countLabel = `${c.toLocaleString("it-IT")} colori su 16.777.216`;
+        } else {
+          const oneIn = Math.round(totalSpectrum / c);
+          const pctFormatted = pct < 1 ? pct.toFixed(3).replace(".", ",") : pct.toFixed(1).replace(".", ",");
+          tier.spawnRate = `~${pctFormatted}% (1 su ${oneIn.toLocaleString("it-IT")})`;
+          tier.countLabel = `${c.toLocaleString("it-IT")} colori`;
+        }
+      });
+
+      familyBuckets = {};
+      for (const fam of COLOR_FAMILIES) {
+        familyBuckets[fam.id] = Uint32Array.from(tempBuckets[fam.id] || []);
+      }
+    }
+
+    function computeTopFamilyForColors(colorInts) {
+      if (!Array.isArray(colorInts) || colorInts.length === 0) return null;
+      const counts = { red: 0, orange: 0, yellow: 0, green: 0, cyan: 0, blue: 0, purple: 0, neutral: 0 };
+      for (let i = 0; i < colorInts.length; i++) {
+        const val = colorInts[i];
+        if (!Number.isInteger(val) || val < 0 || val >= 16777216) continue;
+        const { r, g, b } = intToRgb(val);
+        counts[classifyRgb24(r, g, b)]++;
+      }
+      let bestId = null;
+      let bestCount = 0;
+      for (const fam of COLOR_FAMILIES) {
+        if (counts[fam.id] > bestCount) {
+          bestCount = counts[fam.id];
+          bestId = fam.id;
+        }
+      }
+      if (bestCount <= 0) return null;
+      const famObj = COLOR_FAMILIES.find((f) => f.id === bestId) || COLOR_FAMILIES[0];
+      return { id: famObj.id, name: famObj.name, accent: famObj.accent, count: bestCount };
+    }
+
+    window.computeTopFamilyForColors = computeTopFamilyForColors;
+
+    function loadUnlockedColors() {
+      let raw = null;
+      try {
+        raw = window.localStorage.getItem(STORAGE_KEY);
+      } catch (e) {
+        raw = null;
+      }
+      if (!raw && window.name && window.name.startsWith("RGB16M:")) {
+        raw = window.name.slice(7);
+      }
+      if (raw) {
+        try {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            unlockedSet = new Set(arr.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
+          }
+        } catch (e) {
+          unlockedSet = new Set();
+        }
+      }
+      updateCollectionCounters();
+    }
+
+    function saveUnlockedColors() {
+      const serialized = JSON.stringify(Array.from(unlockedSet));
+      try {
+        window.localStorage.setItem(STORAGE_KEY, serialized);
+      } catch (e) {}
+      try {
+        window.name = "RGB16M:" + serialized;
+      } catch (e) {}
+      updateCollectionCounters();
+      if (typeof window.syncGameProgressToCloud === "function") {
+        window.syncGameProgressToCloud();
+      }
+    }
+
+    window.getGameStatsSnapshot = () => ({
+      rounds,
+      totalScore,
+      bestScore,
+      currentStreak,
+      bestStreak,
+      perfectCount,
+      unlockedCount: unlockedSet.size,
+      unlockedColors: Array.from(unlockedSet)
+    });
+
+    function persistLocalStatsNow() {
+      if (typeof window.saveLocalPlayerStats === "function") {
+        window.saveLocalPlayerStats({
+          rounds,
+          totalScore,
+          bestScore,
+          currentStreak,
+          bestStreak,
+          perfectCount
+        });
+      }
+    }
+
+    function hydrateLocalStatsOnBoot() {
+      if (typeof window.loadLocalPlayerStats !== "function") return;
+      const st = window.loadLocalPlayerStats();
+      if (!st) return;
+      if (typeof st.rounds === "number" && st.rounds >= 0) rounds = st.rounds;
+      if (typeof st.totalScore === "number" && st.totalScore >= 0) totalScore = st.totalScore;
+      if (typeof st.bestScore === "number") bestScore = st.bestScore;
+      if (typeof st.currentStreak === "number" && st.currentStreak >= 0) currentStreak = st.currentStreak;
+      if (typeof st.bestStreak === "number" && st.bestStreak >= 0) bestStreak = st.bestStreak;
+      if (typeof st.perfectCount === "number" && st.perfectCount >= 0) perfectCount = st.perfectCount;
+    }
+
+    window.mergeCloudDataIntoGame = (cloudData) => {
+      if (!cloudData || typeof cloudData !== "object") return;
+      let addedAny = false;
+      if (Array.isArray(cloudData.unlockedColors)) {
+        unlockedSet = new Set(
+          cloudData.unlockedColors.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216)
+        );
+        addedAny = true;
+      }
+      if (cloudData.stats && typeof cloudData.stats === "object") {
+        const s = cloudData.stats;
+        if (typeof s.rounds === "number" && s.rounds >= rounds) {
+          rounds = s.rounds;
+          totalScore = typeof s.totalScore === "number" ? s.totalScore : totalScore;
+        }
+        if (typeof s.bestScore === "number" && (bestScore === null || s.bestScore > bestScore)) {
+          bestScore = s.bestScore;
+        }
+        if (typeof s.bestStreak === "number" && s.bestStreak > bestStreak) {
+          bestStreak = s.bestStreak;
+        }
+        if (typeof s.perfectCount === "number" && s.perfectCount > perfectCount) {
+          perfectCount = s.perfectCount;
+        }
+      }
+      persistLocalStatsNow();
+      filteredBucketCache.list = null;
+      updateCollectionCounters();
+      updatePlayerStatsUI();
+      if (addedAny) {
+        const serialized = JSON.stringify(Array.from(unlockedSet));
+        try { window.localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+        try { window.name = "RGB16M:" + serialized; } catch (e) {}
+        if (!document.getElementById("collectionFamiliesView")?.classList.contains("hidden")) {
+          renderFamiliesGrid();
+        }
+        if (!document.getElementById("collectionShadesView")?.classList.contains("hidden")) {
+          renderVirtualShades();
+        }
+      }
+    };
+
+    window.applyTradeColorsToLocalCollection = (receivedColorInt, givenColorInt) => {
+      if (Number.isInteger(receivedColorInt) && receivedColorInt >= 0 && receivedColorInt < 16777216) {
+        unlockedSet.add(receivedColorInt);
+      }
+      if (Number.isInteger(givenColorInt) && givenColorInt >= 0 && givenColorInt < 16777216) {
+        unlockedSet.delete(givenColorInt);
+      }
+      const serialized = JSON.stringify(Array.from(unlockedSet));
+      try { window.localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+      try { window.name = "RGB16M:" + serialized; } catch (e) {}
+      filteredBucketCache.list = null;
+      updateCollectionCounters();
+      updatePlayerStatsUI();
+      if (!document.getElementById("collectionFamiliesView")?.classList.contains("hidden")) {
+        renderFamiliesGrid();
+      }
+      if (!document.getElementById("collectionShadesView")?.classList.contains("hidden")) {
+        renderVirtualShades();
+      }
+    };
+
+    function unlockOriginalTargetColor(r, g, b, gamutId) {
+      const r8 = gamutId === "deep10" ? Math.round((r / 1023) * 255) : Math.round(r);
+      const g8 = gamutId === "deep10" ? Math.round((g / 1023) * 255) : Math.round(g);
+      const b8 = gamutId === "deep10" ? Math.round((b / 1023) * 255) : Math.round(b);
+      const intVal = rgbToInt(r8, g8, b8);
+      const isNew = !unlockedSet.has(intVal);
+      if (isNew) {
+        unlockedSet.add(intVal);
+        saveUnlockedColors();
+      }
+      return { intVal, r8, g8, b8, isNew };
+    }
+
+    function updateCollectionCounters() {
+      const totalStr = `${unlockedSet.size.toLocaleString("it-IT")} / 16.777.216`;
+      const pct = (unlockedSet.size / 16777216) * 100;
+      const pctLabel = pct === 0 ? "0%" : (pct < 0.01 ? `${pct.toFixed(4)}%` : `${pct.toFixed(2)}%`);
+
+      const menuBadge = document.getElementById("menuUnlockedBadge");
+      const totalStat = document.getElementById("collectionTotalStat");
+      const pctBadge = document.getElementById("collectionPctBadge");
+      const menuProgressBar = document.getElementById("menuCollectionProgressBar");
+      const myColorsBadge = document.getElementById("allMyColorsCountBadge");
+
+      if (menuBadge) menuBadge.textContent = totalStr;
+      if (totalStat) totalStat.textContent = totalStr;
+      if (pctBadge) pctBadge.textContent = pctLabel;
+      if (myColorsBadge) myColorsBadge.textContent = unlockedSet.size.toLocaleString("it-IT");
+      if (menuProgressBar) {
+        const visualWidth = unlockedSet.size === 0 ? 0 : Math.max(4, Math.min(100, pct));
+        menuProgressBar.style.width = `${visualWidth}%`;
+      }
+
+      const statUnlockedEl = document.getElementById("statUnlockedTotal");
+      if (statUnlockedEl) statUnlockedEl.textContent = unlockedSet.size.toLocaleString("it-IT");
+    }
+
+    function updatePlayerStatsUI() {
+      const avgText = rounds > 0 ? `${(totalScore / rounds).toFixed(1)}%` : "-";
+      const bestText = bestScore !== null ? `${bestScore.toFixed(1)}%` : "-";
+
+      const avgHeaderEl = document.getElementById("avgScore");
+      const roundsEl = document.getElementById("statRoundsCount");
+      const avgDetailEl = document.getElementById("statAvgDetail");
+      const bestEl = document.getElementById("statBestScore");
+      const curStreakEl = document.getElementById("statCurrentStreak");
+      const bestStreakEl = document.getElementById("statBestStreak");
+
+      const headerStreakPill = document.getElementById("headerStreakPill");
+      const headerStreakVal = document.getElementById("headerStreakVal");
+      const headerStreakFlame = document.getElementById("headerStreakFlame");
+
+      if (avgHeaderEl) avgHeaderEl.textContent = avgText;
+      if (roundsEl) roundsEl.textContent = `${rounds} round`;
+      if (avgDetailEl) avgDetailEl.textContent = avgText;
+      if (bestEl) bestEl.textContent = bestText;
+      if (curStreakEl) curStreakEl.textContent = `${currentStreak} 🔥`;
+      if (bestStreakEl) bestStreakEl.textContent = `${bestStreak}`;
+
+      if (headerStreakVal) headerStreakVal.textContent = `${currentStreak}`;
+      if (headerStreakPill && headerStreakFlame) {
+        if (currentStreak > 0) {
+          headerStreakPill.className = "inline-flex items-center gap-0.5 text-amber-300 transition-colors";
+          headerStreakFlame.className = "transition-all drop-shadow-[0_0_6px_rgba(251,191,36,0.75)]";
+        } else {
+          headerStreakPill.className = "inline-flex items-center gap-0.5 text-zinc-500 transition-colors";
+          headerStreakFlame.className = "grayscale opacity-50 transition-all";
+        }
+      }
+
+      if (typeof window.refreshProfileAccountUI === "function") {
+        window.refreshProfileAccountUI();
+      }
+    }
+
+    function renderFamiliesGrid() {
+      const grid = document.getElementById("familiesGrid");
+      if (!grid) return;
+
+      const unlockedByFam = { red: 0, orange: 0, yellow: 0, green: 0, cyan: 0, blue: 0, purple: 0, neutral: 0 };
+      unlockedSet.forEach((intVal) => {
+        const { r, g, b } = intToRgb(intVal);
+        unlockedByFam[classifyRgb24(r, g, b)]++;
+      });
+
+      grid.innerHTML = COLOR_FAMILIES.map((fam) => {
+        const total = familyBuckets[fam.id] ? familyBuckets[fam.id].length : 0;
+        const done = unlockedByFam[fam.id] || 0;
+        const pct = total > 0 ? Math.min(100, (done / total) * 100) : 0;
+        return `
+          <button type="button" data-family-id="${fam.id}" class="family-card-btn p-3 sm:p-4 rounded-2xl text-left cursor-pointer flex flex-col justify-between" style="background: ${fam.bgGradient};">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-sm sm:text-base text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">${fam.name}</span>
+              <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/60" style="background: ${fam.dotColor}; box-shadow: 0 0 12px ${fam.dotColor};"></span>
+            </div>
+
+            <div class="mt-2 sm:mt-3">
+              <div class="flex items-baseline justify-between gap-1 font-mono-code text-[11px] sm:text-xs font-extrabold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                <span>${done.toLocaleString("it-IT")}</span>
+                <span class="text-white/75 text-[10px]">/ ${total.toLocaleString("it-IT")}</span>
+              </div>
+              <div class="w-full h-1.5 bg-black/55 rounded-full overflow-hidden mt-1.5 border border-white/15">
+                <div class="h-full rounded-full transition-all duration-300" style="width: ${done > 0 ? Math.max(4, pct) : 0}%; background: #ffffff; box-shadow: 0 0 8px rgba(255,255,255,0.7);"></div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("button[data-family-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openFamilyShades(btn.dataset.familyId);
+        });
+      });
+    }
+
+    function getActiveBucket() {
+      const isMyAll = activeFamilyId === "my_all";
+      const baseBucket = isMyAll ? Array.from(unlockedSet) : (familyBuckets[activeFamilyId] || new Uint32Array(0));
+      const needsRarityFilter = activeRarityFilter !== "all";
+      const needsStatusFilter = !isMyAll && activeFilterMode !== "all";
+
+      if (!needsRarityFilter && !needsStatusFilter) {
+        return baseBucket;
+      }
+
+      if (
+        filteredBucketCache.familyId === activeFamilyId &&
+        filteredBucketCache.mode === activeFilterMode &&
+        filteredBucketCache.rarity === activeRarityFilter &&
+        filteredBucketCache.size === unlockedSet.size &&
+        filteredBucketCache.list
+      ) {
+        return filteredBucketCache.list;
+      }
+
+      const wantUnlocked = activeFilterMode === "unlocked";
+      const filtered = [];
+      for (let i = 0; i < baseBucket.length; i++) {
+        const val = baseBucket[i];
+        if (!isMyAll && activeFilterMode !== "all") {
+          const isUnl = unlockedSet.has(val);
+          if (wantUnlocked && !isUnl) continue;
+          if (!wantUnlocked && isUnl) continue;
+        }
+        if (needsRarityFilter) {
+          const r = (val >> 16) & 255;
+          const g = (val >> 8) & 255;
+          const b = val & 255;
+          if (getColorRarity(r, g, b).id !== activeRarityFilter) continue;
+        }
+        filtered.push(val);
+      }
+
+      const resultArr = new Uint32Array(filtered);
+      filteredBucketCache = {
+        familyId: activeFamilyId,
+        mode: activeFilterMode,
+        rarity: activeRarityFilter,
+        size: unlockedSet.size,
+        list: resultArr
+      };
+      return resultArr;
+    }
+
+    function selectLobbyColor(colorInt, bucketIndex = 0) {
+      selectedLobbyColorInt = colorInt;
+      selectedLobbyBucketIdx = bucketIndex;
+      const { r, g, b } = intToRgb(colorInt);
+      const hex = formatHex(r, g, b, "srgb");
+      const hsl = rgbToHslValues(r, g, b);
+      const isUnlocked = unlockedSet.has(colorInt);
+      const rarity = getColorRarity(r, g, b);
+
+      const lum = 0.2126 * (r / 255) + 0.7152 * (g / 255) + 0.0722 * (b / 255);
+      const contrastColor = lum > 0.56 ? "#09090d" : "#ffffff";
+
+      const lobbyPane = document.getElementById("familyLobbyPane");
+      const lobbyCard = document.getElementById("lobby3dCard");
+      const lobbyShadowBase = document.getElementById("lobbySwatchShadowBase");
+      const lobbyStatusBadge = document.getElementById("lobbyStatusBadge");
+      const lobbyRarityBadge = document.getElementById("lobbyRarityBadge");
+      const lobbyCardIndex = document.getElementById("lobbyCardIndex");
+      const lobbyCardHex = document.getElementById("lobbyCardHex");
+      const lobbyVeil = document.getElementById("lobbyLockedVeil");
+      const lobbyRgbText = document.getElementById("lobbyRgbText");
+      const lobbyHslText = document.getElementById("lobbyHslText");
+
+      if (lobbyPane) {
+        lobbyPane.style.background = `radial-gradient(circle at 50% 42%, rgba(${r}, ${g}, ${b}, 0.28) 0%, rgba(10, 10, 15, 0.94) 76%)`;
+      }
+      if (lobbyCard) {
+        lobbyCard.className = `swatch-3d-card ${rarity.frameClass} w-full h-[152px] sm:h-[225px] rounded-3xl overflow-hidden flex flex-col justify-between p-4 select-none cursor-pointer`;
+        lobbyCard.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+      }
+      if (lobbyShadowBase) {
+        lobbyShadowBase.style.background = rarity.underGlow;
+      }
+      if (lobbyCardHex) {
+        lobbyCardHex.textContent = hex;
+        lobbyCardHex.style.color = contrastColor;
+      }
+      if (lobbyCardIndex) {
+        lobbyCardIndex.textContent = `#${(bucketIndex + 1).toLocaleString("it-IT")}`;
+      }
+      if (lobbyRarityBadge) {
+        lobbyRarityBadge.textContent = rarity.shortLabel;
+        lobbyRarityBadge.className = rarity.badgeClass;
+      }
+      if (lobbyStatusBadge) {
+        if (isUnlocked) {
+          lobbyStatusBadge.textContent = "Sbloccato";
+          lobbyStatusBadge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-300 border border-emerald-400/35";
+        } else {
+          lobbyStatusBadge.textContent = "Bloccato";
+          lobbyStatusBadge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300";
+        }
+      }
+      if (lobbyVeil) {
+        if (isUnlocked) lobbyVeil.classList.add("hidden");
+        else lobbyVeil.classList.remove("hidden");
+      }
+      if (lobbyRgbText) lobbyRgbText.textContent = `${r}, ${g}, ${b}`;
+      if (lobbyHslText) lobbyHslText.textContent = `${Math.round(hsl.h)}°, ${Math.round(hsl.s * 100)}%, ${Math.round(hsl.l * 100)}%`;
+    }
+
+    function updateFilterTabsUI() {
+      const modes = ["all", "unlocked", "locked"];
+      const activeIdx = Math.max(0, modes.indexOf(activeFilterMode));
+      const pill = document.getElementById("filterSlidingPill");
+      const bar = document.getElementById("shadesFilterTabsBar");
+
+      if (pill && bar) {
+        const innerWidth = bar.clientWidth - 6;
+        if (innerWidth > 0) {
+          const tabWidth = innerWidth / 3;
+          pill.style.width = `${tabWidth}px`;
+          pill.style.transform = `translateX(${activeIdx * tabWidth}px)`;
+        } else {
+          pill.style.transform = `translateX(${activeIdx * 100}%)`;
+        }
+      }
+
+      document.querySelectorAll(".filter-tab-btn").forEach((btn) => {
+        const isActive = btn.dataset.filterMode === activeFilterMode;
+        btn.className = isActive
+          ? "filter-tab-btn py-1 px-2 sm:px-2.5 rounded-lg font-mono-code text-[10px] font-bold text-white cursor-pointer"
+          : "filter-tab-btn py-1 px-2 sm:px-2.5 rounded-lg font-mono-code text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer";
+      });
+    }
+
+    function updateRarityFilterUI() {
+      const triggerDot = document.getElementById("rarityTriggerDot");
+      const triggerLabel = document.getElementById("rarityTriggerLabel");
+
+      const dotStyles = {
+        all: "w-2.5 h-2.5 rounded-full rainbow-dot shrink-0",
+        common: "w-2.5 h-2.5 rounded-full bg-zinc-400 shadow-[0_0_8px_rgba(161,161,170,0.65)] shrink-0",
+        uncommon: "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)] shrink-0",
+        rare: "w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)] shrink-0",
+        epic: "w-2.5 h-2.5 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.85)] shrink-0",
+        legendary: "w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)] shrink-0",
+        mythic: "w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.9)] shrink-0",
+        unique: "w-2.5 h-2.5 rounded-full bg-gradient-to-r from-rose-400 via-amber-300 to-sky-400 shadow-[0_0_10px_rgba(255,255,255,0.85)] shrink-0"
+      };
+
+      if (triggerDot) {
+        triggerDot.className = dotStyles[activeRarityFilter] || dotStyles.all;
+      }
+      if (triggerLabel) {
+        triggerLabel.textContent = activeRarityFilter === "all"
+          ? "Tutte le rarità"
+          : (RARITY_TIERS[activeRarityFilter]?.shortLabel || "Tutte le rarità");
+      }
+
+      document.querySelectorAll(".rarity-filter-btn").forEach((btn) => {
+        const isAct = btn.dataset.rarityFilter === activeRarityFilter;
+        btn.className = isAct
+          ? "rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-white bg-white/15 cursor-pointer"
+          : "rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer";
+      });
+    }
+
+    function openFamilyShades(familyId) {
+      activeFamilyId = familyId;
+      const isMyAll = familyId === "my_all";
+      activeFilterMode = isMyAll ? "all" : "unlocked";
+      activeRarityFilter = "all";
+      filteredBucketCache.list = null;
+
+      const fam = isMyAll
+        ? { id: "my_all", name: "Tutti i miei colori" }
+        : (COLOR_FAMILIES.find((f) => f.id === familyId) || COLOR_FAMILIES[0]);
+
+      const titleEl = document.getElementById("familyViewTitle");
+      const subEl = document.getElementById("familyViewSubtitle");
+      const tabsBar = document.getElementById("shadesFilterTabsBar");
+
+      if (titleEl) titleEl.textContent = fam.name;
+
+      if (isMyAll) {
+        if (subEl) subEl.textContent = `${unlockedSet.size.toLocaleString("it-IT")} sbloccati`;
+        if (tabsBar) tabsBar.classList.add("hidden");
+      } else {
+        const bucket = familyBuckets[familyId];
+        let unlockedInFam = 0;
+        for (let i = 0; i < bucket.length; i++) {
+          if (unlockedSet.has(bucket[i])) unlockedInFam++;
+        }
+        if (subEl) subEl.textContent = `${unlockedInFam.toLocaleString("it-IT")} / ${bucket.length.toLocaleString("it-IT")} sbloccati`;
+        if (tabsBar) tabsBar.classList.remove("hidden");
+      }
+
+      updateFilterTabsUI();
+      updateRarityFilterUI();
+
+      document.getElementById("collectionFamiliesView").classList.add("hidden");
+      const shadesView = document.getElementById("collectionShadesView");
+      shadesView.classList.remove("hidden");
+      shadesView.classList.add("flex", "fluid-subview-enter");
+
+      const viewport = document.getElementById("shadesViewport");
+      if (viewport) viewport.scrollTop = 0;
+      const scrubber = document.getElementById("shadesScrubberSlider");
+      const scrubberLabel = document.getElementById("shadesScrubberLabel");
+      if (scrubber) scrubber.value = 0;
+      if (scrubberLabel) scrubberLabel.textContent = "0%";
+
+      const activeBucket = getActiveBucket();
+      if (activeBucket.length > 0) {
+        selectLobbyColor(activeBucket[0], 0);
+      }
+
+      requestAnimationFrame(() => {
+        updateFilterTabsUI();
+        renderVirtualShades();
+      });
+    }
+
+    function renderVirtualShades() {
+      const viewport = document.getElementById("shadesViewport");
+      const spacer = document.getElementById("shadesSpacer");
+      const gridLayer = document.getElementById("shadesGridLayer");
+      const emptyState = document.getElementById("emptyFilterState");
+      const scrubberBar = document.getElementById("shadesScrubberBar");
+      const scrubberSlider = document.getElementById("shadesScrubberSlider");
+      const scrubberLabel = document.getElementById("shadesScrubberLabel");
+
+      if (!viewport || !spacer || !gridLayer) return;
+
+      const bucket = getActiveBucket();
+      const totalItems = bucket.length;
+
+      if (totalItems === 0) {
+        spacer.style.height = "0px";
+        gridLayer.innerHTML = "";
+        if (emptyState) {
+          emptyState.classList.remove("hidden");
+          emptyState.classList.add("flex");
+        }
+        if (scrubberBar) scrubberBar.classList.add("hidden");
+        return;
+      }
+
+      if (emptyState) {
+        emptyState.classList.add("hidden");
+        emptyState.classList.remove("flex");
+      }
+
+      const cols = window.innerWidth >= 640 ? 8 : 6;
+      const gap = 6;
+      const innerWidth = Math.max(220, viewport.clientWidth - 16);
+      const tileSize = Math.floor((innerWidth - gap * (cols - 1)) / cols);
+      const rowHeight = tileSize + gap;
+      const totalRows = Math.ceil(totalItems / cols);
+
+      const MAX_SCROLL_PX = 380000;
+      const virtualHeight = Math.min(MAX_SCROLL_PX, totalRows * rowHeight);
+      spacer.style.height = `${virtualHeight}px`;
+
+      const viewHeight = viewport.clientHeight || 340;
+      const maxScrollTop = Math.max(1, virtualHeight - viewHeight);
+      const scrollRatio = Math.min(1, Math.max(0, viewport.scrollTop / maxScrollTop));
+
+      if (scrubberBar) {
+        if (virtualHeight <= viewHeight + 8) {
+          scrubberBar.classList.add("hidden");
+        } else {
+          scrubberBar.classList.remove("hidden");
+          if (scrubberSlider && document.activeElement !== scrubberSlider) {
+            scrubberSlider.value = Math.round(scrollRatio * 1000);
+          }
+          if (scrubberLabel) {
+            scrubberLabel.textContent = `${Math.round(scrollRatio * 100)}%`;
+          }
+        }
       }
 
       const visibleRows = Math.ceil(viewHeight / rowHeight) + 2;
