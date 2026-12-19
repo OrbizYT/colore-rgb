@@ -1,0 +1,10 @@
+{
+  "name": "Indovina il Colore RGB",
+  "short_name": "Colore RGB",
+  "description": "Memorizza e ricrea i colori nello spazio RGB e RYB.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060609",
+  "theme_color": "#060609"
+}
