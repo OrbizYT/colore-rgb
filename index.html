@@ -2,7 +2,13 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#060609" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Colore RGB" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <title>Indovina il Colore RGB</title>
   <!-- Caricamento Tailwind CSS e Font Inter / JetBrains Mono -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -519,7 +525,7 @@
     .gamut-selector-track {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 4px;
       padding: 4px;
       border-radius: 1rem;
@@ -532,7 +538,7 @@
       top: 4px;
       bottom: 4px;
       left: 4px;
-      width: calc((100% - 16px) / 3);
+      width: calc((100% - 12px) / 2);
       border-radius: 0.75rem;
       background: #09090d;
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -1292,6 +1298,11 @@
       margin-left: 7px;
     }
 
+    @media (max-width: 767px), (max-height: 780px) {
+      #slidersCol.four-sliders > * + * { margin-top: 6px !important; }
+      #slidersCol.four-sliders .glass-panel { padding-top: 6px; padding-bottom: 6px; }
+    }
+
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -1299,6 +1310,849 @@
     }
     input[type="number"] {
       -moz-appearance: textfield;
+    }
+
+    /* ===== NUOVA HOME VERTICALE STILE FLUFFY FALL (B&W + RGB) ===== */
+    .liquid-glass {
+      height: 100svh;
+      height: 100dvh;
+      min-height: 100svh;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    .home-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 0;
+      padding: 2px 2px 4px;
+    }
+
+    :root {
+      --lobby-accent-grad: linear-gradient(90deg, #ff1744, #ff9100, #ffd600, #00e676, #00e5ff, #2979ff, #d500f9, #ff1744);
+      --lobby-accent-diag: linear-gradient(135deg, #ff1744, #ff9100, #ffd600, #00e676, #00e5ff, #2979ff, #d500f9, #ff1744);
+      --lobby-aura-conic: conic-gradient(from 0deg, #ff1744, #ff9100, #ffd600, #00e676, #00e5ff, #2979ff, #d500f9, #ff1744);
+      --lobby-glow-soft: rgba(0, 229, 255, 0.36);
+      --lobby-glow-alt: rgba(255, 23, 68, 0.25);
+      --lobby-bg-bottom: rgba(0, 0, 0, 0);
+      --lobby-bg-mid: rgba(0, 0, 0, 0);
+    }
+
+    body[data-lobby-theme="custom"] .liquid-glass {
+      background:
+        linear-gradient(180deg, rgba(6, 6, 9, 0.98) 0%, rgba(6, 6, 9, 0.94) 34%, var(--lobby-bg-mid) 68%, var(--lobby-bg-bottom) 100%) !important;
+      transition: background 0.55s ease;
+    }
+
+    .home-top-hud-pill {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(12, 12, 18, 0.72) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 10px 26px -8px rgba(0, 0, 0, 0.86),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      flex-shrink: 0;
+      z-index: 15;
+    }
+    .home-top-hud-pill::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 0;
+      height: 1.5px;
+      border-radius: 999px;
+      background: var(--lobby-accent-grad);
+      background-size: 240% 100%;
+      animation: vibrantRainbowFlow 5s linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .home-hud-seg {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 10px;
+      color: #f5f5f7;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      min-width: 0;
+      transition: transform 0.2s var(--ease-spring);
+    }
+    .home-hud-seg:active {
+      transform: scale(0.95);
+    }
+    .home-hud-divider {
+      width: 1px;
+      align-self: center;
+      height: 20px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0) 100%);
+      flex-shrink: 0;
+    }
+
+    /* Coppa superiore con colori RGB molto vivaci */
+    @keyframes rgbHueCycleVivid {
+      0% { color: #ff1744; filter: drop-shadow(0 0 8px rgba(255, 23, 68, 0.95)); }
+      20% { color: #ffd600; filter: drop-shadow(0 0 8px rgba(255, 214, 0, 0.95)); }
+      40% { color: #00e676; filter: drop-shadow(0 0 8px rgba(0, 230, 118, 0.95)); }
+      60% { color: #00e5ff; filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.95)); }
+      80% { color: #d500f9; filter: drop-shadow(0 0 8px rgba(213, 0, 249, 0.95)); }
+      100% { color: #ff1744; filter: drop-shadow(0 0 8px rgba(255, 23, 68, 0.95)); }
+    }
+    .rgb-trophy-icon {
+      color: #ff1744;
+      animation: rgbHueCycleVivid 3s linear infinite;
+    }
+    .gold-trophy-icon {
+      color: #facc15;
+      filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.45));
+    }
+
+    .home-brand-block {
+      text-align: center;
+      margin-top: 10px;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+    .home-brand-title {
+      font-size: clamp(1.7rem, 6.4vw, 2.4rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow:
+        0 0 22px rgba(255, 255, 255, 0.16),
+        0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+    .home-brand-rgb-bar {
+      width: 82px;
+      height: 3.5px;
+      border-radius: 999px;
+      margin: 8px auto 0;
+      background: var(--lobby-accent-grad);
+      background-size: 240% 100%;
+      animation: vibrantRainbowFlow 3.6s linear infinite;
+      box-shadow: 0 0 14px var(--lobby-glow-soft), 0 0 24px var(--lobby-glow-alt);
+    }
+
+    .home-center-arena {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 210px;
+      margin: 4px 0;
+      z-index: 10;
+    }
+
+    .home-side-rail {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      z-index: 18;
+    }
+    .home-side-rail--left {
+      left: 0;
+    }
+    .home-side-rail--right {
+      right: 0;
+    }
+
+    .home-rail-bubble {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(18, 18, 26, 0.78) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 12px 26px -6px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: #f4f4f5;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.26s var(--ease-spring), border-color 0.24s ease, box-shadow 0.26s ease;
+    }
+    .home-rail-bubble:hover {
+      transform: scale(1.06);
+      border-color: rgba(255, 255, 255, 0.38);
+      color: #ffffff;
+      box-shadow:
+        0 14px 30px -6px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .home-rail-bubble:active {
+      transform: scale(0.92);
+    }
+    .home-rail-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #d4d4d8;
+      margin-top: 2px;
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+    }
+    @media (max-width: 375px) {
+      .home-rail-bubble {
+        width: 54px;
+        height: 54px;
+        border-radius: 18px;
+      }
+      .home-rail-label {
+        font-size: 8.5px;
+      }
+    }
+
+    /* Carta 3D interattiva del Colore Preferito */
+    @keyframes favCardFloat {
+      0%, 100% { transform: translateY(0px) rotateY(-4deg) rotateX(2deg); }
+      50% { transform: translateY(-9px) rotateY(4deg) rotateX(-2deg); }
+    }
+    @keyframes favCardShadowBreath {
+      0%, 100% { transform: scale(1); opacity: 0.56; }
+      50% { transform: scale(0.84); opacity: 0.3; }
+    }
+    @keyframes favCardHoloShimmer {
+      0% { transform: translateX(-140%) rotate(18deg); }
+      100% { transform: translateX(160%) rotate(18deg); }
+    }
+    @keyframes favCardBurstRing {
+      0% { transform: scale(0.88); opacity: 0.95; border-width: 4px; }
+      100% { transform: scale(1.42); opacity: 0; border-width: 1px; }
+    }
+    @keyframes playBtnGentleSway {
+      0%, 100% { transform: translateY(0px) rotate(-0.55deg); }
+      50% { transform: translateY(-4px) rotate(0.55deg); }
+    }
+    @keyframes playAuraBreath {
+      0%, 100% { opacity: 0.58; transform: scale(0.99); }
+      50% { opacity: 0.85; transform: scale(1.025); }
+    }
+
+    .home-cube-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 12;
+    }
+
+    .home-fav-stage {
+      position: relative;
+      width: 170px;
+      height: 222px;
+      perspective: 980px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-height: 760px) {
+      .home-fav-stage {
+        width: 192px;
+        height: 250px;
+      }
+    }
+    @media (max-width: 375px) {
+      .home-fav-stage {
+        width: 152px;
+        height: 200px;
+      }
+    }
+
+    .home-fav-halo {
+      position: absolute;
+      inset: 8px;
+      border-radius: 30px;
+      background: var(--lobby-aura-conic);
+      filter: blur(26px);
+      opacity: 0.48;
+      pointer-events: none;
+      animation: vibrantRainbowFlow 6s linear infinite;
+      transition: background 0.45s ease, opacity 0.35s ease;
+    }
+
+    .home-fav-burst {
+      position: absolute;
+      inset: -4px;
+      border-radius: 30px;
+      border: 3px solid transparent;
+      background:
+        linear-gradient(#060609, #060609) padding-box,
+        var(--lobby-accent-diag) border-box;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding: 3px;
+    }
+    .home-fav-stage.is-bursting .home-fav-burst {
+      animation: favCardBurstRing 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .home-cube-shadow {
+      position: absolute;
+      bottom: -14px;
+      left: 16%;
+      right: 16%;
+      height: 16px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 0%, transparent 72%);
+      filter: blur(6px);
+      animation: favCardShadowBreath 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .home-fav-float-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      animation: favCardFloat 4.2s ease-in-out infinite;
+      z-index: 5;
+    }
+    .home-fav-stage.is-pointer-active .home-fav-float-wrap {
+      animation-play-state: paused;
+    }
+
+    .home-fav-card-3d {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      border-radius: 24px;
+      transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1);
+      transition: transform 0.65s var(--ease-spring);
+      outline: none;
+    }
+    .home-fav-card-3d.is-flipped {
+      transform: rotateX(var(--tilt-x, 0deg)) rotateY(calc(180deg + var(--tilt-y, 0deg))) scale(1);
+    }
+    .home-fav-card-3d.is-clicked-pop {
+      transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--pop-y, 0deg)) scale(1.09);
+    }
+    .home-fav-stage.is-pointer-active .home-fav-card-3d {
+      transition: transform 0.14s ease-out;
+    }
+
+    .fav-card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      padding: 3px;
+      background: var(--lobby-accent-diag);
+      background-size: 300% 300%;
+      animation: vibrantRainbowFlow 6s ease-in-out infinite;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow:
+        0 26px 46px -12px rgba(0, 0, 0, 0.94),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .fav-card-face--back {
+      transform: rotateY(180deg);
+    }
+
+    .fav-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 21px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      background: linear-gradient(155deg, #16161f 0%, #09090d 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.42),
+        inset 0 -16px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    .fav-card-inner--back {
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.14) 0%, rgba(10, 10, 15, 0.92) 60%, #050508 100%);
+      padding: 14px 12px;
+    }
+
+    .fav-card-sheen {
+      position: absolute;
+      inset: -20%;
+      background: linear-gradient(
+        115deg,
+        transparent 34%,
+        rgba(255, 255, 255, 0.42) 48%,
+        rgba(0, 229, 255, 0.22) 52%,
+        rgba(255, 23, 68, 0.18) 56%,
+        transparent 68%
+      );
+      pointer-events: none;
+      animation: favCardHoloShimmer 5.2s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
+
+    .fav-card-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 21px;
+      background: radial-gradient(
+        circle at var(--glare-x, 30%) var(--glare-y, 20%),
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(255, 255, 255, 0) 58%
+      );
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .fav-card-prism-art {
+      position: absolute;
+      inset: 0;
+      background: conic-gradient(
+        from 0deg at 50% 48%,
+        #ff1744,
+        #ff9100,
+        #ffd600,
+        #00e676,
+        #00e5ff,
+        #2979ff,
+        #d500f9,
+        #ff1744
+      );
+      filter: saturate(1.18) brightness(0.95);
+      opacity: 0.94;
+      pointer-events: none;
+    }
+    .fav-card-prism-art.hidden {
+      display: none;
+    }
+
+    .fav-card-swatch-chip {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.7), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+      overflow: hidden;
+    }
+
+    .fav-card-change-btn {
+      position: relative;
+      z-index: 4;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #060609;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border: 0;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s var(--ease-spring);
+    }
+    .fav-card-change-btn:active {
+      transform: scale(0.93);
+    }
+
+    /* Selettore RGB / RYB sotto il nucleo */
+    .home-mode-pill.gamut-selector-track {
+      width: 204px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 20px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .home-mode-pill .gamut-sliding-pill {
+      background: #ffffff;
+      border-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .home-mode-pill .gamut-option {
+      color: #a1a1aa;
+    }
+    .home-mode-pill .gamut-option.is-selected {
+      color: #050507;
+    }
+    .home-mode-pill .gamut-option:not(.is-selected):hover {
+      color: #ffffff;
+    }
+
+    /* Pulsante lingua nel modale Impostazioni (stesso stile B&W glass) */
+    .settings-lang-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+      width: 100%;
+    }
+    .settings-lang-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 6px);
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.38s var(--ease-spring);
+      pointer-events: none;
+    }
+    .settings-lang-btn {
+      position: relative;
+      z-index: 2;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13px;
+      color: #a1a1aa;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: color 0.25s ease;
+    }
+    .settings-lang-btn.is-selected {
+      color: #060609;
+    }
+    .settings-lang-btn:not(.is-selected):hover {
+      color: #ffffff;
+    }
+
+    /* Pulsante GIOCA centrato con leggera oscillazione fluida + glow RGB */
+    .home-play-band-wrap {
+      position: relative;
+      width: 100%;
+      padding: 6px 0;
+      flex-shrink: 0;
+      z-index: 16;
+      animation: playBtnGentleSway 4.6s ease-in-out infinite;
+      transition: transform 0.28s var(--ease-spring);
+    }
+    .home-play-band-wrap:hover {
+      animation-play-state: paused;
+      transform: translateY(-2px) scale(1.018);
+    }
+    .home-play-band-wrap:active {
+      animation-play-state: paused;
+      transform: translateY(1px) scale(0.975);
+      transition-duration: 0.12s;
+    }
+
+    .home-play-rgb-aura {
+      position: absolute;
+      inset: 3px -4px;
+      border-radius: 28px;
+      background: var(--lobby-accent-grad);
+      background-size: 280% 100%;
+      animation: vibrantRainbowFlow 3.4s linear infinite, playAuraBreath 4.2s ease-in-out infinite;
+      filter: blur(20px);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .home-play-ribbon {
+      position: relative;
+      width: 100%;
+      min-height: 76px;
+      padding: 16px 28px;
+      border-radius: 24px;
+      border: 3px solid transparent;
+      background:
+        linear-gradient(180deg, #ffffff 0%, #f1f1f5 100%) padding-box,
+        var(--lobby-accent-grad) border-box;
+      background-size: 100% 100%, 260% 100%;
+      animation: vibrantRainbowFlow 3.8s linear infinite;
+      color: #050507;
+      box-shadow:
+        0 20px 42px -8px rgba(0, 0, 0, 0.85),
+        0 6px 0 rgba(12, 12, 18, 0.9),
+        inset 0 2px 0 #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Distinzione visiva chiara tra RGB e RYB nella Home */
+    .mode-mini-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 2px;
+    }
+    .mode-mini-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: 0.5px solid rgba(0, 0, 0, 0.25);
+    }
+    .home-mode-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: -6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e4e4e7;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+    .home-mode-status-badge.is-ryb {
+      color: #fef3c7;
+      background: rgba(250, 204, 21, 0.1);
+      border-color: rgba(250, 204, 21, 0.34);
+    }
+    .home-play-ribbon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.78) 50%, transparent 75%);
+      transform: translateX(-130%);
+      transition: transform 0.65s var(--ease-fluid);
+      pointer-events: none;
+    }
+    .home-play-ribbon:hover::after {
+      transform: translateX(130%);
+    }
+
+    /* Dock settori in basso (stile bubble Fluffy Fall, pronto per nuovi settori) */
+    .home-bottom-dock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(12, 12, 18, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      flex-shrink: 0;
+      z-index: 16;
+    }
+
+    .sector-dock-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 78px;
+      padding: 4px 6px;
+      background: transparent;
+      border: none;
+      color: #a1a1aa;
+      cursor: pointer;
+      transition: transform 0.26s var(--ease-spring), color 0.2s ease;
+    }
+    .sector-dock-btn:hover {
+      transform: translateY(-2px);
+      color: #ffffff;
+    }
+    .sector-dock-btn:active {
+      transform: scale(0.93);
+    }
+
+    .sector-bubble-icon {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.26s var(--ease-spring), background 0.24s ease, border-color 0.24s ease;
+    }
+
+    .sector-dock-btn.is-active {
+      color: #ffffff;
+    }
+    .sector-dock-btn.is-active .sector-bubble-icon {
+      width: 82px;
+      border-radius: 999px;
+      border: 2.5px solid transparent;
+      background:
+        linear-gradient(180deg, #ffffff 0%, #ececf1 100%) padding-box,
+        var(--lobby-accent-grad) border-box;
+      background-size: 100% 100%, 240% 100%;
+      animation: vibrantRainbowFlow 4s linear infinite;
+      color: #050507;
+      box-shadow:
+        0 10px 26px rgba(255, 255, 255, 0.2),
+        0 0 18px -4px var(--lobby-glow-soft),
+        inset 0 1px 0 #ffffff;
+    }
+
+    .sector-badge-count {
+      position: absolute;
+      top: -4px;
+      right: -6px;
+      min-width: 22px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #060609;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #09090e;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+      line-height: 1;
+    }
+
+    .sector-dock-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* Blocco rotazione orizzontale su smartphone */
+    #portraitGuard {
+      display: none;
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      #portraitGuard {
+        display: flex !important;
+      }
+    }
+
+    /* Account Mobile-First Clean Glass */
+    #accountProfileModal {
+      --acc-safe-top: max(12px, env(safe-area-inset-top));
+      --acc-safe-bottom: max(28px, env(safe-area-inset-bottom));
+    }
+    .acc-header-bar {
+      padding-top: var(--acc-safe-top);
+      padding-bottom: 12px;
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+    }
+    .acc-scroll-body {
+      padding-top: 16px;
+      padding-bottom: calc(36px + var(--acc-safe-bottom));
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+    }
+    .acc-card-glass {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.065) 0%, rgba(16, 16, 22, 0.78) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 48px -18px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+    .acc-stat-tile {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 12px 13px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .acc-fav-card-mobile {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .acc-fav-card-mobile:active {
+      transform: scale(0.985);
+    }
+    .acc-auth-lock-banner {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+    }
+    #friendsSoftCard input:disabled,
+    #friendsSoftCard button:disabled {
+      cursor: not-allowed !important;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    #friendsSoftCard .friend-toggle-switch:disabled {
+      filter: grayscale(1);
+    }
+    .acc-segmented-btn {
+      min-height: 42px;
+      border-radius: 14px;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .acc-segmented-btn.is-active {
+      background: rgba(255, 255, 255, 0.94);
+      color: #09090d;
+      border-color: rgba(255, 255, 255, 0.9);
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
   </style>
 </head>
@@ -1309,9 +2163,23 @@
   <div id="goldVictoryOverlay" class="gold-victory-overlay"></div>
   <div id="goldParticlesContainer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
 
+  <!-- Avviso solo verticale su smartphone -->
+  <div id="portraitGuard" class="fixed inset-0 z-[120] bg-[#060609] flex-col items-center justify-center p-6 text-center gap-4">
+    <div class="w-16 h-16 rounded-2xl border border-white/20 bg-white/[0.06] flex items-center justify-center">
+      <svg class="w-8 h-8 text-white animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <rect x="7" y="3" width="10" height="18" rx="2.5" />
+        <path stroke-linecap="round" d="M11 18h2" />
+      </svg>
+    </div>
+    <div class="space-y-1">
+      <div id="portraitGuardTitle" class="text-base font-extrabold text-white">Ruota il telefono in verticale</div>
+      <div id="portraitGuardDesc" class="font-mono-code text-xs text-zinc-400">Colore RGB è pensato per l'uso verticale</div>
+    </div>
+  </div>
+
   <div class="liquid-glass">
-    <!-- 1. INTESTAZIONE PULITA -->
-    <header id="mainAppHeader" class="flex items-center justify-between gap-2 pb-2.5 sm:pb-3.5 border-b border-white/[0.08] shrink-0">
+    <!-- 1. INTESTAZIONE PULITA (visibile in partita) -->
+    <header id="mainAppHeader" class="hidden flex items-center justify-between gap-2 pb-2.5 sm:pb-3.5 border-b border-white/[0.08] shrink-0">
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
         <h1 class="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-1.5 sm:gap-2 truncate">
           <span class="w-2 h-2 rounded-full rainbow-dot shrink-0"></span>
@@ -1387,83 +2255,200 @@
       </div>
     </header>
 
-    <!-- 2. SCHERMATA INIZIALE -->
+    <!-- 2. SCHERMATA INIZIALE VERTICALE (STILE FLUFFY FALL B&W + RGB) -->
     <section id="phaseStart" class="phase active visible">
-      <div class="flex-1 flex flex-col justify-center py-3 sm:py-6 max-w-3xl w-full mx-auto">
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-stretch">
-          <div id="startBtn" role="button" tabindex="0" class="home-stagger-1 play-hero-card sm:col-span-7 min-h-[210px] sm:min-h-[260px] w-full p-5 sm:p-6 rounded-3xl cursor-pointer flex flex-col justify-between text-left group select-none">
-            <div class="flex items-start justify-between w-full gap-3">
-              <div>
-                <div class="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 leading-none">
-                  Gioca
-                </div>
-                <div class="font-mono-code text-[11px] sm:text-xs font-semibold text-zinc-600 mt-1.5">
-                  Memorizza e ricrea il colore
+      <div class="home-stage">
+        <!-- FASCIA SUPERIORE: CAPSULA UNICA (MEDIA · STREAK · TOP MONDIALE COLORI) -->
+        <div class="home-top-hud-pill home-stagger-1">
+          <button type="button" id="homeStatsBubbleBtn" title="Media precisione" class="home-hud-seg">
+            <span class="font-mono-code text-[11px] font-bold text-zinc-400">Ø</span>
+            <strong id="homeAvgVal" class="font-mono-code text-xs font-black text-white truncate">-</strong>
+          </button>
+
+          <span class="home-hud-divider" aria-hidden="true"></span>
+
+          <button type="button" id="homeStreakBubbleBtn" title="Streak attiva (≥90%)" class="home-hud-seg">
+            <span id="homeStreakFlame" class="text-xs grayscale opacity-55 transition-all">🔥</span>
+            <strong id="homeStreakVal" class="font-mono-code text-xs font-black text-zinc-100 truncate">0</strong>
+          </button>
+
+          <span class="home-hud-divider" aria-hidden="true"></span>
+
+          <button type="button" id="homeRankHudBtn" title="Posizione mondiale collezionismo colori" class="home-hud-seg">
+            <svg class="w-4 h-4 rgb-trophy-icon shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 3h-2V2a1 1 0 00-1-1H9a1 1 0 00-1 1v1H6a2 2 0 00-2 2v2a4 4 0 003.44 3.96A5.01 5.01 0 0011 14.9V18H8a1 1 0 00-1 1v2h10v-2a1 1 0 00-1-1h-3v-3.1a5.01 5.01 0 003.56-3.94A4 4 0 0020 7V5a2 2 0 00-2-2zM6 7V5h2v4a2 2 0 01-2-2zm12 0a2 2 0 01-2 2V5h2v2z" />
+            </svg>
+            <strong id="homeGlobalRankVal" class="font-mono-code text-xs font-black text-white truncate">#—</strong>
+          </button>
+        </div>
+
+        <!-- TITOLO PULITO -->
+        <div class="home-brand-block home-stagger-1">
+          <h1 id="homeBrandTitle" class="home-brand-title">Colore RGB</h1>
+          <div class="home-brand-rgb-bar" aria-hidden="true"></div>
+        </div>
+
+        <!-- ARENA CENTRALE: RAIL SINISTRA · CARTA 3D COLORE PREFERITO · RAIL DESTRA -->
+        <div class="home-center-arena home-stagger-2">
+          <!-- Rail Sinistra: Record & Round -->
+          <div class="home-side-rail home-side-rail--left">
+            <button type="button" id="homeBestBubbleBtn" title="Punteggio migliore" class="home-rail-bubble">
+              <span class="font-mono-code text-sm font-black text-white leading-none" id="homeBestScoreVal">-</span>
+              <span id="homeBestLabel" class="home-rail-label">Record</span>
+            </button>
+
+            <button type="button" id="homeRoundsBubbleBtn" title="Round giocati" class="home-rail-bubble">
+              <span class="font-mono-code text-sm font-black text-zinc-100 leading-none" id="homeRoundsVal">0</span>
+              <span id="homeRoundsLabel" class="home-rail-label">Round</span>
+            </button>
+          </div>
+
+          <!-- Centro: Carta 3D interattiva del Colore Preferito + selettore RGB / RYB -->
+          <div class="home-cube-column">
+            <div id="homeFavCardStage" class="home-fav-stage">
+              <div id="homeFavCardHalo" class="home-fav-halo" aria-hidden="true"></div>
+              <div class="home-fav-burst" aria-hidden="true"></div>
+              <div class="home-cube-shadow" aria-hidden="true"></div>
+
+              <div class="home-fav-float-wrap">
+                <div id="homeFavCard3d" class="home-fav-card-3d" role="button" tabindex="0" aria-label="Carta 3D colore preferito">
+                  <!-- FRONTE CARTA 3D -->
+                  <div class="fav-card-face fav-card-face--front">
+                    <div id="homeFavCardFront" class="fav-card-inner">
+                      <div id="homeFavCardPrismArt" class="fav-card-prism-art"></div>
+                      <div class="fav-card-sheen" aria-hidden="true"></div>
+                      <div class="fav-card-glare" aria-hidden="true"></div>
+
+                      <div class="relative z-10 flex items-center justify-between gap-1.5">
+                        <span id="homeFavCardRarity" class="font-mono-code text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/55 border border-white/25 text-white backdrop-blur-md">RGB</span>
+                        <span id="homeFavCardStar" class="text-xs leading-none text-white drop-shadow">★</span>
+                      </div>
+
+                      <div id="homeFavCardCenter" class="relative z-10 flex flex-col items-center justify-center text-center my-auto px-1">
+                        <div id="homeFavCardHexCenter" class="font-mono-code text-base sm:text-lg font-black tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">#RGB</div>
+                        <div id="homeFavCardHint" class="font-mono-code text-[9px] font-bold text-white/85 mt-1 drop-shadow">Colore preferito</div>
+                      </div>
+
+                      <div id="homeFavCardFooter" class="relative z-10 flex items-end justify-between gap-1.5 text-white">
+                        <div class="min-w-0 leading-tight">
+                          <div id="homeFavCardRgbText" class="font-mono-code text-[9px] font-bold opacity-90 truncate">24-bit · 16.7M</div>
+                        </div>
+                        <span class="font-mono-code text-[9px] font-black uppercase opacity-80 shrink-0">↻</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- RETRO CARTA 3D -->
+                  <div class="fav-card-face fav-card-face--back">
+                    <div class="fav-card-inner fav-card-inner--back">
+                      <div class="fav-card-sheen" aria-hidden="true"></div>
+                      <div id="homeFavCardBackTitle" class="font-mono-code text-[9px] font-black uppercase tracking-[0.18em] text-zinc-300 z-10">Colore Preferito</div>
+
+                      <div class="relative z-10 flex flex-col items-center gap-2.5 my-auto">
+                        <div id="homeFavCardBackSwatch" class="fav-card-swatch-chip" style="background: conic-gradient(from 0deg, #ff1744, #ffd600, #00e676, #00e5ff, #2979ff, #d500f9, #ff1744);"></div>
+                        <div id="homeFavCardBackHex" class="font-mono-code text-sm font-black text-white">#RGB</div>
+                      </div>
+
+                      <button type="button" id="homeFavCardChangeBtn" class="fav-card-change-btn">Cambia colore</button>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-black/10 flex items-center justify-center shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:scale-105">
-                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                </svg>
-              </span>
             </div>
 
-            <div class="mt-6 pt-3 border-t border-black/10">
-              <div class="flex items-center justify-between mb-1.5 px-0.5">
-                <span class="font-mono-code text-[9px] font-bold uppercase tracking-widest text-zinc-500">Modalità</span>
-                <span id="startBtnMeta" class="font-mono-code text-[10px] font-bold text-zinc-700">8-bit sRGB</span>
-              </div>
+            <div class="gamut-selector-track home-mode-pill">
+              <div id="gamutSlidingPill" class="gamut-sliding-pill" style="transform: translateX(0px);"></div>
 
-              <div class="gamut-selector-track">
-                <div id="gamutSlidingPill" class="gamut-sliding-pill" style="transform: translateX(0px);"></div>
+              <button type="button" data-gamut="srgb" class="gamut-option is-selected py-1.5 px-2 rounded-xl text-center cursor-pointer flex flex-col items-center">
+                <div class="font-extrabold text-[11px] leading-tight">RGB</div>
+                <div class="mode-mini-dots" aria-hidden="true">
+                  <span class="mode-mini-dot" style="background:#ff2d55;"></span>
+                  <span class="mode-mini-dot" style="background:#00e676;"></span>
+                  <span class="mode-mini-dot" style="background:#2979ff;"></span>
+                </div>
+              </button>
 
-                <button type="button" data-gamut="srgb" class="gamut-option is-selected py-2 px-1.5 rounded-xl text-center cursor-pointer">
-                  <div class="font-extrabold text-[11px] sm:text-xs leading-tight">sRGB</div>
-                  <div class="font-mono-code text-[9px] opacity-75">8-bit</div>
-                </button>
+              <button type="button" data-gamut="ryb" class="gamut-option py-1.5 px-2 rounded-xl text-center cursor-pointer flex flex-col items-center">
+                <div class="font-extrabold text-[11px] leading-tight">RYB</div>
+                <div class="mode-mini-dots" aria-hidden="true">
+                  <span class="mode-mini-dot" style="background:#ef4444;"></span>
+                  <span class="mode-mini-dot" style="background:#facc15;"></span>
+                  <span class="mode-mini-dot" style="background:#2563eb;"></span>
+                  <span class="mode-mini-dot" style="background:linear-gradient(135deg,#ffffff 50%,#111115 50%);"></span>
+                </div>
+              </button>
+            </div>
 
-                <button type="button" data-gamut="p3" class="gamut-option py-2 px-1.5 rounded-xl text-center cursor-pointer">
-                  <div class="font-extrabold text-[11px] sm:text-xs leading-tight">Display P3</div>
-                  <div class="font-mono-code text-[9px] opacity-75">HDR</div>
-                </button>
-
-                <button type="button" data-gamut="deep10" class="gamut-option py-2 px-1.5 rounded-xl text-center cursor-pointer">
-                  <div class="font-extrabold text-[11px] sm:text-xs leading-tight">Studio</div>
-                  <div class="font-mono-code text-[9px] opacity-75">10-bit</div>
-                </button>
-              </div>
+            <div id="homeModeBadge" class="home-mode-status-badge">
+              <span id="homeModeBadgeText">RGB · Luce additiva</span>
             </div>
           </div>
 
-          <button type="button" id="openCollectionBtn" class="home-stagger-3 sm:col-span-5 glass-panel hover:border-white/30 hover:-translate-y-0.5 active:scale-[0.985] p-4 sm:p-5 rounded-3xl cursor-pointer flex flex-row sm:flex-col items-center sm:items-stretch justify-between text-left group">
-            <div class="flex items-center justify-between gap-2">
-              <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110">
-                <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full rainbow-dot"></span>
-              </span>
-              <span class="hidden sm:inline-flex w-8 h-8 rounded-full bg-white/[0.05] items-center justify-center text-zinc-400 group-hover:text-white group-hover:translate-x-1 transition-all duration-300">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          <!-- Rail Destra: Classifiche, Impostazioni, Account -->
+          <div class="home-side-rail home-side-rail--right">
+            <button type="button" id="homeLeaderboardBtn" title="Classifiche Globali" class="home-rail-bubble">
+              <svg class="w-6 h-6 gold-trophy-icon" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18 3h-2V2a1 1 0 00-1-1H9a1 1 0 00-1 1v1H6a2 2 0 00-2 2v2a4 4 0 003.44 3.96A5.01 5.01 0 0011 14.9V18H8a1 1 0 00-1 1v2h10v-2a1 1 0 00-1-1h-3v-3.1a5.01 5.01 0 003.56-3.94A4 4 0 0020 7V5a2 2 0 00-2-2zM6 7V5h2v4a2 2 0 01-2-2zm12 0a2 2 0 01-2 2V5h2v2z" />
+              </svg>
+              <span id="homeTopLabel" class="home-rail-label">Top</span>
+            </button>
+
+            <button type="button" id="homeSettingsBtn" title="Impostazioni" class="home-rail-bubble">
+              <svg class="w-6 h-6 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <span id="homeSettingsLabel" class="home-rail-label">Opzioni</span>
+            </button>
+
+            <button type="button" id="homeAccountBtn" title="Account e Amici" class="home-rail-bubble overflow-hidden">
+              <img id="homeAccountAvatarImg" src="" alt="" class="hidden w-8 h-8 rounded-full object-cover border border-white/50" />
+              <svg id="homeAccountFallbackIcon" class="w-6 h-6 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3.5" />
+                <path stroke-linecap="round" d="M5 19.5c1.6-3.2 4.1-4.8 7-4.8s5.4 1.6 7 4.8" />
+              </svg>
+              <span id="homeAccountLabel" class="home-rail-label">Account</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ZONA INFERIORE: PULSANTE GIOCA + DOCK SETTORI -->
+        <div class="home-stagger-3 shrink-0">
+          <!-- Pulsante GIOCA centrato, scritta nera pura, oscillazione fluida + bordo/aura RGB -->
+          <div class="home-play-band-wrap">
+            <div class="home-play-rgb-aura" aria-hidden="true"></div>
+            <div id="startBtn" role="button" tabindex="0" class="home-play-ribbon group">
+              <svg class="w-8 h-8 sm:w-9 sm:h-9 text-black shrink-0 transition-transform duration-300 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5.14v13.72c0 .9 1 1.44 1.77.96l10.6-6.86a1.13 1.13 0 000-1.92L9.77 4.18A1.14 1.14 0 008 5.14z" />
+              </svg>
+              <div class="text-3xl sm:text-4xl font-black tracking-tight text-black leading-none">Gioca</div>
+            </div>
+          </div>
+
+          <!-- Dock Settori (Home · Collezione · pronto per futuri settori) -->
+          <nav class="home-bottom-dock" aria-label="Settori principali">
+            <button type="button" id="dockHomeBtn" class="sector-dock-btn is-active" aria-current="page">
+              <span class="sector-bubble-icon">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1h11a1 1 0 001-1V9.5" />
                 </svg>
               </span>
-            </div>
+              <span id="dockHomeLabel" class="sector-dock-label">Home</span>
+            </button>
 
-            <div class="flex-1 sm:flex-none px-3 sm:px-0 sm:mt-6 min-w-0">
-              <div class="text-sm sm:text-lg font-extrabold text-white tracking-tight">
-                Collezione
-              </div>
-              <div id="menuUnlockedBadge" class="font-mono-code text-[11px] sm:text-xs font-bold text-zinc-300 mt-0.5 truncate">
-                0 / 16.777.216
-              </div>
-              <div class="w-full h-1.5 bg-black/70 rounded-full overflow-hidden mt-2.5 border border-white/10">
-                <div id="menuCollectionProgressBar" class="h-full rounded-full bg-gradient-to-r from-rose-400 via-amber-300 to-emerald-400 transition-all duration-700 ease-out" style="width: 0%;"></div>
-              </div>
-            </div>
+            <button type="button" id="openCollectionBtn" class="sector-dock-btn">
+              <span class="sector-bubble-icon">
+                <span class="w-5 h-5 rounded-full rainbow-dot border border-white/60"></span>
+                <span id="dockUnlockedBadge" class="sector-badge-count">0</span>
+              </span>
+              <span class="sector-dock-label">Collezione</span>
+            </button>
 
-            <svg class="w-4 h-4 text-zinc-400 sm:hidden shrink-0 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+            <!-- Elemento segnaposto nascosto per compatibilità contatore totale -->
+            <span id="menuUnlockedBadge" class="hidden">0 / 16.777.216</span>
+            <div id="menuCollectionProgressBar" class="hidden" style="width: 0%;"></div>
+            <!-- Futuri settori: basta aggiungere altri .sector-dock-btn qui dentro -->
+          </nav>
         </div>
       </div>
     </section>
@@ -1844,266 +2829,292 @@
       </div>
     </div>
 
-    <!-- SCHERMATA ACCOUNT PERSONALE -->
-    <div id="accountProfileModal" style="display: none;" class="fluid-modal fixed inset-0 z-50 bg-[#050509]/[0.96] backdrop-blur-2xl flex-col overflow-hidden">
-      <div class="flex items-center justify-between shrink-0 px-4 py-3 sm:px-8 sm:py-4 border-b border-white/10 max-w-3xl w-full mx-auto bg-[#050509]/90 backdrop-blur-xl z-20">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="w-2 h-2 rounded-full rainbow-dot shrink-0"></span>
-          <span class="font-mono-code text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-300 truncate">
-            Il Tuo Profilo RGB
-          </span>
+    <!-- MODALE IMPOSTAZIONI DEDICATO (SOLO OPZIONI DI GIOCO) -->
+    <div id="settingsModal" style="display: none;" class="fluid-modal fixed inset-0 z-[54] bg-[#050509]/[0.94] backdrop-blur-2xl flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="flex items-center justify-between shrink-0 px-4 py-3.5 sm:px-8 sm:py-4 border-b border-white/10 max-w-md w-full mx-auto bg-[#050509]/90 backdrop-blur-xl z-20">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span id="settingsModalTitle" class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate">Impostazioni</span>
         </div>
-        <button type="button" id="closeAccountModalBtn" aria-label="Chiudi profilo account" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
+        <button type="button" id="closeSettingsModalBtn" aria-label="Chiudi impostazioni" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
           ✕
         </button>
       </div>
 
-      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll px-4 pt-4 pb-10 sm:px-8 sm:py-6 flex flex-col md:justify-center">
-        <div class="flex flex-col gap-3.5 max-w-3xl w-full mx-auto">
-          <div id="profileHeroCard" class="w-full rounded-[28px] p-5 sm:p-7 border border-white/20 shadow-[0_28px_65px_-12px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.28)] relative overflow-hidden transition-all duration-500" style="background: linear-gradient(135deg, #09090e 0%, #12121a 55%, #1d1d29 100%);">
-            <div class="flex flex-col md:flex-row items-stretch justify-between gap-5 sm:gap-7 relative z-10">
-              <div class="flex-1 w-full flex flex-col justify-between min-w-0">
-                <div>
-                  <div class="flex items-center gap-3.5 sm:gap-4">
-                    <div class="relative shrink-0">
-                      <img id="accountAvatarImg" src="" alt="Avatar Utente" class="hidden w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/30 shadow-lg" />
-                      <div id="accountAvatarFallback" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/[0.08] border border-white/20 flex items-center justify-center text-xl sm:text-2xl font-black text-white shadow-lg">
-                        RGB
-                      </div>
-                      <button type="button" id="editProfileAvatarBtn" title="Cambia immagine profilo" class="smooth-action-btn absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-xl bg-[#12121a] hover:bg-zinc-800 border border-white/30 text-white shadow-lg flex items-center justify-center cursor-pointer">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                          <circle cx="12" cy="13" r="3" />
-                        </svg>
-                      </button>
-                      <input type="file" id="profileAvatarFileInput" accept="image/*" class="hidden" />
-                    </div>
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll px-4 pt-5 pb-10 sm:px-8 sm:py-6 flex flex-col">
+        <div class="max-w-md w-full mx-auto space-y-4">
+          <div class="rounded-3xl bg-white/[0.045] border border-white/12 p-4 sm:p-5 space-y-3.5 shadow-[0_14px_34px_rgba(0,0,0,0.65)]">
+            <div class="space-y-0.5">
+              <div id="settingsModalLangLabel" class="text-sm font-extrabold text-white">Lingua / Language</div>
+              <div id="settingsModalLangDesc" class="font-mono-code text-[11px] text-zinc-400">Scegli la lingua dell'interfaccia di gioco</div>
+            </div>
 
-                    <div class="min-w-0 flex-1">
-                      <div id="profileNameDisplayRow" class="flex items-center gap-2">
-                        <h2 id="accountDisplayName" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white truncate drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
-                          Giocatore Ospite
-                        </h2>
-                        <span id="officialDevBadge" class="hidden px-2 py-0.5 rounded-full font-mono-code text-[9px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/50 shrink-0">
-                          DEV
-                        </span>
-                        <button type="button" id="editProfileNameBtn" title="Modifica nome utente" class="glass-pill w-7 h-7 rounded-xl flex items-center justify-center text-zinc-200 hover:text-white cursor-pointer shrink-0">
-                          ✎
-                        </button>
-                      </div>
+            <div class="settings-lang-track" role="radiogroup" aria-label="Lingua">
+              <div id="settingsModalLangPill" class="settings-lang-pill" style="transform: translateX(0px);"></div>
+              <button type="button" id="settingsModalLangItBtn" data-lang-choice="it" role="radio" aria-checked="true" class="settings-lang-btn is-selected">
+                <span>Italiano</span>
+              </button>
+              <button type="button" id="settingsModalLangEnBtn" data-lang-choice="en" role="radio" aria-checked="false" class="settings-lang-btn">
+                <span>English</span>
+              </button>
+            </div>
+          </div>
 
-                      <div id="profileNameEditRow" class="hidden flex-wrap items-center gap-1.5 mt-0.5">
-                        <input type="text" id="profileNameInput" maxlength="24" placeholder="Il tuo nome utente..." class="w-full max-w-[200px] sm:max-w-[230px] bg-black/75 text-white border border-white/35 rounded-xl px-2.5 py-1 text-xs sm:text-sm font-bold focus:outline-none focus:border-white" />
-                        <button type="button" id="saveProfileNameBtn" class="smooth-action-btn px-2.5 py-1 rounded-xl bg-white text-black font-bold text-xs cursor-pointer hover:bg-zinc-200">
-                          Salva
-                        </button>
-                        <button type="button" id="cancelProfileNameBtn" class="glass-pill px-2 py-1 rounded-xl text-xs text-zinc-300 hover:text-white cursor-pointer">
-                          ✕
-                        </button>
-                      </div>
+          <!-- Voce LOBBY: RGB vs Personalizzato (colore preferito) -->
+          <div class="rounded-3xl bg-white/[0.045] border border-white/12 p-4 sm:p-5 space-y-3.5 shadow-[0_14px_34px_rgba(0,0,0,0.65)]">
+            <div class="space-y-0.5">
+              <div id="settingsLobbyTitle" class="text-sm font-extrabold text-white">Lobby</div>
+              <div id="settingsLobbyDesc" class="font-mono-code text-[11px] text-zinc-400">Scegli tra stile RGB o il tema del tuo colore preferito</div>
+            </div>
 
-                      <div id="accountEmailText" class="font-mono-code text-[10px] sm:text-xs text-zinc-300/85 break-words whitespace-normal mt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
-                        Accedi con Google per sincronizzare i progressi e personalizzare il colore
-                      </div>
-                    </div>
-                  </div>
+            <div class="settings-lang-track" role="radiogroup" aria-label="Lobby">
+              <div id="settingsLobbyPill" class="settings-lang-pill" style="transform: translateX(0px);"></div>
+              <button type="button" id="settingsLobbyRgbBtn" data-lobby-choice="rgb" role="radio" aria-checked="true" class="settings-lang-btn is-selected">
+                <span>RGB</span>
+              </button>
+              <button type="button" id="settingsLobbyCustomBtn" data-lobby-choice="custom" role="radio" aria-checked="false" class="settings-lang-btn">
+                <span id="settingsLobbyCustomLabel">Personalizzato</span>
+              </button>
+            </div>
 
-                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 mt-4 sm:mt-5">
-                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Record</div>
-                      <div id="accountStatBest" class="font-mono-code text-xs sm:text-base font-extrabold text-amber-300 mt-0.5 truncate">-</div>
-                    </div>
+            <div id="settingsLobbyPreviewRow" class="flex items-center justify-between gap-2 pt-0.5">
+              <span id="settingsLobbyHint" class="font-mono-code text-[10px] text-zinc-400 truncate">Dettagli arcobaleno attivi</span>
+              <div id="settingsLobbySwatches" class="flex items-center gap-1 shrink-0" aria-hidden="true">
+                <span class="w-3 h-3 rounded-full" style="background:#ff1744;"></span>
+                <span class="w-3 h-3 rounded-full" style="background:#ffd600;"></span>
+                <span class="w-3 h-3 rounded-full" style="background:#00e676;"></span>
+                <span class="w-3 h-3 rounded-full" style="background:#2979ff;"></span>
+              </div>
+            </div>
+          </div>
 
-                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Precisione Media</div>
-                      <div id="accountStatAvg" class="font-mono-code text-xs sm:text-base font-extrabold text-sky-300 mt-0.5 truncate">-</div>
-                    </div>
+          <div id="settingsModalFutureNote" class="text-center font-mono-code text-[10px] text-zinc-500 px-2">
+            Altre opzioni (audio, vibrazione, accessibilità) arriveranno qui.
+          </div>
+        </div>
+      </div>
+    </div>
 
-                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Sbloccati</div>
-                      <div id="accountStatUnlocked" class="font-mono-code text-xs sm:text-base font-extrabold text-white mt-0.5 truncate">0</div>
-                    </div>
+    <!-- SCHERMATA ACCOUNT PERSONALE (MOBILE-FIRST) -->
+    <div id="accountProfileModal" style="display: none;" class="fluid-modal fixed inset-0 z-50 bg-[#050509]/[0.97] backdrop-blur-2xl flex-col overflow-hidden">
+      <!-- Header compatto sticky -->
+      <div class="acc-header-bar flex items-center justify-between shrink-0 border-b border-white/10 w-full bg-[#050509]/92 backdrop-blur-xl z-20">
+        <div class="flex items-center justify-between w-full max-w-[460px] mx-auto gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full rainbow-dot shrink-0"></span>
+            <span id="accountModalTitleText" class="text-sm font-extrabold tracking-tight text-white truncate">
+              Profilo
+            </span>
+          </div>
+          <button type="button" id="closeAccountModalBtn" aria-label="Chiudi profilo account" class="glass-pill w-10 h-10 rounded-full flex items-center justify-center text-base text-zinc-100 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
+            ✕
+          </button>
+        </div>
+      </div>
 
-                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Round Giocati</div>
-                      <div id="accountStatRounds" class="font-mono-code text-xs sm:text-base font-extrabold text-zinc-200 mt-0.5 truncate">0</div>
-                    </div>
+      <!-- Contenuto verticale a colonna singola ottimizzato per smartphone -->
+      <div class="acc-scroll-body flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll">
+        <div class="flex flex-col gap-4 max-w-[460px] w-full mx-auto">
 
-                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Record Streak</div>
-                      <div id="accountStatBestStreak" class="font-mono-code text-xs sm:text-base font-extrabold text-emerald-300 mt-0.5 truncate">0 🔥</div>
-                    </div>
-
-                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Perfetti 100%</div>
-                      <div id="accountStatPerfects" class="font-mono-code text-xs sm:text-base font-extrabold text-yellow-300 mt-0.5 truncate">0 ★</div>
-                    </div>
-
-                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Famiglia Top</div>
-                      <div class="font-mono-code text-[11px] sm:text-sm font-extrabold text-zinc-100 mt-0.5 sm:mt-1 truncate flex items-center gap-1.5">
-                        <span id="accountStatTopFamilyDot" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
-                        <span id="accountStatTopFamilyName">-</span>
-                      </div>
-                    </div>
-
-                    <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-2.5 shadow-inner">
-                      <div class="font-mono-code text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">Spettro 16.7M</div>
-                      <div id="accountStatSpectrumPct" class="font-mono-code text-[11px] sm:text-sm font-extrabold text-purple-300 mt-0.5 sm:mt-1 truncate">0.0000%</div>
-                    </div>
-                  </div>
+          <!-- CARD PROFILO HERO -->
+          <div id="profileHeroCard" class="w-full rounded-[28px] p-5 border border-white/20 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.22)] relative overflow-hidden transition-all duration-500" style="background: linear-gradient(135deg, #09090e 0%, #12121a 55%, #1d1d29 100%);">
+            <div class="relative z-10 flex flex-col items-center text-center">
+              <!-- Avatar centrato -->
+              <div class="relative shrink-0">
+                <img id="accountAvatarImg" src="" alt="Avatar Utente" class="hidden w-20 h-20 rounded-[24px] object-cover border-2 border-white/30 shadow-xl" />
+                <div id="accountAvatarFallback" class="w-20 h-20 rounded-[24px] bg-white/[0.08] border border-white/20 flex items-center justify-center text-2xl font-black text-white shadow-xl tracking-tight">
+                  RGB
                 </div>
+                <button type="button" id="editProfileAvatarBtn" title="Cambia immagine profilo" class="smooth-action-btn absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-white text-zinc-950 border-2 border-[#0e0e14] shadow-lg flex items-center justify-center cursor-pointer active:scale-95">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <circle cx="12" cy="13" r="3" />
+                  </svg>
+                </button>
+                <input type="file" id="profileAvatarFileInput" accept="image/*" class="hidden" />
+              </div>
 
-                <div class="flex flex-wrap items-center gap-2 mt-4">
-                  <button type="button" id="googleSignInBtn" class="smooth-action-btn px-4 py-2 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-xs shadow-lg cursor-pointer inline-flex items-center gap-2">
-                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-                      <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.02v3.14C3.05 21.2 7.24 24 12 24Z"/>
-                      <path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.02C.37 7.47 0 8.93 0 10.48s.37 3.01 1.02 4.3l4.01-3.14Z"/>
-                      <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.02 6.82l4.01 3.14c.98-2.94 3.73-5.21 6.97-5.21Z"/>
-                    </svg>
-                    <span>Accedi con Google</span>
+              <!-- Nome utente + badge dev + modifica -->
+              <div id="profileNameDisplayRow" class="flex items-center justify-center gap-2 mt-3.5 max-w-full">
+                <h2 id="accountDisplayName" class="text-[22px] font-black tracking-tight text-white truncate drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                  Giocatore Ospite
+                </h2>
+                <span id="officialDevBadge" class="hidden px-2 py-0.5 rounded-full font-mono-code text-[9px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/50 shrink-0">
+                  DEV
+                </span>
+                <button type="button" id="editProfileNameBtn" title="Modifica nome utente" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-xs text-zinc-100 hover:text-white cursor-pointer shrink-0 active:scale-95">
+                  ✎
+                </button>
+              </div>
+
+              <div id="profileNameEditRow" class="hidden flex-wrap items-center justify-center gap-2 mt-3 w-full">
+                <input type="text" id="profileNameInput" maxlength="24" placeholder="Il tuo nome utente..." class="w-full max-w-[220px] bg-black/75 text-white border border-white/35 rounded-2xl px-3.5 py-2 text-sm font-bold text-center focus:outline-none focus:border-white" />
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="saveProfileNameBtn" class="smooth-action-btn px-4 py-2 rounded-2xl bg-white text-black font-extrabold text-xs cursor-pointer hover:bg-zinc-200">
+                    Salva
                   </button>
-
-                  <button type="button" id="googleSignOutBtn" class="smooth-action-btn hidden px-4 py-2 rounded-2xl bg-black/55 hover:bg-black/80 text-zinc-200 border border-white/20 font-semibold text-xs cursor-pointer">
-                    Esci
+                  <button type="button" id="cancelProfileNameBtn" class="glass-pill w-9 h-9 rounded-2xl text-xs text-zinc-200 hover:text-white cursor-pointer flex items-center justify-center">
+                    ✕
                   </button>
+                </div>
+              </div>
 
-                  <button type="button" id="toggleAccountSettingsBtn" aria-expanded="false" class="smooth-action-btn px-3.5 py-2 rounded-2xl bg-white/[0.08] hover:bg-white/[0.15] text-zinc-100 border border-white/20 font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5">
+              <div id="accountEmailText" class="font-mono-code text-[11px] text-zinc-300/80 leading-relaxed max-w-[300px] mt-1 break-words drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                Accedi con Google per sincronizzare progressi, amici e colore preferito
+              </div>
+
+              <!-- Pulsanti principali Account -->
+              <div class="w-full flex flex-col gap-2.5 mt-5">
+                <button type="button" id="googleSignInBtn" class="smooth-action-btn w-full min-h-[48px] px-5 py-3 rounded-2xl bg-white hover:bg-zinc-100 active:scale-[0.99] text-zinc-950 font-extrabold text-sm shadow-[0_10px_28px_rgba(255,255,255,0.14)] cursor-pointer inline-flex items-center justify-center gap-2.5">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                    <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.02v3.14C3.05 21.2 7.24 24 12 24Z"/>
+                    <path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.02C.37 7.47 0 8.93 0 10.48s.37 3.01 1.02 4.3l4.01-3.14Z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.02 6.82l4.01 3.14c.98-2.94 3.73-5.21 6.97-5.21Z"/>
+                  </svg>
+                  <span>Accedi con Google</span>
+                </button>
+
+                <div class="flex items-center gap-2 w-full">
+                  <button type="button" id="toggleAccountSettingsBtn" aria-expanded="false" class="smooth-action-btn flex-1 min-h-[42px] px-4 py-2 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] text-zinc-100 border border-white/15 font-bold text-xs cursor-pointer inline-flex items-center justify-center gap-2">
                     <svg class="w-3.5 h-3.5 text-zinc-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                       <circle cx="12" cy="12" r="3" />
                     </svg>
                     <span id="accountSettingsBtnLabel">Impostazioni</span>
                   </button>
+
+                  <button type="button" id="googleSignOutBtn" class="smooth-action-btn hidden min-h-[42px] px-5 py-2 rounded-2xl bg-black/55 hover:bg-black/80 text-zinc-200 border border-white/20 font-bold text-xs cursor-pointer shrink-0">
+                    Esci
+                  </button>
+                </div>
+              </div>
+
+              <!-- Drawer Impostazioni + Dev Tools -->
+              <div id="accountSettingsDrawer" class="hidden w-full text-left mt-4 pt-4 border-t border-white/15 space-y-3">
+                <div>
+                  <div id="settingsTitleText" class="text-xs font-extrabold text-white">Impostazioni di Gioco</div>
+                  <div id="settingsSubtitleText" class="font-mono-code text-[10px] text-zinc-300/80">Lingua interfaccia</div>
                 </div>
 
-                <div id="accountSettingsDrawer" class="hidden mt-4 pt-4 border-t border-white/15 space-y-3">
-                  <div class="flex items-center justify-between gap-2">
-                    <div>
-                      <div id="settingsTitleText" class="text-xs sm:text-sm font-extrabold text-white">Impostazioni di Gioco</div>
-                      <div id="settingsSubtitleText" class="font-mono-code text-[10px] text-zinc-300/80">Lingua interfaccia (pronto per future opzioni come audio e volumi)</div>
+                <div class="rounded-2xl bg-black/50 border border-white/15 p-3 flex flex-wrap items-center justify-between gap-2.5">
+                  <div class="min-w-0">
+                    <div id="languageSettingLabel" class="text-xs font-bold text-white">Lingua / Language</div>
+                    <div id="languageSettingDesc" class="font-mono-code text-[10px] text-zinc-400">Passa tra Italiano e Inglese</div>
+                  </div>
+
+                  <div class="inline-flex items-center rounded-xl bg-black/70 border border-white/15 p-0.5 shrink-0 font-mono-code text-[10px] font-bold">
+                    <button type="button" id="langSelectItBtn" data-lang-choice="it" class="smooth-action-btn px-2.5 py-1.5 rounded-lg bg-white text-zinc-950 cursor-pointer">
+                      Italiano
+                    </button>
+                    <button type="button" id="langSelectEnBtn" data-lang-choice="en" class="smooth-action-btn px-2.5 py-1.5 rounded-lg text-zinc-300 hover:text-white cursor-pointer">
+                      English
+                    </button>
+                  </div>
+                </div>
+
+                <!-- PANNELLO DEV VISIBILE SOLO PER simone.senini.10@gmail.com -->
+                <div id="officialDevToolsSection" class="hidden rounded-2xl bg-amber-500/10 border border-amber-300/35 p-3.5 space-y-3">
+                  <div>
+                    <div class="text-xs font-extrabold text-amber-200 flex items-center gap-1.5 flex-wrap">
+                      <span>Strumenti Sviluppatore Ufficiali</span>
+                      <span class="px-1.5 py-0.2 rounded bg-amber-400/20 border border-amber-300/40 font-mono-code text-[9px] text-amber-100">simone.senini.10@gmail.com</span>
+                    </div>
+                    <div class="font-mono-code text-[10px] text-amber-100/75 mt-0.5">
+                      Visibili e attivi solo quando sei autenticato con il tuo account Google ufficiale
                     </div>
                   </div>
 
-                  <div class="rounded-2xl bg-black/50 border border-white/15 p-3 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                      <div id="languageSettingLabel" class="text-xs font-bold text-white">Lingua / Language</div>
-                      <div id="languageSettingDesc" class="font-mono-code text-[10px] text-zinc-400">Passa tra Italiano e Inglese</div>
-                    </div>
-
-                    <div class="inline-flex items-center rounded-xl bg-black/70 border border-white/15 p-0.5 shrink-0 font-mono-code text-[10px] font-bold">
-                      <button type="button" id="langSelectItBtn" data-lang-choice="it" class="smooth-action-btn px-2.5 py-1 rounded-lg bg-white text-zinc-950 cursor-pointer">
-                        Italiano
-                      </button>
-                      <button type="button" id="langSelectEnBtn" data-lang-choice="en" class="smooth-action-btn px-2.5 py-1 rounded-lg text-zinc-300 hover:text-white cursor-pointer">
-                        English
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- PANNELLO DEV VISIBILE SOLO PER simone.senini.10@gmail.com -->
-                  <div id="officialDevToolsSection" class="hidden rounded-2xl bg-amber-500/10 border border-amber-300/35 p-3.5 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                      <div>
-                        <div class="text-xs font-extrabold text-amber-200 flex items-center gap-1.5 flex-wrap">
-                          <span>Strumenti Sviluppatore Ufficiali</span>
-                          <span class="px-1.5 py-0.2 rounded bg-amber-400/20 border border-amber-300/40 font-mono-code text-[9px] text-amber-100">simone.senini.10@gmail.com</span>
-                        </div>
-                        <div class="font-mono-code text-[10px] text-amber-100/75 mt-0.5">
-                          Visibili e attivi solo quando sei autenticato con il tuo account Google ufficiale
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row gap-2">
-                      <input type="text" id="devHexInput" maxlength="7" placeholder="#FF00AA (sblocca o blocca colore)" class="flex-1 bg-black/75 text-white placeholder-zinc-500 border border-amber-300/30 rounded-xl px-3 py-1.5 font-mono-code text-xs uppercase focus:outline-none focus:border-amber-300" />
-                      <button type="button" id="devUnlockHexBtn" class="smooth-action-btn px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-zinc-950 font-mono-code text-[11px] font-extrabold cursor-pointer shrink-0">
+                  <div class="flex flex-col gap-2">
+                    <input type="text" id="devHexInput" maxlength="7" placeholder="#FF00AA (sblocca o blocca colore)" class="w-full bg-black/75 text-white placeholder-zinc-500 border border-amber-300/30 rounded-xl px-3 py-2 font-mono-code text-xs uppercase focus:outline-none focus:border-amber-300" />
+                    <div class="grid grid-cols-2 gap-2">
+                      <button type="button" id="devUnlockHexBtn" class="smooth-action-btn px-3 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-zinc-950 font-mono-code text-[11px] font-extrabold cursor-pointer">
                         Sblocca HEX
                       </button>
-                      <button type="button" id="devLockHexBtn" class="smooth-action-btn px-3 py-1.5 rounded-xl bg-black/65 hover:bg-black/85 text-amber-200 border border-amber-300/30 font-mono-code text-[11px] font-bold cursor-pointer shrink-0">
+                      <button type="button" id="devLockHexBtn" class="smooth-action-btn px-3 py-2 rounded-xl bg-black/65 hover:bg-black/85 text-amber-200 border border-amber-300/30 font-mono-code text-[11px] font-bold cursor-pointer">
                         Blocca HEX
                       </button>
                     </div>
+                  </div>
 
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono-code text-[10px]">
-                      <button type="button" id="devUnlockSampleBatchBtn" class="smooth-action-btn px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold cursor-pointer text-left">
-                        +24 Colori Test
-                      </button>
-                      <button type="button" id="devBoostStreakBtn" class="smooth-action-btn px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-emerald-200 border border-emerald-300/25 font-bold cursor-pointer text-left">
-                        +5 Streak Test
-                      </button>
-                      <button type="button" id="devAddPerfectRoundBtn" class="smooth-action-btn px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/25 font-bold cursor-pointer text-left">
-                        +1 Round 100%
-                      </button>
+                  <div class="grid grid-cols-2 gap-2 font-mono-code text-[10px]">
+                    <button type="button" id="devUnlockSampleBatchBtn" class="smooth-action-btn px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold cursor-pointer text-left">
+                      +24 Colori Test
+                    </button>
+                    <button type="button" id="devBoostStreakBtn" class="smooth-action-btn px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-emerald-200 border border-emerald-300/25 font-bold cursor-pointer text-left">
+                      +5 Streak Test
+                    </button>
+                    <button type="button" id="devAddPerfectRoundBtn" class="smooth-action-btn col-span-2 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/25 font-bold cursor-pointer text-left">
+                      +1 Round 100%
+                    </button>
+                  </div>
+
+                  <div class="rounded-xl bg-black/55 border border-amber-300/20 p-2.5 space-y-2 font-mono-code text-[10px]">
+                    <div class="text-[9px] uppercase tracking-wider text-amber-200/90 font-bold">
+                      Controllo Fine Streak e Statistiche
                     </div>
-
-                    <div class="rounded-xl bg-black/55 border border-amber-300/20 p-2.5 space-y-2 font-mono-code text-[10px]">
-                      <div class="text-[9px] uppercase tracking-wider text-amber-200/90 font-bold">
-                        Controllo Fine Streak e Statistiche
-                      </div>
-                      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <label class="space-y-1">
-                          <span class="text-zinc-400 block text-[9px]">Streak Attuale</span>
-                          <input type="number" id="devSetCurrentStreakInput" min="0" max="9999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-amber-300" />
-                        </label>
-                        <label class="space-y-1">
-                          <span class="text-zinc-400 block text-[9px]">Record Streak</span>
-                          <input type="number" id="devSetBestStreakInput" min="0" max="9999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-amber-300" />
-                        </label>
-                        <label class="space-y-1">
-                          <span class="text-zinc-400 block text-[9px]">Round Giocati</span>
-                          <input type="number" id="devSetRoundsInput" min="0" max="999999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-amber-300" />
-                        </label>
-                        <label class="space-y-1">
-                          <span class="text-zinc-400 block text-[9px]">Perfetti 100%</span>
-                          <input type="number" id="devSetPerfectsInput" min="0" max="999999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-amber-300" />
-                        </label>
-                      </div>
-                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <label class="space-y-1">
-                          <span class="text-zinc-400 block text-[9px]">Precisione Media (0–100%)</span>
-                          <input type="number" id="devSetAvgAccuracyInput" min="0" max="100" step="0.1" placeholder="es. 94.5" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-amber-300" />
-                        </label>
-                        <label class="space-y-1">
-                          <span class="text-zinc-400 block text-[9px]">Record Punteggio (0–100%)</span>
-                          <input type="number" id="devSetBestScoreInput" min="0" max="100" step="0.1" placeholder="es. 100" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-amber-300" />
-                        </label>
-                      </div>
-                      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <button type="button" id="devResetStreakBtn" class="smooth-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30 font-bold cursor-pointer">
-                          Azzera Streak
-                        </button>
-                        <button type="button" id="devApplyExactStatsBtn" class="smooth-action-btn px-3 py-1.5 rounded-lg bg-amber-300 hover:bg-amber-200 text-zinc-950 font-extrabold cursor-pointer">
-                          Applica Statistiche Esatte
-                        </button>
-                      </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <label class="space-y-1">
+                        <span class="text-zinc-400 block text-[9px]">Streak Attuale</span>
+                        <input type="number" id="devSetCurrentStreakInput" min="0" max="9999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-amber-300" />
+                      </label>
+                      <label class="space-y-1">
+                        <span class="text-zinc-400 block text-[9px]">Record Streak</span>
+                        <input type="number" id="devSetBestStreakInput" min="0" max="9999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-amber-300" />
+                      </label>
+                      <label class="space-y-1">
+                        <span class="text-zinc-400 block text-[9px]">Round Giocati</span>
+                        <input type="number" id="devSetRoundsInput" min="0" max="999999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-amber-300" />
+                      </label>
+                      <label class="space-y-1">
+                        <span class="text-zinc-400 block text-[9px]">Perfetti 100%</span>
+                        <input type="number" id="devSetPerfectsInput" min="0" max="999999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-amber-300" />
+                      </label>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <label class="space-y-1">
+                        <span class="text-zinc-400 block text-[9px]">Media (0–100%)</span>
+                        <input type="number" id="devSetAvgAccuracyInput" min="0" max="100" step="0.1" placeholder="es. 94.5" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-amber-300" />
+                      </label>
+                      <label class="space-y-1">
+                        <span class="text-zinc-400 block text-[9px]">Record (0–100%)</span>
+                        <input type="number" id="devSetBestScoreInput" min="0" max="100" step="0.1" placeholder="es. 100" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-amber-300" />
+                      </label>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <button type="button" id="devResetStreakBtn" class="smooth-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30 font-bold cursor-pointer">
+                        Azzera Streak
+                      </button>
+                      <button type="button" id="devApplyExactStatsBtn" class="smooth-action-btn px-3 py-1.5 rounded-lg bg-amber-300 hover:bg-amber-200 text-zinc-950 font-extrabold cursor-pointer">
+                        Applica
+                      </button>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div class="w-full md:w-[215px] shrink-0 flex flex-col items-center justify-center">
-                <div class="swatch-3d-stage w-full md:max-w-[215px]">
+              <!-- Card Colore Preferito compatta orizzontale per mobile -->
+              <div class="w-full mt-4 pt-4 border-t border-white/12">
+                <div class="swatch-3d-stage w-full">
                   <div class="swatch-3d-shadow-base"></div>
-                  <button type="button" id="favMiniCardBtn" title="Tocca per scegliere il tuo colore preferito" class="swatch-3d-card w-full h-[108px] sm:h-[130px] md:h-[225px] rounded-2xl overflow-hidden flex flex-row md:flex-col items-center md:items-stretch justify-between p-3.5 sm:p-4 text-left cursor-pointer group bg-[#121218] gap-3">
-                    <div class="swatch-3d-depth-content flex items-center justify-between gap-1 shrink-0">
-                      <span class="font-mono-code text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-black/65 text-zinc-200 border border-white/20">
+                  <button type="button" id="favMiniCardBtn" title="Tocca per scegliere il tuo colore preferito" class="acc-fav-card-mobile swatch-3d-card w-full min-h-[78px] rounded-[20px] overflow-hidden flex items-center justify-between px-4 py-3 text-left cursor-pointer group bg-[#121218] gap-3">
+                    <div class="swatch-3d-depth-content flex flex-col items-start gap-1 min-w-0 shrink-0">
+                      <span class="font-mono-code text-[9px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-black/60 text-zinc-100 border border-white/20">
                         Preferito
-                      </span>
-                      <span class="hidden md:inline-block font-mono-code text-[10px] px-2 py-0.5 rounded-full bg-black/65 text-white border border-white/20 group-hover:bg-white group-hover:text-black transition">
-                        Cambia
                       </span>
                     </div>
 
-                    <div id="favCardEmptyHint" class="swatch-3d-depth-content my-auto text-right md:text-center px-1">
-                      <div id="favCardEmptyHintText" class="font-mono-code text-[10px] text-zinc-300 leading-snug">
+                    <div id="favCardEmptyHint" class="swatch-3d-depth-content text-right flex-1 min-w-0">
+                      <div id="favCardEmptyHintText" class="font-mono-code text-[11px] text-zinc-200 leading-snug">
                         Tocca per scegliere il tuo colore preferito
                       </div>
                     </div>
 
-                    <div id="favCardFilledFooter" class="hidden swatch-3d-depth-content flex flex-col items-end md:items-start gap-0.5">
-                      <span id="favCardHexText" class="font-mono-code text-sm sm:text-base font-extrabold tracking-tight">#000000</span>
+                    <div id="favCardFilledFooter" class="hidden swatch-3d-depth-content flex flex-col items-end gap-0.5 min-w-0">
+                      <span id="favCardHexText" class="font-mono-code text-base font-extrabold tracking-tight">#000000</span>
                       <span id="favCardRgbText" class="font-mono-code text-[10px] opacity-85 truncate">rgb(0, 0, 0)</span>
                     </div>
                   </button>
@@ -2111,11 +3122,12 @@
               </div>
             </div>
 
-            <div id="favPickerDrawer" class="hidden relative z-10 mt-5 pt-4 border-t border-white/15 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- Picker Colore Preferito -->
+            <div id="favPickerDrawer" class="hidden relative z-10 mt-4 pt-4 border-t border-white/15 space-y-3 text-left">
+              <div class="flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <div class="text-xs sm:text-sm font-bold text-white">Colore Preferito del Profilo</div>
-                  <div class="font-mono-code text-[10px] text-zinc-300/80">Tocca uno swatch oppure cerca #HEX / RGB e premi Invio</div>
+                  <div class="text-xs font-extrabold text-white">Colore Preferito</div>
+                  <div class="font-mono-code text-[10px] text-zinc-300/80">Tocca uno swatch o cerca #HEX / RGB</div>
                 </div>
 
                 <div class="flex items-center bg-black/65 border border-white/15 rounded-xl p-0.5 shrink-0">
@@ -2129,82 +3141,145 @@
               </div>
 
               <div id="favHexSearchGroup" class="relative flex items-center">
-                <input type="text" id="favHexCustomInput" value="#" maxlength="7" placeholder="#FF5733 (premi Invio)" autocomplete="off" spellcheck="false" class="w-full bg-black/70 text-white border border-white/25 rounded-xl px-3 py-2 pr-9 font-mono-code text-xs uppercase focus:outline-none focus:border-white/60" />
-                <span id="favHexLiveDot" class="hidden w-4 h-4 rounded-md border border-white/35 absolute right-2.5 pointer-events-none"></span>
+                <input type="text" id="favHexCustomInput" value="#" maxlength="7" placeholder="#FF5733 (premi Invio)" autocomplete="off" spellcheck="false" class="w-full min-h-[42px] bg-black/70 text-white border border-white/25 rounded-xl px-3.5 py-2 pr-10 font-mono-code text-xs uppercase focus:outline-none focus:border-white/60" />
+                <span id="favHexLiveDot" class="hidden w-5 h-5 rounded-lg border border-white/35 absolute right-2.5 pointer-events-none"></span>
               </div>
 
               <div id="favRgbSearchGroup" class="hidden items-center gap-1.5">
-                <div class="flex-1 flex items-center bg-black/70 border border-white/20 focus-within:border-rose-400/60 rounded-xl px-2 py-1.5">
+                <div class="flex-1 flex items-center bg-black/70 border border-white/20 focus-within:border-rose-400/60 rounded-xl px-2.5 py-2">
                   <span class="font-mono-code text-[10px] font-bold text-rose-400 mr-1.5 select-none">R</span>
                   <input type="number" id="favSearchR" min="0" max="255" placeholder="0" class="w-full bg-transparent text-white placeholder-zinc-600 font-mono-code text-xs font-bold text-center focus:outline-none" />
                 </div>
-                <div class="flex-1 flex items-center bg-black/70 border border-white/20 focus-within:border-emerald-400/60 rounded-xl px-2 py-1.5">
+                <div class="flex-1 flex items-center bg-black/70 border border-white/20 focus-within:border-emerald-400/60 rounded-xl px-2.5 py-2">
                   <span class="font-mono-code text-[10px] font-bold text-emerald-400 mr-1.5 select-none">G</span>
                   <input type="number" id="favSearchG" min="0" max="255" placeholder="0" class="w-full bg-transparent text-white placeholder-zinc-600 font-mono-code text-xs font-bold text-center focus:outline-none" />
                 </div>
-                <div class="flex-1 flex items-center bg-black/70 border border-white/20 focus-within:border-sky-400/60 rounded-xl px-2 py-1.5">
+                <div class="flex-1 flex items-center bg-black/70 border border-white/20 focus-within:border-sky-400/60 rounded-xl px-2.5 py-2">
                   <span class="font-mono-code text-[10px] font-bold text-sky-400 mr-1.5 select-none">B</span>
                   <input type="number" id="favSearchB" min="0" max="255" placeholder="0" class="w-full bg-transparent text-white placeholder-zinc-600 font-mono-code text-xs font-bold text-center focus:outline-none" />
                 </div>
-                <button type="button" id="favRgbConfirmSwatch" title="Applica colore RGB" class="smooth-action-btn w-8 h-8 rounded-xl border border-white/35 shrink-0 shadow-md cursor-pointer" style="background-color: rgb(0, 0, 0);"></button>
+                <button type="button" id="favRgbConfirmSwatch" title="Applica colore RGB" class="smooth-action-btn w-10 h-10 rounded-xl border border-white/35 shrink-0 shadow-md cursor-pointer" style="background-color: rgb(0, 0, 0);"></button>
               </div>
 
               <div>
                 <div class="font-mono-code text-[10px] uppercase tracking-wider text-zinc-300/75 mb-1.5">
                   I tuoi colori sbloccati (<span id="favUnlockedCountLabel">0</span>)
                 </div>
-                <div id="favUnlockedSwatchesGrid" class="grid grid-cols-8 sm:grid-cols-12 gap-1.5 max-h-32 overflow-y-auto vault-scroll p-2 rounded-2xl bg-black/45 border border-white/15"></div>
+                <div id="favUnlockedSwatchesGrid" class="grid grid-cols-7 gap-1.5 max-h-36 overflow-y-auto vault-scroll p-2 rounded-2xl bg-black/45 border border-white/15"></div>
               </div>
             </div>
           </div>
 
-          <div id="accountNoticeBox" class="hidden rounded-2xl px-4 py-2.5 font-mono-code text-[11px] border"></div>
+          <div id="accountNoticeBox" class="hidden rounded-2xl px-4 py-3 font-mono-code text-[11px] border"></div>
 
-          <!-- SCHEDA AMICI -->
-          <div id="friendsSoftCard" class="w-full rounded-[28px] bg-gradient-to-br from-white/[0.06] via-white/[0.025] to-sky-400/[0.045] backdrop-blur-2xl border border-white/15 p-4 sm:p-6 shadow-[0_22px_50px_-14px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.2)] space-y-4 transition-all duration-500">
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-2.5 h-2.5 rounded-full bg-sky-300/90 shadow-[0_0_10px_rgba(125,211,252,0.65)] shrink-0"></span>
-                <div class="min-w-0">
-                  <h3 class="text-sm sm:text-lg font-extrabold text-zinc-100 leading-tight flex items-center gap-2">
-                    <span>Amici, Collezioni &amp; Scambi</span>
-                    <span id="friendsIncomingBadge" class="hidden min-w-[18px] h-4 px-1.5 rounded-full bg-rose-400/90 text-zinc-950 font-mono-code text-[9px] font-black items-center justify-center leading-none">0</span>
-                  </h3>
-                  <p class="font-mono-code text-[10px] text-zinc-300/75 truncate">Aggiungi amici, ispeziona le loro collezioni e proponi scambi di colori sbloccati</p>
+          <!-- CARD STATISTICHE CLEAN 2x4 -->
+          <div class="acc-card-glass w-full rounded-[26px] p-4 space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <h3 id="accountStatsSectionLabel" class="text-xs font-extrabold uppercase tracking-wider text-zinc-300">
+                Statistiche
+              </h3>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="acc-stat-tile">
+                <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Record</div>
+                <div id="accountStatBest" class="font-mono-code text-lg font-black text-amber-300 mt-1 truncate tabular-nums">-</div>
+              </div>
+              <div class="acc-stat-tile">
+                <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Media</div>
+                <div id="accountStatAvg" class="font-mono-code text-lg font-black text-sky-300 mt-1 truncate tabular-nums">-</div>
+              </div>
+              <div class="acc-stat-tile">
+                <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Sbloccati</div>
+                <div id="accountStatUnlocked" class="font-mono-code text-lg font-black text-white mt-1 truncate tabular-nums">0</div>
+              </div>
+              <div class="acc-stat-tile">
+                <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Round</div>
+                <div id="accountStatRounds" class="font-mono-code text-lg font-black text-zinc-200 mt-1 truncate tabular-nums">0</div>
+              </div>
+              <div class="acc-stat-tile">
+                <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Record Streak</div>
+                <div id="accountStatBestStreak" class="font-mono-code text-base font-black text-emerald-300 mt-1 truncate tabular-nums">0 🔥</div>
+              </div>
+              <div class="acc-stat-tile">
+                <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Perfetti 100%</div>
+                <div id="accountStatPerfects" class="font-mono-code text-base font-black text-yellow-300 mt-1 truncate tabular-nums">0 ★</div>
+              </div>
+              <div class="acc-stat-tile">
+                <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Famiglia Top</div>
+                <div class="font-mono-code text-xs font-extrabold text-zinc-100 mt-1.5 truncate flex items-center gap-1.5">
+                  <span id="accountStatTopFamilyDot" class="w-2.5 h-2.5 rounded-full bg-zinc-500 shrink-0"></span>
+                  <span id="accountStatTopFamilyName" class="truncate">-</span>
                 </div>
               </div>
-
-              <div class="flex items-center gap-2.5 shrink-0">
-                <div class="flex items-center gap-2 bg-white/[0.04] border border-white/10 rounded-2xl px-2.5 py-1.5">
-                  <span id="allowFriendRequestsLabel" class="font-mono-code text-[10px] font-bold text-emerald-200">Richieste ON</span>
-                  <button type="button" id="toggleAllowFriendRequestsBtn" role="switch" aria-checked="true" title="Permetti o blocca le richieste di amicizia" class="friend-toggle-switch is-enabled">
-                    <span class="friend-toggle-thumb"></span>
-                  </button>
-                </div>
-
-                <button type="button" id="refreshFriendsDataBtn" class="glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-200 hover:text-white cursor-pointer">
-                  ↻ Aggiorna
-                </button>
+              <div class="acc-stat-tile">
+                <div class="font-mono-code text-[9px] uppercase tracking-widest text-zinc-400">Spettro 16.7M</div>
+                <div id="accountStatSpectrumPct" class="font-mono-code text-xs font-extrabold text-purple-300 mt-1.5 truncate tabular-nums">0.0000%</div>
               </div>
+            </div>
+          </div>
+
+          <!-- SCHEDA AMICI & SCAMBI (MOBILE-FIRST + BLOCCO ACCESSO) -->
+          <div id="friendsSoftCard" class="acc-card-glass w-full rounded-[28px] p-4 space-y-3.5 transition-all duration-500">
+            <!-- Header pulito -->
+            <div class="flex items-center justify-between gap-2.5 pb-3 border-b border-white/10">
+              <div class="min-w-0">
+                <h3 class="text-base font-extrabold text-white leading-tight flex items-center gap-2">
+                  <span id="friendsSectionTitle">Amici &amp; Scambi</span>
+                  <span id="friendsIncomingBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-rose-400 text-zinc-950 font-mono-code text-[10px] font-black items-center justify-center leading-none">0</span>
+                </h3>
+                <p id="friendsSectionSubtitle" class="font-mono-code text-[10px] text-zinc-400 mt-0.5 truncate">Collezioni e scambi con i tuoi amici</p>
+              </div>
+              <button type="button" id="refreshFriendsDataBtn" title="Aggiorna" aria-label="Aggiorna amici e scambi" class="glass-pill w-10 h-10 rounded-full flex items-center justify-center text-base text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
+                ↻
+              </button>
+            </div>
+
+            <!-- Riga switch richieste -->
+            <div class="flex items-center justify-between gap-3 rounded-2xl bg-white/[0.04] border border-white/10 px-3.5 py-2.5">
+              <span id="allowFriendRequestsLabel" class="font-mono-code text-[11px] font-bold text-emerald-200">Richieste ON</span>
+              <button type="button" id="toggleAllowFriendRequestsBtn" role="switch" aria-checked="true" title="Permetti o blocca le richieste di amicizia" class="friend-toggle-switch is-enabled shrink-0">
+                <span class="friend-toggle-thumb"></span>
+              </button>
             </div>
 
             <div id="friendsNoticeBox" class="hidden rounded-2xl px-4 py-2.5 font-mono-code text-[11px] border"></div>
 
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input type="text" id="friendSearchInput" placeholder="Cerca per nome utente univoco o ID..." class="flex-1 bg-white/[0.04] text-zinc-100 placeholder-zinc-400/70 border border-white/15 focus:border-sky-300/60 rounded-xl px-3.5 py-2 font-mono-code text-xs focus:outline-none transition" />
-              <button type="button" id="sendFriendRequestBtn" class="smooth-action-btn px-4 py-2 rounded-xl bg-sky-300/90 hover:bg-sky-200 text-zinc-950 font-extrabold text-xs shadow-[0_6px_18px_rgba(125,211,252,0.22)] cursor-pointer shrink-0">
+            <!-- Banner blocco amicizie se non connesso -->
+            <div id="friendsAuthLockBanner" class="acc-auth-lock-banner rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-sm shrink-0">
+                  <svg class="w-4 h-4 text-zinc-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="4" y="11" width="16" height="10" rx="2" />
+                    <path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4" />
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <div id="friendsAuthLockTitle" class="text-xs font-extrabold text-white leading-tight">Accesso richiesto</div>
+                  <div id="friendsAuthLockText" class="font-mono-code text-[10px] text-zinc-300/85 leading-snug mt-0.5">Accedi con Google per inviare richieste di amicizia</div>
+                </div>
+              </div>
+              <button type="button" id="friendsAuthLockSignInBtn" class="smooth-action-btn px-3.5 py-2 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold text-[11px] cursor-pointer shrink-0">
+                Accedi
+              </button>
+            </div>
+
+            <!-- Form invio richiesta (disabilitato finché non si fa accesso) -->
+            <div class="flex flex-col gap-2">
+              <input type="text" id="friendSearchInput" disabled aria-disabled="true" placeholder="Nome utente o ID giocatore..." class="w-full min-h-[46px] bg-white/[0.05] text-zinc-100 placeholder-zinc-400/70 border border-white/15 focus:border-white/50 rounded-2xl px-4 py-2.5 font-mono-code text-xs focus:outline-none transition" />
+              <button type="button" id="sendFriendRequestBtn" disabled aria-disabled="true" class="smooth-action-btn w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold text-xs shadow-[0_8px_20px_rgba(255,255,255,0.12)] cursor-pointer">
                 Invia richiesta
               </button>
             </div>
 
-            <div class="grid grid-cols-3 gap-1.5 bg-white/[0.03] p-1 rounded-2xl border border-white/10">
-              <button type="button" data-friends-tab="list" class="friends-tab-btn py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-bold text-white bg-white/[0.13] border border-white/20 transition cursor-pointer truncate">
+            <!-- Tab bar touch-friendly -->
+            <div class="grid grid-cols-3 gap-1 bg-black/45 p-1 rounded-2xl border border-white/10">
+              <button type="button" data-friends-tab="list" class="friends-tab-btn acc-segmented-btn is-active px-2 font-mono-code text-[11px] border transition cursor-pointer truncate">
                 Amici (<span id="friendsTabCount">0</span>)
               </button>
-              <button type="button" data-friends-tab="requests" class="friends-tab-btn py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-zinc-100 border border-transparent transition cursor-pointer truncate">
+              <button type="button" data-friends-tab="requests" class="friends-tab-btn acc-segmented-btn px-2 font-mono-code text-[11px] font-semibold text-zinc-400 hover:text-zinc-100 border border-transparent transition cursor-pointer truncate">
                 Richieste (<span id="requestsTabCount">0</span>)
               </button>
-              <button type="button" data-friends-tab="trades" class="friends-tab-btn py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-zinc-100 border border-transparent transition cursor-pointer truncate">
+              <button type="button" data-friends-tab="trades" class="friends-tab-btn acc-segmented-btn px-2 font-mono-code text-[11px] font-semibold text-zinc-400 hover:text-zinc-100 border border-transparent transition cursor-pointer truncate">
                 Scambi (<span id="tradesTabCount">0</span>)
               </button>
             </div>
@@ -2231,53 +3306,54 @@
             </div>
 
             <div id="friendsPanelTrades" class="hidden rounded-2xl bg-white/[0.025] border border-white/10 p-3 space-y-4">
-            <div id="tradeObtainedBanner" data-active-trade-id="" class="hidden rounded-2xl bg-gradient-to-r from-emerald-500/20 via-white/[0.08] to-sky-500/20 border border-emerald-300/45 p-3.5 flex items-center justify-between gap-3 shadow-lg">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
-                  <span id="tradeObtainedPulseRing" class="trade-obtained-pulse absolute inset-0 rounded-2xl border-2 border-emerald-300/80 pointer-events-none"></span>
-                  <div id="tradeObtainedSwatchBox" class="trade-obtained-swatch relative w-12 h-12 rounded-2xl border border-white/60 shadow-[0_0_20px_rgba(255,255,255,0.35)]"></div>
+              <div id="tradeObtainedBanner" data-active-trade-id="" class="hidden rounded-2xl bg-gradient-to-r from-emerald-500/20 via-white/[0.08] to-sky-500/20 border border-emerald-300/45 p-3.5 flex items-center justify-between gap-3 shadow-lg">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+                    <span id="tradeObtainedPulseRing" class="trade-obtained-pulse absolute inset-0 rounded-2xl border-2 border-emerald-300/80 pointer-events-none"></span>
+                    <div id="tradeObtainedSwatchBox" class="trade-obtained-swatch relative w-12 h-12 rounded-2xl border border-white/60 shadow-[0_0_20px_rgba(255,255,255,0.35)]"></div>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-emerald-200 font-extrabold">Colore Ottenuto nello Scambio!</div>
+                    <div id="tradeObtainedTitle" class="text-xs font-extrabold text-white truncate mt-0.5">#000000</div>
+                    <div id="tradeObtainedSubtitle" class="font-mono-code text-[10px] text-zinc-300 truncate">Aggiunto alla tua Collezione</div>
+                  </div>
                 </div>
-                <div class="min-w-0">
-                  <div class="font-mono-code text-[9px] uppercase tracking-widest text-emerald-200 font-extrabold">Colore Ottenuto nello Scambio!</div>
-                  <div id="tradeObtainedTitle" class="text-xs sm:text-sm font-extrabold text-white truncate mt-0.5">#000000</div>
-                  <div id="tradeObtainedSubtitle" class="font-mono-code text-[10px] text-zinc-300 truncate">Aggiunto alla tua Collezione</div>
-                </div>
-              </div>
-              <button type="button" id="dismissTradeObtainedBtn" class="glass-pill px-2.5 py-1 rounded-xl font-mono-code text-[10px] font-bold text-zinc-200 hover:text-white cursor-pointer shrink-0">
-                OK
-              </button>
-            </div>
-
-            <div id="tradesMainActiveView" class="space-y-4">
-              <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
-                <div class="font-mono-code text-[10px] uppercase tracking-wider text-emerald-200/90 font-bold">
-                  Proposte Ricevute da Rispondere
-                </div>
-                <button type="button" id="openSentTradesPageBtn" class="glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[10px] font-bold text-sky-200 hover:text-white border border-sky-300/30 cursor-pointer inline-flex items-center gap-1.5 shrink-0">
-                  <span>Richieste Effettuate (<span id="sentTradesCountBadge">0</span>)</span>
-                  <span>›</span>
+                <button type="button" id="dismissTradeObtainedBtn" class="glass-pill px-2.5 py-1 rounded-xl font-mono-code text-[10px] font-bold text-zinc-200 hover:text-white cursor-pointer shrink-0">
+                  OK
                 </button>
               </div>
-              <div id="incomingTradesContainer" class="space-y-2">
-                <div class="py-3 text-center font-mono-code text-xs text-zinc-400">Nessuna proposta di scambio ricevuta.</div>
-              </div>
-            </div>
 
-            <div id="tradesSentArchiveView" class="hidden space-y-3">
-              <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
-                <button type="button" id="backToTradesMainBtn" class="glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[10px] font-bold text-zinc-200 hover:text-white cursor-pointer inline-flex items-center gap-1.5">
-                  <span>‹ Torna agli Scambi</span>
-                </button>
-                <span class="font-mono-code text-[10px] uppercase tracking-wider text-zinc-300 font-bold">
-                  Richieste di Scambio Effettuate
-                </span>
+              <div id="tradesMainActiveView" class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
+                  <div class="font-mono-code text-[10px] uppercase tracking-wider text-emerald-200/90 font-bold">
+                    Proposte Ricevute
+                  </div>
+                  <button type="button" id="openSentTradesPageBtn" class="glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[10px] font-bold text-sky-200 hover:text-white border border-sky-300/30 cursor-pointer inline-flex items-center gap-1.5 shrink-0">
+                    <span>Inviate (<span id="sentTradesCountBadge">0</span>)</span>
+                    <span>›</span>
+                  </button>
+                </div>
+                <div id="incomingTradesContainer" class="space-y-2">
+                  <div class="py-3 text-center font-mono-code text-xs text-zinc-400">Nessuna proposta di scambio ricevuta.</div>
+                </div>
               </div>
-              <div id="outgoingTradesContainer" class="space-y-2">
-                <div class="py-3 text-center font-mono-code text-xs text-zinc-400">Nessuna proposta inviata.</div>
+
+              <div id="tradesSentArchiveView" class="hidden space-y-3">
+                <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+                  <button type="button" id="backToTradesMainBtn" class="glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[10px] font-bold text-zinc-200 hover:text-white cursor-pointer inline-flex items-center gap-1.5">
+                    <span>‹ Scambi</span>
+                  </button>
+                  <span class="font-mono-code text-[10px] uppercase tracking-wider text-zinc-300 font-bold">
+                    Proposte Inviate
+                  </span>
+                </div>
+                <div id="outgoingTradesContainer" class="space-y-2">
+                  <div class="py-3 text-center font-mono-code text-xs text-zinc-400">Nessuna proposta inviata.</div>
+                </div>
               </div>
             </div>
           </div>
-          </div>
+
         </div>
       </div>
     </div>
@@ -2546,7 +3622,7 @@
           <span id="liveRgbBadge" class="font-mono-code px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-medium backdrop-blur-xl border border-white/20">rgb(128, 128, 128)</span>
         </div>
 
-        <div class="w-full md:w-[390px] shrink-0 flex flex-col justify-center space-y-2 sm:space-y-3">
+        <div id="slidersCol" class="w-full md:w-[390px] shrink-0 flex flex-col justify-center space-y-2 sm:space-y-3">
           <div class="glass-panel px-2.5 py-2 sm:px-3.5 sm:py-3 rounded-xl">
             <div class="flex justify-between items-center mb-1.5 gap-2">
               <label for="rangeR" class="font-mono-code font-bold text-xs sm:text-sm text-zinc-200 flex items-center gap-1.5">
@@ -2565,8 +3641,8 @@
           <div class="glass-panel px-2.5 py-2 sm:px-3.5 sm:py-3 rounded-xl">
             <div class="flex justify-between items-center mb-1.5 gap-2">
               <label for="rangeG" class="font-mono-code font-bold text-xs sm:text-sm text-zinc-200 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                G
+                <span id="dotG" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span id="lblG">G</span>
               </label>
               <div class="flex items-center gap-1">
                 <button type="button" data-step-ch="G" data-step-dir="-1" aria-label="Riduci Verde" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">−</button>
@@ -2591,6 +3667,22 @@
             </div>
             <input type="range" id="rangeB" min="0" max="255" value="128" />
           </div>
+
+          <div id="panelW" class="hidden glass-panel px-2.5 py-2 sm:px-3.5 sm:py-3 rounded-xl">
+            <div class="flex justify-between items-center mb-1.5 gap-2">
+              <label for="rangeW" class="font-mono-code font-bold text-xs sm:text-sm text-zinc-200 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full border border-white/50" style="background: linear-gradient(90deg, #000000 0%, #ffffff 100%);"></span>
+                Nero–Bianco
+              </label>
+              <div class="flex items-center gap-1">
+                <button type="button" data-step-ch="W" data-step-dir="-1" aria-label="Più scuro" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">−</button>
+                <input type="number" id="numW" min="0" max="255" value="128" class="w-14 sm:w-16 bg-black/75 text-white border border-white/15 rounded-lg py-0.5 px-1 text-center font-mono-code font-bold text-xs focus:outline-none focus:border-white/50" />
+                <button type="button" data-step-ch="W" data-step-dir="1" aria-label="Più chiaro" class="step-btn glass-pill w-6 h-6 sm:w-7 sm:h-7 rounded-lg font-mono-code font-bold text-xs text-zinc-300 hover:text-white active:scale-90 transition cursor-pointer flex items-center justify-center">+</button>
+              </div>
+            </div>
+            <input type="range" id="rangeW" min="0" max="255" value="128" />
+          </div>
+
         </div>
       </div>
 
@@ -2656,6 +3748,7 @@
           <span id="deltaR" class="glass-pill text-zinc-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">R 0</span>
           <span id="deltaG" class="glass-pill text-zinc-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">G 0</span>
           <span id="deltaB" class="glass-pill text-zinc-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">B 0</span>
+          <span id="deltaW" class="hidden glass-pill text-zinc-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">N/B 0</span>
         </div>
       </div>
 
@@ -2672,28 +3765,41 @@
 
   <!-- MODULO CLOUD FIREBASE -->
   <script type="module">
-    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithRedirect,
-      getRedirectResult,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      deleteDoc,
-      runTransaction,
-      getDocs,
-      collection,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    // Firebase si carica in modo asincrono: i pulsanti dell'interfaccia vengono collegati subito,
+    // anche se il servizio non è raggiungibile (rete assente, anteprima con CDN bloccati, ecc.).
+    // Si prova prima Google (gstatic) e, se fallisce, jsDelivr. Un solo gruppo di moduli per volta,
+    // così app/auth/firestore condividono sempre la stessa istanza.
+    const FIREBASE_VERSION = "10.12.2";
+    const FIREBASE_SOURCES = [
+      (name) => `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-${name}.js`,
+      (name) => `https://cdn.jsdelivr.net/npm/firebase@${FIREBASE_VERSION}/${name}/+esm`
+    ];
+    let initializeApp, getApps, getAnalytics;
+    let getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged;
+    let getFirestore, doc, getDoc, setDoc, deleteDoc, runTransaction, getDocs, collection, serverTimestamp;
+    let firebaseLoaded = false;
+
+    const firebaseReady = (async () => {
+      for (const buildUrl of FIREBASE_SOURCES) {
+        try {
+          const [appMod, authMod, fsMod] = await Promise.all([
+            import(buildUrl("app")),
+            import(buildUrl("auth")),
+            import(buildUrl("firestore"))
+          ]);
+          const analyticsMod = await import(buildUrl("analytics")).catch(() => null);
+          ({ initializeApp, getApps } = appMod);
+          ({ getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } = authMod);
+          ({ getFirestore, doc, getDoc, setDoc, deleteDoc, runTransaction, getDocs, collection, serverTimestamp } = fsMod);
+          if (analyticsMod) ({ getAnalytics } = analyticsMod);
+          firebaseLoaded = true;
+          return true;
+        } catch (err) {
+          console.warn("Firebase non caricato da questa sorgente, provo la successiva:", err && err.message);
+        }
+      }
+      return false;
+    })();
 
     const firebaseConfig = {
       apiKey: "AIzaSyDRvw2nfEAqhPbbqrEYhJOPpUMSNNC_IS4",
@@ -2842,16 +3948,27 @@
     function updateFriendRequestsSwitchUI() {
       const btn = document.getElementById("toggleAllowFriendRequestsBtn");
       const label = document.getElementById("allowFriendRequestsLabel");
+      const isSignedIn = Boolean(currentCloudUser);
+      const isEn = typeof window.getUiLang === "function" && window.getUiLang() === "en";
       if (btn) {
         btn.setAttribute("aria-checked", String(Boolean(allowFriendRequests)));
         btn.classList.toggle("is-enabled", Boolean(allowFriendRequests));
         btn.classList.toggle("is-disabled", !allowFriendRequests);
+        btn.disabled = !isSignedIn;
+        btn.setAttribute("aria-disabled", String(!isSignedIn));
       }
       if (label) {
-        label.textContent = allowFriendRequests ? "Richieste ON" : "Richieste OFF";
-        label.className = allowFriendRequests
-          ? "font-mono-code text-[10px] font-bold text-emerald-200"
-          : "font-mono-code text-[10px] font-bold text-rose-200";
+        if (!isSignedIn) {
+          label.textContent = isEn ? "Requests locked" : "Richieste bloccate";
+          label.className = "font-mono-code text-[11px] font-bold text-zinc-400";
+        } else {
+          label.textContent = allowFriendRequests
+            ? (isEn ? "Requests ON" : "Richieste ON")
+            : (isEn ? "Requests OFF" : "Richieste OFF");
+          label.className = allowFriendRequests
+            ? "font-mono-code text-[11px] font-bold text-emerald-200"
+            : "font-mono-code text-[11px] font-bold text-rose-200";
+        }
       }
     }
 
@@ -2943,6 +4060,161 @@
         if (miniBtn) miniBtn.style.backgroundColor = "#121218";
         if (emptyHint) emptyHint.classList.remove("hidden");
         if (filledFooter) filledFooter.classList.add("hidden");
+      }
+
+      // Aggiorna anche la carta 3D del colore preferito nella Home
+      const homeFront = document.getElementById("homeFavCardFront");
+      const homeHalo = document.getElementById("homeFavCardHalo");
+      const homePrism = document.getElementById("homeFavCardPrismArt");
+      const homeRarity = document.getElementById("homeFavCardRarity");
+      const homeStar = document.getElementById("homeFavCardStar");
+      const homeHexCenter = document.getElementById("homeFavCardHexCenter");
+      const homeHint = document.getElementById("homeFavCardHint");
+      const homeFooter = document.getElementById("homeFavCardFooter");
+      const homeRgb = document.getElementById("homeFavCardRgbText");
+      const homeBackSwatch = document.getElementById("homeFavCardBackSwatch");
+      const homeBackHex = document.getElementById("homeFavCardBackHex");
+      const hasFavColor = Number.isInteger(favoriteColorInt) && favoriteColorInt >= 0 && favoriteColorInt < 16777216;
+      const isEnUi = typeof window.getUiLang === "function" && window.getUiLang() === "en";
+
+      // Helper HSL per derivare sfumature vicine al colore preferito
+      const rgbToHslLocal = (r, g, b) => {
+        const rn = r / 255, gn = g / 255, bn = b / 255;
+        const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+        let h = 0, s = 0;
+        const l = (max + min) / 2;
+        if (max !== min) {
+          const d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          switch (max) {
+            case rn: h = (gn - bn) / d + (gn < bn ? 6 : 0); break;
+            case gn: h = (bn - rn) / d + 2; break;
+            default: h = (rn - gn) / d + 4; break;
+          }
+          h /= 6;
+        }
+        return [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+      };
+      const wrapHue = (deg) => ((deg % 360) + 360) % 360;
+      const clampNum = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+      const lobbyPref = (typeof window.getLobbyThemePref === "function") ? window.getLobbyThemePref() : "rgb";
+      const rootStyle = document.documentElement.style;
+      const useCustomTheme = lobbyPref === "custom" && hasFavColor;
+      const previewSwatchesEl = document.getElementById("settingsLobbySwatches");
+      const previewHintEl = document.getElementById("settingsLobbyHint");
+
+      if (useCustomTheme) {
+        const r = (favoriteColorInt >> 16) & 255;
+        const g = (favoriteColorInt >> 8) & 255;
+        const b = favoriteColorInt & 255;
+        const [h, s, l] = rgbToHslLocal(r, g, b);
+        const isMono = s < 12;
+        const c1 = isMono ? `hsl(0, 0%, ${clampNum(l + 24, 58, 96)}%)` : `hsl(${wrapHue(h - 22)}, ${clampNum(s + 8, 45, 96)}%, ${clampNum(l + 12, 42, 78)}%)`;
+        const c2 = isMono ? `hsl(0, 0%, ${clampNum(l + 6, 36, 86)}%)` : `hsl(${wrapHue(h - 6)}, ${clampNum(s + 6, 42, 95)}%, ${clampNum(l + 2, 34, 68)}%)`;
+        const c3 = isMono ? `hsl(0, 0%, ${clampNum(l - 10, 24, 72)}%)` : `hsl(${wrapHue(h + 10)}, ${clampNum(s + 10, 48, 96)}%, ${clampNum(l - 4, 28, 62)}%)`;
+        const c4 = isMono ? `hsl(0, 0%, ${clampNum(l + 16, 46, 92)}%)` : `hsl(${wrapHue(h + 24)}, ${clampNum(s + 4, 42, 94)}%, ${clampNum(l + 8, 38, 74)}%)`;
+
+        document.body.setAttribute("data-lobby-theme", "custom");
+        rootStyle.setProperty("--lobby-accent-grad", `linear-gradient(90deg, ${c1}, ${c2}, ${c3}, ${c4}, ${c1})`);
+        rootStyle.setProperty("--lobby-accent-diag", `linear-gradient(135deg, ${c1}, ${c2}, ${c3}, ${c4}, ${c1})`);
+        rootStyle.setProperty("--lobby-aura-conic", `conic-gradient(from 0deg, ${c1}, ${c2}, ${c3}, ${c4}, ${c1})`);
+        rootStyle.setProperty("--lobby-glow-soft", `rgba(${r}, ${g}, ${b}, 0.45)`);
+        rootStyle.setProperty("--lobby-glow-alt", `rgba(${r}, ${g}, ${b}, 0.28)`);
+        rootStyle.setProperty("--lobby-bg-mid", `rgba(${Math.round(r * 0.26)}, ${Math.round(g * 0.26)}, ${Math.round(b * 0.26)}, 0.96)`);
+        rootStyle.setProperty("--lobby-bg-bottom", `rgba(${Math.round(r * 0.56)}, ${Math.round(g * 0.56)}, ${Math.round(b * 0.56)}, 0.96)`);
+
+        if (previewSwatchesEl) {
+          previewSwatchesEl.innerHTML = [c1, c2, c3, c4].map((col) => `<span class="w-3 h-3 rounded-full" style="background:${col};"></span>`).join("");
+        }
+        if (previewHintEl) {
+          previewHintEl.textContent = isEnUi ? "Matched to your favorite color" : "Adattato al tuo colore preferito";
+        }
+      } else {
+        document.body.setAttribute("data-lobby-theme", "rgb");
+        rootStyle.removeProperty("--lobby-accent-grad");
+        rootStyle.removeProperty("--lobby-accent-diag");
+        rootStyle.removeProperty("--lobby-aura-conic");
+        rootStyle.removeProperty("--lobby-glow-soft");
+        rootStyle.removeProperty("--lobby-glow-alt");
+        rootStyle.removeProperty("--lobby-bg-mid");
+        rootStyle.removeProperty("--lobby-bg-bottom");
+
+        if (previewSwatchesEl) {
+          previewSwatchesEl.innerHTML = ["#ff1744", "#ffd600", "#00e676", "#2979ff"].map((col) => `<span class="w-3 h-3 rounded-full" style="background:${col};"></span>`).join("");
+        }
+        if (previewHintEl) {
+          previewHintEl.textContent = (lobbyPref === "custom" && !hasFavColor)
+            ? (isEnUi ? "Pick a favorite color first" : "Scegli prima un colore preferito")
+            : (isEnUi ? "Rainbow RGB accents active" : "Dettagli arcobaleno attivi");
+        }
+      }
+
+      if (hasFavColor) {
+        const r = (favoriteColorInt >> 16) & 255;
+        const g = (favoriteColorInt >> 8) & 255;
+        const b = favoriteColorInt & 255;
+        const hex = `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`.toUpperCase();
+        const lum = 0.2126 * (r / 255) + 0.7152 * (g / 255) + 0.0722 * (b / 255);
+        const isLight = lum > 0.58;
+        const ink = isLight ? "#09090d" : "#ffffff";
+        const rarityInfo = typeof window.getGameColorRarity === "function"
+          ? window.getGameColorRarity(r, g, b, favoriteColorInt)
+          : null;
+
+        if (homeFront) {
+          homeFront.style.background = `linear-gradient(155deg, rgba(${r}, ${g}, ${b}, 1) 0%, rgb(${Math.max(0, r - 28)}, ${Math.max(0, g - 28)}, ${Math.max(0, b - 28)}) 100%)`;
+        }
+        if (homeHalo) {
+          homeHalo.style.background = `radial-gradient(circle, rgba(${r}, ${g}, ${b}, 0.9) 0%, rgba(${r}, ${g}, ${b}, 0.4) 55%, transparent 100%)`;
+          homeHalo.style.opacity = "0.72";
+        }
+        if (homePrism) homePrism.classList.add("hidden");
+        if (homeRarity) {
+          homeRarity.textContent = rarityInfo ? rarityInfo.shortLabel : (isEnUi ? "FAVORITE" : "PREFERITO");
+          homeRarity.style.background = isLight ? "rgba(0,0,0,0.68)" : "rgba(0,0,0,0.45)";
+          homeRarity.style.color = "#ffffff";
+        }
+        if (homeStar) homeStar.style.color = ink;
+        if (homeHexCenter) {
+          homeHexCenter.textContent = hex;
+          homeHexCenter.style.color = ink;
+          homeHexCenter.style.textShadow = isLight ? "0 1px 8px rgba(255,255,255,0.45)" : "0 2px 12px rgba(0,0,0,0.65)";
+        }
+        if (homeHint) {
+          homeHint.textContent = isEnUi ? "Favorite color" : "Colore preferito";
+          homeHint.style.color = isLight ? "rgba(9,9,13,0.75)" : "rgba(255,255,255,0.85)";
+        }
+        if (homeFooter) homeFooter.style.color = ink;
+        if (homeRgb) homeRgb.textContent = `rgb(${r}, ${g}, ${b})`;
+        if (homeBackSwatch) homeBackSwatch.style.background = `rgb(${r}, ${g}, ${b})`;
+        if (homeBackHex) homeBackHex.textContent = hex;
+      } else {
+        if (homeFront) homeFront.style.background = "linear-gradient(155deg, #16161f 0%, #09090d 100%)";
+        if (homeHalo) {
+          homeHalo.style.background = "";
+          homeHalo.style.opacity = "0.52";
+        }
+        if (homePrism) homePrism.classList.remove("hidden");
+        if (homeRarity) {
+          homeRarity.textContent = "RGB";
+          homeRarity.style.background = "rgba(0,0,0,0.55)";
+          homeRarity.style.color = "#ffffff";
+        }
+        if (homeStar) homeStar.style.color = "#ffffff";
+        if (homeHexCenter) {
+          homeHexCenter.textContent = "#RGB";
+          homeHexCenter.style.color = "#ffffff";
+          homeHexCenter.style.textShadow = "0 2px 12px rgba(0,0,0,0.72)";
+        }
+        if (homeHint) {
+          homeHint.textContent = isEnUi ? "Pick a favorite" : "Scegli preferito";
+          homeHint.style.color = "rgba(255,255,255,0.9)";
+        }
+        if (homeFooter) homeFooter.style.color = "#ffffff";
+        if (homeRgb) homeRgb.textContent = "24-bit · 16.7M";
+        if (homeBackSwatch) homeBackSwatch.style.background = "conic-gradient(from 0deg, #ff1744, #ffd600, #00e676, #00e5ff, #2979ff, #d500f9, #ff1744)";
+        if (homeBackHex) homeBackHex.textContent = "#RGB";
       }
     }
 
@@ -3067,12 +4339,20 @@
         else resetAvatarBtn.classList.add("hidden");
       }
 
+      const homeAvatarImg = document.getElementById("homeAccountAvatarImg");
+      const homeAvatarFallback = document.getElementById("homeAccountFallbackIcon");
+
       if (resolvedPhoto) {
         if (headerAvatar) {
           headerAvatar.src = resolvedPhoto;
           headerAvatar.classList.remove("hidden");
         }
         if (headerIconWrap) headerIconWrap.classList.add("hidden");
+        if (homeAvatarImg) {
+          homeAvatarImg.src = resolvedPhoto;
+          homeAvatarImg.classList.remove("hidden");
+        }
+        if (homeAvatarFallback) homeAvatarFallback.classList.add("hidden");
         if (avatarImg) {
           avatarImg.src = resolvedPhoto;
           avatarImg.classList.remove("hidden");
@@ -3081,6 +4361,8 @@
       } else {
         if (headerIconWrap) headerIconWrap.classList.remove("hidden");
         if (headerAvatar) headerAvatar.classList.add("hidden");
+        if (homeAvatarImg) homeAvatarImg.classList.add("hidden");
+        if (homeAvatarFallback) homeAvatarFallback.classList.remove("hidden");
         if (avatarImg) avatarImg.classList.add("hidden");
         if (avatarFallback) {
           avatarFallback.textContent = resolvedName.slice(0, 2).toUpperCase();
@@ -3097,10 +4379,28 @@
       } else {
         if (headerLabel) headerLabel.textContent = "Accedi";
         if (nameEl) nameEl.textContent = "Giocatore Ospite";
-        if (emailEl) emailEl.textContent = "Accedi con Google per sincronizzare, personalizzare profilo e colore";
+        if (emailEl) emailEl.textContent = (typeof window.getUiLang === "function" && window.getUiLang() === "en")
+          ? "Sign in with Google to sync progress, friends and favorite color"
+          : "Accedi con Google per sincronizzare progressi, amici e colore preferito";
         if (signInBtn) signInBtn.classList.remove("hidden");
         if (signOutBtn) signOutBtn.classList.add("hidden");
       }
+
+      // Blocca invio richieste di amicizia e toggle finché l'utente non ha effettuato l'accesso
+      const authLockBanner = document.getElementById("friendsAuthLockBanner");
+      const friendSearchEl = document.getElementById("friendSearchInput");
+      const sendFriendBtnEl = document.getElementById("sendFriendRequestBtn");
+      if (authLockBanner) authLockBanner.classList.toggle("hidden", isSignedIn);
+      if (friendSearchEl) {
+        friendSearchEl.disabled = !isSignedIn;
+        friendSearchEl.setAttribute("aria-disabled", String(!isSignedIn));
+        if (!isSignedIn) friendSearchEl.value = "";
+      }
+      if (sendFriendBtnEl) {
+        sendFriendBtnEl.disabled = !isSignedIn;
+        sendFriendBtnEl.setAttribute("aria-disabled", String(!isSignedIn));
+      }
+      updateFriendRequestsSwitchUI();
 
       applyFavoriteColorTheme();
     }
@@ -3359,6 +4659,20 @@
         sorted.sort((a, b) => (b.avgAccuracy - a.avgAccuracy) || (b.rounds - a.rounds));
       } else {
         sorted.sort((a, b) => (b.bestStreak - a.bestStreak) || (b.unlockedCount - a.unlockedCount));
+      }
+
+      // Calcola sempre e mostra nella Home la posizione mondiale per collezionismo colori
+      const homeRankEl = document.getElementById("homeGlobalRankVal");
+      if (homeRankEl) {
+        if (currentCloudUser && cachedLeaderboardDocs.length > 0) {
+          const byUnlocked = [...cachedLeaderboardDocs].sort(
+            (a, b) => (b.unlockedCount - a.unlockedCount) || (b.avgAccuracy - a.avgAccuracy)
+          );
+          const colIdx = byUnlocked.findIndex((e) => e.uid === currentCloudUser.uid);
+          homeRankEl.textContent = colIdx >= 0 ? `#${colIdx + 1}` : "#—";
+        } else {
+          homeRankEl.textContent = "#—";
+        }
       }
 
       if (myRankBadge) {
@@ -4044,6 +5358,7 @@
           updateProfileAccountUI();
           if (user) {
             await pullAndMergeCloudData(user);
+            fetchGlobalLeaderboardData();
           } else {
             fetchGlobalLeaderboardData();
           }
@@ -4058,7 +5373,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       loadLocalProfilePrefs();
-      initFirebaseService();
+      firebaseReady.then((ok) => { if (ok) initFirebaseService(); });
       updateProfileAccountUI();
 
       const accountModal = document.getElementById("accountProfileModal");
@@ -4075,9 +5390,22 @@
 
       const UI_TRANSLATIONS = {
         it: {
+          brandTitle: "Colore RGB",
           playTitle: "Gioca",
           playSubtitle: "Memorizza e ricrea il colore",
           collectionTitle: "Collezione",
+          homeLabel: "Home",
+          bestLabel: "Record",
+          roundsLabel: "Round",
+          topLabel: "Top",
+          settingsShortLabel: "Opzioni",
+          accountLabel: "Account",
+          sliders3: "3 cursori",
+          sliders4: "4 cursori",
+          coreModeRgb: "Luce · 3",
+          coreModeRyb: "Pigmenti · 4",
+          metaRgb: "RGB · 0 – 255",
+          metaRyb: "RYB · pittore + nero/bianco",
           memorizeLabel: "Memorizza",
           skipBtn: "Ricrea ora",
           confirmBtn: "Conferma",
@@ -4086,13 +5414,41 @@
           settingsBtn: "Impostazioni",
           settingsTitle: "Impostazioni di Gioco",
           settingsSubtitle: "Lingua interfaccia (pronto per future opzioni come audio e volumi)",
+          settingsModalTitle: "Impostazioni",
+          settingsModalDesc: "Scegli la lingua dell'interfaccia di gioco",
+          settingsModalFuture: "Altre opzioni (audio, vibrazione, accessibilità) arriveranno qui.",
           langLabel: "Lingua / Language",
-          langDesc: "Passa tra Italiano e Inglese"
+          langDesc: "Passa tra Italiano e Inglese",
+          portraitTitle: "Ruota il telefono in verticale",
+          portraitDesc: "Colore RGB è pensato per l'uso verticale",
+          tipAvg: "Media precisione",
+          tipStreak: "Streak attiva (≥90%)",
+          tipUnlocked: "Colori sbloccati",
+          tipBest: "Punteggio migliore",
+          tipRounds: "Round giocati",
+          tipTop: "Classifiche Globali",
+          tipSettings: "Impostazioni",
+          tipAccount: "Account e Amici",
+          tipCore: "Tocca per iniziare a giocare",
+          closeSettingsAria: "Chiudi impostazioni"
         },
         en: {
+          brandTitle: "RGB Color",
           playTitle: "Play",
           playSubtitle: "Memorize and recreate the color",
           collectionTitle: "Collection",
+          homeLabel: "Home",
+          bestLabel: "Best",
+          roundsLabel: "Rounds",
+          topLabel: "Top",
+          settingsShortLabel: "Options",
+          accountLabel: "Account",
+          sliders3: "3 sliders",
+          sliders4: "4 sliders",
+          coreModeRgb: "Light · 3",
+          coreModeRyb: "Pigment · 4",
+          metaRgb: "RGB · 0 – 255",
+          metaRyb: "RYB · painter + black/white",
           memorizeLabel: "Memorize",
           skipBtn: "Recreate now",
           confirmBtn: "Confirm",
@@ -4101,10 +5457,38 @@
           settingsBtn: "Settings",
           settingsTitle: "Game Settings",
           settingsSubtitle: "Interface language (ready for future options like sound & volume)",
+          settingsModalTitle: "Settings",
+          settingsModalDesc: "Choose the game interface language",
+          settingsModalFuture: "More options (sound, haptics, accessibility) will appear here.",
           langLabel: "Language / Lingua",
-          langDesc: "Switch between Italian and English"
+          langDesc: "Switch between Italian and English",
+          portraitTitle: "Rotate your phone vertically",
+          portraitDesc: "RGB Color is designed for portrait play",
+          tipAvg: "Average accuracy",
+          tipStreak: "Active streak (≥90%)",
+          tipUnlocked: "Unlocked colors",
+          tipBest: "Best score",
+          tipRounds: "Rounds played",
+          tipTop: "Global Leaderboards",
+          tipSettings: "Settings",
+          tipAccount: "Account & Friends",
+          tipCore: "Tap to start playing",
+          closeSettingsAria: "Close settings"
         }
       };
+
+      function refreshModeUiText() {
+        const isEn = currentUiLang === "en";
+        const isRyb = typeof activeGamut !== "undefined" && activeGamut === "ryb";
+        const modeBadge = document.getElementById("homeModeBadge");
+        const modeBadgeText = document.getElementById("homeModeBadgeText");
+        if (modeBadge) modeBadge.classList.toggle("is-ryb", isRyb);
+        if (modeBadgeText) {
+          modeBadgeText.textContent = isRyb
+            ? (isEn ? "RYB · Painter pigments" : "RYB · Pigmenti pittore")
+            : (isEn ? "RGB · Additive light" : "RGB · Luce additiva");
+        }
+      }
 
       function applyUiLanguage(lang) {
         currentUiLang = lang === "en" ? "en" : "it";
@@ -4112,9 +5496,57 @@
         try { window.localStorage.setItem(LANG_STORAGE_KEY, currentUiLang); } catch (e) {}
 
         const t = UI_TRANSLATIONS[currentUiLang];
+        const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        const setTitle = (id, val) => { const el = document.getElementById(id); if (el) el.setAttribute("title", val); };
+
+        setText("homeBrandTitle", t.brandTitle);
+        setText("dockHomeLabel", t.homeLabel);
+        setText("homeBestLabel", t.bestLabel);
+        setText("homeRoundsLabel", t.roundsLabel);
+        setText("homeTopLabel", t.topLabel);
+        setText("homeSettingsLabel", t.settingsShortLabel);
+        setText("homeAccountLabel", t.accountLabel);
+        setText("homeRgbSubLabel", t.sliders3);
+        setText("homeRybSubLabel", t.sliders4);
+        setText("portraitGuardTitle", t.portraitTitle);
+        setText("portraitGuardDesc", t.portraitDesc);
+        setText("settingsModalTitle", t.settingsModalTitle);
+        setText("settingsModalLangLabel", t.langLabel);
+        setText("settingsModalLangDesc", t.settingsModalDesc);
+        setText("settingsModalFutureNote", t.settingsModalFuture);
+        setText("settingsLobbyTitle", "Lobby");
+        setText("settingsLobbyDesc", currentUiLang === "en" ? "Choose RGB style or your favorite color theme" : "Scegli tra stile RGB o il tema del tuo colore preferito");
+        setText("settingsLobbyCustomLabel", currentUiLang === "en" ? "Custom" : "Personalizzato");
+        setText("homeFavCardBackTitle", currentUiLang === "en" ? "Favorite Color" : "Colore Preferito");
+        setText("homeFavCardChangeBtn", currentUiLang === "en" ? "Change color" : "Cambia colore");
+        setText("accountModalTitleText", currentUiLang === "en" ? "Profile" : "Profilo");
+        setText("accountStatsSectionLabel", currentUiLang === "en" ? "Stats" : "Statistiche");
+        setText("friendsSectionTitle", currentUiLang === "en" ? "Friends & Trades" : "Amici & Scambi");
+        setText("friendsSectionSubtitle", currentUiLang === "en" ? "Collections and trades with friends" : "Collezioni e scambi con i tuoi amici");
+        setText("friendsAuthLockTitle", currentUiLang === "en" ? "Sign in required" : "Accesso richiesto");
+        setText("friendsAuthLockText", currentUiLang === "en" ? "Sign in with Google to send friend requests" : "Accedi con Google per inviare richieste di amicizia");
+        setText("friendsAuthLockSignInBtn", currentUiLang === "en" ? "Sign in" : "Accedi");
+        const friendSearchPh = document.getElementById("friendSearchInput");
+        if (friendSearchPh) friendSearchPh.placeholder = currentUiLang === "en" ? "Username or player ID..." : "Nome utente o ID giocatore...";
+        setText("sendFriendRequestBtn", currentUiLang === "en" ? "Send request" : "Invia richiesta");
+
+        setTitle("homeStatsBubbleBtn", t.tipAvg);
+        setTitle("homeRankHudBtn", currentUiLang === "en" ? "World color collector rank" : "Posizione mondiale collezionismo colori");
+        setTitle("homeStreakBubbleBtn", t.tipStreak);
+        setTitle("homeBestBubbleBtn", t.tipBest);
+        setTitle("homeRoundsBubbleBtn", t.tipRounds);
+        setTitle("homeLeaderboardBtn", t.tipTop);
+        setTitle("homeSettingsBtn", t.tipSettings);
+        setTitle("homeAccountBtn", t.tipAccount);
+
+        const closeSettingsBtn = document.getElementById("closeSettingsModalBtn");
+        if (closeSettingsBtn) closeSettingsBtn.setAttribute("aria-label", t.closeSettingsAria);
+
+        const colHeaderH2 = document.querySelector("#phaseCollection h2");
+        if (colHeaderH2) colHeaderH2.textContent = t.collectionTitle;
+
         const playTitleEl = document.querySelector("#startBtn .text-3xl");
-        const playSubEl = document.querySelector("#startBtn .font-mono-code.text-zinc-600");
-        const colTitleEl = document.querySelector("#openCollectionBtn .text-sm");
+        const colTitleEl = document.querySelector("#openCollectionBtn .sector-dock-label");
         const memLabelEl = document.querySelector("#phaseMemorize .uppercase");
         const skipBtnEl = document.getElementById("skipBtn");
         const confirmBtnEl = document.getElementById("confirmBtn");
@@ -4127,9 +5559,11 @@
         const langDescEl = document.getElementById("languageSettingDesc");
         const itBtn = document.getElementById("langSelectItBtn");
         const enBtn = document.getElementById("langSelectEnBtn");
+        const modalItBtn = document.getElementById("settingsModalLangItBtn");
+        const modalEnBtn = document.getElementById("settingsModalLangEnBtn");
+        const modalPill = document.getElementById("settingsModalLangPill");
 
         if (playTitleEl) playTitleEl.textContent = t.playTitle;
-        if (playSubEl) playSubEl.textContent = t.playSubtitle;
         if (colTitleEl) colTitleEl.textContent = t.collectionTitle;
         if (memLabelEl) memLabelEl.textContent = t.memorizeLabel;
         if (skipBtnEl) skipBtnEl.textContent = t.skipBtn;
@@ -4151,12 +5585,37 @@
             itBtn.className = "smooth-action-btn px-2.5 py-1 rounded-lg text-zinc-300 hover:text-white cursor-pointer";
           }
         }
+        if (modalItBtn && modalEnBtn) {
+          const isEn = currentUiLang === "en";
+          modalItBtn.classList.toggle("is-selected", !isEn);
+          modalEnBtn.classList.toggle("is-selected", isEn);
+          modalItBtn.setAttribute("aria-checked", String(!isEn));
+          modalEnBtn.setAttribute("aria-checked", String(isEn));
+          if (modalPill) modalPill.style.transform = isEn ? "translateX(calc(100% + 4px))" : "translateX(0px)";
+        }
+        if (!currentCloudUser) {
+          const guestEmail = document.getElementById("accountEmailText");
+          if (guestEmail) {
+            guestEmail.textContent = currentUiLang === "en"
+              ? "Sign in with Google to sync progress, friends and favorite color"
+              : "Accedi con Google per sincronizzare progressi, amici e colore preferito";
+          }
+        }
+        updateFriendRequestsSwitchUI();
+        applyFavoriteColorTheme();
+        refreshModeUiText();
       }
+
+      window.getUiLang = () => currentUiLang;
+      window.applyUiLanguage = applyUiLanguage;
+      window.refreshModeUiText = refreshModeUiText;
 
       const toggleSettingsBtn = document.getElementById("toggleAccountSettingsBtn");
       const settingsDrawer = document.getElementById("accountSettingsDrawer");
       const langSelectItBtn = document.getElementById("langSelectItBtn");
       const langSelectEnBtn = document.getElementById("langSelectEnBtn");
+      const settingsModalLangItBtn = document.getElementById("settingsModalLangItBtn");
+      const settingsModalLangEnBtn = document.getElementById("settingsModalLangEnBtn");
 
       if (toggleSettingsBtn && settingsDrawer) {
         toggleSettingsBtn.addEventListener("click", () => {
@@ -4172,7 +5631,45 @@
       if (langSelectEnBtn) {
         langSelectEnBtn.addEventListener("click", () => applyUiLanguage("en"));
       }
+      if (settingsModalLangItBtn) {
+        settingsModalLangItBtn.addEventListener("click", () => applyUiLanguage("it"));
+      }
+      if (settingsModalLangEnBtn) {
+        settingsModalLangEnBtn.addEventListener("click", () => applyUiLanguage("en"));
+      }
+      const LOBBY_THEME_KEY = "rgb_calib_lobby_theme_v1";
+      let currentLobbyTheme = "rgb";
+      try {
+        const savedLobby = window.localStorage.getItem(LOBBY_THEME_KEY);
+        if (savedLobby === "custom" || savedLobby === "rgb") currentLobbyTheme = savedLobby;
+      } catch (e) {}
+
+      function applyLobbyThemePref(pref) {
+        currentLobbyTheme = pref === "custom" ? "custom" : "rgb";
+        try { window.localStorage.setItem(LOBBY_THEME_KEY, currentLobbyTheme); } catch (e) {}
+        const rgbBtn = document.getElementById("settingsLobbyRgbBtn");
+        const customBtn = document.getElementById("settingsLobbyCustomBtn");
+        const pill = document.getElementById("settingsLobbyPill");
+        const isCustom = currentLobbyTheme === "custom";
+        if (rgbBtn && customBtn) {
+          rgbBtn.classList.toggle("is-selected", !isCustom);
+          customBtn.classList.toggle("is-selected", isCustom);
+          rgbBtn.setAttribute("aria-checked", String(!isCustom));
+          customBtn.setAttribute("aria-checked", String(isCustom));
+          if (pill) pill.style.transform = isCustom ? "translateX(calc(100% + 4px))" : "translateX(0px)";
+        }
+        applyFavoriteColorTheme();
+      }
+      window.getLobbyThemePref = () => currentLobbyTheme;
+      window.applyLobbyThemePref = applyLobbyThemePref;
+
+      const settingsLobbyRgbBtn = document.getElementById("settingsLobbyRgbBtn");
+      const settingsLobbyCustomBtn = document.getElementById("settingsLobbyCustomBtn");
+      if (settingsLobbyRgbBtn) settingsLobbyRgbBtn.addEventListener("click", () => applyLobbyThemePref("rgb"));
+      if (settingsLobbyCustomBtn) settingsLobbyCustomBtn.addEventListener("click", () => applyLobbyThemePref("custom"));
+
       applyUiLanguage(currentUiLang);
+      applyLobbyThemePref(currentLobbyTheme);
 
       // Azioni riservate esclusivamente all'account Google simone.senini.10@gmail.com
       const devHexInput = document.getElementById("devHexInput");
@@ -4677,7 +6174,15 @@
       const signInBtn = document.getElementById("googleSignInBtn");
       if (signInBtn) {
         signInBtn.addEventListener("click", async () => {
-          if (!firebaseAuth) return;
+          if (!firebaseAuth) {
+            showAccountNotice(
+              firebaseLoaded
+                ? "Servizio di accesso in avvio, riprova tra un attimo."
+                : "Accesso non disponibile: il servizio Google/Firebase non è raggiungibile da questa pagina. Apri il gioco dal tuo sito per accedere.",
+              true
+            );
+            return;
+          }
           const provider = new GoogleAuthProvider();
           provider.setCustomParameters({ prompt: "select_account" });
           try {
@@ -4702,7 +6207,10 @@
       const signOutBtn = document.getElementById("googleSignOutBtn");
       if (signOutBtn) {
         signOutBtn.addEventListener("click", async () => {
-          if (!firebaseAuth) return;
+          if (!firebaseAuth) {
+            showAccountNotice("Nessun accesso attivo da chiudere.", true);
+            return;
+          }
           const uidBeforeSignOut = currentCloudUser?.uid || null;
           const keyBeforeSignOut = activeClaimedUsernameKey;
           if (uidBeforeSignOut && keyBeforeSignOut) {
@@ -4778,8 +6286,8 @@
         document.querySelectorAll(".friends-tab-btn").forEach((btn) => {
           const isAct = btn.dataset.friendsTab === tabName;
           btn.className = isAct
-            ? "friends-tab-btn py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-bold text-white bg-white/15 border border-white/25 transition cursor-pointer truncate"
-            : "friends-tab-btn py-2 px-2 rounded-xl font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-400 hover:text-white border border-transparent transition cursor-pointer truncate";
+            ? "friends-tab-btn acc-segmented-btn is-active px-2 font-mono-code text-[11px] border transition cursor-pointer truncate"
+            : "friends-tab-btn acc-segmented-btn px-2 font-mono-code text-[11px] font-semibold text-zinc-400 hover:text-zinc-100 border border-transparent transition cursor-pointer truncate";
         });
 
         const pList = document.getElementById("friendsPanelList");
@@ -5360,14 +6868,27 @@
         await loadFriendsAndTradesData();
       }
 
+      const friendsAuthLockSignInBtn = document.getElementById("friendsAuthLockSignInBtn");
+      if (friendsAuthLockSignInBtn) {
+        friendsAuthLockSignInBtn.addEventListener("click", () => {
+          document.getElementById("googleSignInBtn")?.click();
+        });
+      }
+
       if (toggleAllowReqBtn) {
         toggleAllowReqBtn.addEventListener("click", async () => {
+          if (!currentCloudUser || !firebaseDb) {
+            const isEn = typeof window.getUiLang === "function" && window.getUiLang() === "en";
+            showFriendsNotice(
+              isEn ? "Sign in with Google to manage friend requests." : "Accedi con Google per gestire le richieste di amicizia.",
+              true
+            );
+            return;
+          }
           allowFriendRequests = !allowFriendRequests;
           updateFriendRequestsSwitchUI();
           saveLocalProfilePrefs();
-          if (currentCloudUser && firebaseDb) {
-            await syncProgressToCloud();
-          }
+          await syncProgressToCloud();
           showFriendsNotice(
             allowFriendRequests
               ? "Richieste di amicizia in arrivo abilitate."
@@ -5429,14 +6950,15 @@
   <!-- MOTORE PRINCIPALE DEL GIOCO E COLLEZIONE 16.777.216 COLORI -->
   <script>
     const GAMUTS = {
-      srgb: { id: "srgb", label: "8-bit sRGB", badge: "8-bit", rangeHint: "0 – 255", maxVal: 255, defaultVal: 128 },
-      p3: { id: "p3", label: "Display P3", badge: "P3", rangeHint: "0 – 255 HDR", maxVal: 255, defaultVal: 128 },
-      deep10: { id: "deep10", label: "10-bit Deep", badge: "10-bit", rangeHint: "0 – 1023", maxVal: 1023, defaultVal: 512 }
+      srgb: { id: "srgb", label: "RGB", badge: "RGB", rangeHint: "0 – 255", maxVal: 255, defaultVal: 128 },
+      ryb: { id: "ryb", label: "RYB", badge: "RYB", rangeHint: "pittore + nero/bianco", maxVal: 255, defaultVal: 0 }
     };
 
     let activeGamut = "srgb";
     let target = { r: 0, g: 0, b: 0 };
     let guess = { r: 128, g: 128, b: 128 };
+    let sliderState = { R: 128, G: 128, B: 128, W: 128 };
+    let rybTarget = null;
     let timerInterval = null;
     let rounds = 0;
     let totalScore = 0;
@@ -6058,9 +7580,9 @@
     }
 
     function unlockOriginalTargetColor(r, g, b, gamutId) {
-      const r8 = gamutId === "deep10" ? Math.round((r / 1023) * 255) : Math.round(r);
-      const g8 = gamutId === "deep10" ? Math.round((g / 1023) * 255) : Math.round(g);
-      const b8 = gamutId === "deep10" ? Math.round((b / 1023) * 255) : Math.round(b);
+      const r8 = Math.round(r);
+      const g8 = Math.round(g);
+      const b8 = Math.round(b);
       const intVal = rgbToInt(r8, g8, b8);
       const isNew = !unlockedSet.has(intVal);
       if (isNew) {
@@ -6087,6 +7609,10 @@
       if (menuProgressBar) menuProgressBar.style.width = `${unlockedSet.size === 0 ? 0 : Math.max(4, Math.min(100, pct))}%`;
       const statUnlockedEl = document.getElementById("statUnlockedTotal");
       if (statUnlockedEl) statUnlockedEl.textContent = unlockedSet.size.toLocaleString("it-IT");
+      const homeUnlockedShortEl = document.getElementById("homeUnlockedShort");
+      if (homeUnlockedShortEl) homeUnlockedShortEl.textContent = unlockedSet.size.toLocaleString("it-IT");
+      const dockUnlockedBadgeEl = document.getElementById("dockUnlockedBadge");
+      if (dockUnlockedBadgeEl) dockUnlockedBadgeEl.textContent = unlockedSet.size > 999 ? "999+" : String(unlockedSet.size);
     }
 
     function updatePlayerStatsUI() {
@@ -6101,13 +7627,27 @@
       const headerStreakPill = document.getElementById("headerStreakPill");
       const headerStreakVal = document.getElementById("headerStreakVal");
       const headerStreakFlame = document.getElementById("headerStreakFlame");
+      const homeAvgValEl = document.getElementById("homeAvgVal");
+      const homeStreakValEl = document.getElementById("homeStreakVal");
+      const homeStreakFlameEl = document.getElementById("homeStreakFlame");
+      const homeBestScoreValEl = document.getElementById("homeBestScoreVal");
+      const homeRoundsValEl = document.getElementById("homeRoundsVal");
       if (avgHeaderEl) avgHeaderEl.textContent = avgText;
+      if (homeAvgValEl) homeAvgValEl.textContent = avgText;
       if (roundsEl) roundsEl.textContent = `${rounds} round`;
+      if (homeRoundsValEl) homeRoundsValEl.textContent = `${rounds}`;
       if (avgDetailEl) avgDetailEl.textContent = avgText;
       if (bestEl) bestEl.textContent = bestText;
+      if (homeBestScoreValEl) homeBestScoreValEl.textContent = bestScore !== null ? `${Math.round(bestScore)}%` : "-";
       if (curStreakEl) curStreakEl.textContent = `${currentStreak} 🔥`;
       if (bestStreakEl) bestStreakEl.textContent = `${bestStreak}`;
       if (headerStreakVal) headerStreakVal.textContent = `${currentStreak}`;
+      if (homeStreakValEl) homeStreakValEl.textContent = `${currentStreak}`;
+      if (homeStreakFlameEl) {
+        homeStreakFlameEl.className = currentStreak > 0
+          ? "text-xs transition-all drop-shadow-[0_0_8px_rgba(251,191,36,0.85)]"
+          : "text-xs grayscale opacity-55 transition-all";
+      }
       if (headerStreakPill && headerStreakFlame) {
         if (currentStreak > 0) {
           headerStreakPill.className = "inline-flex items-center gap-0.5 text-amber-300 transition-colors";
@@ -6504,24 +8044,77 @@
       }
     }
 
+    // ---- Modello RYB (pittore): Rosso / Giallo / Blu + cursore Nero↔Bianco ----
+    // Interpolazione trilineare tra gli 8 vertici del cubo RYB (Gosset & Tarr).
+    // Indice vertice = R*4 + Y*2 + B
+    const RYB_CORNERS = [
+      [1.000, 1.000, 1.000], // 000 bianco (nessun pigmento)
+      [0.163, 0.373, 0.600], // 001 blu
+      [1.000, 1.000, 0.000], // 010 giallo
+      [0.000, 0.660, 0.200], // 011 verde
+      [1.000, 0.000, 0.000], // 100 rosso
+      [0.500, 0.000, 0.500], // 101 viola
+      [1.000, 0.500, 0.000], // 110 arancio
+      [0.200, 0.094, 0.000]  // 111 tutti i pigmenti (marrone scuro)
+    ];
+
+    // rv, yv, bv: 0..255 (quantità di pigmento) · wv: 0 = nero, 128 = neutro, 255 = bianco
+    function rybToRgb(rv, yv, bv, wv) {
+      const smooth = (v) => {
+        const x = Math.max(0, Math.min(1, v / 255));
+        return x * x * (3 - 2 * x);
+      };
+      const x = smooth(rv), y = smooth(yv), z = smooth(bv);
+      const out = [0, 0, 0];
+      for (let i = 0; i < 8; i++) {
+        const w = ((i & 4) ? x : 1 - x) * ((i & 2) ? y : 1 - y) * ((i & 1) ? z : 1 - z);
+        out[0] += RYB_CORNERS[i][0] * w;
+        out[1] += RYB_CORNERS[i][1] * w;
+        out[2] += RYB_CORNERS[i][2] * w;
+      }
+      const t = Math.max(-1, Math.min(1, (wv - 128) / 127));
+      const k = Math.abs(t);
+      const end = t < 0 ? 0 : 1;
+      return {
+        r: Math.round((out[0] * (1 - k) + end * k) * 255),
+        g: Math.round((out[1] * (1 - k) + end * k) * 255),
+        b: Math.round((out[2] * (1 - k) + end * k) * 255)
+      };
+    }
+
+    function rgbFromSliders(st) {
+      if (activeGamut === "ryb") return rybToRgb(st.R, st.G, st.B, st.W);
+      return { r: st.R, g: st.G, b: st.B };
+    }
+
+    function computeGuessFromSliders() {
+      guess = rgbFromSliders(sliderState);
+    }
+
+    function getSliderDefaults() {
+      return activeGamut === "ryb"
+        ? { R: 0, G: 0, B: 0, W: 128 }
+        : { R: 128, G: 128, B: 128, W: 128 };
+    }
+
+    function rndInt(n) {
+      return Math.floor(Math.random() * n);
+    }
+
     function toCssColor(r, g, b, gamutId = activeGamut) {
       const maxVal = GAMUTS[gamutId].maxVal;
-      if (gamutId === "p3") return `color(display-p3 ${(r / maxVal).toFixed(4)} ${(g / maxVal).toFixed(4)} ${(b / maxVal).toFixed(4)})`;
-      if (gamutId === "deep10") return `rgb(${Math.round((r / maxVal) * 255)}, ${Math.round((g / maxVal) * 255)}, ${Math.round((b / maxVal) * 255)})`;
       return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
     }
 
     function formatHex(r, g, b, gamutId = activeGamut) {
       const maxVal = GAMUTS[gamutId].maxVal;
-      const r8 = gamutId === "deep10" ? Math.round((r / maxVal) * 255) : Math.round(r);
-      const g8 = gamutId === "deep10" ? Math.round((g / maxVal) * 255) : Math.round(g);
-      const b8 = gamutId === "deep10" ? Math.round((b / maxVal) * 255) : Math.round(b);
+      const r8 = Math.round(r);
+      const g8 = Math.round(g);
+      const b8 = Math.round(b);
       return `#${r8.toString(16).padStart(2, "0")}${g8.toString(16).padStart(2, "0")}${b8.toString(16).padStart(2, "0")}`.toUpperCase();
     }
 
     function formatRgbLabel(r, g, b, gamutId = activeGamut) {
-      if (gamutId === "p3") return `p3(${r}, ${g}, ${b})`;
-      if (gamutId === "deep10") return `10b(${r}, ${g}, ${b})`;
       return `rgb(${r}, ${g}, ${b})`;
     }
 
@@ -6535,20 +8128,38 @@
       if (!GAMUTS[gamutId]) return;
       activeGamut = gamutId;
       const cfg = GAMUTS[gamutId];
-      const gamutOrder = ["srgb", "p3", "deep10"];
+      const isRyb = gamutId === "ryb";
+      const gamutOrder = ["srgb", "ryb"];
       const idx = Math.max(0, gamutOrder.indexOf(gamutId));
       const slidingPill = document.getElementById("gamutSlidingPill");
       if (slidingPill) slidingPill.style.transform = `translateX(calc(${idx * 100}% + ${idx * 4}px))`;
       document.querySelectorAll(".gamut-option").forEach((btn) => btn.classList.toggle("is-selected", btn.dataset.gamut === gamutId));
-      const startMeta = document.getElementById("startBtnMeta");
-      if (startMeta) startMeta.textContent = `${cfg.label} · ${cfg.rangeHint}`;
-      ["R", "G", "B"].forEach((ch) => {
+      // Exposes rarity helper cleanly for the Home 3D card and refreshes RGB/RYB badge
+      window.getGameColorRarity = getColorRarity;
+      if (typeof window.refreshModeUiText === "function") window.refreshModeUiText();
+
+      // Il secondo cursore è Verde in RGB e Giallo in RYB; il quarto (Nero–Bianco) esiste solo in RYB
+      const lblG = document.getElementById("lblG");
+      const dotG = document.getElementById("dotG");
+      if (lblG) lblG.textContent = isRyb ? "Y" : "G";
+      if (dotG) dotG.style.backgroundColor = isRyb ? "#facc15" : "#34d399";
+      document.querySelectorAll('button[data-step-ch="G"]').forEach((btn) => {
+        const up = Number(btn.dataset.stepDir) > 0;
+        btn.setAttribute("aria-label", (up ? "Aumenta " : "Riduci ") + (isRyb ? "Giallo" : "Verde"));
+      });
+      const panelW = document.getElementById("panelW");
+      if (panelW) panelW.classList.toggle("hidden", !isRyb);
+      const slidersCol = document.getElementById("slidersCol");
+      if (slidersCol) slidersCol.classList.toggle("four-sliders", isRyb);
+
+      sliderState = Object.assign({}, getSliderDefaults());
+      ["R", "G", "B", "W"].forEach((ch) => {
         const slider = document.getElementById(`range${ch}`);
         const numInput = document.getElementById(`num${ch}`);
-        if (slider) { slider.max = cfg.maxVal; slider.value = cfg.defaultVal; }
-        if (numInput) { numInput.max = cfg.maxVal; numInput.value = cfg.defaultVal; }
+        if (slider) { slider.max = cfg.maxVal; slider.value = sliderState[ch]; }
+        if (numInput) { numInput.max = cfg.maxVal; numInput.value = sliderState[ch]; }
       });
-      guess = { r: cfg.defaultVal, g: cfg.defaultVal, b: cfg.defaultVal };
+      computeGuessFromSliders();
     }
 
     function clearVictoryCelebration() {
@@ -6608,7 +8219,7 @@
       clearVictoryCelebration();
       const headerMenuBtn = document.getElementById("headerMenuBtn");
       const mainAppHeader = document.getElementById("mainAppHeader");
-      if (mainAppHeader) mainAppHeader.classList.toggle("hidden", phaseId === "phaseCollection");
+      if (mainAppHeader) mainAppHeader.classList.toggle("hidden", phaseId === "phaseCollection" || phaseId === "phaseStart");
       if (headerMenuBtn) {
         if (phaseId === "phaseStart" || phaseId === "phaseCollection") {
           headerMenuBtn.classList.add("hidden"); headerMenuBtn.classList.remove("inline-flex");
@@ -6657,7 +8268,14 @@
       clearVictoryCelebration();
       const maxVal = GAMUTS[activeGamut].maxVal;
       const defaultVal = GAMUTS[activeGamut].defaultVal;
-      target = { r: Math.floor(Math.random() * (maxVal + 1)), g: Math.floor(Math.random() * (maxVal + 1)), b: Math.floor(Math.random() * (maxVal + 1)) };
+      if (activeGamut === "ryb") {
+        // 60% dei round con luminosità neutra, così escono più colori vivaci
+        rybTarget = { R: rndInt(256), G: rndInt(256), B: rndInt(256), W: Math.random() < 0.6 ? 128 : rndInt(256) };
+        target = rybToRgb(rybTarget.R, rybTarget.G, rybTarget.B, rybTarget.W);
+      } else {
+        rybTarget = null;
+        target = { r: Math.floor(Math.random() * (maxVal + 1)), g: Math.floor(Math.random() * (maxVal + 1)), b: Math.floor(Math.random() * (maxVal + 1)) };
+      }
       const targetCardFace = document.getElementById("targetCardFace");
       const memoryFlipCard = document.getElementById("memoryFlipCard");
       const timerFill = document.getElementById("timerFill");
@@ -6677,21 +8295,22 @@
       }, 50);
     }
 
-    function goToGuessPhase(defaultVal = GAMUTS[activeGamut].defaultVal) {
+    function goToGuessPhase() {
       clearInterval(timerInterval);
       document.getElementById("memoryFlipCard").classList.remove("flipped");
-      guess = { r: defaultVal, g: defaultVal, b: defaultVal };
-      ["R", "G", "B"].forEach((ch) => {
-        document.getElementById(`range${ch}`).value = defaultVal;
-        document.getElementById(`num${ch}`).value = defaultVal;
+      sliderState = Object.assign({}, getSliderDefaults());
+      ["R", "G", "B", "W"].forEach((ch) => {
+        document.getElementById(`range${ch}`).value = sliderState[ch];
+        document.getElementById(`num${ch}`).value = sliderState[ch];
       });
+      computeGuessFromSliders();
       updateLiveColor();
       showPhase("phaseGuess");
     }
 
     function updateLiveColor() {
       const { r, g, b } = guess;
-      const cssColor = toCssColor(r, g, b, activeGamut);
+      const cssColor = toCssColor(r, g, b);
       const contrast = getContrastBadgeColors(r, g, b, activeGamut);
       const livePreview = document.getElementById("livePreview");
       const liveHexBadge = document.getElementById("liveHexBadge");
@@ -6703,9 +8322,19 @@
       liveRgbBadge.textContent = formatRgbLabel(r, g, b, activeGamut);
       liveRgbBadge.style.background = contrast.bg;
       liveRgbBadge.style.color = contrast.text;
-      document.getElementById("rangeR").style.background = `linear-gradient(90deg, ${toCssColor(0, g, b, activeGamut)}, ${toCssColor(GAMUTS[activeGamut].maxVal, g, b, activeGamut)})`;
-      document.getElementById("rangeG").style.background = `linear-gradient(90deg, ${toCssColor(r, 0, b, activeGamut)}, ${toCssColor(r, GAMUTS[activeGamut].maxVal, b, activeGamut)})`;
-      document.getElementById("rangeB").style.background = `linear-gradient(90deg, ${toCssColor(r, g, 0, activeGamut)}, ${toCssColor(r, g, GAMUTS[activeGamut].maxVal, activeGamut)})`;
+
+      // Gradiente dietro ogni cursore: mostra come cambia il colore muovendo solo quel cursore
+      const isRyb = activeGamut === "ryb";
+      const stops = isRyb ? [0, 64, 128, 192, 255] : [0, 255];
+      ["R", "G", "B", "W"].forEach((ch) => {
+        if (ch === "W" && !isRyb) return;
+        const colors = stops.map((v) => {
+          const c = rgbFromSliders({ ...sliderState, [ch]: v });
+          return toCssColor(c.r, c.g, c.b);
+        });
+        const el = document.getElementById(`range${ch}`);
+        if (el) el.style.background = `linear-gradient(90deg, ${colors.join(", ")})`;
+      });
     }
 
     function bindChannelInputs(channel) {
@@ -6717,7 +8346,8 @@
         let val = parseInt(rawVal, 10);
         if (isNaN(val)) val = 0;
         val = Math.max(0, Math.min(maxVal, val));
-        guess[key] = val;
+        sliderState[channel] = val;
+        computeGuessFromSliders();
         rangeEl.value = val;
         numEl.value = val;
         updateLiveColor();
@@ -6729,7 +8359,7 @@
         const stepDelta = Number(stepBtn.dataset.stepDir) || 0;
         let holdTimeout = null, holdInterval = null;
         const stopHold = () => { clearTimeout(holdTimeout); clearInterval(holdInterval); };
-        const stepOnce = () => applyValue((guess[key] || 0) + stepDelta);
+        const stepOnce = () => applyValue((sliderState[channel] || 0) + stepDelta);
         stepBtn.addEventListener("pointerdown", (e) => {
           if (e.button !== undefined && e.button !== 0) return;
           e.preventDefault(); stepOnce(); stopHold();
@@ -6760,9 +8390,9 @@
       const unlockedToast = document.getElementById("unlockedToastBadge");
       const unlockedToastText = document.getElementById("unlockedToastText");
       const roundRarityBadge = document.getElementById("roundRarityBadge");
-      const r8Target = activeGamut === "deep10" ? Math.round((target.r / 1023) * 255) : Math.round(target.r);
-      const g8Target = activeGamut === "deep10" ? Math.round((target.g / 1023) * 255) : Math.round(target.g);
-      const b8Target = activeGamut === "deep10" ? Math.round((target.b / 1023) * 255) : Math.round(target.b);
+      const r8Target = Math.round(target.r);
+      const g8Target = Math.round(target.g);
+      const b8Target = Math.round(target.b);
       const targetRarity = getColorRarity(r8Target, g8Target, b8Target);
 
       if (roundRarityBadge) { roundRarityBadge.textContent = `Rarità: ${targetRarity.shortLabel}`; roundRarityBadge.className = targetRarity.roundClass; }
@@ -6784,9 +8414,15 @@
       document.getElementById("perfectBadge").classList.toggle("hidden", accuracy !== 100);
 
       const formatDelta = (label, diff) => diff === 0 ? `${label} 0` : (diff > 0 ? `${label} +${diff}` : `${label} ${diff}`);
-      document.getElementById("deltaR").textContent = formatDelta("R", dR);
-      document.getElementById("deltaG").textContent = formatDelta("G", dG);
-      document.getElementById("deltaB").textContent = formatDelta("B", dB);
+      const isRybRound = activeGamut === "ryb" && rybTarget;
+      document.getElementById("deltaR").textContent = formatDelta("R", isRybRound ? sliderState.R - rybTarget.R : dR);
+      document.getElementById("deltaG").textContent = formatDelta(isRybRound ? "Y" : "G", isRybRound ? sliderState.G - rybTarget.G : dG);
+      document.getElementById("deltaB").textContent = formatDelta("B", isRybRound ? sliderState.B - rybTarget.B : dB);
+      const deltaWEl = document.getElementById("deltaW");
+      if (deltaWEl) {
+        deltaWEl.classList.toggle("hidden", !isRybRound);
+        if (isRybRound) deltaWEl.textContent = formatDelta("N/B", sliderState.W - rybTarget.W);
+      }
 
       const origCard = document.getElementById("origResultCard");
       const userCard = document.getElementById("userResultCard");
@@ -6804,7 +8440,7 @@
     hydrateLocalStatsOnBoot();
     updatePlayerStatsUI();
     selectGamut("srgb");
-    bindChannelInputs("R"); bindChannelInputs("G"); bindChannelInputs("B");
+    bindChannelInputs("R"); bindChannelInputs("G"); bindChannelInputs("B"); bindChannelInputs("W");
 
     document.querySelectorAll(".gamut-option").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); selectGamut(btn.dataset.gamut); }));
     const startHeroEl = document.getElementById("startBtn");
@@ -7056,6 +8692,142 @@
     document.getElementById("confirmBtn").addEventListener("click", evaluateGuess);
     document.getElementById("nextRoundBtn").addEventListener("click", startNewRound);
     document.getElementById("changeGamutBtn").addEventListener("click", () => { clearVictoryCelebration(); showPhase("phaseStart"); });
+
+    // Interazioni 3D (tilt puntatore, flip animato e burst RGB al click) sulla Carta Colore Preferito
+    const homeFavStage = document.getElementById("homeFavCardStage");
+    const homeFavCard3d = document.getElementById("homeFavCard3d");
+    const homeFavCardChangeBtn = document.getElementById("homeFavCardChangeBtn");
+    if (homeFavStage && homeFavCard3d) {
+      let burstTimer = null;
+      let popTimer = null;
+
+      const triggerFavCardClickAnim = () => {
+        const isFlipped = homeFavCard3d.classList.toggle("is-flipped");
+        homeFavCard3d.style.setProperty("--pop-y", isFlipped ? "180deg" : "0deg");
+        homeFavCard3d.classList.remove("is-clicked-pop");
+        void homeFavCard3d.offsetWidth;
+        homeFavCard3d.classList.add("is-clicked-pop");
+        clearTimeout(popTimer);
+        popTimer = setTimeout(() => homeFavCard3d.classList.remove("is-clicked-pop"), 220);
+
+        homeFavStage.classList.remove("is-bursting");
+        void homeFavStage.offsetWidth;
+        homeFavStage.classList.add("is-bursting");
+        clearTimeout(burstTimer);
+        burstTimer = setTimeout(() => homeFavStage.classList.remove("is-bursting"), 650);
+      };
+
+      homeFavCard3d.addEventListener("click", (e) => {
+        if (e.target.closest("#homeFavCardChangeBtn")) return;
+        triggerFavCardClickAnim();
+      });
+      homeFavCard3d.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerFavCardClickAnim();
+        }
+      });
+
+      const handleCardMove = (clientX, clientY) => {
+        const rect = homeFavStage.getBoundingClientRect();
+        const px = Math.min(1, Math.max(0, (clientX - rect.left) / Math.max(1, rect.width)));
+        const py = Math.min(1, Math.max(0, (clientY - rect.top) / Math.max(1, rect.height)));
+        const rotY = (px - 0.5) * 24;
+        const rotX = (0.5 - py) * 20;
+        homeFavStage.classList.add("is-pointer-active");
+        homeFavCard3d.style.setProperty("--tilt-x", `${rotX.toFixed(1)}deg`);
+        homeFavCard3d.style.setProperty("--tilt-y", `${rotY.toFixed(1)}deg`);
+        homeFavCard3d.style.setProperty("--glare-x", `${Math.round(px * 100)}%`);
+        homeFavCard3d.style.setProperty("--glare-y", `${Math.round(py * 100)}%`);
+      };
+      const resetCardTilt = () => {
+        homeFavStage.classList.remove("is-pointer-active");
+        homeFavCard3d.style.setProperty("--tilt-x", "0deg");
+        homeFavCard3d.style.setProperty("--tilt-y", "0deg");
+        homeFavCard3d.style.setProperty("--glare-x", "30%");
+        homeFavCard3d.style.setProperty("--glare-y", "20%");
+      };
+      homeFavStage.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "mouse") handleCardMove(e.clientX, e.clientY);
+      });
+      homeFavStage.addEventListener("pointerleave", resetCardTilt);
+    }
+    if (homeFavCardChangeBtn) {
+      homeFavCardChangeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        document.getElementById("openAccountModalBtn")?.click();
+        setTimeout(() => {
+          document.getElementById("favMiniCardBtn")?.click();
+        }, 120);
+      });
+    }
+
+    const homeLeaderboardBtn = document.getElementById("homeLeaderboardBtn");
+    if (homeLeaderboardBtn) {
+      homeLeaderboardBtn.addEventListener("click", () => {
+        document.getElementById("openLeaderboardModalBtn")?.click();
+      });
+    }
+    const homeRankHudBtn = document.getElementById("homeRankHudBtn");
+    if (homeRankHudBtn) {
+      homeRankHudBtn.addEventListener("click", () => {
+        document.getElementById("openLeaderboardModalBtn")?.click();
+        setTimeout(() => {
+          document.querySelector('.lb-tab-btn[data-lb-tab="unlocked"]')?.click();
+        }, 60);
+      });
+    }
+    const homeAccountBtn = document.getElementById("homeAccountBtn");
+    if (homeAccountBtn) {
+      homeAccountBtn.addEventListener("click", () => {
+        document.getElementById("openAccountModalBtn")?.click();
+      });
+    }
+    const settingsModalEl = document.getElementById("settingsModal");
+    const homeSettingsBtn = document.getElementById("homeSettingsBtn");
+    const closeSettingsModalBtn = document.getElementById("closeSettingsModalBtn");
+    if (homeSettingsBtn && settingsModalEl) {
+      homeSettingsBtn.addEventListener("click", () => {
+        if (typeof window.openFluidModal === "function") window.openFluidModal(settingsModalEl);
+        else settingsModalEl.style.display = "flex";
+      });
+    }
+    if (closeSettingsModalBtn && settingsModalEl) {
+      closeSettingsModalBtn.addEventListener("click", () => {
+        if (typeof window.closeFluidModal === "function") window.closeFluidModal(settingsModalEl);
+        else settingsModalEl.style.display = "none";
+      });
+    }
+    if (settingsModalEl) {
+      settingsModalEl.addEventListener("click", (e) => {
+        if (e.target === settingsModalEl) {
+          if (typeof window.closeFluidModal === "function") window.closeFluidModal(settingsModalEl);
+          else settingsModalEl.style.display = "none";
+        }
+      });
+    }
+    const homeStatsBubbleBtn = document.getElementById("homeStatsBubbleBtn");
+    if (homeStatsBubbleBtn) {
+      homeStatsBubbleBtn.addEventListener("click", () => document.getElementById("openAccountModalBtn")?.click());
+    }
+    const homeStreakBubbleBtn = document.getElementById("homeStreakBubbleBtn");
+    if (homeStreakBubbleBtn) {
+      homeStreakBubbleBtn.addEventListener("click", () => document.getElementById("openAccountModalBtn")?.click());
+    }
+    const homeBestBubbleBtn = document.getElementById("homeBestBubbleBtn");
+    if (homeBestBubbleBtn) {
+      homeBestBubbleBtn.addEventListener("click", () => document.getElementById("openAccountModalBtn")?.click());
+    }
+    const homeRoundsBubbleBtn = document.getElementById("homeRoundsBubbleBtn");
+    if (homeRoundsBubbleBtn) {
+      homeRoundsBubbleBtn.addEventListener("click", () => document.getElementById("openAccountModalBtn")?.click());
+    }
+    // Tentativo automatico di bloccare in verticale se il browser lo consente (PWA / fullscreen)
+    try {
+      if (screen.orientation && typeof screen.orientation.lock === "function") {
+        screen.orientation.lock("portrait").catch(() => {});
+      }
+    } catch (e) {}
 
     const accountPillBtn = document.getElementById("openAccountModalBtn");
     if (accountPillBtn) {
