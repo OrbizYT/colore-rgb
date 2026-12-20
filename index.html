@@ -4750,8 +4750,34 @@
             </div>
           </div>
 
+          <!-- Voce SUONI: ON / OFF -->
+          <div class="rounded-3xl bg-white/[0.045] border border-white/12 p-4 sm:p-5 space-y-3.5 shadow-[0_14px_34px_rgba(0,0,0,0.65)]">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-0.5 min-w-0">
+                <div id="settingsSoundTitle" class="text-sm font-extrabold text-white flex items-center gap-2">
+                  <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+                  </svg>
+                  <span id="settingsSoundLabelText">Suoni</span>
+                </div>
+                <div id="settingsSoundDesc" class="font-mono-code text-[11px] text-zinc-400">Effetti per clic, partite e apertura Color Box</div>
+              </div>
+            </div>
+
+            <div class="settings-lang-track" role="radiogroup" aria-label="Suoni">
+              <div id="settingsSoundPill" class="settings-lang-pill" style="transform: translateX(0px);"></div>
+              <button type="button" id="settingsSoundOnBtn" data-sound-choice="on" role="radio" aria-checked="true" class="settings-lang-btn is-selected">
+                <span>ON</span>
+              </button>
+              <button type="button" id="settingsSoundOffBtn" data-sound-choice="off" role="radio" aria-checked="false" class="settings-lang-btn">
+                <span>OFF</span>
+              </button>
+            </div>
+          </div>
+
           <div id="settingsModalFutureNote" class="text-center font-mono-code text-[10px] text-zinc-500 px-2">
-            Altre opzioni (audio, vibrazione, accessibilità) arriveranno qui.
+            Le preferenze vengono salvate automaticamente su questo dispositivo.
           </div>
         </div>
       </div>
@@ -4889,6 +4915,22 @@
                     </button>
                     <button type="button" id="langSelectEnBtn" data-lang-choice="en" class="smooth-action-btn px-2.5 py-1.5 rounded-lg text-zinc-300 hover:text-white cursor-pointer">
                       English
+                    </button>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-black/50 border border-white/15 p-3 flex flex-wrap items-center justify-between gap-2.5">
+                  <div class="min-w-0">
+                    <div id="accountSoundLabel" class="text-xs font-bold text-white">Suoni</div>
+                    <div id="accountSoundDesc" class="font-mono-code text-[10px] text-zinc-400">Effetti clic, partite e unboxing</div>
+                  </div>
+
+                  <div class="inline-flex items-center rounded-xl bg-black/70 border border-white/15 p-0.5 shrink-0 font-mono-code text-[10px] font-bold">
+                    <button type="button" id="accountSoundOnBtn" data-sound-choice="on" class="smooth-action-btn px-2.5 py-1.5 rounded-lg bg-white text-zinc-950 cursor-pointer">
+                      ON
+                    </button>
+                    <button type="button" id="accountSoundOffBtn" data-sound-choice="off" class="smooth-action-btn px-2.5 py-1.5 rounded-lg text-zinc-300 hover:text-white cursor-pointer">
+                      OFF
                     </button>
                   </div>
                 </div>
@@ -6985,8 +7027,9 @@
         sorted.sort((a, b) => (b.bestStreak - a.bestStreak) || (b.unlockedCount - a.unlockedCount));
       }
 
+      const isEnLb = ((typeof window.getUiLang === "function" ? window.getUiLang() : document.documentElement.lang) === "en");
       if (hudPlayersEl) {
-        hudPlayersEl.textContent = sorted.length > 0 ? sorted.length.toLocaleString("it-IT") : "0";
+        hudPlayersEl.textContent = sorted.length > 0 ? sorted.length.toLocaleString(isEnLb ? "en-US" : "it-IT") : "0";
       }
 
       // Calcola sempre e mostra nella Home la posizione mondiale per collezionismo colori
@@ -7011,10 +7054,10 @@
       if (myRankBadge) {
         if (currentCloudUser) {
           if (myIdx >= 0) {
-            myRankBadge.textContent = `La tua pos: #${myIdx + 1}`;
+            myRankBadge.textContent = isEnLb ? `Your rank: #${myIdx + 1}` : `La tua pos: #${myIdx + 1}`;
             myRankBadge.classList.remove("hidden");
           } else if (activeLeaderboardTab === "accuracy") {
-            myRankBadge.textContent = "Min. 3 round per media";
+            myRankBadge.textContent = isEnLb ? "Min. 3 rounds for avg" : "Min. 3 round per media";
             myRankBadge.classList.remove("hidden");
           } else {
             myRankBadge.classList.add("hidden");
@@ -7028,8 +7071,8 @@
         if (podiumEl) podiumEl.innerHTML = "";
         container.innerHTML = `<div class="py-6 text-center font-mono-code text-xs text-zinc-400">${
           activeLeaderboardTab === "accuracy"
-            ? "Nessun giocatore ha ancora completato almeno 3 round."
-            : "Nessun giocatore registrato in classifica al momento."
+            ? (isEnLb ? "No player has completed at least 3 rounds yet." : "Nessun giocatore ha ancora completato almeno 3 round.")
+            : (isEnLb ? "No players ranked yet." : "Nessun giocatore registrato in classifica al momento.")
         }</div>`;
         return;
       }
@@ -7990,14 +8033,23 @@
               : "Accedi con Google per sincronizzare progressi, amici e colore preferito";
           }
         }
+        setText("settingsSoundLabelText", currentUiLang === "en" ? "Sound" : "Suoni");
+        setText("settingsSoundDesc", currentUiLang === "en" ? "Effects for clicks, gameplay and Color Box openings" : "Effetti per clic, partite e apertura Color Box");
+        setText("accountSoundLabel", currentUiLang === "en" ? "Sound" : "Suoni");
+        setText("accountSoundDesc", currentUiLang === "en" ? "Click, gameplay & unboxing SFX" : "Effetti clic, partite e unboxing");
+        setText("settingsModalFutureNote", currentUiLang === "en" ? "Preferences are saved automatically on this device." : "Le preferenze vengono salvate automaticamente su questo dispositivo.");
         updateFriendRequestsSwitchUI();
         applyFavoriteColorTheme();
         refreshModeUiText();
+        window.getUiLang = () => currentUiLang;
+        if (typeof window.syncDynamicLangViews === "function") window.syncDynamicLangViews();
+        if (typeof window.syncSoundSettingsUI === "function") window.syncSoundSettingsUI();
       }
 
       window.getUiLang = () => currentUiLang;
       window.applyUiLanguage = applyUiLanguage;
       window.refreshModeUiText = refreshModeUiText;
+      window.renderLeaderboard = renderLeaderboard;
 
       const toggleSettingsBtn = document.getElementById("toggleAccountSettingsBtn");
       const settingsDrawer = document.getElementById("accountSettingsDrawer");
@@ -8015,16 +8067,16 @@
         });
       }
       if (langSelectItBtn) {
-        langSelectItBtn.addEventListener("click", () => applyUiLanguage("it"));
+        langSelectItBtn.addEventListener("click", () => { window.playSfx?.("toggle", { on: true }); applyUiLanguage("it"); });
       }
       if (langSelectEnBtn) {
-        langSelectEnBtn.addEventListener("click", () => applyUiLanguage("en"));
+        langSelectEnBtn.addEventListener("click", () => { window.playSfx?.("toggle", { on: true }); applyUiLanguage("en"); });
       }
       if (settingsModalLangItBtn) {
-        settingsModalLangItBtn.addEventListener("click", () => applyUiLanguage("it"));
+        settingsModalLangItBtn.addEventListener("click", () => { window.playSfx?.("toggle", { on: true }); applyUiLanguage("it"); });
       }
       if (settingsModalLangEnBtn) {
-        settingsModalLangEnBtn.addEventListener("click", () => applyUiLanguage("en"));
+        settingsModalLangEnBtn.addEventListener("click", () => { window.playSfx?.("toggle", { on: true }); applyUiLanguage("en"); });
       }
       const LOBBY_THEME_KEY = "rgb_calib_lobby_theme_v1";
       let currentLobbyTheme = "rgb";
@@ -8054,8 +8106,8 @@
 
       const settingsLobbyRgbBtn = document.getElementById("settingsLobbyRgbBtn");
       const settingsLobbyCustomBtn = document.getElementById("settingsLobbyCustomBtn");
-      if (settingsLobbyRgbBtn) settingsLobbyRgbBtn.addEventListener("click", () => applyLobbyThemePref("rgb"));
-      if (settingsLobbyCustomBtn) settingsLobbyCustomBtn.addEventListener("click", () => applyLobbyThemePref("custom"));
+      if (settingsLobbyRgbBtn) settingsLobbyRgbBtn.addEventListener("click", () => { window.playSfx?.("toggle", { on: true }); applyLobbyThemePref("rgb"); });
+      if (settingsLobbyCustomBtn) settingsLobbyCustomBtn.addEventListener("click", () => { window.playSfx?.("toggle", { on: true }); applyLobbyThemePref("custom"); });
 
       applyUiLanguage(currentUiLang);
       applyLobbyThemePref(currentLobbyTheme);
@@ -8908,7 +8960,7 @@
           });
 
           if (friendEntries.length === 0) {
-            listContainer.innerHTML = `<div class="friends-empty-state"><span class="text-base opacity-60">✨</span><div class="font-mono-code text-[11px] text-zinc-400">Nessun amico ancora. Cerca un nome o ID qui sopra!</div></div>`;
+            listContainer.innerHTML = `<div class="friends-empty-state"><span class="text-base opacity-60">✨</span><div class="font-mono-code text-[11px] text-zinc-400">${currentUiLang === "en" ? "No friends yet. Search a name or ID above!" : "Nessun amico ancora. Cerca un nome o ID qui sopra!"}</div></div>`;
           } else {
             listContainer.innerHTML = friendEntries.map((fr) => {
               const hasFav = Number.isInteger(fr.favoriteColor) && fr.favoriteColor >= 0 && fr.favoriteColor < 16777216;
@@ -8991,11 +9043,11 @@
         const incReqEl = document.getElementById("incomingRequestsContainer");
         if (incReqEl) {
           if (incomingFriendReqs.length === 0) {
-            incReqEl.innerHTML = `<div class="friends-empty-state"><div class="font-mono-code text-[11px] text-zinc-500">Nessuna richiesta ricevuta.</div></div>`;
+            incReqEl.innerHTML = `<div class="friends-empty-state"><div class="font-mono-code text-[11px] text-zinc-500">${currentUiLang === "en" ? "No requests received." : "Nessuna richiesta ricevuta."}</div></div>`;
           } else {
             incReqEl.innerHTML = incomingFriendReqs.map((req) => {
               const sender = allUsersMap.get(req.fromUid);
-              const senderName = sender ? sender.name : (req.fromName || "Giocatore RGB");
+              const senderName = sender ? sender.name : (req.fromName || (currentUiLang === "en" ? "RGB Player" : "Giocatore RGB"));
               const hasFav = sender && Number.isInteger(sender.favoriteColor) && sender.favoriteColor >= 0 && sender.favoriteColor < 16777216;
               const r = hasFav ? ((sender.favoriteColor >> 16) & 255) : 251;
               const g = hasFav ? ((sender.favoriteColor >> 8) & 255) : 191;
@@ -9010,14 +9062,14 @@
                     ${iconHtml}
                     <div class="min-w-0">
                       <div class="text-xs font-extrabold text-white truncate">${escapeHtml(senderName)}</div>
-                      <div class="font-mono-code text-[10px] text-zinc-400 truncate">Nuova amicizia</div>
+                      <div class="font-mono-code text-[10px] text-zinc-400 truncate">${currentUiLang === "en" ? "Friend request" : "Nuova amicizia"}</div>
                     </div>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" data-accept-req="${escapeHtml(req.id)}" class="smooth-action-btn px-3 py-1.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-extrabold text-[10px] cursor-pointer">
-                      Accetta
+                      ${currentUiLang === "en" ? "Accept" : "Accetta"}
                     </button>
-                    <button type="button" data-decline-req="${escapeHtml(req.id)}" class="smooth-action-btn w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 font-bold text-[11px] cursor-pointer flex items-center justify-center" aria-label="Rifiuta">
+                    <button type="button" data-decline-req="${escapeHtml(req.id)}" class="smooth-action-btn w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 font-bold text-[11px] cursor-pointer flex items-center justify-center" aria-label="${currentUiLang === "en" ? "Decline" : "Rifiuta"}">
                       ✕
                     </button>
                   </div>
@@ -9037,11 +9089,11 @@
         const outReqEl = document.getElementById("outgoingRequestsContainer");
         if (outReqEl) {
           if (outgoingFriendReqs.length === 0) {
-            outReqEl.innerHTML = `<div class="friends-empty-state"><div class="font-mono-code text-[11px] text-zinc-500">Nessuna richiesta in attesa.</div></div>`;
+            outReqEl.innerHTML = `<div class="friends-empty-state"><div class="font-mono-code text-[11px] text-zinc-500">${currentUiLang === "en" ? "No pending requests." : "Nessuna richiesta in attesa."}</div></div>`;
           } else {
             outReqEl.innerHTML = outgoingFriendReqs.map((req) => {
               const targetUser = allUsersMap.get(req.toUid);
-              const targetName = targetUser ? targetUser.name : (req.toName || "Giocatore RGB");
+              const targetName = targetUser ? targetUser.name : (req.toName || (currentUiLang === "en" ? "RGB Player" : "Giocatore RGB"));
               const hasFav = targetUser && Number.isInteger(targetUser.favoriteColor) && targetUser.favoriteColor >= 0 && targetUser.favoriteColor < 16777216;
               const r = hasFav ? ((targetUser.favoriteColor >> 16) & 255) : 161;
               const g = hasFav ? ((targetUser.favoriteColor >> 8) & 255) : 161;
@@ -9053,7 +9105,7 @@
                     <span class="w-3 h-3 rounded-full border border-white/40 shrink-0" style="background: rgb(${r}, ${g}, ${b});"></span>
                     <span class="text-xs font-bold text-zinc-100 truncate">${escapeHtml(targetName)}</span>
                   </div>
-                  <span class="px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/30 font-mono-code text-[9px] font-bold uppercase tracking-wider text-amber-200 shrink-0">In attesa</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/30 font-mono-code text-[9px] font-bold uppercase tracking-wider text-amber-200 shrink-0">${currentUiLang === "en" ? "Pending" : "In attesa"}</span>
                 </div>
               `;
             }).join("");
@@ -9093,23 +9145,23 @@
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="w-3 h-3 rounded-full border border-white/45 shrink-0" style="background: rgb(${fr}, ${fg}, ${fb}); box-shadow: 0 0 8px rgba(${fr}, ${fg}, ${fb}, 0.45);"></span>
-                  <span class="text-xs font-extrabold text-white truncate">${isIncoming ? `Da ${escapeHtml(otherName)}` : `Verso ${escapeHtml(otherName)}`}</span>
+                  <span class="text-xs font-extrabold text-white truncate">${isIncoming ? (currentUiLang === "en" ? `From ${escapeHtml(otherName)}` : `Da ${escapeHtml(otherName)}`) : (currentUiLang === "en" ? `To ${escapeHtml(otherName)}` : `Verso ${escapeHtml(otherName)}`)}</span>
                 </div>
-                <span class="px-2 py-0.5 rounded-full bg-white/[0.08] border border-white/12 font-mono-code text-[9px] font-bold uppercase tracking-wider text-zinc-300 shrink-0">${isIncoming ? "Ricevuta" : "In attesa"}</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/[0.08] border border-white/12 font-mono-code text-[9px] font-bold uppercase tracking-wider text-zinc-300 shrink-0">${isIncoming ? (currentUiLang === "en" ? "Received" : "Ricevuta") : (currentUiLang === "en" ? "Pending" : "In attesa")}</span>
               </div>
 
               <div class="trade-swap-strip">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="w-7 h-7 rounded-xl border border-white/45 shadow-md shrink-0" style="background:${offerRgb};"></span>
                   <div class="min-w-0 leading-tight">
-                    <div class="font-mono-code text-[8px] uppercase tracking-wider text-zinc-400">${isIncoming ? "Offre" : "Offri"}</div>
+                    <div class="font-mono-code text-[8px] uppercase tracking-wider text-zinc-400">${isIncoming ? (currentUiLang === "en" ? "Offers" : "Offre") : (currentUiLang === "en" ? "You offer" : "Offri")}</div>
                     <div class="font-mono-code text-[11px] font-black text-white truncate">${offerHex}</div>
                   </div>
                 </div>
                 <span class="w-6 h-6 rounded-full bg-white/[0.08] border border-white/12 flex items-center justify-center text-[11px] text-zinc-200 shrink-0">⇄</span>
                 <div class="flex items-center justify-end gap-2 min-w-0 text-right">
                   <div class="min-w-0 leading-tight">
-                    <div class="font-mono-code text-[8px] uppercase tracking-wider text-zinc-400">${isIncoming ? "Chiede" : "Ricevi"}</div>
+                    <div class="font-mono-code text-[8px] uppercase tracking-wider text-zinc-400">${isIncoming ? (currentUiLang === "en" ? "Wants" : "Chiede") : (currentUiLang === "en" ? "You get" : "Ricevi")}</div>
                     <div class="font-mono-code text-[11px] font-black text-white truncate">${wantHex}</div>
                   </div>
                   <span class="w-7 h-7 rounded-xl border border-white/45 shadow-md shrink-0" style="background:${wantRgb};"></span>
@@ -9118,8 +9170,8 @@
 
               ${isIncoming && isPending
                 ? `<div class="grid grid-cols-[1fr_auto] gap-2">
-                     <button type="button" data-accept-trade="${escapeHtml(tr.id)}" class="smooth-action-btn py-2 px-3 rounded-full bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-extrabold text-[11px] cursor-pointer">Accetta scambio</button>
-                     <button type="button" data-reject-trade="${escapeHtml(tr.id)}" class="smooth-action-btn py-2 px-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] text-zinc-200 font-bold text-[11px] cursor-pointer">Rifiuta</button>
+                     <button type="button" data-accept-trade="${escapeHtml(tr.id)}" class="smooth-action-btn py-2 px-3 rounded-full bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-extrabold text-[11px] cursor-pointer">${currentUiLang === "en" ? "Accept trade" : "Accetta scambio"}</button>
+                     <button type="button" data-reject-trade="${escapeHtml(tr.id)}" class="smooth-action-btn py-2 px-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] text-zinc-200 font-bold text-[11px] cursor-pointer">${currentUiLang === "en" ? "Decline" : "Rifiuta"}</button>
                    </div>`
                 : ""
               }
@@ -9430,6 +9482,646 @@
 
   <!-- MOTORE PRINCIPALE DEL GIOCO E COLLEZIONE 16.777.216 COLORI -->
   <script>
+    // ===== MOTORE AUDIO (WEB AUDIO API · ZERO FILE ESTERNI · ZERO LATENZA) =====
+    const SOUND_STORAGE_KEY = "rgb_calib_sound_enabled_v1";
+    let _soundEnabled = true;
+    try {
+      const savedSound = window.localStorage.getItem(SOUND_STORAGE_KEY);
+      if (savedSound === "0" || savedSound === "false") _soundEnabled = false;
+    } catch (e) {}
+
+    let _audioCtx = null;
+    let _lastRichSfxAt = 0;
+
+    function _getAudioCtx() {
+      if (!_soundEnabled) return null;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!_audioCtx) {
+        try { _audioCtx = new AC(); } catch (e) { return null; }
+      }
+      if (_audioCtx && _audioCtx.state === "suspended") {
+        _audioCtx.resume().catch(() => {});
+      }
+      return _audioCtx;
+    }
+
+    function _tone(ctx, freq, startOffset, duration, type = "sine", gainPeak = 0.08, endFreq = null) {
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + Math.max(0, startOffset || 0);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== null && endFreq > 0) {
+          osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(gainPeak, now + Math.min(0.015, duration * 0.25));
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.03);
+      } catch (e) {}
+    }
+
+    function _noiseBurst(ctx, startOffset, duration, gainPeak = 0.05, filterFreq = 1800) {
+      if (!ctx) return;
+      try {
+        const sr = ctx.sampleRate || 44100;
+        const len = Math.max(1, Math.floor(sr * duration));
+        const buf = ctx.createBuffer(1, len, sr);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const filt = ctx.createBiquadFilter();
+        filt.type = "bandpass";
+        filt.frequency.value = filterFreq;
+        filt.Q.value = 1.2;
+        const gain = ctx.createGain();
+        const now = ctx.currentTime + Math.max(0, startOffset || 0);
+        gain.gain.setValueAtTime(gainPeak, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        src.connect(filt);
+        filt.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(now);
+      } catch (e) {}
+    }
+
+    function playSfx(kind, opt = {}) {
+      if (!_soundEnabled) return;
+      const nowMs = performance.now();
+      if (kind === "click" && nowMs - _lastRichSfxAt < 75) return;
+      if (kind !== "click" && kind !== "step") _lastRichSfxAt = nowMs;
+      const ctx = _getAudioCtx();
+      if (!ctx) return;
+
+      switch (kind) {
+        case "click":
+          _tone(ctx, 780, 0, 0.045, "triangle", 0.055, 520);
+          break;
+        case "step":
+          _tone(ctx, 640, 0, 0.025, "sine", 0.025, 580);
+          break;
+        case "toggle":
+          _tone(ctx, opt.on === false ? 420 : 560, 0, 0.055, "triangle", 0.06, opt.on === false ? 290 : 760);
+          break;
+        case "nav":
+          _tone(ctx, 360, 0, 0.075, "sine", 0.05, 540);
+          _tone(ctx, 540, 0.035, 0.08, "triangle", 0.03, 660);
+          break;
+        case "play":
+          _tone(ctx, 392, 0, 0.11, "triangle", 0.075);
+          _tone(ctx, 523.25, 0.065, 0.11, "triangle", 0.075);
+          _tone(ctx, 659.25, 0.13, 0.18, "sine", 0.09);
+          break;
+        case "memorizeEnd":
+          _tone(ctx, 659.25, 0, 0.09, "sine", 0.05, 493.88);
+          _tone(ctx, 493.88, 0.06, 0.12, "triangle", 0.045, 392);
+          break;
+        case "confirm":
+          _tone(ctx, 440, 0, 0.06, "triangle", 0.07, 660);
+          break;
+        case "miss":
+          _tone(ctx, 293.66, 0, 0.14, "triangle", 0.06, 220);
+          _tone(ctx, 220, 0.09, 0.2, "sine", 0.05, 175);
+          break;
+        case "win":
+          _tone(ctx, 523.25, 0, 0.14, "triangle", 0.075);
+          _tone(ctx, 659.25, 0.07, 0.14, "triangle", 0.075);
+          _tone(ctx, 783.99, 0.14, 0.22, "sine", 0.085);
+          _tone(ctx, 1046.5, 0.21, 0.34, "sine", 0.07);
+          break;
+        case "perfect":
+          _tone(ctx, 523.25, 0, 0.16, "triangle", 0.08);
+          _tone(ctx, 659.25, 0.06, 0.16, "triangle", 0.08);
+          _tone(ctx, 783.99, 0.12, 0.18, "triangle", 0.08);
+          _tone(ctx, 1046.5, 0.18, 0.42, "sine", 0.095);
+          _tone(ctx, 1318.5, 0.25, 0.44, "sine", 0.075);
+          _tone(ctx, 1568, 0.32, 0.52, "sine", 0.06);
+          _noiseBurst(ctx, 0.2, 0.18, 0.025, 3600);
+          break;
+        case "boxOpen":
+          _tone(ctx, 329.63, 0, 0.09, "triangle", 0.07, 440);
+          _tone(ctx, 493.88, 0.05, 0.14, "sine", 0.07, 587.33);
+          break;
+        case "boxTap": {
+          const step = Math.max(1, Math.min(3, Number(opt.tap || 1)));
+          const base = 240 + step * 95;
+          _tone(ctx, base, 0, 0.09, "triangle", 0.095, base * 0.55);
+          _tone(ctx, base * 1.5, 0.015, 0.07, "sine", 0.055, base * 1.95);
+          _noiseBurst(ctx, 0, 0.05, 0.04, 1200 + step * 450);
+          break;
+        }
+        case "boxUpgrade":
+          _tone(ctx, 440, 0, 0.09, "triangle", 0.08);
+          _tone(ctx, 554.37, 0.055, 0.09, "triangle", 0.08);
+          _tone(ctx, 659.25, 0.11, 0.11, "triangle", 0.085);
+          _tone(ctx, 880, 0.165, 0.26, "sine", 0.095);
+          _tone(ctx, 1174.66, 0.22, 0.3, "sine", 0.06);
+          _noiseBurst(ctx, 0.12, 0.18, 0.035, 3200);
+          break;
+        case "boxReveal": {
+          const tier = opt.tier || "rare";
+          const big = tier === "legendary" || tier === "mythic" || tier === "unique";
+          _noiseBurst(ctx, 0, 0.24, big ? 0.07 : 0.045, big ? 2200 : 1800);
+          _tone(ctx, 165, 0, 0.22, "sawtooth", big ? 0.06 : 0.04, 72);
+          _tone(ctx, 523.25, 0.06, 0.2, "triangle", 0.08);
+          _tone(ctx, 659.25, 0.12, 0.22, "triangle", 0.08);
+          _tone(ctx, 783.99, 0.18, 0.34, "sine", 0.085);
+          _tone(ctx, 1046.5, 0.24, 0.48, "sine", big ? 0.095 : 0.07);
+          if (big) {
+            _tone(ctx, 1318.5, 0.3, 0.52, "sine", 0.075);
+            _tone(ctx, 1567.98, 0.36, 0.58, "sine", 0.06);
+          }
+          if (tier === "unique") {
+            _tone(ctx, 2093, 0.42, 0.65, "sine", 0.055);
+          }
+          break;
+        }
+        case "trade":
+          _tone(ctx, 659.25, 0, 0.1, "sine", 0.07);
+          _tone(ctx, 987.77, 0.08, 0.22, "sine", 0.08);
+          break;
+        default:
+          _tone(ctx, 720, 0, 0.04, "triangle", 0.045, 500);
+      }
+    }
+
+    function syncSoundSettingsUI() {
+      const sBtnOn = document.getElementById("settingsSoundOnBtn");
+      const sBtnOff = document.getElementById("settingsSoundOffBtn");
+      const sPill = document.getElementById("settingsSoundPill");
+      if (sBtnOn && sBtnOff) {
+        sBtnOn.classList.toggle("is-selected", _soundEnabled);
+        sBtnOff.classList.toggle("is-selected", !_soundEnabled);
+        sBtnOn.setAttribute("aria-checked", String(_soundEnabled));
+        sBtnOff.setAttribute("aria-checked", String(!_soundEnabled));
+        if (sPill) sPill.style.transform = _soundEnabled ? "translateX(0px)" : "translateX(calc(100% + 4px))";
+      }
+      const aBtnOn = document.getElementById("accountSoundOnBtn");
+      const aBtnOff = document.getElementById("accountSoundOffBtn");
+      if (aBtnOn && aBtnOff) {
+        if (_soundEnabled) {
+          aBtnOn.className = "smooth-action-btn px-2.5 py-1.5 rounded-lg bg-white text-zinc-950 cursor-pointer";
+          aBtnOff.className = "smooth-action-btn px-2.5 py-1.5 rounded-lg text-zinc-300 hover:text-white cursor-pointer";
+        } else {
+          aBtnOff.className = "smooth-action-btn px-2.5 py-1.5 rounded-lg bg-white text-zinc-950 cursor-pointer";
+          aBtnOn.className = "smooth-action-btn px-2.5 py-1.5 rounded-lg text-zinc-300 hover:text-white cursor-pointer";
+        }
+      }
+    }
+
+    function setSoundEnabled(enabled) {
+      _soundEnabled = Boolean(enabled);
+      try { window.localStorage.setItem(SOUND_STORAGE_KEY, _soundEnabled ? "1" : "0"); } catch (e) {}
+      syncSoundSettingsUI();
+      if (_soundEnabled) playSfx("toggle", { on: true });
+    }
+
+    window.playSfx = playSfx;
+    window.isSoundEnabled = () => _soundEnabled;
+    window.setSoundEnabled = setSoundEnabled;
+    window.syncSoundSettingsUI = syncSoundSettingsUI;
+
+    ["settingsSoundOnBtn", "accountSoundOnBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", () => setSoundEnabled(true));
+    });
+    ["settingsSoundOffBtn", "accountSoundOffBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", () => setSoundEnabled(false));
+    });
+    syncSoundSettingsUI();
+
+    document.addEventListener("pointerdown", () => { if (_soundEnabled) _getAudioCtx(); }, { passive: true, once: true });
+    document.addEventListener("click", (e) => {
+      if (!_soundEnabled) return;
+      const btn = e.target && e.target.closest ? e.target.closest("button, [role='button']") : null;
+      if (!btn || btn.disabled) return;
+      if (btn.id === "settingsSoundOnBtn" || btn.id === "settingsSoundOffBtn" || btn.id === "accountSoundOnBtn" || btn.id === "accountSoundOffBtn") return;
+      if (btn.hasAttribute("data-step-ch") || btn.id === "colorBoxTapTarget") return;
+      playSfx("click");
+    }, { passive: true });
+
+    // ===== TRADUZIONE COMPLETA ITALIANO <-> INGLESE (REVERSIBILE) =====
+    function getIsEn() {
+      return (typeof window.getUiLang === "function")
+        ? window.getUiLang() === "en"
+        : (document.documentElement.lang === "en");
+    }
+    function tr(itText, enText) {
+      return getIsEn() ? enText : itText;
+    }
+    function numLocale() {
+      return getIsEn() ? "en-US" : "it-IT";
+    }
+    window.tr = tr;
+
+    const I18N_EXACT_EN = {
+      "Indovina il Colore RGB": "Guess the RGB Color",
+      "Ruota il telefono in verticale": "Rotate your phone vertically",
+      "Colore RGB è pensato per l'uso verticale": "RGB Color is designed for portrait play",
+      "Barra di stato superiore": "Top status bar",
+      "Media precisione": "Average accuracy",
+      "Streak attiva (≥90%)": "Active streak (≥90%)",
+      "Posizione mondiale collezionismo colori": "World color collector rank",
+      "Collezione": "Collection",
+      "Guida alle Rarità": "Rarity Guide",
+      "Rarità": "Rarity",
+      "Classifica": "Rank",
+      "gioc.": "players",
+      "Aggiorna classifica": "Refresh leaderboard",
+      "Torna alla Home": "Back to Home",
+      "Missioni": "Missions",
+      "Percentuale drop delle Color Box": "Color Box drop rates",
+      "Colore RGB": "RGB Color",
+      "Menù": "Menu",
+      "Classifiche Globali Community": "Global Community Leaderboards",
+      "Classifiche": "Leaderboards",
+      "Media precisione e streak attiva": "Average accuracy and active streak",
+      "Statistiche Giocatore": "Player Stats",
+      "0 round": "0 rounds",
+      "Punteggio migliore": "Best score",
+      "Streak attuale (≥90%)": "Current streak (≥90%)",
+      "Record streak": "Best streak",
+      "Colori sbloccati": "Unlocked colors",
+      "Profilo Account e Graduatorie": "Account Profile & Rankings",
+      "Accedi": "Sign in",
+      "Round giocati": "Rounds played",
+      "Record": "Best",
+      "Round": "Rounds",
+      "Carta 3D colore preferito": "3D favorite color card",
+      "Colore preferito": "Favorite color",
+      "Impostazioni": "Settings",
+      "Opzioni": "Options",
+      "Account e Amici": "Account & Friends",
+      "Gioca": "Play",
+      "Famiglie": "Families",
+      "Rosso": "Red",
+      "Arancione": "Orange",
+      "Giallo": "Yellow",
+      "Verde": "Green",
+      "Ciano": "Cyan",
+      "Blu": "Blue",
+      "Viola": "Purple",
+      "Neutri": "Neutrals",
+      "Azzurro": "Sky Blue",
+      "I Miei Colori": "My Colors",
+      "0 / 0 sbloccati": "0 / 0 unlocked",
+      "Nuovo Colore Sbloccato": "New Color Unlocked",
+      "Comune": "Common",
+      "Non Comune": "Uncommon",
+      "Raro": "Rare",
+      "Epico": "Epic",
+      "Leggendario": "Legendary",
+      "Mitico": "Mythic",
+      "Unico": "Unique",
+      "Partita": "Match",
+      "Scambio": "Trade",
+      "Prossimo colore ›": "Next color ›",
+      "Apri Collezione": "Open Collection",
+      "Scorri le famiglie": "Swipe families",
+      "Famiglia precedente": "Previous family",
+      "Famiglia successiva": "Next family",
+      "Sbloccati": "Unlocked",
+      "Bloccati": "Locked",
+      "0 sbloccati": "0 unlocked",
+      "Tutte le rarità": "All rarities",
+      "Nessun colore presente qui": "No colors here yet",
+      "Barra scorrimento colori": "Color scroll bar",
+      "Bloccato": "Locked",
+      "Sbloccato": "Unlocked",
+      "Tocca per aprire la scheda completa del colore": "Tap to open full color card",
+      "≥ 90% per sbloccare": "≥ 90% to unlock",
+      "⚡ Ottieni (Dev)": "⚡ Obtain (Dev)",
+      "Tocca la carta per i dettagli ›": "Tap card for details ›",
+      "Codice Esadecimale": "Hex Code",
+      "Valori RGB": "RGB Values",
+      "Neutri · #1": "Neutrals · #1",
+      "Grado Rarità": "Rarity Tier",
+      "Apri Legenda Rarità": "Open Rarity Legend",
+      "Spettro standard": "Standard spectrum",
+      "⚡ Sblocca Colore (Dev)": "⚡ Unlock Color (Dev)",
+      "Colori": "Colors",
+      "Livelli": "Tiers",
+      "Chiudi legenda rarità": "Close rarity legend",
+      "Spettro 24-bit": "24-bit Spectrum",
+      "16.777.216 tonalità in 7 livelli RGB": "16,777,216 shades across 7 RGB tiers",
+      "Chiudi impostazioni": "Close settings",
+      "Lingua / Language": "Language / Lingua",
+      "Scegli la lingua dell'interfaccia di gioco": "Choose the game interface language",
+      "Lingua": "Language",
+      "Scegli tra stile RGB o il tema del tuo colore preferito": "Choose RGB style or your favorite color theme",
+      "Personalizzato": "Custom",
+      "Dettagli arcobaleno attivi": "Rainbow accents active",
+      "Tema colore preferito attivo": "Favorite color theme active",
+      "Suoni": "Sound",
+      "Effetti per clic, partite e apertura Color Box": "Effects for clicks, gameplay and Color Box openings",
+      "Effetti clic, partite e unboxing": "Click, gameplay & unboxing SFX",
+      "Le preferenze vengono salvate automaticamente su questo dispositivo.": "Preferences are saved automatically on this device.",
+      "Profilo": "Profile",
+      "Chiudi profilo account": "Close account profile",
+      "Cambia immagine profilo": "Change profile picture",
+      "Giocatore Ospite": "Guest Player",
+      "Modifica nome utente": "Edit username",
+      "Il tuo nome utente...": "Your username...",
+      "Salva": "Save",
+      "Accedi con Google per sincronizzare progressi, amici e colore preferito": "Sign in with Google to sync progress, friends and favorite color",
+      "Media": "Avg",
+      "Accedi con Google": "Sign in with Google",
+      "Esci": "Sign out",
+      "Impostazioni di Gioco": "Game Settings",
+      "Lingua interfaccia": "Interface language",
+      "Passa tra Italiano e Inglese": "Switch between Italian and English",
+      "Strumenti Sviluppatore Ufficiali": "Official Developer Tools",
+      "Visibili e attivi solo quando sei autenticato con il tuo account Google ufficiale": "Visible and active only when signed in with the official Google account",
+      "#FF00AA (sblocca o blocca colore)": "#FF00AA (unlock or lock color)",
+      "Sblocca HEX": "Unlock HEX",
+      "Blocca HEX": "Lock HEX",
+      "+24 Colori Test": "+24 Test Colors",
+      "+5 Streak Test": "+5 Test Streak",
+      "+1 Round 100%": "+1 100% Round",
+      "Controllo Fine Streak e Statistiche": "Fine Streak & Stats Controls",
+      "Streak Attuale": "Current Streak",
+      "Round Giocati": "Rounds Played",
+      "Perfetti 100%": "Perfect 100%",
+      "Media (0–100%)": "Average (0–100%)",
+      "es. 94.5": "e.g. 94.5",
+      "Record (0–100%)": "Best (0–100%)",
+      "es. 100": "e.g. 100",
+      "Azzera Streak": "Reset Streak",
+      "Applica": "Apply",
+      "Missioni Dev (apri subito le Color Box)": "Dev Missions (open Color Boxes now)",
+      "Completa Giornaliere": "Complete Daily",
+      "Completa Settimanali": "Complete Weekly",
+      "Completa Tutte (Giornaliere + Settimanali)": "Complete All (Daily + Weekly)",
+      "Tocca per scegliere il tuo colore preferito": "Tap to pick your favorite color",
+      "Preferito": "Favorite",
+      "Rimuovi colore preferito": "Remove favorite color",
+      "Colore Preferito": "Favorite Color",
+      "Tocca uno swatch o cerca #HEX / RGB": "Tap a swatch or search #HEX / RGB",
+      "#FF5733 (premi Invio)": "#FF5733 (press Enter)",
+      "Applica colore RGB": "Apply RGB color",
+      "I tuoi colori sbloccati ( 0 )": "Your unlocked colors ( 0 )",
+      "Statistiche": "Stats",
+      "Perfetti": "Perfects",
+      "Famiglia Top": "Top Family",
+      "Spettro 16.7M": "16.7M Spectrum",
+      "Amici & Scambi": "Friends & Trades",
+      "Collezioni e scambi con i tuoi amici": "Collections and trades with friends",
+      "Aggiorna amici e scambi": "Refresh friends & trades",
+      "Aggiorna": "Refresh",
+      "Richieste ON": "Requests ON",
+      "Richieste OFF": "Requests OFF",
+      "Permetti o blocca le richieste di amicizia": "Allow or block friend requests",
+      "Accesso richiesto": "Sign in required",
+      "Accedi con Google per inviare richieste di amicizia": "Sign in with Google to send friend requests",
+      "Nome o ID giocatore...": "Name or player ID...",
+      "Nome utente o ID giocatore...": "Username or player ID...",
+      "Aggiungi": "Add",
+      "Invia richiesta": "Send request",
+      "Amici": "Friends",
+      "Richieste": "Requests",
+      "Scambi": "Trades",
+      "Accedi con Google per gestire amici e scambi.": "Sign in with Google to manage friends and trades.",
+      "Ricevute": "Received",
+      "Nessuna richiesta ricevuta.": "No requests received.",
+      "Inviate": "Sent",
+      "Nessuna richiesta in attesa.": "No pending requests.",
+      "Colore Ottenuto!": "Color Obtained!",
+      "Aggiunto alla tua Collezione": "Added to your Collection",
+      "Proposte Ricevute": "Incoming Offers",
+      "Inviate ( 0 )": "Sent ( 0 )",
+      "Nessuna proposta di scambio ricevuta.": "No trade offers received.",
+      "‹ Ricevute": "‹ Received",
+      "Proposte Inviate": "Sent Offers",
+      "Nessuna proposta inviata.": "No trade offers sent.",
+      "Classifica Globale": "Global Leaderboard",
+      "Tocca un giocatore per aprire il profilo": "Tap a player to view their profile",
+      "↻ Aggiorna": "↻ Refresh",
+      "Precisione": "Accuracy",
+      "Caricamento classifica in corso...": "Loading leaderboard...",
+      "Chiudi scheda giocatore": "Close player card",
+      "Giocatore RGB": "RGB Player",
+      "Tu": "You",
+      "Nessun colore": "No color",
+      "Scambio Colori": "Color Trade",
+      "Scegli dai menu a tendina e proponi lo scambio": "Pick colors from the dropdowns to propose a trade",
+      "Il tuo colore (offri)": "Your color (offer)",
+      "Seleziona un tuo colore...": "Select one of your colors...",
+      "Colore dell'amico (ricevi)": "Friend's color (receive)",
+      "Seleziona colore amico...": "Select friend's color...",
+      "Proponi scambio": "Propose trade",
+      "Memorizza": "Memorize",
+      "Ricrea ora →": "Recreate now →",
+      "Ricrea ora": "Recreate now",
+      "Riduci Rosso": "Decrease Red",
+      "Aumenta Rosso": "Increase Red",
+      "Riduci Verde": "Decrease Green",
+      "Aumenta Verde": "Increase Green",
+      "Riduci Blu": "Decrease Blue",
+      "Aumenta Blu": "Increase Blue",
+      "Nero–Bianco": "Black–White",
+      "Più scuro": "Darker",
+      "Più chiaro": "Lighter",
+      "Conferma": "Confirm",
+      "Target": "Target",
+      "Tuo": "Yours",
+      "★ Nuovo Record!": "★ New Record!",
+      "100% Perfetto": "100% Perfect",
+      "Colore Sbloccato nella Collezione": "Color Unlocked in Collection",
+      "Continua →": "Continue →",
+      "Continua": "Continue",
+      "Giornaliere": "Daily",
+      "Settimanali": "Weekly",
+      "Traguardi": "Milestones",
+      "Reset alle 00:00": "Resets at 00:00",
+      "Ogni lunedì 00:00": "Every Monday 00:00",
+      "4 sfide evolutive · 5 livelli": "4 evolving challenges · 5 levels",
+      "Reset ogni giorno alle 00:00": "Resets every day at 00:00",
+      "Percentuale Drop": "Drop Rates",
+      "Probabilità reali su 4 tocchi di apertura": "Real probabilities across 4 opening taps",
+      "Chiudi": "Close",
+      "Potenziato!": "Upgraded!",
+      "Tocca per aprire la Color Box": "Tap to open the Color Box",
+      "4 tocchi": "4 taps",
+      "Tocca la Color Box!": "Tap the Color Box!",
+      "Box Rara": "Rare Box",
+      "Nuovo!": "New!",
+      "Rarità Colore": "Color Rarity",
+      "Fantastico!": "Awesome!",
+      "Settori principali": "Main sections",
+      "Top Streak": "Top Streak"
+    };
+
+    const _origTextNodeMap = new WeakMap();
+    const _origAttrMap = new WeakMap();
+
+    function translateStaticDom(lang) {
+      const isEn = lang === "en";
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const p = node.parentElement;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          const tag = p.tagName;
+          if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      let node;
+      while ((node = walker.nextNode())) {
+        let orig = _origTextNodeMap.get(node);
+        if (orig === undefined) {
+          const raw = node.nodeValue || "";
+          const trimmed = raw.trim();
+          if (trimmed && I18N_EXACT_EN[trimmed]) {
+            orig = raw;
+            _origTextNodeMap.set(node, orig);
+          } else {
+            continue;
+          }
+        }
+        const trimmedOrig = orig.trim();
+        if (isEn) {
+          const translated = I18N_EXACT_EN[trimmedOrig];
+          if (translated) {
+            node.nodeValue = orig.replace(trimmedOrig, translated);
+          }
+        } else {
+          node.nodeValue = orig;
+        }
+      }
+
+      const attrNames = ["placeholder", "aria-label", "title"];
+      document.querySelectorAll("[placeholder],[aria-label],[title]").forEach((el) => {
+        let saved = _origAttrMap.get(el);
+        if (!saved) {
+          saved = {};
+          let any = false;
+          for (const a of attrNames) {
+            const v = el.getAttribute(a);
+            if (v && I18N_EXACT_EN[v.trim()]) {
+              saved[a] = v;
+              any = true;
+            }
+          }
+          if (!any) return;
+          _origAttrMap.set(el, saved);
+        }
+        for (const a of Object.keys(saved)) {
+          const origVal = saved[a];
+          el.setAttribute(a, isEn ? (I18N_EXACT_EN[origVal.trim()] || origVal) : origVal);
+        }
+      });
+    }
+    window.translateStaticDom = translateStaticDom;
+
+    const FAMILY_EN = {
+      red: { name: "Red", desc: "345° – 15°" },
+      orange: { name: "Orange", desc: "15° – 45°" },
+      yellow: { name: "Yellow", desc: "45° – 75°" },
+      green: { name: "Green", desc: "75° – 160°" },
+      cyan: { name: "Cyan", desc: "160° – 200°" },
+      blue: { name: "Blue", desc: "200° – 260°" },
+      purple: { name: "Purple", desc: "260° – 345°" },
+      neutral: { name: "Neutrals", desc: "Whites, Grays, Blacks" }
+    };
+    const RARITY_EN = {
+      common: { name: "Common", shortLabel: "Common", desc: "Natural spectrum", spawnRate: "~43.3% (1 in 2.3)", countLabel: "7,269,696 colors", dedicatedTo: "Dedicated to the natural, everyday shades across the digital spectrum." },
+      uncommon: { name: "Uncommon", shortLabel: "Uncommon", desc: "Crisp contrast / Multiples of 3", spawnRate: "~42.8% (1 in 2.3)", countLabel: "7,175,476 colors", dedicatedTo: "Dedicated to high-vividness, high-contrast shades or exact multiples of 3." },
+      rare: { name: "Rare", shortLabel: "Rare", desc: "Extreme channel / All even", spawnRate: "~13.9% (1 in 7.2)", countLabel: "2,322,748 colors", dedicatedTo: "Dedicated to colors with one maxed (255) or zeroed (0) channel, or all even channels." },
+      epic: { name: "Epic", shortLabel: "Epic", desc: "Double extreme / HEX symmetry", spawnRate: "~0.054% (1 in 1,861)", countLabel: "9,016 colors", dedicatedTo: "Dedicated to shades with two extreme channels (0 or 255), repeated pairs (#AABBCC), or palindromic HEX." },
+      legendary: { name: "Legendary", shortLabel: "Legendary", desc: "RGB cardinal vertices", spawnRate: "0.00014% (24 colors)", countLabel: "24 colors out of 16,777,216", dedicatedTo: "Dedicated to the cardinal chromatic vertices of the RGB space (0, 128, and 255)." },
+      mythic: { name: "Mythic", shortLabel: "Mythic", desc: "30 iconic shades per family", spawnRate: "0.0014% (240 colors)", countLabel: "240 colors out of 16,777,216", dedicatedTo: "Dedicated to 240 rare colors split evenly (30 for each of the 8 color families)." },
+      unique: { name: "Unique", shortLabel: "Unique", desc: "1 per family · 2 Neutrals", spawnRate: "0.000054% (9 colors)", countLabel: "9 colors out of 16,777,216", dedicatedTo: "Dedicated to the 9 pure Unique colors of the spectrum." }
+    };
+    const BOX_TIER_EN = {
+      uncommon: { label: "Uncommon", shortLabel: "Uncom." },
+      rare: { label: "Rare", shortLabel: "Rare" },
+      epic: { label: "Epic", shortLabel: "Epic" },
+      legendary: { label: "Legendary", shortLabel: "Legend." },
+      mythic: { label: "Mythic", shortLabel: "Mythic" },
+      unique: { label: "Unique", shortLabel: "Unique" }
+    };
+    const BOX_TYPE_EN = {
+      epic: { name: "Epic Box", shortName: "Epic Box" },
+      legendary: { name: "Legendary Box", shortName: "Legend. Box" },
+      mythic: { name: "Mythic Box", shortName: "Mythic Box" },
+      unique: { name: "Unique Box", shortName: "Unique Box" }
+    };
+    const MISSION_TEXT_EN = {
+      daily_rounds_50: { title: "Complete 50 rounds", desc: "Play 50 rounds today" },
+      daily_wins_20: { title: "Win 20 matches", desc: "Score ≥90% in 20 rounds" },
+      daily_streak_10: { title: "10-win streak", desc: "10 consecutive rounds ≥90%" },
+      daily_wins_50: { title: "Win 50 matches", desc: "Score ≥90% in 50 rounds" },
+      weekly_rounds_250: { title: "Complete 250 rounds", desc: "Play 250 rounds this week" },
+      weekly_wins_100: { title: "Win 100 matches", desc: "Score ≥90% in 100 rounds" },
+      weekly_streak_20: { title: "20-win streak", desc: "20 consecutive rounds ≥90%" },
+      weekly_elite_5: { title: "5 master rounds", desc: "Score ≥98% in 5 rounds" }
+    };
+    const CHAIN_TEXT_EN = {
+      chain_explorer: { title: "RGB Explorer", descFn: (t) => `Complete ${t.toLocaleString("en-US")} total rounds` },
+      chain_collector: { title: "Collector", descFn: (t) => `Collect ${t.toLocaleString("en-US")} unique colors` },
+      chain_perfect: { title: "100% Perfection", descFn: (t) => t === 1 ? "Guess 1 color at 100%" : `Guess ${t} colors at 100%` },
+      chain_streak: { title: "Unstoppable", descFn: (t) => `Reach a streak of ${t} wins` }
+    };
+    const MISSIONS_META_EN = {
+      daily: { title: "Daily", sub: "Resets every night at 00:00" },
+      weekly: { title: "Weekly", sub: "Resets every Monday at 00:00" },
+      progress: { title: "Milestones", sub: "4 evolving challenges · 5 levels each" }
+    };
+
+    function famLoc(fam) {
+      if (!fam) return { name: "", desc: "" };
+      if (!getIsEn() || !FAMILY_EN[fam.id]) return { name: fam.name, desc: fam.desc };
+      return FAMILY_EN[fam.id];
+    }
+    function rarityLoc(r) {
+      if (!r) return r;
+      if (!getIsEn() || !RARITY_EN[r.id]) return r;
+      return Object.assign({}, r, RARITY_EN[r.id]);
+    }
+    function boxTierLoc(t) {
+      if (!t) return t;
+      if (!getIsEn() || !BOX_TIER_EN[t.id]) return t;
+      return Object.assign({}, t, BOX_TIER_EN[t.id]);
+    }
+    function boxTypeLoc(bt) {
+      if (!bt) return bt;
+      if (!getIsEn() || !BOX_TYPE_EN[bt.id]) return bt;
+      return Object.assign({}, bt, BOX_TYPE_EN[bt.id]);
+    }
+    function missionMetaLoc(cat) {
+      const m = MISSIONS_META[cat];
+      if (!m) return { title: "", sub: "" };
+      return (getIsEn() && MISSIONS_META_EN[cat]) ? MISSIONS_META_EN[cat] : m;
+    }
+
+    window.syncDynamicLangViews = () => {
+      const lang = getIsEn() ? "en" : "it";
+      translateStaticDom(lang);
+      if (typeof lastFamiliesCacheKey !== "undefined") lastFamiliesCacheKey = "";
+      if (typeof renderFamiliesGrid === "function" && document.getElementById("familiesGrid")?.children.length) {
+        renderFamiliesGrid();
+      }
+      if (typeof renderDailyMissionsUI === "function") renderDailyMissionsUI();
+      if (typeof renderRarityLegendModal === "function" && document.getElementById("rarityLegendModal")?.classList.contains("modal-open")) {
+        renderRarityLegendModal();
+      }
+      if (typeof updateColorBoxTapUI === "function" && activeBoxSession) updateColorBoxTapUI();
+      if (typeof openDropRatesModal === "function" && document.getElementById("dropRatesModal")?.style.display === "flex") {
+        openDropRatesModal();
+      }
+      if (typeof window.renderLeaderboard === "function") window.renderLeaderboard();
+      if (typeof updateCollectionCenterButton === "function") updateCollectionCenterButton();
+    };
+
     const GAMUTS = {
       srgb: { id: "srgb", label: "RGB", badge: "RGB", rangeHint: "0 – 255", maxVal: 255, defaultVal: 128 },
       ryb: { id: "ryb", label: "RYB", badge: "RYB", rangeHint: "pittore + nero/bianco", maxVal: 255, defaultVal: 0 }
@@ -9986,11 +10678,14 @@
       const enterBtn = document.getElementById("newlyUnlockedEnterInventoryBtn");
 
       const isTrade = item.source === "trade";
+      const rLoc = rarityLoc(rarity);
+      const fLoc = famLoc(famObj);
+      if (isTrade && typeof window.playSfx === "function") window.playSfx("trade");
       if (sourceBadge) {
-        sourceBadge.textContent = isTrade ? "Nuovo Colore da Scambio" : "Nuovo Colore Sbloccato";
+        sourceBadge.textContent = isTrade ? tr("Nuovo Colore da Scambio", "New Color from Trade") : tr("Nuovo Colore Sbloccato", "New Color Unlocked");
       }
       if (originTag) {
-        originTag.textContent = isTrade ? "Scambio" : "Partita";
+        originTag.textContent = isTrade ? tr("Scambio", "Trade") : tr("Partita", "Match");
       }
       if (counterBadge) {
         counterBadge.textContent = `${activeShowcaseIndex + 1} / ${pendingShowcaseQueue.length}`;
@@ -10010,14 +10705,14 @@
         cardBox.classList.add("newly-unlocked-card-anim");
       }
       if (rarityBadge) {
-        rarityBadge.textContent = rarity.shortLabel;
+        rarityBadge.textContent = rLoc.shortLabel;
         rarityBadge.className = rarity.badgeClass;
       }
       if (swatchEl) {
         swatchEl.style.backgroundColor = rgbStr;
       }
       if (familyTag) {
-        familyTag.textContent = famObj.name;
+        familyTag.textContent = fLoc.name;
       }
       if (swatchHex) {
         swatchHex.textContent = hex;
@@ -10032,15 +10727,15 @@
         nextBtn.className = hasMore
           ? "glass-btn-primary flex-1 py-3.5 px-5 rounded-2xl font-black text-sm tracking-wide cursor-pointer shadow-[0_12px_30px_rgba(255,255,255,0.2)]"
           : "hidden";
-        nextBtn.textContent = "Prossimo colore ›";
+        nextBtn.textContent = tr("Prossimo colore ›", "Next color ›");
       }
       if (enterBtn) {
         if (hasMore) {
           enterBtn.className = "glass-btn-secondary py-3 px-4 rounded-2xl font-bold text-xs cursor-pointer shrink-0";
-          enterBtn.textContent = "Famiglie";
+          enterBtn.textContent = tr("Famiglie", "Families");
         } else {
           enterBtn.className = "glass-btn-primary flex-1 py-3.5 px-5 rounded-2xl font-black text-sm tracking-wide cursor-pointer shadow-[0_12px_30px_rgba(255,255,255,0.2)]";
-          enterBtn.textContent = "Apri Collezione";
+          enterBtn.textContent = tr("Apri Collezione", "Open Collection");
         }
       }
     }
@@ -10361,7 +11056,7 @@
 
               <div class="relative z-10 flex items-center justify-between gap-2 w-full">
                 <span class="font-mono-code text-[9px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/50 text-white/90 border border-white/20 backdrop-blur-md">
-                  ${fam.desc}
+                  ${famLoc(fam).desc}
                 </span>
                 <span class="font-mono-code text-[10px] font-black px-2 py-0.5 rounded-full bg-black/55 text-white border border-white/25">
                   ${pctLabel}
@@ -10376,10 +11071,10 @@
               <div class="relative z-10 w-full space-y-2.5">
                 <div class="flex items-end justify-between gap-2">
                   <div class="min-w-0">
-                    <div class="text-2xl font-black tracking-tight text-white leading-none drop-shadow-[0_3px_10px_rgba(0,0,0,0.85)]">${fam.name}</div>
+                    <div class="text-2xl font-black tracking-tight text-white leading-none drop-shadow-[0_3px_10px_rgba(0,0,0,0.85)]">${famLoc(fam).name}</div>
                     <div class="font-mono-code text-[11px] font-bold text-white/90 mt-1.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
-                      <span>${done.toLocaleString("it-IT")}</span>
-                      <span class="text-white/65 text-[10px]"> / ${total.toLocaleString("it-IT")}</span>
+                      <span>${done.toLocaleString(numLocale())}</span>
+                      <span class="text-white/65 text-[10px]"> / ${total.toLocaleString(numLocale())}</span>
                     </div>
                   </div>
                   <span class="font-mono-code text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-full bg-white text-zinc-950 shadow-lg shrink-0">
@@ -10483,14 +11178,14 @@
       }
       if (lobbyShadowBase) lobbyShadowBase.style.background = rarity.underGlow;
       if (lobbyCardHex) { lobbyCardHex.textContent = hex; lobbyCardHex.style.color = contrastColor; }
-      if (lobbyCardIndex) lobbyCardIndex.textContent = `#${(bucketIndex + 1).toLocaleString("it-IT")}`;
-      if (lobbyRarityBadge) { lobbyRarityBadge.textContent = rarity.shortLabel; lobbyRarityBadge.className = rarity.badgeClass; }
+      if (lobbyCardIndex) lobbyCardIndex.textContent = `#${(bucketIndex + 1).toLocaleString(numLocale())}`;
+      if (lobbyRarityBadge) { lobbyRarityBadge.textContent = rarityLoc(rarity).shortLabel; lobbyRarityBadge.className = rarity.badgeClass; }
       if (lobbyStatusBadge) {
         if (isUnlocked) {
-          lobbyStatusBadge.textContent = "Sbloccato";
+          lobbyStatusBadge.textContent = tr("Sbloccato", "Unlocked");
           lobbyStatusBadge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-300 border border-emerald-400/35";
         } else {
-          lobbyStatusBadge.textContent = "Bloccato";
+          lobbyStatusBadge.textContent = tr("Bloccato", "Locked");
           lobbyStatusBadge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300";
         }
       }
@@ -10591,7 +11286,7 @@
       const myAllPill = document.getElementById("myAllColorsCountPill");
       const myAllText = document.getElementById("myAllColorsCountText");
 
-      if (titleEl) titleEl.textContent = fam.name;
+      if (titleEl) titleEl.textContent = isMyAll ? fam.name : famLoc(fam).name;
       if (dotEl) {
         dotEl.style.background = isMyAll ? "conic-gradient(#ff1744,#ffd600,#00e676,#00e5ff,#2979ff,#d500f9,#ff1744)" : fam.dotColor;
         dotEl.style.boxShadow = `0 0 12px ${fam.glow}`;
@@ -10602,18 +11297,18 @@
       }
       if (isMyAll) {
         activeFilterMode = "all";
-        if (subEl) subEl.textContent = `${unlockedSet.size.toLocaleString("it-IT")} ${isEn ? "unlocked" : "sbloccati"}`;
-        if (pctChipEl) pctChipEl.textContent = `${unlockedSet.size.toLocaleString("it-IT")}`;
+        if (subEl) subEl.textContent = `${unlockedSet.size.toLocaleString(numLocale())} ${isEn ? "unlocked" : "sbloccati"}`;
+        if (pctChipEl) pctChipEl.textContent = `${unlockedSet.size.toLocaleString(numLocale())}`;
         if (tabsBar) tabsBar.classList.add("hidden");
         if (myAllPill) { myAllPill.classList.remove("hidden"); myAllPill.classList.add("inline-flex"); }
-        if (myAllText) myAllText.textContent = `${unlockedSet.size.toLocaleString("it-IT")} ${isEn ? "unlocked colors" : "colori sbloccati"}`;
+        if (myAllText) myAllText.textContent = `${unlockedSet.size.toLocaleString(numLocale())} ${isEn ? "unlocked colors" : "colori sbloccati"}`;
       } else {
         const bucket = familyBuckets[familyId];
         let unlockedInFam = 0;
         for (let i = 0; i < bucket.length; i++) if (unlockedSet.has(bucket[i])) unlockedInFam++;
         const pct = bucket.length > 0 ? Math.min(100, (unlockedInFam / bucket.length) * 100) : 0;
         activeFilterMode = unlockedInFam > 0 ? "unlocked" : "locked";
-        if (subEl) subEl.textContent = `${unlockedInFam.toLocaleString("it-IT")} / ${bucket.length.toLocaleString("it-IT")}`;
+        if (subEl) subEl.textContent = `${unlockedInFam.toLocaleString(numLocale())} / ${bucket.length.toLocaleString(numLocale())}`;
         if (pctChipEl) pctChipEl.textContent = pct === 0 ? "0%" : (pct < 0.1 ? `${pct.toFixed(3)}%` : `${pct.toFixed(1)}%`);
         if (tabsBar) tabsBar.classList.remove("hidden");
         if (myAllPill) { myAllPill.classList.add("hidden"); myAllPill.classList.remove("inline-flex"); }
@@ -10735,10 +11430,11 @@
       if (swatchBox) { swatchBox.className = `swatch-3d-card ${rarity.frameClass} w-full h-[225px] sm:h-[285px] rounded-2xl overflow-hidden flex flex-col justify-between p-3 select-none`; swatchBox.style.backgroundColor = `rgb(${r}, ${g}, ${b})`; }
       if (detailShadowBase) detailShadowBase.style.background = rarity.underGlow;
       if (cardBottomHex) { cardBottomHex.textContent = hex; cardBottomHex.style.color = contrastColor; }
-      if (cardTopRarityTag) cardTopRarityTag.textContent = rarity.shortLabel;
-      if (rarityBadge) { rarityBadge.textContent = rarity.shortLabel; rarityBadge.className = rarity.badgeClass; }
-      if (rarityTitleEl) rarityTitleEl.textContent = rarity.name;
-      if (rarityDropDescEl) rarityDropDescEl.textContent = `${rarity.desc} · ${rarity.spawnRate}`;
+      const rLocDetail = rarityLoc(rarity);
+      if (cardTopRarityTag) cardTopRarityTag.textContent = rLocDetail.shortLabel;
+      if (rarityBadge) { rarityBadge.textContent = rLocDetail.shortLabel; rarityBadge.className = rarity.badgeClass; }
+      if (rarityTitleEl) rarityTitleEl.textContent = rLocDetail.name;
+      if (rarityDropDescEl) rarityDropDescEl.textContent = `${rLocDetail.desc} · ${rLocDetail.spawnRate}`;
 
       const cardBg = `linear-gradient(135deg, rgba(10, 10, 15, 0.86) 0%, rgba(${r}, ${g}, ${b}, 0.24) 100%)`;
       const cardBorder = `rgba(${r}, ${g}, ${b}, 0.42)`;
@@ -10751,12 +11447,12 @@
 
       if (isUnlocked) {
         if (lockedVeil) lockedVeil.classList.add("hidden");
-        if (statusBadge) { statusBadge.textContent = "Sbloccato"; statusBadge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-300 border border-emerald-400/35"; }
-        if (tempUnlockBtn) { tempUnlockBtn.innerHTML = "<span>🔒 Blocca di nuovo (Dev)</span>"; tempUnlockBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/15 text-zinc-200 border border-white/20 active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"; }
+        if (statusBadge) { statusBadge.textContent = tr("Sbloccato", "Unlocked"); statusBadge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-300 border border-emerald-400/35"; }
+        if (tempUnlockBtn) { tempUnlockBtn.innerHTML = `<span>${tr("🔒 Blocca di nuovo (Dev)", "🔒 Lock again (Dev)")}</span>`; tempUnlockBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/15 text-zinc-200 border border-white/20 active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"; }
       } else {
         if (lockedVeil) lockedVeil.classList.remove("hidden");
-        if (statusBadge) { statusBadge.textContent = "Bloccato"; statusBadge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300"; }
-        if (tempUnlockBtn) { tempUnlockBtn.innerHTML = "<span>⚡ Sblocca Colore (Dev)</span>"; tempUnlockBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-extrabold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-black shadow-[0_8px_20px_rgba(251,191,36,0.35)] active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"; }
+        if (statusBadge) { statusBadge.textContent = tr("Bloccato", "Locked"); statusBadge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300"; }
+        if (tempUnlockBtn) { tempUnlockBtn.innerHTML = `<span>${tr("⚡ Sblocca Colore (Dev)", "⚡ Unlock Color (Dev)")}</span>`; tempUnlockBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-extrabold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-black shadow-[0_8px_20px_rgba(251,191,36,0.35)] active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"; }
       }
 
       if (hexVal) hexVal.textContent = hex;
@@ -10765,7 +11461,7 @@
       if (gVal) gVal.textContent = g;
       if (bVal) bVal.textContent = b;
       if (hslVal) hslVal.textContent = `${Math.round(hsl.h)}°, ${Math.round(hsl.s * 100)}%, ${Math.round(hsl.l * 100)}%`;
-      if (familyVal) familyVal.textContent = `${fam.name}${bucketIndex !== null ? ` · #${(bucketIndex + 1).toLocaleString("it-IT")}` : ""}`;
+      if (familyVal) familyVal.textContent = `${famLoc(fam).name}${bucketIndex !== null ? ` · #${(bucketIndex + 1).toLocaleString(numLocale())}` : ""}`;
 
       if (modal) {
         if (typeof window.openFluidModal === "function") window.openFluidModal(modal);
@@ -10845,7 +11541,7 @@
       const isEn = typeof window.getUiLang === "function" && window.getUiLang() === "en";
       const orderedKeys = ["unique", "mythic", "legendary", "epic", "rare", "uncommon", "common"];
       container.innerHTML = orderedKeys.map((key) => {
-        const t = RARITY_TIERS[key];
+        const t = rarityLoc(RARITY_TIERS[key]);
         const v = RARITY_VISUAL_META[key] || RARITY_VISUAL_META.common;
         const swatchesHtml = v.samples.map((hex) => {
           const isLight = hex === "#FFFFFF" || hex === "#80FF00" || hex === "#00FFFF" || hex === "#00FF88";
@@ -11192,7 +11888,11 @@
     window.syncSharedSectorDock = syncSharedSectorDock;
 
     function showPhase(phaseId) {
+      const prevPhaseId = currentVisiblePhaseId;
       currentVisiblePhaseId = phaseId;
+      if (prevPhaseId && prevPhaseId !== phaseId && (phaseId === "phaseLobby" || phaseId === "phaseCollection" || phaseId === "phaseLeaderboard" || phaseId === "phaseMissions")) {
+        playSfx("nav");
+      }
       clearVictoryCelebration();
       if (phaseTransitionTimer) {
         clearTimeout(phaseTransitionTimer);
@@ -11290,6 +11990,7 @@
       timerFill.style.width = "100%";
       timerText.textContent = "5.0s";
       showPhase("phaseMemorize");
+      playSfx("play");
       setTimeout(() => memoryFlipCard.classList.add("flipped"), 160);
       const duration = 5000, startTime = performance.now();
       timerInterval = setInterval(() => {
@@ -11310,6 +12011,7 @@
       });
       computeGuessFromSliders();
       updateLiveColor();
+      playSfx("memorizeEnd");
       showPhase("phaseGuess");
     }
 
@@ -11364,7 +12066,7 @@
         const stepDelta = Number(stepBtn.dataset.stepDir) || 0;
         let holdTimeout = null, holdInterval = null;
         const stopHold = () => { clearTimeout(holdTimeout); clearInterval(holdInterval); };
-        const stepOnce = () => applyValue((sliderState[channel] || 0) + stepDelta);
+        const stepOnce = () => { playSfx("step"); applyValue((sliderState[channel] || 0) + stepDelta); };
         stepBtn.addEventListener("pointerdown", (e) => {
           if (e.button !== undefined && e.button !== 0) return;
           e.preventDefault(); stepOnce(); stopHold();
@@ -11401,13 +12103,16 @@
       const g8Target = Math.round(target.g);
       const b8Target = Math.round(target.b);
       const targetRarity = getColorRarity(r8Target, g8Target, b8Target);
+      const targetRarityLoc = rarityLoc(targetRarity);
 
-      if (roundRarityBadge) { roundRarityBadge.textContent = `Rarità: ${targetRarity.shortLabel}`; roundRarityBadge.className = targetRarity.roundClass; }
+      if (roundRarityBadge) { roundRarityBadge.textContent = `${tr("Rarità", "Rarity")}: ${targetRarityLoc.shortLabel}`; roundRarityBadge.className = targetRarity.roundClass; }
       if (accuracy >= 90) {
         const res = unlockOriginalTargetColor(target.r, target.g, target.b, activeGamut);
         const fam = COLOR_FAMILIES.find((f) => f.id === classifyRgb24(res.r8, res.g8, res.b8));
         if (unlockedToast && unlockedToastText) {
-          unlockedToastText.textContent = res.isNew ? `Sbloccato (${targetRarity.shortLabel}): ${fam ? fam.name : "Collezione"}` : `Già nella tua collezione (${targetRarity.shortLabel})`;
+          unlockedToastText.textContent = res.isNew
+            ? `${tr("Sbloccato", "Unlocked")} (${targetRarityLoc.shortLabel}): ${fam ? famLoc(fam).name : tr("Collezione", "Collection")}`
+            : `${tr("Già nella tua collezione", "Already in your collection")} (${targetRarityLoc.shortLabel})`;
           unlockedToast.classList.remove("hidden");
         }
       } else if (unlockedToast) unlockedToast.classList.add("hidden");
@@ -11430,7 +12135,7 @@
       const deltaWEl = document.getElementById("deltaW");
       if (deltaWEl) {
         deltaWEl.classList.toggle("hidden", !isRybRound);
-        if (isRybRound) deltaWEl.textContent = formatDelta("N/B", sliderState.W - rybTarget.W);
+        if (isRybRound) deltaWEl.textContent = formatDelta(tr("N/B", "B/W"), sliderState.W - rybTarget.W);
       }
 
       const origCard = document.getElementById("origResultCard");
@@ -11438,7 +12143,14 @@
       origCard.classList.remove("reveal"); userCard.classList.remove("reveal");
       showPhase("phaseResult");
       animateScoreRing(accuracy);
-      if (accuracy === 100) trigger100PercentGoldCelebration();
+      if (accuracy === 100) {
+        playSfx("perfect");
+        trigger100PercentGoldCelebration();
+      } else if (accuracy >= 90) {
+        playSfx("win");
+      } else {
+        playSfx("miss");
+      }
       setTimeout(() => origCard.classList.add("reveal"), 140);
       setTimeout(() => userCard.classList.add("reveal"), 340);
     }
@@ -11781,7 +12493,7 @@
       const days = Math.floor(totalMins / 1440);
       const hrs = Math.floor((totalMins % 1440) / 60);
       const mins = totalMins % 60;
-      if (days > 0) return `${days}g ${hrs}h`;
+      if (days > 0) return `${days}${tr("g", "d")} ${hrs}h`;
       if (hrs > 0) return `${hrs}h ${String(mins).padStart(2, "0")}m`;
       return `${mins}m`;
     }
@@ -11837,8 +12549,8 @@
     function updateMissionCountdownUI() {
       const hubDaily = document.getElementById("hubResetDaily");
       const hubWeekly = document.getElementById("hubResetWeekly");
-      if (hubDaily) hubDaily.textContent = `Reset tra ${getTimeUntilMidnightText()}`;
-      if (hubWeekly) hubWeekly.textContent = `Reset tra ${getTimeUntilNextMondayText()}`;
+      if (hubDaily) hubDaily.textContent = `${tr("Reset tra", "Resets in")} ${getTimeUntilMidnightText()}`;
+      if (hubWeekly) hubWeekly.textContent = `${tr("Reset tra", "Resets in")} ${getTimeUntilNextMondayText()}`;
     }
 
     function updateMissionsBadgesUI() {
@@ -11854,7 +12566,7 @@
       const hudDone = document.getElementById("hudMissionsDoneVal");
       if (activeMissionCategory && MISSIONS_META[activeMissionCategory]) {
         const cs = activeMissionCategory === "daily" ? dailyStats : (activeMissionCategory === "weekly" ? weeklyStats : progStats);
-        if (hudTitle) hudTitle.textContent = MISSIONS_META[activeMissionCategory].title;
+        if (hudTitle) hudTitle.textContent = missionMetaLoc(activeMissionCategory).title;
         if (hudDone) hudDone.textContent = `${cs.done} / ${cs.total}`;
       } else {
         const lang = (typeof window.getUiLang === "function") ? window.getUiLang() : (document.documentElement.lang || "it");
@@ -11925,7 +12637,7 @@
         return;
       }
 
-      const meta = MISSIONS_META[activeMissionCategory];
+      const meta = missionMetaLoc(activeMissionCategory);
       if (hubView) hubView.classList.add("hidden");
       if (catView) {
         catView.classList.remove("hidden");
@@ -11936,8 +12648,8 @@
       }
       if (catTitle) catTitle.textContent = meta.title;
       if (catSub) {
-        if (activeMissionCategory === "daily") catSub.textContent = `Reset tra ${getTimeUntilMidnightText()}`;
-        else if (activeMissionCategory === "weekly") catSub.textContent = `Reset tra ${getTimeUntilNextMondayText()}`;
+        if (activeMissionCategory === "daily") catSub.textContent = `${tr("Reset tra", "Resets in")} ${getTimeUntilMidnightText()}`;
+        else if (activeMissionCategory === "weekly") catSub.textContent = `${tr("Reset tra", "Resets in")} ${getTimeUntilNextMondayText()}`;
         else catSub.textContent = meta.sub;
       }
       if (!listEl) return;
@@ -11949,7 +12661,8 @@
           const activeIdx = allDone ? 4 : lvl;
           const target = chain.targets[activeIdx];
           const boxTypeId = PROGRESS_BOX_SEQUENCE[activeIdx];
-          const bt = BOX_TYPES[boxTypeId];
+          const bt = boxTypeLoc(BOX_TYPES[boxTypeId]);
+          const chainText = (getIsEn() && CHAIN_TEXT_EN[chain.id]) ? CHAIN_TEXT_EN[chain.id] : chain;
           const rawVal = getGlobalMetricValue(chain.metric);
           const current = Math.min(target, rawVal);
           const pct = Math.max(0, Math.min(100, (current / target) * 100));
@@ -11964,7 +12677,7 @@
           const actionHtml = allDone
             ? `<span class="font-mono-code text-[9.5px] font-black text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-1 rounded-full shrink-0">MAX ✓</span>`
             : (isReady
-                ? `<button type="button" data-open-chain="${chain.id}" class="open-mission-box-btn relative z-10 glass-btn-primary px-3 py-1.5 rounded-xl font-black text-[11px] cursor-pointer shadow-[0_6px_18px_rgba(255,255,255,0.22)] active:scale-95 transition shrink-0">Apri</button>`
+                ? `<button type="button" data-open-chain="${chain.id}" class="open-mission-box-btn relative z-10 glass-btn-primary px-3 py-1.5 rounded-xl font-black text-[11px] cursor-pointer shadow-[0_6px_18px_rgba(255,255,255,0.22)] active:scale-95 transition shrink-0">${tr("Apri", "Open")}</button>`
                 : `<span class="font-mono-code text-[9.5px] font-black border px-2 py-1 rounded-full shrink-0 inline-flex items-center gap-1 ${bt.pillClass}"><span class="w-1.5 h-1.5 rounded-full" style="background:${bt.dotColor};"></span>${bt.shortName}</span>`
               );
 
@@ -11977,10 +12690,10 @@
                   </div>
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                      <span class="text-[13px] font-black text-white leading-tight truncate">${chain.title}</span>
+                      <span class="text-[13px] font-black text-white leading-tight truncate">${chainText.title}</span>
                       <span class="font-mono-code text-[8.5px] font-black px-1.5 py-0.5 rounded bg-white/10 text-zinc-200 shrink-0">${allDone ? "5/5" : `LV ${lvl + 1}/5`}</span>
                     </div>
-                    <div class="font-mono-code text-[9.5px] text-zinc-400 mt-0.5 truncate">${allDone ? "Tutti i livelli completati!" : chain.descFn(target)}</div>
+                    <div class="font-mono-code text-[9.5px] text-zinc-400 mt-0.5 truncate">${allDone ? tr("Tutti i livelli completati!", "All levels completed!") : chainText.descFn(target)}</div>
                   </div>
                 </div>
                 ${actionHtml}
@@ -11992,7 +12705,7 @@
                 <div class="flex items-center justify-between gap-2 font-mono-code text-[9.5px]">
                   <span class="flex items-center gap-1">${dotsHtml}</span>
                   <span class="font-bold tabular-nums ${allDone ? "text-emerald-300" : (isReady ? "text-amber-300" : "text-zinc-300")}">
-                    ${allDone ? "Completata" : (isReady ? `${bt.shortName} pronta!` : `${current.toLocaleString("it-IT")} / ${target.toLocaleString("it-IT")}`)}
+                    ${allDone ? tr("Completata", "Completed") : (isReady ? `${bt.shortName} ${tr("pronta!", "ready!")}` : `${current.toLocaleString(numLocale())} / ${target.toLocaleString(numLocale())}`)}
                   </span>
                 </div>
               </div>
@@ -12015,13 +12728,14 @@
         const isDone = current >= def.target;
         const isClaimed = Boolean(st[def.cat]?.claimed?.[def.id]);
         const isReady = isDone && !isClaimed;
-        const bt = BOX_TYPES[def.boxType] || BOX_TYPES.epic;
+        const bt = boxTypeLoc(BOX_TYPES[def.boxType] || BOX_TYPES.epic);
+        const mText = (getIsEn() && MISSION_TEXT_EN[def.id]) ? MISSION_TEXT_EN[def.id] : def;
 
         const stateClass = isClaimed ? "is-claimed" : (isReady ? "is-ready" : "");
         const actionHtml = isClaimed
-          ? `<span class="font-mono-code text-[9.5px] font-black text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-1 rounded-full shrink-0">Presa ✓</span>`
+          ? `<span class="font-mono-code text-[9.5px] font-black text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-1 rounded-full shrink-0">${tr("Presa ✓", "Claimed ✓")}</span>`
           : (isReady
-              ? `<button type="button" data-open-box-mission="${def.id}" class="open-mission-box-btn relative z-10 glass-btn-primary px-3 py-1.5 rounded-xl font-black text-[11px] cursor-pointer shadow-[0_6px_18px_rgba(255,255,255,0.22)] active:scale-95 transition shrink-0">Apri</button>`
+              ? `<button type="button" data-open-box-mission="${def.id}" class="open-mission-box-btn relative z-10 glass-btn-primary px-3 py-1.5 rounded-xl font-black text-[11px] cursor-pointer shadow-[0_6px_18px_rgba(255,255,255,0.22)] active:scale-95 transition shrink-0">${tr("Apri", "Open")}</button>`
               : `<span class="font-mono-code text-[9.5px] font-black border px-2 py-1 rounded-full shrink-0 inline-flex items-center gap-1 ${bt.pillClass}"><span class="w-1.5 h-1.5 rounded-full" style="background:${bt.dotColor};"></span>${bt.shortName}</span>`
             );
 
@@ -12033,8 +12747,8 @@
                   ${getMissionIconSvg(def.metric)}
                 </div>
                 <div class="min-w-0">
-                  <div class="text-[13px] font-black text-white leading-tight truncate">${def.title}</div>
-                  <div class="font-mono-code text-[9.5px] text-zinc-400 mt-0.5 truncate">${def.desc}</div>
+                  <div class="text-[13px] font-black text-white leading-tight truncate">${mText.title}</div>
+                  <div class="font-mono-code text-[9.5px] text-zinc-400 mt-0.5 truncate">${mText.desc}</div>
                 </div>
               </div>
               ${actionHtml}
@@ -12045,7 +12759,7 @@
               </div>
               <div class="flex items-center justify-between font-mono-code text-[9.5px]">
                 <span class="font-bold ${isClaimed ? "text-emerald-300" : (isReady ? "text-amber-300" : "text-zinc-300")}">
-                  ${isClaimed ? "Riscattata" : (isReady ? `${bt.shortName} pronta!` : `${current} / ${def.target}`)}
+                  ${isClaimed ? tr("Riscattata", "Claimed") : (isReady ? `${bt.shortName} ${tr("pronta!", "ready!")}` : `${current} / ${def.target}`)}
                 </span>
                 <span class="text-zinc-400 tabular-nums">${Math.round(pct)}%</span>
               </div>
@@ -12068,20 +12782,20 @@
 
       const fmtPct = (v) => {
         const pct = v * 100;
-        if (pct < 1) return `${pct.toFixed(2).replace(".", ",")}%`;
-        return `${pct.toFixed(1).replace(".", ",")}%`;
+        const s = pct < 1 ? pct.toFixed(2) : pct.toFixed(1);
+        return `${getIsEn() ? s : s.replace(".", ",")}%`;
       };
 
       const order = ["epic", "legendary", "mythic", "unique"];
       body.innerHTML = order.map((bId) => {
-        const bt = BOX_TYPES[bId];
+        const bt = boxTypeLoc(BOX_TYPES[bId]);
         const dist = computeBoxFinalDistribution(bId);
         const startIdx = BOX_TIER_ORDER.indexOf(bt.startTier);
         const maxIdx = BOX_TIER_ORDER.indexOf(bt.maxTier);
         const rowsHtml = [];
         for (let i = startIdx; i <= maxIdx; i++) {
           const tId = BOX_TIER_ORDER[i];
-          const t = BOX_TIERS[tId];
+          const t = boxTierLoc(BOX_TIERS[tId]);
           const finalProb = dist[tId] || 0;
           const upProb = bt.chances[tId];
           rowsHtml.push(`
@@ -12100,7 +12814,7 @@
           <div class="rounded-2xl border border-white/12 bg-white/[0.04] p-3 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono-code text-xs font-black px-2.5 py-0.5 rounded-full border ${bt.pillClass}">${bt.name}</span>
-              <span class="font-mono-code text-[9px] text-zinc-400">Max: ${BOX_TIERS[bt.maxTier].label}</span>
+              <span class="font-mono-code text-[9px] text-zinc-400">Max: ${boxTierLoc(BOX_TIERS[bt.maxTier]).label}</span>
             </div>
             <div class="space-y-1.5 pt-0.5">${rowsHtml.join("")}</div>
           </div>
@@ -12240,8 +12954,9 @@
         modal.style.setProperty("--box-scale", String(tier.scale));
       }
       if (badge) {
-        const boxName = activeBoxSession ? (BOX_TYPES[activeBoxSession.boxType]?.name || "") : "";
-        badge.textContent = boxName ? `${tier.label} · ${boxName}` : tier.label;
+        const tierL = boxTierLoc(tier);
+        const boxName = activeBoxSession && BOX_TYPES[activeBoxSession.boxType] ? boxTypeLoc(BOX_TYPES[activeBoxSession.boxType]).name : "";
+        badge.textContent = boxName ? `${tierL.label} · ${boxName}` : tierL.label;
         badge.className = tier.badgeClass;
       }
     }
@@ -12279,11 +12994,11 @@
       const rem = Math.max(0, 4 - activeBoxSession.taps);
       const countIcon = document.getElementById("colorBoxTapCountIcon");
       const hint = document.getElementById("colorBoxTapHint");
-      if (countIcon) countIcon.textContent = rem === 1 ? "Ultimo!" : `${rem} tocchi`;
+      if (countIcon) countIcon.textContent = rem === 1 ? tr("Ultimo!", "Last one!") : `${rem} ${tr("tocchi", "taps")}`;
       if (hint) {
-        if (rem === 4) hint.textContent = "Tocca la Color Box!";
-        else if (rem === 1) hint.textContent = "Tocca ancora una volta per aprirla!";
-        else hint.textContent = `Ancora ${rem} tocchi...`;
+        if (rem === 4) hint.textContent = tr("Tocca la Color Box!", "Tap the Color Box!");
+        else if (rem === 1) hint.textContent = tr("Tocca ancora una volta per aprirla!", "Tap once more to open!");
+        else hint.textContent = getIsEn() ? `${rem} taps left...` : `Ancora ${rem} tocchi...`;
       }
     }
 
@@ -12332,6 +13047,7 @@
       applyColorBoxTierVisuals(bt.startTier);
       updateColorBoxTapUI();
       if (modal) modal.style.display = "flex";
+      playSfx("boxOpen");
     }
 
     function triggerColorBoxTap() {
@@ -12372,13 +13088,14 @@
             flash.classList.add("is-firing");
           }
           if (banner) {
-            banner.textContent = `Potenziato a ${BOX_TIERS[activeBoxSession.tier].label}!`;
+            banner.textContent = `${tr("Potenziato a", "Upgraded to")} ${boxTierLoc(BOX_TIERS[activeBoxSession.tier]).label}!`;
             banner.style.color = BOX_TIERS[activeBoxSession.tier].color;
             banner.style.opacity = "1";
             clearTimeout(boxUpgradeBannerTimer);
             boxUpgradeBannerTimer = setTimeout(() => { banner.style.opacity = "0"; }, 950);
           }
         }
+        playSfx(upgraded ? "boxUpgrade" : "boxTap", { tap: activeBoxSession.taps });
         if (boxBtn) {
           boxBtn.classList.remove("is-shaking", "is-upgraded");
           void boxBtn.offsetWidth;
@@ -12425,6 +13142,7 @@
         flash.classList.add("is-firing");
       }
       spawnColorBoxParticles(rgbStr, 36);
+      playSfx("boxReveal", { tier: finalTier.id });
 
       const lum = 0.2126 * (r / 255) + 0.7152 * (g / 255) + 0.0722 * (b / 255);
       const contrastColor = lum > 0.56 ? "#09090d" : "#ffffff";
@@ -12448,12 +13166,12 @@
           revealPhase.classList.add("flex");
         }
         if (tierTag) {
-          tierTag.textContent = `${bt.name} → ${finalTier.label}`;
+          tierTag.textContent = `${boxTypeLoc(bt).name} → ${boxTierLoc(finalTier).label}`;
           tierTag.style.borderColor = finalTier.color;
           tierTag.style.color = finalTier.color;
         }
         if (newTag) {
-          newTag.textContent = isNew ? "Nuovo!" : "Già sbloccato";
+          newTag.textContent = isNew ? tr("Nuovo!", "New!") : tr("Già sbloccato", "Already unlocked");
           newTag.className = isNew
             ? "font-mono-code text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-300/50"
             : "font-mono-code text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 text-zinc-200 border border-white/20";
@@ -12468,11 +13186,11 @@
           card.classList.add("box-reveal-pop");
         }
         if (rBadge) {
-          rBadge.textContent = rarityObj.shortLabel;
+          rBadge.textContent = rarityLoc(rarityObj).shortLabel;
           rBadge.className = rarityObj.badgeClass;
         }
         if (swatch) swatch.style.backgroundColor = rgbStr;
-        if (fam) fam.textContent = famObj.name;
+        if (fam) fam.textContent = famLoc(famObj).name;
         if (hexBig) {
           hexBig.textContent = hex;
           hexBig.style.color = contrastColor;
@@ -12518,6 +13236,7 @@
     ensureDailyMissionsState();
     updateMissionsBadgesUI();
     updatePlayerStatsUI();
+    if (getIsEn()) window.syncDynamicLangViews();
     setInterval(() => {
       const prevD = lastCheckedDateKey;
       const prevW = lastCheckedWeekKey;
