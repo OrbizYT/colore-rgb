@@ -490,11 +490,9 @@
       justify-content: space-between;
       min-height: 0;
       opacity: 0;
-      transform: translateY(14px) scale(0.985);
-      filter: blur(4px);
-      transition: opacity 0.44s var(--ease-fluid),
-                  transform 0.46s var(--ease-fluid),
-                  filter 0.4s var(--ease-fluid);
+      transform: translate3d(0, 8px, 0);
+      transition: opacity 0.16s ease-out, transform 0.16s ease-out;
+      contain: layout style;
     }
 
     .phase.active {
@@ -503,8 +501,7 @@
 
     .phase.visible {
       opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0px);
+      transform: translate3d(0, 0, 0);
     }
 
     /* Transizione ultra-leggera e istantanea su mobile tra Home · Collezione · Classifica */
@@ -2475,18 +2472,21 @@
     .col-ambient-orb {
       position: absolute;
       border-radius: 999px;
-      filter: blur(68px);
-      opacity: 0.42;
-      transition: background 0.65s ease, opacity 0.4s ease;
+      filter: none !important;
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.42) 38%, rgba(0, 0, 0, 0) 72%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.42) 38%, rgba(0, 0, 0, 0) 72%);
+      opacity: 0.48;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      will-change: opacity;
     }
     .col-ambient-orb--main {
-      width: 340px;
-      height: 340px;
+      width: 420px;
+      height: 420px;
       left: 50%;
       top: 46%;
-      transform: translate(-50%, -50%);
+      transform: translate3d(-50%, -50%, 0);
       background: var(--col-focus-glow);
-      animation: colGlowPulse 4.6s ease-in-out infinite;
     }
     .col-ambient-orb--accent {
       width: 240px;
@@ -3630,93 +3630,143 @@
       --box-color-2: #059669;
       --box-glow: rgba(52, 211, 153, 0.58);
       --box-scale: 1;
+      --box-ray-speed: 14s;
+    }
+    #colorBoxModal[data-tap-level="1"] { --box-ray-speed: 9s; }
+    #colorBoxModal[data-tap-level="2"] { --box-ray-speed: 5.5s; }
+    #colorBoxModal[data-tap-level="3"] { --box-ray-speed: 3s; }
+    #colorBoxModal[data-tier="legendary"] .color-box-3d,
+    #colorBoxModal[data-tier="mythic"] .color-box-3d,
+    #colorBoxModal[data-tier="unique"] .color-box-3d {
+      border-width: 3.5px;
+      border-color: rgba(255, 255, 255, 0.96);
     }
     .color-box-stage {
       position: relative;
-      width: 220px;
-      height: 220px;
+      width: 260px;
+      height: 260px;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 900px;
       user-select: none;
       -webkit-user-select: none;
     }
+    .color-box-rays {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 999px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        var(--box-glow) 0deg 14deg,
+        transparent 14deg 30deg
+      );
+      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 45%, transparent 72%);
+      mask-image: radial-gradient(circle, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 45%, transparent 72%);
+      opacity: 0.72;
+      animation: boxRaysSpin var(--box-ray-speed, 14s) linear infinite;
+      pointer-events: none;
+      will-change: transform;
+    }
+    @keyframes boxRaysSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
     .color-box-halo {
       position: absolute;
-      inset: -34px;
+      inset: 8px;
       border-radius: 999px;
-      background: radial-gradient(circle, var(--box-glow) 0%, transparent 70%);
-      filter: blur(26px);
-      opacity: 0.75;
-      transition: background 0.35s ease, transform 0.35s var(--ease-spring);
+      background: radial-gradient(circle, var(--box-glow) 0%, rgba(0,0,0,0) 70%);
+      opacity: 0.9;
+      transition: transform 0.28s var(--ease-spring), opacity 0.28s ease;
       pointer-events: none;
+    }
+    .color-box-float-wrap {
+      position: relative;
+      z-index: 5;
+      animation: boxIdleFloat 2.8s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes boxIdleFloat {
+      0%, 100% { transform: translate3d(0, 0px, 0) rotate(-1.5deg); }
+      50% { transform: translate3d(0, -10px, 0) rotate(1.5deg); }
     }
     .color-box-3d {
       position: relative;
-      width: 156px;
-      height: 156px;
+      width: 158px;
+      height: 158px;
       border-radius: 42px;
-      border: 3px solid rgba(255, 255, 255, 0.85);
-      background: linear-gradient(145deg, var(--box-color) 0%, var(--box-color-2) 100%);
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 48%),
+        linear-gradient(145deg, var(--box-color) 0%, var(--box-color-2) 100%);
       box-shadow:
-        0 26px 56px -10px rgba(0, 0, 0, 0.9),
-        0 0 48px -4px var(--box-glow),
-        inset 0 2px 14px rgba(255, 255, 255, 0.65),
-        inset 0 -14px 26px rgba(0, 0, 0, 0.42);
+        0 26px 50px -12px rgba(0, 0, 0, 0.92),
+        0 0 46px -4px var(--box-glow),
+        inset 0 2px 14px rgba(255, 255, 255, 0.7),
+        inset 0 -14px 26px rgba(0, 0, 0, 0.44);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transform: scale(var(--box-scale)) rotate(-3deg);
-      transition: transform 0.22s var(--ease-spring), background 0.3s ease, box-shadow 0.3s ease;
+      transform: scale(var(--box-scale));
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.28s ease;
       overflow: hidden;
+      will-change: transform;
     }
     .color-box-3d::before {
       content: "";
       position: absolute;
-      inset: -35%;
-      background: linear-gradient(120deg, transparent 36%, rgba(255, 255, 255, 0.16) 44%, rgba(255, 255, 255, 0.62) 50%, rgba(255, 255, 255, 0.16) 56%, transparent 64%);
-      mix-blend-mode: screen;
-      animation: favCardHoloShimmer 3.8s ease-in-out infinite;
+      inset: -38%;
+      background: linear-gradient(118deg, transparent 36%, rgba(255, 255, 255, 0.22) 44%, rgba(255, 255, 255, 0.68) 50%, rgba(255, 255, 255, 0.22) 56%, transparent 64%);
+      animation: favCardHoloShimmer 3.2s ease-in-out infinite;
       pointer-events: none;
     }
     .color-box-3d::after {
       content: "";
       position: absolute;
       top: 12px;
-      left: 20px;
-      right: 20px;
+      left: 22px;
+      right: 22px;
       height: 36px;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 100%);
       pointer-events: none;
     }
+    .color-box-crest {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
     .color-box-3d.is-shaking {
-      animation: boxTapShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+      animation: boxTapJuicy 0.36s cubic-bezier(0.28, 1.35, 0.44, 1);
     }
     .color-box-3d.is-upgraded {
-      animation: boxUpgradeBurst 0.52s cubic-bezier(0.22, 1.4, 0.36, 1);
+      animation: boxUpgradeBurst 0.56s cubic-bezier(0.2, 1.45, 0.36, 1);
     }
     .color-box-3d.is-opening {
-      animation: boxFinalExplode 0.42s ease-in forwards;
+      animation: boxFinalExplode 0.42s cubic-bezier(0.55, 0, 1, 0.45) forwards;
     }
-    @keyframes boxTapShake {
-      0% { transform: scale(calc(var(--box-scale) * 0.86)) rotate(0deg); }
-      25% { transform: scale(calc(var(--box-scale) * 1.12)) rotate(-10deg); }
-      55% { transform: scale(calc(var(--box-scale) * 1.06)) rotate(8deg); }
-      80% { transform: scale(calc(var(--box-scale) * 1.02)) rotate(-3deg); }
-      100% { transform: scale(var(--box-scale)) rotate(-3deg); }
+    @keyframes boxTapJuicy {
+      0% { transform: scale3d(calc(var(--box-scale) * 1.18), calc(var(--box-scale) * 0.78), 1) rotate(-6deg); }
+      32% { transform: scale3d(calc(var(--box-scale) * 0.88), calc(var(--box-scale) * 1.22), 1) rotate(8deg); }
+      62% { transform: scale3d(calc(var(--box-scale) * 1.09), calc(var(--box-scale) * 0.96), 1) rotate(-4deg); }
+      100% { transform: scale3d(var(--box-scale), var(--box-scale), 1) rotate(0deg); }
     }
     @keyframes boxUpgradeBurst {
-      0% { transform: scale(calc(var(--box-scale) * 0.82)) rotate(-8deg); filter: brightness(2.4); }
-      45% { transform: scale(calc(var(--box-scale) * 1.24)) rotate(6deg); filter: brightness(1.65); }
-      100% { transform: scale(var(--box-scale)) rotate(-3deg); filter: brightness(1); }
+      0% { transform: scale3d(calc(var(--box-scale) * 1.25), calc(var(--box-scale) * 0.72), 1) rotate(-12deg); opacity: 1; }
+      38% { transform: scale3d(calc(var(--box-scale) * 1.34), calc(var(--box-scale) * 1.34), 1) rotate(10deg); opacity: 1; }
+      68% { transform: scale3d(calc(var(--box-scale) * 0.95), calc(var(--box-scale) * 1.08), 1) rotate(-4deg); }
+      100% { transform: scale3d(var(--box-scale), var(--box-scale), 1) rotate(0deg); }
     }
     @keyframes boxFinalExplode {
-      0% { transform: scale(1.1) rotate(0deg); filter: brightness(1.6); opacity: 1; }
-      60% { transform: scale(1.55) rotate(12deg); filter: brightness(3); opacity: 0.9; }
-      100% { transform: scale(2.1) rotate(18deg); filter: brightness(4); opacity: 0; }
+      0% { transform: scale3d(1.22, 0.8, 1) rotate(-8deg); opacity: 1; }
+      45% { transform: scale3d(1.58, 1.58, 1) rotate(14deg); opacity: 0.95; }
+      100% { transform: scale3d(2.25, 2.25, 1) rotate(24deg); opacity: 0; }
     }
     .color-box-shockwave {
       position: absolute;
@@ -3726,41 +3776,47 @@
       border: 4px solid var(--box-color);
       pointer-events: none;
       opacity: 0;
+      will-change: transform, opacity;
     }
     .color-box-shockwave.is-firing {
-      animation: boxShockwaveRing 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: boxShockwaveRing 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .color-box-shockwave--2.is-firing {
+      animation: boxShockwaveRing 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+      border-color: rgba(255, 255, 255, 0.9);
     }
     @keyframes boxShockwaveRing {
-      0% { transform: scale(0.8); opacity: 0.95; border-width: 6px; }
-      100% { transform: scale(2.2); opacity: 0; border-width: 1px; }
+      0% { transform: scale(0.75); opacity: 0.95; border-width: 6px; }
+      100% { transform: scale(2.45); opacity: 0; border-width: 1px; }
     }
     .box-upgrade-flash {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, var(--box-glow) 55%, transparent 100%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, var(--box-glow) 52%, transparent 100%);
       pointer-events: none;
       opacity: 0;
+      will-change: opacity;
     }
     .box-upgrade-flash.is-firing {
       animation: boxFlashPulse 0.48s ease-out forwards;
     }
     @keyframes boxFlashPulse {
-      0% { opacity: 0.9; }
+      0% { opacity: 0.92; }
       100% { opacity: 0; }
     }
     .box-tap-dot {
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
       border: 1.5px solid rgba(255, 255, 255, 0.3);
-      transition: all 0.24s var(--ease-spring);
+      transition: transform 0.22s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
     }
     .box-tap-dot.is-filled {
       background: #ffffff;
       border-color: var(--box-color);
       box-shadow: 0 0 14px var(--box-glow);
-      transform: scale(1.18);
+      transform: scale(1.22);
     }
     .box-particle {
       position: absolute;
@@ -3768,18 +3824,69 @@
       top: 50%;
       border-radius: 999px;
       pointer-events: none;
-      animation: boxParticleFly var(--p-dur, 0.8s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+      animation: boxParticleFly var(--p-dur, 0.8s) cubic-bezier(0.14, 0.9, 0.32, 1) forwards;
+    }
+    .box-particle--diamond {
+      border-radius: 2px;
     }
     @keyframes boxParticleFly {
-      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--p-tx)), calc(-50% + var(--p-ty))) scale(0.2); opacity: 0; }
+      0% { transform: translate3d(-50%, -50%, 0) scale(1.1) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(calc(-50% + var(--p-tx)), calc(-50% + var(--p-ty)), 0) scale(0.15) rotate(220deg); opacity: 0; }
+    }
+    .box-reveal-aura {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      left: 50%;
+      top: 48%;
+      transform: translate3d(-50%, -50%, 0);
+      border-radius: 999px;
+      background: repeating-conic-gradient(from 0deg, var(--reveal-glow, rgba(255,255,255,0.28)) 0deg 16deg, transparent 16deg 36deg);
+      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 45%, transparent 72%);
+      mask-image: radial-gradient(circle, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 45%, transparent 72%);
+      pointer-events: none;
+      animation: boxRaysSpin 11s linear infinite;
+      z-index: 0;
     }
     .box-reveal-pop {
-      animation: boxRevealPop 0.46s cubic-bezier(0.2, 1.25, 0.36, 1) forwards;
+      animation: boxRevealPop 0.48s cubic-bezier(0.18, 1.32, 0.34, 1) forwards;
     }
     @keyframes boxRevealPop {
-      0% { opacity: 0; transform: scale(0.68) translateY(18px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+      0% { opacity: 0; transform: scale3d(0.55, 0.55, 1) translate3d(0, 26px, 0) rotate(-3deg); }
+      65% { opacity: 1; transform: scale3d(1.04, 1.04, 1) translate3d(0, -4px, 0) rotate(1deg); }
+      100% { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0) rotate(0deg); }
+    }
+
+    /* ===== PERFORMANCE BOOST MOBILE: STOP ANIMAZIONI NASCOSTE & BLUR PESANTI ===== */
+    .phase:not(.active) * {
+      animation-play-state: paused !important;
+    }
+    .backdrop-blur-2xl,
+    .backdrop-blur-xl {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    .mission-hub-slot-inner {
+      background-blend-mode: normal !important;
+    }
+    @media (max-width: 768px) {
+      .backdrop-blur-lg,
+      .backdrop-blur-md {
+        -webkit-backdrop-filter: blur(6px) !important;
+        backdrop-filter: blur(6px) !important;
+      }
+      .mission-hub-slot {
+        animation: none !important;
+        background-position: 50% 50%;
+      }
+      .mission-hub-slot-inner::after {
+        animation: none !important;
+        opacity: 0 !important;
+      }
+      .mission-hub-icon-orb {
+        animation: none !important;
+      }
     }
   </style>
 </head>
@@ -5799,16 +5906,20 @@
         </div>
 
         <div class="color-box-stage">
-          <div class="color-box-halo"></div>
-          <div id="colorBoxShockwave" class="color-box-shockwave"></div>
-          <button type="button" id="colorBoxTapTarget" aria-label="Tocca per aprire la Color Box" class="color-box-3d">
-            <div class="relative z-10 flex flex-col items-center justify-center">
-              <svg class="w-16 h-16 text-white drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-              </svg>
-              <span id="colorBoxTapCountIcon" class="font-mono-code text-[10px] font-black uppercase tracking-widest text-white/95 mt-1 drop-shadow">4 tocchi</span>
-            </div>
-          </button>
+          <div class="color-box-rays" aria-hidden="true"></div>
+          <div class="color-box-halo" aria-hidden="true"></div>
+          <div id="colorBoxShockwave" class="color-box-shockwave" aria-hidden="true"></div>
+          <div id="colorBoxShockwave2" class="color-box-shockwave color-box-shockwave--2" aria-hidden="true"></div>
+          <div class="color-box-float-wrap">
+            <button type="button" id="colorBoxTapTarget" aria-label="Tocca per aprire la Color Box" class="color-box-3d">
+              <div class="color-box-crest">
+                <svg class="w-16 h-16 text-white drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+                <span id="colorBoxTapCountIcon" class="font-mono-code text-[10px] font-black uppercase tracking-widest text-white/95 drop-shadow">4 tocchi</span>
+              </div>
+            </button>
+          </div>
         </div>
 
         <div class="space-y-2.5 w-full">
@@ -5826,7 +5937,8 @@
 
       <!-- Fase 2: Colore estratto e sbloccato -->
       <div id="colorBoxRevealPhase" class="hidden relative z-10 flex-col items-center gap-4 w-full max-w-[340px]">
-        <div class="flex items-center justify-between w-full px-1">
+        <div id="colorBoxRevealAura" class="box-reveal-aura" aria-hidden="true"></div>
+        <div class="relative z-10 flex items-center justify-between w-full px-1">
           <span id="colorBoxRevealTierTag" class="font-mono-code text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-white/12 text-white border border-white/25">
             Box Rara
           </span>
@@ -11125,8 +11237,8 @@
       const shadesHeaderBar = document.getElementById("colShadesHeaderBar");
       const shadesView = document.getElementById("collectionShadesView");
       const famView = document.getElementById("collectionFamiliesView");
-      const shadesVisible = shadesView && window.getComputedStyle(shadesView).display !== "none" && !shadesView.classList.contains("hidden");
-      const famVisible = famView && window.getComputedStyle(famView).display !== "none" && !famView.classList.contains("hidden");
+      const shadesVisible = shadesView && !shadesView.classList.contains("hidden");
+      const famVisible = famView && !famView.classList.contains("hidden");
       const isInsideFamily = Boolean(shadesVisible && !famVisible);
       const isEn = typeof window.getUiLang === "function" && window.getUiLang() === "en";
       if (colSection) colSection.classList.toggle("is-inside-family", isInsideFamily);
@@ -12116,6 +12228,7 @@
       const badge = document.getElementById("colorBoxTierBadge");
       const tier = BOX_TIERS[tierId] || BOX_TIERS.uncommon;
       if (modal) {
+        modal.dataset.tier = tier.id;
         modal.style.setProperty("--box-color", tier.color);
         modal.style.setProperty("--box-color-2", tier.color2);
         modal.style.setProperty("--box-glow", tier.glow);
@@ -12128,29 +12241,34 @@
       }
     }
 
-    function spawnColorBoxParticles(colorCss, count = 28) {
+    function spawnColorBoxParticles(colorCss, count = 30) {
       const layer = document.getElementById("colorBoxParticlesLayer");
       if (!layer) return;
       layer.innerHTML = "";
+      const frag = document.createDocumentFragment();
       for (let i = 0; i < count; i++) {
         const p = document.createElement("div");
-        p.className = "box-particle";
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
-        const dist = 70 + Math.random() * 165;
-        const size = 5 + Math.random() * 9;
+        const isDiamond = i % 2 === 0;
+        p.className = isDiamond ? "box-particle box-particle--diamond" : "box-particle";
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.36;
+        const dist = 80 + Math.random() * 195;
+        const size = isDiamond ? (7 + Math.random() * 9) : (5 + Math.random() * 8);
         p.style.width = `${size}px`;
         p.style.height = `${size}px`;
         p.style.background = i % 3 === 0 ? "#ffffff" : colorCss;
         p.style.boxShadow = `0 0 12px ${colorCss}`;
         p.style.setProperty("--p-tx", `${Math.cos(angle) * dist}px`);
         p.style.setProperty("--p-ty", `${Math.sin(angle) * dist}px`);
-        p.style.setProperty("--p-dur", `${(0.55 + Math.random() * 0.45).toFixed(2)}s`);
-        layer.appendChild(p);
+        p.style.setProperty("--p-dur", `${(0.58 + Math.random() * 0.42).toFixed(2)}s`);
+        frag.appendChild(p);
       }
+      layer.appendChild(frag);
     }
 
     function updateColorBoxTapUI() {
       if (!activeBoxSession) return;
+      const modal = document.getElementById("colorBoxModal");
+      if (modal) modal.dataset.tapLevel = String(Math.min(3, activeBoxSession.taps));
       const dots = document.querySelectorAll("#colorBoxTapDots .box-tap-dot");
       dots.forEach((dot, idx) => dot.classList.toggle("is-filled", idx < activeBoxSession.taps));
       const rem = Math.max(0, 4 - activeBoxSession.taps);
@@ -12217,6 +12335,7 @@
       const bt = BOX_TYPES[activeBoxSession.boxType] || BOX_TYPES.epic;
       const boxBtn = document.getElementById("colorBoxTapTarget");
       const shock = document.getElementById("colorBoxShockwave");
+      const shock2 = document.getElementById("colorBoxShockwave2");
       const flash = document.getElementById("colorBoxFlashLayer");
       const banner = document.getElementById("colorBoxUpgradeBanner");
 
@@ -12224,6 +12343,11 @@
         shock.classList.remove("is-firing");
         void shock.offsetWidth;
         shock.classList.add("is-firing");
+      }
+      if (shock2) {
+        shock2.classList.remove("is-firing");
+        void shock2.offsetWidth;
+        shock2.classList.add("is-firing");
       }
 
       if (activeBoxSession.taps < 4) {
@@ -12329,6 +12453,8 @@
             ? "font-mono-code text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-300/50"
             : "font-mono-code text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 text-zinc-200 border border-white/20";
         }
+        const auraEl = document.getElementById("colorBoxRevealAura");
+        if (auraEl) auraEl.style.setProperty("--reveal-glow", `rgba(${r}, ${g}, ${b}, 0.45)`);
         if (card) {
           card.style.background = `linear-gradient(155deg, rgba(12, 12, 18, 0.96) 0%, rgba(${r}, ${g}, ${b}, 0.28) 100%)`;
           card.style.borderColor = `rgba(${r}, ${g}, ${b}, 0.65)`;
@@ -12405,14 +12531,13 @@
     startHeroEl.addEventListener("click", startNewRound);
     startHeroEl.addEventListener("keydown", (e) => { if (e.target === startHeroEl && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); startNewRound(); } });
 
+    let lastFamiliesCacheKey = "";
     document.getElementById("openCollectionBtn").addEventListener("click", () => {
       const closedRarity = closeRarityLegendModalIfOpen();
       if (currentVisiblePhaseId === "phaseCollection") {
         if (closedRarity) syncCollectionCenterButton();
         return;
       }
-      loadShowcaseQueue();
-      renderFamiliesGrid();
       const famView = document.getElementById("collectionFamiliesView");
       const shadesView = document.getElementById("collectionShadesView");
       if (famView) famView.classList.remove("hidden");
@@ -12420,12 +12545,19 @@
         shadesView.classList.add("hidden");
         shadesView.classList.remove("flex", "fluid-subview-enter");
       }
+      const langNow = (typeof window.getUiLang === "function") ? window.getUiLang() : "it";
+      const cacheKey = `${unlockedSet.size}|${langNow}`;
+      if (lastFamiliesCacheKey !== cacheKey || !document.getElementById("familiesGrid")?.children.length) {
+        renderFamiliesGrid();
+        lastFamiliesCacheKey = cacheKey;
+      }
       showPhase("phaseCollection");
       requestAnimationFrame(() => {
         scrollFamilyCarouselTo(activeCarouselFamilyIndex, false);
         updateCollectionCarouselTransforms();
+        loadShowcaseQueue();
+        openNewlyUnlockedShowcaseIfNeeded();
       });
-      openNewlyUnlockedShowcaseIfNeeded();
     });
 
     const openAllMyColorsBtn = document.getElementById("openAllMyColorsBtn");
