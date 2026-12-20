@@ -386,24 +386,90 @@
       top: 3px;
       bottom: 3px;
       left: 3px;
-      width: calc((100% - 6px) / 3);
+      width: calc((100% - 6px) / 2);
       border-radius: 0.65rem;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       pointer-events: none;
       z-index: 0;
-      transition: transform 0.38s var(--ease-spring), width 0.28s var(--ease-fluid);
+      transition: transform 0.36s var(--ease-spring), width 0.26s var(--ease-fluid);
       will-change: transform;
+    }
+
+    .shades-vertical-rail {
+      width: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 2px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      flex-shrink: 0;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .shades-vertical-track {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .shades-vertical-track::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      width: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .shades-vertical-fill {
+      position: absolute;
+      top: 6px;
+      width: 4px;
+      height: 0%;
+      border-radius: 999px;
+      background: var(--col-focus-color, #ffffff);
+      box-shadow: 0 0 8px var(--col-focus-glow, rgba(255, 255, 255, 0.45));
+      pointer-events: none;
+    }
+    .shades-vertical-thumb {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      width: 16px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff 0%, #dcdce2 100%);
+      border: 1.5px solid rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8), 0 0 10px var(--col-focus-glow, rgba(255, 255, 255, 0.35));
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: transform 0.12s ease;
+    }
+    .shades-vertical-track.is-dragging .shades-vertical-thumb {
+      transform: translate(-50%, -50%) scale(1.16);
+    }
+
+    #rarityLegendModal.over-detail-modal {
+      z-index: 55 !important;
     }
 
     .rarity-dropdown-menu {
       opacity: 0;
       transform: translateY(-8px) scale(0.97);
       pointer-events: none;
-      transition: opacity 0.28s var(--ease-fluid),
-                  transform 0.32s var(--ease-spring);
-      transform-origin: top left;
+      transition: opacity 0.24s var(--ease-fluid),
+                  transform 0.28s var(--ease-spring);
+      transform-origin: top right;
     }
     .rarity-dropdown-menu.is-open {
       opacity: 1;
@@ -439,6 +505,53 @@
       opacity: 1;
       transform: translateY(0) scale(1);
       filter: blur(0px);
+    }
+
+    /* Animazione di scorrimento orizzontale simultanea e fluida Home <-> Collezione */
+    #phaseStart {
+      position: relative;
+      z-index: 10;
+      padding-bottom: calc(86px + env(safe-area-inset-bottom));
+    }
+    .phase.slide-from-right {
+      opacity: 0.92;
+      transform: translate3d(100%, 0, 0);
+      filter: none;
+      will-change: transform, opacity;
+    }
+    .phase.slide-from-left {
+      opacity: 0;
+      transform: translate3d(-24%, 0, 0) scale(0.96);
+      filter: none;
+      will-change: transform, opacity;
+    }
+    .phase.slide-from-right.visible,
+    .phase.slide-from-left.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: none;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .phase.is-exiting-left {
+      display: flex !important;
+      opacity: 0 !important;
+      transform: translate3d(-24%, 0, 0) scale(0.96) !important;
+      filter: none !important;
+      pointer-events: none !important;
+      will-change: transform, opacity;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .phase.is-exiting-right {
+      display: flex !important;
+      opacity: 0.2 !important;
+      transform: translate3d(100%, 0, 0) !important;
+      filter: none !important;
+      pointer-events: none !important;
+      will-change: transform, opacity;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
 
     @keyframes fluidItemEnter {
@@ -490,23 +603,83 @@
     }
 
     .rarity-legend-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(14, 14, 21, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       transition: transform 0.32s var(--ease-spring),
-                  border-color 0.3s var(--ease-fluid),
-                  box-shadow 0.34s var(--ease-fluid),
-                  background 0.3s var(--ease-fluid);
+                  border-color 0.28s var(--ease-fluid),
+                  box-shadow 0.32s var(--ease-fluid),
+                  background 0.28s var(--ease-fluid);
+    }
+    .rarity-legend-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      border-radius: 999px;
+      background: var(--tier-accent, #ffffff);
+      box-shadow: 0 0 14px var(--tier-glow, rgba(255,255,255,0.45));
+      opacity: 0.9;
     }
     .rarity-legend-card:hover {
       transform: translateY(-2px);
+      border-color: var(--tier-border, rgba(255, 255, 255, 0.28));
     }
     .rarity-legend-card:active {
-      transform: scale(0.992);
+      transform: scale(0.985);
+    }
+    .rarity-legend-card.is-expanded {
+      border-color: var(--tier-border, rgba(255, 255, 255, 0.32));
+      box-shadow: 0 18px 38px -16px rgba(0, 0, 0, 0.95), 0 0 28px -16px var(--tier-glow, rgba(255,255,255,0.35)), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .rarity-gem-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.4) 0%, var(--tier-orb-bg, rgba(255,255,255,0.14)) 60%, rgba(0, 0, 0, 0.5) 100%);
+      border: 1px solid var(--tier-border, rgba(255, 255, 255, 0.25));
+      box-shadow: 0 6px 16px -6px var(--tier-glow, rgba(0,0,0,0.6)), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+    .rarity-spectrum-bar {
+      display: flex;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 2px;
+      padding: 1.5px;
+    }
+    .rarity-spectrum-seg {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .rarity-sample-swatch {
+      height: 34px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 10px -4px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 3px 4px;
     }
     .rarity-expand-grid {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transition: grid-template-rows 0.44s var(--ease-fluid),
-                  opacity 0.34s var(--ease-fluid);
+      transition: grid-template-rows 0.42s var(--ease-fluid),
+                  opacity 0.3s var(--ease-fluid);
     }
     .rarity-legend-card.is-expanded .rarity-expand-grid {
       grid-template-rows: 1fr;
@@ -516,7 +689,7 @@
       overflow: hidden;
     }
     .rarity-chevron {
-      transition: transform 0.38s var(--ease-spring);
+      transition: transform 0.36s var(--ease-spring);
     }
     .rarity-legend-card.is-expanded .rarity-chevron {
       transform: rotate(180deg);
@@ -1421,6 +1594,20 @@
       color: #ff1744;
       animation: rgbHueCycleVivid 3s linear infinite;
     }
+    @keyframes favTrophyPulse {
+      0%, 100% {
+        color: var(--fav-trophy-color, #ffffff);
+        filter: drop-shadow(0 0 8px var(--fav-trophy-glow, rgba(255, 255, 255, 0.72))) brightness(1);
+      }
+      50% {
+        color: var(--fav-trophy-alt, #ffffff);
+        filter: drop-shadow(0 0 12px var(--fav-trophy-glow, rgba(255, 255, 255, 0.9))) brightness(1.18);
+      }
+    }
+    body[data-lobby-theme="custom"] .rgb-trophy-icon {
+      color: var(--fav-trophy-color, #ffffff);
+      animation: favTrophyPulse 2.8s ease-in-out infinite;
+    }
     .gold-trophy-icon {
       color: #facc15;
       filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.45));
@@ -1686,8 +1873,12 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
 
+    .fav-card-face--front {
+      transform: translateZ(1px);
+    }
+
     .fav-card-face--back {
-      transform: rotateY(180deg);
+      transform: rotateY(180deg) translateZ(1px);
     }
 
     .fav-card-inner {
@@ -1707,41 +1898,53 @@
     }
 
     .fav-card-inner--back {
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.14) 0%, rgba(10, 10, 15, 0.92) 60%, #050508 100%);
-      padding: 14px 12px;
+      padding: 0;
+      background: linear-gradient(155deg, #16161f 0%, #09090d 100%);
+    }
+    .fav-card-face--back {
+      pointer-events: none;
+    }
+    .home-fav-card-3d.is-flipped .fav-card-face--front {
+      pointer-events: none;
     }
 
     .fav-card-sheen {
       position: absolute;
-      inset: -20%;
+      inset: -30%;
       background: linear-gradient(
-        115deg,
+        118deg,
         transparent 34%,
-        rgba(255, 255, 255, 0.42) 48%,
-        rgba(0, 229, 255, 0.22) 52%,
-        rgba(255, 23, 68, 0.18) 56%,
-        transparent 68%
+        rgba(255, 255, 255, 0.08) 42%,
+        rgba(255, 255, 255, 0.48) 48%,
+        rgba(255, 255, 255, 0.78) 50%,
+        rgba(255, 255, 255, 0.28) 53%,
+        rgba(255, 255, 255, 0.06) 59%,
+        transparent 66%
       );
       pointer-events: none;
-      animation: favCardHoloShimmer 5.2s ease-in-out infinite;
+      animation: favCardHoloShimmer 4.6s cubic-bezier(0.35, 0, 0.25, 1) infinite;
       mix-blend-mode: screen;
+      opacity: 0.92;
     }
 
     .fav-card-glare {
       position: absolute;
       inset: 0;
       border-radius: 21px;
-      background: radial-gradient(
-        circle at var(--glare-x, 30%) var(--glare-y, 20%),
-        rgba(255, 255, 255, 0.36) 0%,
-        rgba(255, 255, 255, 0) 58%
-      );
+      background:
+        radial-gradient(
+          ellipse 72% 58% at var(--glare-x, 28%) var(--glare-y, 18%),
+          rgba(255, 255, 255, 0.56) 0%,
+          rgba(255, 255, 255, 0.18) 32%,
+          rgba(255, 255, 255, 0) 64%
+        ),
+        linear-gradient(
+          165deg,
+          rgba(255, 255, 255, 0.22) 0%,
+          rgba(255, 255, 255, 0) 36%
+        );
       pointer-events: none;
-      opacity: 0.7;
+      opacity: 0.85;
     }
 
     .fav-card-prism-art {
@@ -2079,6 +2282,94 @@
       line-height: 1;
       white-space: nowrap;
     }
+    #sharedSectorDock {
+      position: fixed;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(calc(100% - 28px), 356px);
+      margin-top: 0;
+      padding: 8px 10px;
+      gap: 6px;
+      justify-content: space-between;
+      border-radius: 28px;
+      z-index: 25;
+      transition: opacity 0.26s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #sharedSectorDock.dock-is-hidden {
+      opacity: 0;
+      transform: translateX(-50%) translateY(24px) scale(0.94);
+      pointer-events: none;
+    }
+    .dock-active-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 72px;
+      height: 46px;
+      border-radius: 17px;
+      border: 2px solid transparent;
+      background:
+        linear-gradient(180deg, #ffffff 0%, #eaeaf0 100%) padding-box,
+        var(--lobby-accent-grad) border-box;
+      background-size: 100% 100%, 260% 100%;
+      animation: vibrantRainbowFlow 4s linear infinite;
+      box-shadow:
+        0 10px 26px -4px rgba(255, 255, 255, 0.26),
+        0 0 20px -4px var(--lobby-glow-soft),
+        inset 0 1px 0 #ffffff;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.46s cubic-bezier(0.28, 1.24, 0.38, 1),
+                  width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.22s ease;
+      will-change: transform, width;
+    }
+    .dock-active-indicator.no-anim {
+      transition: none !important;
+    }
+    #sharedSectorDock .sector-dock-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 3px 4px;
+      z-index: 1;
+    }
+    #sharedSectorDock .sector-bubble-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 17px;
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      color: #a1a1aa;
+      transition: color 0.26s ease, transform 0.28s var(--ease-spring);
+    }
+    #sharedSectorDock .sector-dock-btn.is-active .sector-bubble-icon {
+      width: 46px;
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      animation: none !important;
+      color: #07070b !important;
+      transform: scale(1.04);
+    }
+    #sharedSectorDock .sector-dock-btn--rarity .sector-bubble-icon {
+      background: transparent;
+      border-color: transparent;
+      color: #fcd34d;
+    }
+    #sharedSectorDock .sector-dock-btn--rarity.is-active .sector-bubble-icon {
+      color: #09090d !important;
+    }
+    .col-total-pill {
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
 
     /* Blocco rotazione orizzontale su smartphone */
     #portraitGuard {
@@ -2153,6 +2444,250 @@
       border-color: rgba(255, 255, 255, 0.9);
       font-weight: 800;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Collection Full-Screen Mobile Lobby RGB Glow & 3D Family Cards Carousel */
+    #phaseCollection {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100svh;
+      height: 100dvh;
+      max-width: none !important;
+      margin: 0 !important;
+      padding-top: max(14px, env(safe-area-inset-top));
+      padding-right: max(14px, env(safe-area-inset-right));
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      padding-left: max(14px, env(safe-area-inset-left));
+      background: radial-gradient(circle at 50% 0%, rgba(22, 22, 32, 0.98) 0%, rgba(8, 8, 13, 0.995) 55%, #050508 100%);
+      z-index: 12;
+      --col-focus-color: #ff1744;
+      --col-focus-glow: rgba(255, 23, 68, 0.42);
+    }
+    #phaseCollection.is-inside-family {
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+    body[data-lobby-theme="custom"] #phaseCollection {
+      background: linear-gradient(180deg, rgba(6, 6, 9, 0.98) 0%, rgba(6, 6, 9, 0.93) 36%, var(--lobby-bg-mid) 70%, var(--lobby-bg-bottom) 100%);
+    }
+    .col-ambient-stage {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      border-radius: inherit;
+    }
+    .col-ambient-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(68px);
+      opacity: 0.42;
+      transition: background 0.65s ease, opacity 0.4s ease;
+    }
+    .col-ambient-orb--main {
+      width: 340px;
+      height: 340px;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      background: var(--col-focus-glow);
+      animation: colGlowPulse 4.6s ease-in-out infinite;
+    }
+    .col-ambient-orb--accent {
+      width: 240px;
+      height: 240px;
+      right: -70px;
+      top: 4%;
+      background: var(--lobby-glow-soft, rgba(41, 121, 255, 0.35));
+      opacity: 0.28;
+    }
+    .col-ambient-orb--alt {
+      width: 220px;
+      height: 220px;
+      left: -65px;
+      bottom: 6%;
+      background: var(--lobby-glow-alt, rgba(0, 230, 118, 0.3));
+      opacity: 0.26;
+    }
+    @keyframes colGlowPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.38; }
+      50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.56; }
+    }
+    .col-rgb-top-line {
+      height: 2px;
+      background: var(--lobby-accent-grad);
+      background-size: 300% 100%;
+      animation: vibrantRainbowFlow 6s ease-in-out infinite;
+      border-radius: 999px;
+      opacity: 0.85;
+    }
+    .col-all-colors-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 1.5px;
+      background: var(--lobby-accent-diag);
+      background-size: 300% 300%;
+      animation: vibrantRainbowFlow 7s ease-in-out infinite;
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.9), 0 0 24px -10px var(--lobby-glow-soft, rgba(255,255,255,0.22));
+    }
+    .col-all-colors-inner {
+      border-radius: 20.5px;
+      background: linear-gradient(145deg, rgba(16, 16, 24, 0.94) 0%, rgba(9, 9, 14, 0.96) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .col-carousel-viewport {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      overflow-y: visible;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 16px;
+      padding: 18px calc(50% - 126px) 22px;
+      perspective: 1100px;
+      overscroll-behavior-x: contain;
+    }
+    .col-carousel-viewport::-webkit-scrollbar {
+      display: none;
+    }
+    @media (min-width: 640px) {
+      .col-carousel-viewport {
+        padding: 22px calc(50% - 138px) 26px;
+        gap: 22px;
+      }
+    }
+    .col-family-slide {
+      flex: 0 0 252px;
+      height: min(50vh, 415px);
+      min-height: 290px;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      position: relative;
+      border-radius: 30px;
+      padding: 2.5px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transform: perspective(900px) rotateY(var(--slide-rot, 0deg)) scale(var(--slide-scale, 0.88));
+      opacity: var(--slide-opacity, 0.62);
+      transition: opacity 0.16s ease, box-shadow 0.25s ease;
+      will-change: transform, opacity;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.34), var(--fam-border, rgba(255,255,255,0.2)) 48%, rgba(255, 255, 255, 0.12));
+      box-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.96);
+    }
+    @media (min-width: 640px) {
+      .col-family-slide {
+        flex: 0 0 276px;
+        height: min(48vh, 405px);
+      }
+    }
+    .col-family-slide.is-centered {
+      background: var(--fam-frame-grad, var(--lobby-accent-diag));
+      background-size: 260% 260%;
+      animation: vibrantRainbowFlow 6s ease-in-out infinite;
+      box-shadow:
+        0 28px 60px -14px rgba(0, 0, 0, 0.95),
+        0 0 42px -8px var(--fam-glow, rgba(255,255,255,0.35)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .col-family-slide:active {
+      transform: perspective(900px) rotateY(var(--slide-rot, 0deg)) scale(calc(var(--slide-scale, 1) * 0.97));
+    }
+    .col-family-slide-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 27.5px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      text-align: left;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -28px 42px rgba(0, 0, 0, 0.52);
+    }
+    .col-family-shine {
+      position: absolute;
+      inset: -30%;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(255, 255, 255, 0.12) 45%,
+        rgba(255, 255, 255, 0.52) 50%,
+        rgba(255, 255, 255, 0.12) 55%,
+        transparent 62%
+      );
+      pointer-events: none;
+      mix-blend-mode: screen;
+      transform: translateX(-140%) rotate(18deg);
+      opacity: 0;
+    }
+    .col-family-slide.is-centered .col-family-shine {
+      opacity: 0.72;
+      animation: favCardHoloShimmer 5.2s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+    }
+    .col-family-orb-wrap {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .col-family-orb-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 0 26px var(--fam-glow, rgba(255,255,255,0.25));
+    }
+    .col-family-orb {
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.72),
+        0 0 38px var(--fam-glow, rgba(255,255,255,0.4)),
+        inset 0 12px 24px rgba(255, 255, 255, 0.42),
+        inset 0 -14px 24px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .col-family-orb::after {
+      content: "";
+      position: absolute;
+      top: 10%;
+      left: 16%;
+      width: 42%;
+      height: 28%;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 72%);
+      transform: rotate(-22deg);
+    }
+    .col-carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: all 0.26s var(--ease-spring);
+      cursor: pointer;
+    }
+    .col-carousel-dot.is-active {
+      width: 24px;
+      background: var(--dot-col, #ffffff);
+      border-color: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 12px var(--dot-col, rgba(255,255,255,0.75));
+    }
+    .col-shades-fam-banner {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
   </style>
 </head>
@@ -2338,18 +2873,11 @@
                     </div>
                   </div>
 
-                  <!-- RETRO CARTA 3D -->
-                  <div class="fav-card-face fav-card-face--back">
-                    <div class="fav-card-inner fav-card-inner--back">
+                  <!-- RETRO CARTA 3D (SOLO COLORE PURO SENZA SCRITTE) -->
+                  <div class="fav-card-face fav-card-face--back" aria-hidden="true">
+                    <div id="homeFavCardBackInner" class="fav-card-inner fav-card-inner--back">
+                      <div id="homeFavCardBackPrism" class="fav-card-prism-art"></div>
                       <div class="fav-card-sheen" aria-hidden="true"></div>
-                      <div id="homeFavCardBackTitle" class="font-mono-code text-[9px] font-black uppercase tracking-[0.18em] text-zinc-300 z-10">Colore Preferito</div>
-
-                      <div class="relative z-10 flex flex-col items-center gap-2.5 my-auto">
-                        <div id="homeFavCardBackSwatch" class="fav-card-swatch-chip" style="background: conic-gradient(from 0deg, #ff1744, #ffd600, #00e676, #00e5ff, #2979ff, #d500f9, #ff1744);"></div>
-                        <div id="homeFavCardBackHex" class="font-mono-code text-sm font-black text-white">#RGB</div>
-                      </div>
-
-                      <button type="button" id="homeFavCardChangeBtn" class="fav-card-change-btn">Cambia colore</button>
                     </div>
                   </div>
                 </div>
@@ -2425,60 +2953,56 @@
             </div>
           </div>
 
-          <!-- Dock Settori (Home · Collezione · pronto per futuri settori) -->
-          <nav class="home-bottom-dock" aria-label="Settori principali">
-            <button type="button" id="dockHomeBtn" class="sector-dock-btn is-active" aria-current="page">
-              <span class="sector-bubble-icon">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1h11a1 1 0 001-1V9.5" />
-                </svg>
-              </span>
-              <span id="dockHomeLabel" class="sector-dock-label">Home</span>
-            </button>
-
-            <button type="button" id="openCollectionBtn" class="sector-dock-btn">
-              <span class="sector-bubble-icon">
-                <span class="w-5 h-5 rounded-full rainbow-dot border border-white/60"></span>
-                <span id="dockUnlockedBadge" class="sector-badge-count">0</span>
-              </span>
-              <span class="sector-dock-label">Collezione</span>
-            </button>
-
-            <!-- Elemento segnaposto nascosto per compatibilità contatore totale -->
-            <span id="menuUnlockedBadge" class="hidden">0 / 16.777.216</span>
-            <div id="menuCollectionProgressBar" class="hidden" style="width: 0%;"></div>
-            <!-- Futuri settori: basta aggiungere altri .sector-dock-btn qui dentro -->
-          </nav>
+          <!-- Elemento segnaposto nascosto per compatibilità contatore totale -->
+          <span id="menuUnlockedBadge" class="hidden">0 / 16.777.216</span>
+          <div id="menuCollectionProgressBar" class="hidden" style="width: 0%;"></div>
         </div>
       </div>
     </section>
 
-    <!-- 2B. SCHERMATA COLLEZIONE -->
+    <!-- 2B. SCHERMATA COLLEZIONE (LOBBY RGB + CAROSELLO CARTE FAMIGLIA 3D) -->
     <section id="phaseCollection" class="phase min-h-0 overflow-hidden">
-      <div class="grid grid-cols-3 items-center gap-2 pb-2.5 sm:pb-3.5 border-b border-white/[0.08] shrink-0">
-        <div class="min-w-0 text-left">
-          <h2 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-tight truncate">Collezione</h2>
-          <div class="flex items-center gap-1.5 mt-0.5">
-            <span id="collectionTotalStat" class="font-mono-code text-[10px] sm:text-xs font-bold text-zinc-300 truncate">0 / 16.777.216</span>
-            <span id="collectionPctBadge" class="hidden sm:inline-block font-mono-code text-[10px] font-semibold px-1.5 py-0.2 rounded-full bg-white/[0.07] text-zinc-400 shrink-0">0%</span>
+      <!-- Luci ambientali RGB/tema lobby -->
+      <div class="col-ambient-stage" aria-hidden="true">
+        <div class="col-ambient-orb col-ambient-orb--accent"></div>
+        <div class="col-ambient-orb col-ambient-orb--main"></div>
+        <div class="col-ambient-orb col-ambient-orb--alt"></div>
+      </div>
+
+      <!-- Header minimale pulito (diventa barra back quando apri una famiglia) -->
+      <div class="relative z-10 shrink-0 pb-1.5 sm:pb-2 max-w-5xl w-full mx-auto">
+        <!-- Header Vista Carosello Famiglie: super pulito e centrato -->
+        <div id="colCarouselHeader" class="flex flex-col items-center text-center gap-1.5 pt-0.5">
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white leading-none drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">Collezione</h2>
+          <div class="col-total-pill inline-flex items-center gap-2 px-3.5 py-1 rounded-full font-mono-code text-[11px] sm:text-xs font-extrabold text-zinc-100">
+            <span class="w-2 h-2 rounded-full rainbow-dot shrink-0"></span>
+            <span id="collectionTotalStat" class="tabular-nums">0 / 16.777.216</span>
+            <span class="w-px h-3 bg-white/15"></span>
+            <span id="collectionPctBadge" class="text-zinc-300 font-bold tabular-nums">0%</span>
           </div>
         </div>
 
-        <div class="flex justify-center">
-          <button type="button" id="collectionCenterMenuBtn" class="glass-pill px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-extrabold tracking-wide text-white hover:border-white/35 active:scale-95 transition cursor-pointer inline-flex items-center gap-1.5 sm:gap-2 shadow-[0_8px_24px_rgba(0,0,0,0.65)]">
-            <svg id="collectionCenterBtnIcon" class="w-3.5 h-3.5 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <!-- Barra back + Famiglia in alto (visibile solo dentro una famiglia) -->
+        <div id="colShadesHeaderBar" class="hidden items-center justify-between gap-2 pt-0.5">
+          <button type="button" id="collectionCenterMenuBtn" class="glass-pill px-3 py-1.5 rounded-full text-xs font-extrabold tracking-wide text-white hover:border-white/40 active:scale-95 transition cursor-pointer inline-flex items-center gap-1 shadow-[0_8px_24px_rgba(0,0,0,0.65)] shrink-0">
+            <svg id="collectionCenterBtnIcon" class="w-3.5 h-3.5 text-zinc-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
-            <span id="collectionCenterBtnLabel">Menù</span>
+            <span id="collectionCenterBtnLabel">Famiglie</span>
           </button>
+
+          <div class="flex items-center gap-2 min-w-0 justify-center">
+            <span id="familyViewDot" class="w-3 h-3 rounded-full shrink-0 border border-white/60 bg-white shadow-[0_0_10px_rgba(255,255,255,0.55)]"></span>
+            <div class="min-w-0 text-center leading-tight">
+              <div id="familyViewTitle" class="text-sm sm:text-base font-black text-white truncate leading-none">Rosso</div>
+              <div id="familyViewSubtitle" class="font-mono-code text-[9px] text-zinc-400 truncate mt-0.5">0 / 0 sbloccati</div>
+            </div>
+          </div>
+
+          <span id="familyViewPctChip" class="font-mono-code text-[10px] font-black px-2.5 py-1 rounded-full bg-white/[0.08] text-white border border-white/18 shrink-0 tabular-nums">0%</span>
         </div>
 
-        <div class="flex justify-end">
-          <button type="button" id="openRarityLegendBtn" title="Guida alle Rarità" class="glass-pill px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full font-mono-code text-[11px] sm:text-xs font-bold text-amber-200 hover:text-white hover:border-amber-300/40 active:scale-95 transition cursor-pointer inline-flex items-center gap-1.5 shrink-0">
-            <span class="w-4 h-4 rounded-full bg-amber-400/20 text-amber-200 flex items-center justify-center text-[10px] font-black">?</span>
-            <span>Rarità</span>
-          </button>
-        </div>
+        <div class="col-rgb-top-line mt-2.5"></div>
       </div>
 
       <!-- SCHERMATA ANIMATA A TUTTO SCHERMO NUOVO COLORE SBLOCCATO -->
@@ -2547,115 +3071,123 @@
         </div>
       </div>
 
-      <div id="collectionFamiliesView" class="flex-1 flex flex-col justify-between pt-2.5 pb-1 sm:pt-3 sm:pb-1.5 min-h-0 overflow-hidden gap-2.5">
-        <button type="button" id="openAllMyColorsBtn" class="family-card-btn glass-panel w-full px-3.5 py-2.5 sm:py-3 rounded-2xl text-left cursor-pointer hover:border-white/35 active:scale-[0.985] transition flex items-center justify-between shrink-0">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-4 h-4 rounded-full rainbow-dot shrink-0 border border-white/45"></span>
-            <div class="min-w-0">
-              <div class="font-extrabold text-xs sm:text-sm text-white truncate">Tutti i miei colori</div>
-              <div class="font-mono-code text-[10px] text-zinc-400 truncate">Sfoglia in un unico elenco i colori che hai sbloccato</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span id="allMyColorsCountBadge" class="font-mono-code text-xs sm:text-sm font-extrabold text-white bg-white/[0.08] border border-white/15 px-2.5 py-0.5 rounded-full">0</span>
-            <svg class="w-4 h-4 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </div>
-        </button>
+      <!-- VISTA 1: CAROSELLO ORIZZONTALE CARTE FAMIGLIA 3D (include "Tutti i miei colori") -->
+      <div id="collectionFamiliesView" class="relative z-10 flex-1 flex flex-col justify-between pt-2 pb-1 min-h-0 overflow-hidden gap-1.5 w-full">
+        <!-- Hint scorrimento + contatore -->
+        <div class="flex items-center justify-between px-1.5 shrink-0 max-w-5xl w-full mx-auto">
+          <span id="colSwipeHintText" class="font-mono-code text-[10px] uppercase tracking-[0.18em] text-zinc-400 font-bold">Scorri le famiglie</span>
+          <span id="colActiveFamilyCounter" class="font-mono-code text-[10px] font-bold text-zinc-200 bg-white/[0.08] border border-white/15 px-2.5 py-0.5 rounded-full">1 / 9</span>
+        </div>
 
-        <div id="familiesGrid" class="flex-1 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 min-h-0 p-1.5 sm:p-2"></div>
+        <!-- Carosello orizzontale con carte 3D snap (edge-to-edge mobile) -->
+        <div class="flex-1 min-h-0 flex items-center relative" style="margin-left: calc(max(14px, env(safe-area-inset-left)) * -1); margin-right: calc(max(14px, env(safe-area-inset-right)) * -1);">
+          <div id="familiesGrid" class="col-carousel-viewport"></div>
+        </div>
+
+        <!-- Indicatori dots + frecce navigazione -->
+        <div class="shrink-0 flex items-center justify-center gap-2.5 pb-1 max-w-5xl w-full mx-auto">
+          <button type="button" id="colCarouselPrevBtn" aria-label="Famiglia precedente" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-white text-base active:scale-90 transition cursor-pointer shrink-0">
+            ‹
+          </button>
+          <div id="familyCarouselDots" class="flex items-center justify-center gap-1.5 px-1 flex-wrap"></div>
+          <button type="button" id="colCarouselNextBtn" aria-label="Famiglia successiva" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-white text-base active:scale-90 transition cursor-pointer shrink-0">
+            ›
+          </button>
+        </div>
       </div>
 
-      <div id="collectionShadesView" class="hidden flex-1 h-full flex-col min-h-0 overflow-hidden pt-2.5 pb-1.5 sm:pt-3 sm:pb-2 relative gap-2">
-        <div class="flex items-center justify-between gap-2 shrink-0">
-          <div class="text-center min-w-0 mx-auto">
-            <div id="familyViewTitle" class="text-sm sm:text-base font-extrabold text-white truncate">Rosso</div>
-            <div id="familyViewSubtitle" class="font-mono-code text-[10px] sm:text-xs text-zinc-400">0 / 0 sbloccati</div>
+      <!-- VISTA 2: INVENTARIO COLORI DELLA FAMIGLIA (MOBILE-FIRST) -->
+      <div id="collectionShadesView" class="hidden relative z-10 flex-1 h-full flex-col min-h-0 overflow-hidden pt-2 pb-1 gap-2 max-w-5xl w-full mx-auto">
+        <!-- Barra filtri strategica in alto (Sbloccati/Bloccati + Rarità) -->
+        <div class="shrink-0 flex flex-nowrap items-center justify-between gap-2 z-30">
+          <div id="shadesFilterTabsBar" class="relative grid grid-cols-2 bg-white/[0.06] backdrop-blur-xl p-[3px] rounded-xl border border-white/14 flex-1 min-w-0">
+            <div id="filterSlidingPill" class="filter-sliding-pill" style="transform: translateX(0px);"></div>
+            <button type="button" data-filter-mode="unlocked" class="filter-tab-btn relative z-10 py-1.5 px-2.5 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-bold text-white cursor-pointer truncate">
+              Sbloccati
+            </button>
+            <button type="button" data-filter-mode="locked" class="filter-tab-btn relative z-10 py-1.5 px-2.5 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-semibold text-zinc-400 hover:text-white cursor-pointer truncate">
+              Bloccati
+            </button>
+          </div>
+
+          <div id="myAllColorsCountPill" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.06] border border-white/12 font-mono-code text-[10px] font-bold text-zinc-200 min-w-0 truncate">
+            <span class="w-2 h-2 rounded-full rainbow-dot shrink-0"></span>
+            <span id="myAllColorsCountText" class="truncate">0 sbloccati</span>
+          </div>
+
+          <div id="rarityDropdownWrapper" class="relative shrink-0">
+            <button type="button" id="rarityDropdownBtn" aria-haspopup="true" aria-expanded="false" class="rarity-dropdown-trigger glass-pill px-3 py-1.5 rounded-xl font-mono-code text-[10px] sm:text-[11px] font-bold text-white inline-flex items-center gap-1.5 cursor-pointer border border-white/18">
+              <span id="rarityTriggerDot" class="w-2.5 h-2.5 rounded-full rainbow-dot shrink-0"></span>
+              <span id="rarityTriggerLabel" class="truncate max-w-[78px] sm:max-w-[110px]">Rarità</span>
+              <svg class="rarity-dropdown-chevron w-3 h-3 text-zinc-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div id="rarityDropdownMenu" class="rarity-dropdown-menu absolute right-0 top-full mt-1.5 w-44 rounded-2xl bg-[#0c0c12]/[0.98] backdrop-blur-2xl border border-white/20 shadow-[0_18px_40px_rgba(0,0,0,0.92)] p-1.5 z-50 font-mono-code space-y-0.5">
+              <button type="button" data-rarity-filter="all" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-white bg-white/15 cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full rainbow-dot shrink-0"></span>
+                <span>Tutte le rarità</span>
+              </button>
+              <button type="button" data-rarity-filter="common" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-400 shadow-[0_0_8px_rgba(161,161,170,0.65)] shrink-0"></span>
+                <span>Comune</span>
+              </button>
+              <button type="button" data-rarity-filter="uncommon" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)] shrink-0"></span>
+                <span>Non Comune</span>
+              </button>
+              <button type="button" data-rarity-filter="rare" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)] shrink-0"></span>
+                <span>Raro</span>
+              </button>
+              <button type="button" data-rarity-filter="epic" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.85)] shrink-0"></span>
+                <span>Epico</span>
+              </button>
+              <button type="button" data-rarity-filter="legendary" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)] shrink-0"></span>
+                <span>Leggendario</span>
+              </button>
+              <button type="button" data-rarity-filter="mythic" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.9)] shrink-0"></span>
+                <span>Mitico</span>
+              </button>
+              <button type="button" data-rarity-filter="unique" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-rose-400 via-amber-300 to-sky-400 shadow-[0_0_10px_rgba(255,255,255,0.85)] shrink-0"></span>
+                <span>Unico</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="flex-1 flex flex-col md:flex-row gap-2.5 sm:gap-4 min-h-0 overflow-hidden">
-          <div class="w-full md:w-[54%] flex-1 md:flex-initial flex flex-col min-h-0">
-            <div id="shadesViewport" class="vault-scroll relative flex-1 min-h-0 overflow-y-auto rounded-2xl bg-black/40 border border-white/10 p-2">
+        <!-- Griglia colori + barra di scorrimento laterale + Pannello anteprima -->
+        <div class="flex-1 flex flex-col md:flex-row gap-2 sm:gap-3.5 min-h-0 overflow-hidden">
+          <div class="w-full md:w-[58%] flex-1 md:flex-initial flex items-stretch gap-1.5 min-h-0">
+            <div id="shadesViewport" class="vault-scroll relative flex-1 min-w-0 min-h-0 overflow-y-auto rounded-2xl bg-black/50 border border-white/12 p-2 shadow-inner">
               <div id="shadesSpacer" class="relative w-full">
                 <div id="shadesGridLayer" class="absolute top-0 left-0 right-0 grid grid-cols-6 sm:grid-cols-8 gap-1.5"></div>
               </div>
-              <div id="emptyFilterState" class="hidden absolute inset-0 flex-col items-center justify-center text-center p-4">
-                <span class="font-mono-code text-xs text-zinc-400">Nessun colore presente qui</span>
+              <div id="emptyFilterState" class="hidden absolute inset-0 flex-col items-center justify-center text-center p-4 gap-2">
+                <span id="emptyFilterStateText" class="font-mono-code text-xs text-zinc-400">Nessun colore presente qui</span>
               </div>
             </div>
 
-            <div id="shadesScrubberBar" class="mt-2 shrink-0 flex items-center gap-2.5 bg-white/[0.04] border border-white/15 px-3 py-1.5 rounded-xl z-30 shadow-[0_8px_24px_rgba(0,0,0,0.55)]">
-              <span class="font-mono-code text-[9px] uppercase tracking-wider text-zinc-400 shrink-0 hidden sm:inline">Scorri</span>
-              <input type="range" id="shadesScrubberSlider" min="0" max="1000" value="0" aria-label="Scorri tutti i colori" class="flex-1 !h-1.5 bg-white/10" />
-              <span id="shadesScrubberLabel" class="font-mono-code text-[10px] sm:text-xs font-bold text-zinc-200 shrink-0 min-w-[38px] text-right">0%</span>
-            </div>
-
-            <div class="mt-1.5 shrink-0 flex flex-nowrap items-center justify-between gap-1.5">
-              <div id="shadesFilterTabsBar" class="relative grid grid-cols-3 bg-black/55 p-[3px] rounded-xl border border-white/10 flex-1 min-w-0">
-                <div id="filterSlidingPill" class="filter-sliding-pill" style="transform: translateX(0px);"></div>
-                <button type="button" data-filter-mode="all" class="filter-tab-btn py-1 px-1.5 sm:px-2.5 rounded-lg font-mono-code text-[9px] sm:text-[10px] font-bold text-white cursor-pointer truncate">
-                  Tutti
-                </button>
-                <button type="button" data-filter-mode="unlocked" class="filter-tab-btn py-1 px-1.5 sm:px-2.5 rounded-lg font-mono-code text-[9px] sm:text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer truncate">
-                  Sbloccati
-                </button>
-                <button type="button" data-filter-mode="locked" class="filter-tab-btn py-1 px-1.5 sm:px-2.5 rounded-lg font-mono-code text-[9px] sm:text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer truncate">
-                  Bloccati
-                </button>
-              </div>
-
-              <div id="rarityDropdownWrapper" class="relative shrink-0">
-                <button type="button" id="rarityDropdownBtn" aria-haspopup="true" aria-expanded="false" class="rarity-dropdown-trigger glass-pill px-2 sm:px-2.5 py-1 rounded-xl font-mono-code text-[9px] sm:text-[11px] font-bold text-white inline-flex items-center gap-1 sm:gap-1.5 cursor-pointer">
-                  <span id="rarityTriggerDot" class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full rainbow-dot shrink-0"></span>
-                  <span id="rarityTriggerLabel" class="truncate max-w-[62px] sm:max-w-[100px]">Tutte le rarità</span>
-                  <svg class="rarity-dropdown-chevron w-3 h-3 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-
-                <div id="rarityDropdownMenu" class="rarity-dropdown-menu absolute right-0 sm:left-0 sm:right-auto bottom-full mb-1.5 w-44 rounded-2xl bg-[#0c0c12]/[0.98] backdrop-blur-2xl border border-white/20 shadow-[0_18px_40px_rgba(0,0,0,0.92)] p-1.5 z-50 font-mono-code space-y-0.5">
-                  <button type="button" data-rarity-filter="all" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-white bg-white/15 cursor-pointer">
-                    <span class="w-2.5 h-2.5 rounded-full rainbow-dot shrink-0"></span>
-                    <span>Tutte le rarità</span>
-                  </button>
-                  <button type="button" data-rarity-filter="common" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
-                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-400 shadow-[0_0_8px_rgba(161,161,170,0.65)] shrink-0"></span>
-                    <span>Comune</span>
-                  </button>
-                  <button type="button" data-rarity-filter="uncommon" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)] shrink-0"></span>
-                    <span>Non Comune</span>
-                  </button>
-                  <button type="button" data-rarity-filter="rare" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
-                    <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)] shrink-0"></span>
-                    <span>Raro</span>
-                  </button>
-                  <button type="button" data-rarity-filter="epic" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
-                    <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.85)] shrink-0"></span>
-                    <span>Epico</span>
-                  </button>
-                  <button type="button" data-rarity-filter="legendary" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)] shrink-0"></span>
-                    <span>Leggendario</span>
-                  </button>
-                  <button type="button" data-rarity-filter="mythic" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
-                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.9)] shrink-0"></span>
-                    <span>Mitico</span>
-                  </button>
-                  <button type="button" data-rarity-filter="unique" class="rarity-filter-btn smooth-action-btn w-full px-2.5 py-1.5 rounded-xl text-left flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.07] cursor-pointer">
-                    <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-rose-400 via-amber-300 to-sky-400 shadow-[0_0_10px_rgba(255,255,255,0.85)] shrink-0"></span>
-                    <span>Unico</span>
-                  </button>
-                </div>
+            <!-- Barra di scorrimento laterale touch-friendly -->
+            <div id="shadesScrubberBar" class="shades-vertical-rail hidden" aria-label="Barra scorrimento colori">
+              <span id="shadesScrubberLabel" class="font-mono-code text-[8px] font-black text-zinc-300 tabular-nums leading-none">0%</span>
+              <div id="shadesVerticalTrack" class="shades-vertical-track" role="slider" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                <div id="shadesVerticalFill" class="shades-vertical-fill"></div>
+                <div id="shadesVerticalThumb" class="shades-vertical-thumb"></div>
               </div>
             </div>
           </div>
 
+          <!-- Dock anteprima colore selezionato (compatto orizzontale su mobile, card verticale su desktop) -->
           <div class="w-full md:flex-1 flex flex-col min-w-0 shrink-0 md:shrink">
-            <div id="familyLobbyPane" class="flex-1 rounded-2xl border border-white/15 p-3.5 sm:p-5 flex flex-col justify-between min-w-0 relative overflow-hidden transition-colors duration-200" style="background: radial-gradient(circle at 50% 42%, rgba(239, 68, 68, 0.24) 0%, rgba(10, 10, 15, 0.92) 75%);">
-              <div class="flex items-center justify-between gap-2 shrink-0">
+            <div id="familyLobbyPane" class="flex-1 rounded-2xl border border-white/15 p-3 sm:p-5 flex flex-row md:flex-col items-center md:items-stretch justify-between gap-3 min-w-0 relative overflow-hidden transition-colors duration-200" style="background: radial-gradient(circle at 50% 42%, rgba(239, 68, 68, 0.24) 0%, rgba(10, 10, 15, 0.92) 75%);">
+              <!-- Desktop header badges -->
+              <div class="hidden md:flex items-center justify-between gap-2 shrink-0">
                 <span id="lobbyStatusBadge" class="glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300">
                   Bloccato
                 </span>
@@ -2664,30 +3196,31 @@
                 </span>
               </div>
 
-              <div class="flex-1 flex flex-col items-center justify-center my-2 min-h-[145px] sm:min-h-[215px]">
-                <div class="swatch-3d-stage w-full max-w-[190px] sm:max-w-[240px]">
+              <!-- Swatch card 3D (compatta su mobile, grande su desktop) -->
+              <div class="flex md:flex-1 flex-col items-center justify-center shrink-0 md:my-2 md:min-h-[215px]">
+                <div class="swatch-3d-stage w-[96px] sm:w-[116px] md:w-full md:max-w-[240px]">
                   <div id="lobbySwatchShadowBase" class="swatch-3d-shadow-base"></div>
-                  <div id="lobby3dCard" role="button" tabindex="0" title="Tocca per aprire la scheda completa del colore" class="swatch-3d-card w-full h-[145px] sm:h-[210px] rounded-2xl overflow-hidden flex flex-col justify-between p-3.5 select-none cursor-pointer" style="background-color: rgb(239, 68, 68);">
+                  <div id="lobby3dCard" role="button" tabindex="0" title="Tocca per aprire la scheda completa del colore" class="swatch-3d-card w-full h-[96px] sm:h-[110px] md:h-[210px] rounded-2xl overflow-hidden flex flex-col justify-between p-2.5 md:p-3.5 select-none cursor-pointer" style="background-color: rgb(239, 68, 68);">
                     <div class="swatch-3d-depth-content flex items-center justify-between gap-1 z-10">
-                      <span id="lobbyCardIndex" class="font-mono-code text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/55 text-white/90 border border-white/15">
+                      <span id="lobbyCardIndex" class="font-mono-code text-[9px] md:text-[10px] font-bold px-1.5 md:px-2 py-0.5 rounded-full bg-black/55 text-white/90 border border-white/15">
                         #1
                       </span>
                     </div>
 
                     <div class="swatch-3d-depth-content z-10">
-                      <div id="lobbyCardHex" class="font-mono-code text-sm sm:text-lg font-extrabold tracking-tight text-white">
+                      <div id="lobbyCardHex" class="font-mono-code text-[11px] md:text-lg font-extrabold tracking-tight text-white truncate">
                         #EF4444
                       </div>
                     </div>
 
-                    <div id="lobbyLockedVeil" class="absolute inset-0 z-20 bg-[#050508]/[0.45] flex flex-col items-center justify-center gap-1.5 p-2 text-center">
-                      <div class="swatch-3d-depth-content w-9 h-9 rounded-full bg-black/75 border border-white/25 shadow-lg flex items-center justify-center">
-                        <svg class="w-4 h-4 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <div id="lobbyLockedVeil" class="absolute inset-0 z-20 bg-[#050508]/[0.45] flex flex-col items-center justify-center gap-1 p-1.5 text-center">
+                      <div class="swatch-3d-depth-content w-7 h-7 md:w-9 md:h-9 rounded-full bg-black/75 border border-white/25 shadow-lg flex items-center justify-center">
+                        <svg class="w-3.5 h-3.5 md:w-4 md:h-4 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                           <rect x="5" y="11" width="14" height="10" rx="2" />
                           <path d="M8 11V7a4 4 0 118 0v4" />
                         </svg>
                       </div>
-                      <span class="swatch-3d-depth-content font-mono-code text-[9px] uppercase tracking-wider text-zinc-100 bg-black/75 px-2 py-0.5 rounded-full border border-white/20">
+                      <span class="hidden md:inline-block swatch-3d-depth-content font-mono-code text-[9px] uppercase tracking-wider text-zinc-100 bg-black/75 px-2 py-0.5 rounded-full border border-white/20">
                         ≥ 90% per sbloccare
                       </span>
                     </div>
@@ -2695,20 +3228,24 @@
                 </div>
               </div>
 
-              <div class="shrink-0 space-y-2">
-                <button type="button" id="lobbyDevObtainBtn" class="hidden smooth-action-btn w-full py-2 px-3 rounded-xl font-mono-code text-[11px] font-extrabold uppercase tracking-wider bg-amber-300 hover:bg-amber-200 text-zinc-950 shadow-[0_6px_18px_rgba(251,191,36,0.32)] cursor-pointer items-center justify-center gap-1.5">
-                  <span>⚡ Ottieni Colore (Dev)</span>
+              <!-- Info tecniche RGB/HSL + Dev button -->
+              <div class="flex-1 md:flex-initial min-w-0 shrink-0 space-y-1.5 md:space-y-2">
+                <button type="button" id="lobbyDevObtainBtn" class="hidden smooth-action-btn w-full py-1.5 md:py-2 px-2.5 rounded-xl font-mono-code text-[10px] md:text-[11px] font-extrabold uppercase tracking-wider bg-amber-300 hover:bg-amber-200 text-zinc-950 shadow-[0_6px_18px_rgba(251,191,36,0.32)] cursor-pointer items-center justify-center gap-1.5">
+                  <span>⚡ Ottieni (Dev)</span>
                 </button>
 
-                <div class="rounded-xl bg-black/45 border border-white/10 p-2.5 font-mono-code space-y-1.5">
-                  <div class="flex items-center justify-between text-[11px]">
+                <div class="rounded-xl bg-black/50 border border-white/12 p-2 md:p-2.5 font-mono-code space-y-1 md:space-y-1.5">
+                  <div class="flex items-center justify-between text-[10px] md:text-[11px] gap-2">
                     <span class="text-zinc-400">RGB</span>
-                    <span id="lobbyRgbText" class="text-white font-bold">239, 68, 68</span>
+                    <span id="lobbyRgbText" class="text-white font-bold truncate">239, 68, 68</span>
                   </div>
-                  <div class="flex items-center justify-between text-[11px]">
+                  <div class="flex items-center justify-between text-[10px] md:text-[11px] gap-2">
                     <span class="text-zinc-400">HSL</span>
-                    <span id="lobbyHslText" class="text-zinc-200">0°, 84%, 60%</span>
+                    <span id="lobbyHslText" class="text-zinc-200 truncate">0°, 84%, 60%</span>
                   </div>
+                </div>
+                <div class="md:hidden font-mono-code text-[9px] text-zinc-300/80 text-right pr-0.5">
+                  Tocca la carta per i dettagli ›
                 </div>
               </div>
             </div>
@@ -2801,30 +3338,58 @@
       </div>
     </div>
 
-    <!-- MODALE LEGENDA RARITÀ -->
-    <div id="rarityLegendModal" style="display: none;" class="fluid-modal fixed inset-0 z-[55] bg-[#050509]/[0.96] backdrop-blur-2xl flex-col overflow-hidden">
-      <div class="flex items-center justify-between shrink-0 px-4 py-3 sm:px-8 sm:py-4 border-b border-white/10 max-w-3xl w-full mx-auto bg-[#050509]/90 backdrop-blur-xl z-20">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="w-2 h-2 rounded-full rainbow-dot shrink-0"></span>
-          <span class="font-mono-code text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-300 truncate">
-            Guida alle Rarità dello Spettro 24-bit
-          </span>
-        </div>
-        <button type="button" id="closeRarityLegendModalBtn" aria-label="Chiudi legenda rarità" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
-          ✕
-        </button>
+    <!-- MODALE LEGENDA RARITÀ COMPATTO (LASCIA VISIBILE LA BARRA SOTTO) -->
+    <div id="rarityLegendModal" style="display: none;" class="fluid-modal fixed inset-0 z-[20] bg-[#050508]/[0.98] backdrop-blur-2xl flex-col overflow-hidden">
+      <div class="col-ambient-stage" aria-hidden="true">
+        <div class="col-ambient-orb col-ambient-orb--accent" style="opacity: 0.28;"></div>
+        <div class="col-ambient-orb col-ambient-orb--alt" style="opacity: 0.22;"></div>
+        <div class="col-ambient-orb" style="width: 220px; height: 220px; left: 50%; top: 14%; transform: translateX(-50%); background: rgba(251, 191, 36, 0.18); opacity: 0.28;"></div>
       </div>
 
-      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll px-4 pt-4 pb-10 sm:px-8 sm:py-6">
-        <div class="max-w-3xl w-full mx-auto space-y-3">
-          <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 sm:p-4">
-            <h3 class="text-sm sm:text-lg font-extrabold text-white">Come funziona la rarità dei 16.777.216 colori?</h3>
-            <p class="font-mono-code text-[10px] sm:text-xs text-zinc-400 mt-1 leading-relaxed">
-              Ogni colore estratto in partita proviene uniformemente dallo spazio RGB completo (16.777.216 tonalità esatte). Le proprietà matematiche dei canali R, G e B determinano la rarità, la probabilità di incontrarlo e il prestigio nella tua collezione.
-            </p>
+      <div class="relative z-20 shrink-0 w-full max-w-xl mx-auto px-4 pb-1.5" style="padding-top: max(12px, env(safe-area-inset-top));">
+        <div class="flex items-center justify-between gap-2">
+          <span class="w-8 shrink-0" aria-hidden="true"></span>
+          <div class="flex items-center gap-1.5 min-w-0">
+            <svg class="w-4 h-4 text-amber-300 shrink-0 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 4h12l4 5-10 11L2 9l4-5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M10 4l-2 5 4 11 4-11-2-5" />
+            </svg>
+            <h2 id="rarityModalTitle" class="text-base font-black tracking-tight text-white truncate">Rarità</h2>
+          </div>
+          <button type="button" id="closeRarityLegendModalBtn" aria-label="Chiudi legenda rarità" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-300 hover:text-white active:scale-95 transition cursor-pointer shrink-0 text-xs">
+            ✕
+          </button>
+        </div>
+        <div class="col-rgb-top-line mt-2"></div>
+      </div>
+
+      <div class="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll px-3.5 pt-2 sm:px-5" style="padding-bottom: calc(92px + env(safe-area-inset-bottom));">
+        <div class="max-w-xl w-full mx-auto space-y-2">
+          <!-- Hero Glass compatto -->
+          <div class="acc-card-glass rounded-2xl px-3.5 py-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h3 id="rarityHeroTitle" class="text-sm font-black tracking-tight text-white leading-none">Spettro 24-bit</h3>
+                <p id="rarityHeroDesc" class="text-[10px] text-zinc-400 mt-0.5 truncate">16.777.216 tonalità in 7 livelli RGB</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0 font-mono-code text-[9px] font-black">
+                <span class="px-2 py-0.5 rounded-full bg-white/[0.08] border border-white/12 text-white">16,7M</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/[0.08] border border-white/12 text-zinc-200"><span id="rarityStatTiersLabel">Livelli</span> 7</span>
+                <span id="rarityStatColorsLabel" class="hidden">Colori</span>
+              </div>
+            </div>
+            <div class="rarity-spectrum-bar" aria-hidden="true">
+              <span class="rarity-spectrum-seg" style="flex: 3.4; background: linear-gradient(90deg, #71717a, #d4d4d8);"></span>
+              <span class="rarity-spectrum-seg" style="flex: 3.2; background: linear-gradient(90deg, #059669, #34d399);"></span>
+              <span class="rarity-spectrum-seg" style="flex: 2.1; background: linear-gradient(90deg, #0284c7, #38bdf8);"></span>
+              <span class="rarity-spectrum-seg" style="flex: 1.5; background: linear-gradient(90deg, #7e22ce, #c084fc);"></span>
+              <span class="rarity-spectrum-seg" style="flex: 1.2; background: linear-gradient(90deg, #d97706, #fbbf24);"></span>
+              <span class="rarity-spectrum-seg" style="flex: 1.05; background: linear-gradient(90deg, #be123c, #fb7185);"></span>
+              <span class="rarity-spectrum-seg" style="flex: 1.0; background: linear-gradient(90deg, #ffffff, #38bdf8, #c084fc, #fb7185);"></span>
+            </div>
           </div>
 
-          <div id="rarityLegendList" class="space-y-2.5"></div>
+          <div id="rarityLegendList" class="space-y-1.5"></div>
         </div>
       </div>
     </div>
@@ -3096,8 +3661,8 @@
                 </div>
               </div>
 
-              <!-- Card Colore Preferito compatta orizzontale per mobile -->
-              <div class="w-full mt-4 pt-4 border-t border-white/12">
+              <!-- Card Colore Preferito compatta orizzontale per mobile + rimozione -->
+              <div class="w-full mt-4 pt-4 border-t border-white/12 space-y-2">
                 <div class="swatch-3d-stage w-full">
                   <div class="swatch-3d-shadow-base"></div>
                   <button type="button" id="favMiniCardBtn" title="Tocca per scegliere il tuo colore preferito" class="acc-fav-card-mobile swatch-3d-card w-full min-h-[78px] rounded-[20px] overflow-hidden flex items-center justify-between px-4 py-3 text-left cursor-pointer group bg-[#121218] gap-3">
@@ -3119,6 +3684,11 @@
                     </div>
                   </button>
                 </div>
+
+                <button type="button" id="removeFavColorBtn" class="hidden w-full py-2 px-3 rounded-xl font-mono-code text-[10px] font-bold uppercase tracking-wider text-rose-200 bg-rose-500/12 border border-rose-400/25 hover:bg-rose-500/20 active:scale-[0.985] transition cursor-pointer items-center justify-center gap-1.5">
+                  <span>✕</span>
+                  <span id="removeFavColorLabel">Rimuovi colore preferito</span>
+                </button>
               </div>
             </div>
 
@@ -3761,6 +4331,37 @@
         </button>
       </div>
     </section>
+
+    <!-- DOCK CONDIVISO IN BASSO (Home · Collezione · Rarità) -->
+    <nav id="sharedSectorDock" class="home-bottom-dock shrink-0" aria-label="Settori principali">
+      <div id="dockActiveIndicator" class="dock-active-indicator" aria-hidden="true"></div>
+      <button type="button" id="dockHomeBtn" class="sector-dock-btn is-active" aria-current="page">
+        <span class="sector-bubble-icon">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1h11a1 1 0 001-1V9.5" />
+          </svg>
+        </span>
+        <span id="dockHomeLabel" class="sector-dock-label">Home</span>
+      </button>
+
+      <button type="button" id="openCollectionBtn" class="sector-dock-btn">
+        <span class="sector-bubble-icon">
+          <span class="w-5 h-5 rounded-full rainbow-dot border border-white/60"></span>
+          <span id="dockUnlockedBadge" class="sector-badge-count">0</span>
+        </span>
+        <span class="sector-dock-label">Collezione</span>
+      </button>
+
+      <button type="button" id="openRarityLegendBtn" title="Guida alle Rarità" class="sector-dock-btn sector-dock-btn--rarity">
+        <span class="sector-bubble-icon">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 4h12l4 5-10 11L2 9l4-5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M10 4l-2 5 4 11 4-11-2-5" />
+          </svg>
+        </span>
+        <span id="dockRarityLabel" class="sector-dock-label">Rarità</span>
+      </button>
+    </nav>
   </div>
 
   <!-- MODULO CLOUD FIREBASE -->
@@ -3880,6 +4481,22 @@
       syncProgressToCloud();
       renderLeaderboard();
       showAccountNotice(`Colore preferito aggiornato a ${hexFromColorInt(colorInt)}!`);
+    }
+
+    function removeFavoriteColor() {
+      if (!currentCloudUser) {
+        showAccountNotice("Accedi con Google per modificare il tuo colore preferito.", true);
+        return;
+      }
+      favoriteColorInt = null;
+      saveLocalProfilePrefs();
+      applyFavoriteColorTheme();
+      const drawer = document.getElementById("favPickerDrawer");
+      if (drawer) drawer.classList.add("hidden");
+      syncProgressToCloud();
+      renderLeaderboard();
+      const isEn = typeof window.getUiLang === "function" && window.getUiLang() === "en";
+      showAccountNotice(isEn ? "Favorite color removed." : "Colore preferito rimosso.");
     }
 
     function renderFavoriteSwatchesDrawer(customList = null) {
@@ -4072,9 +4689,15 @@
       const homeHint = document.getElementById("homeFavCardHint");
       const homeFooter = document.getElementById("homeFavCardFooter");
       const homeRgb = document.getElementById("homeFavCardRgbText");
-      const homeBackSwatch = document.getElementById("homeFavCardBackSwatch");
-      const homeBackHex = document.getElementById("homeFavCardBackHex");
+      const homeBackInner = document.getElementById("homeFavCardBackInner");
+      const homeBackPrism = document.getElementById("homeFavCardBackPrism");
+      const removeFavBtn = document.getElementById("removeFavColorBtn");
       const hasFavColor = Number.isInteger(favoriteColorInt) && favoriteColorInt >= 0 && favoriteColorInt < 16777216;
+      if (removeFavBtn) {
+        const showRemove = isLoggedIn && hasFavColor;
+        removeFavBtn.classList.toggle("hidden", !showRemove);
+        removeFavBtn.classList.toggle("flex", showRemove);
+      }
       const isEnUi = typeof window.getUiLang === "function" && window.getUiLang() === "en";
 
       // Helper HSL per derivare sfumature vicine al colore preferito
@@ -4123,6 +4746,9 @@
         rootStyle.setProperty("--lobby-glow-alt", `rgba(${r}, ${g}, ${b}, 0.28)`);
         rootStyle.setProperty("--lobby-bg-mid", `rgba(${Math.round(r * 0.26)}, ${Math.round(g * 0.26)}, ${Math.round(b * 0.26)}, 0.96)`);
         rootStyle.setProperty("--lobby-bg-bottom", `rgba(${Math.round(r * 0.56)}, ${Math.round(g * 0.56)}, ${Math.round(b * 0.56)}, 0.96)`);
+        rootStyle.setProperty("--fav-trophy-color", c1);
+        rootStyle.setProperty("--fav-trophy-alt", c4);
+        rootStyle.setProperty("--fav-trophy-glow", `rgba(${r}, ${g}, ${b}, 0.85)`);
 
         if (previewSwatchesEl) {
           previewSwatchesEl.innerHTML = [c1, c2, c3, c4].map((col) => `<span class="w-3 h-3 rounded-full" style="background:${col};"></span>`).join("");
@@ -4139,6 +4765,9 @@
         rootStyle.removeProperty("--lobby-glow-alt");
         rootStyle.removeProperty("--lobby-bg-mid");
         rootStyle.removeProperty("--lobby-bg-bottom");
+        rootStyle.removeProperty("--fav-trophy-color");
+        rootStyle.removeProperty("--fav-trophy-alt");
+        rootStyle.removeProperty("--fav-trophy-glow");
 
         if (previewSwatchesEl) {
           previewSwatchesEl.innerHTML = ["#ff1744", "#ffd600", "#00e676", "#2979ff"].map((col) => `<span class="w-3 h-3 rounded-full" style="background:${col};"></span>`).join("");
@@ -4187,8 +4816,10 @@
         }
         if (homeFooter) homeFooter.style.color = ink;
         if (homeRgb) homeRgb.textContent = `rgb(${r}, ${g}, ${b})`;
-        if (homeBackSwatch) homeBackSwatch.style.background = `rgb(${r}, ${g}, ${b})`;
-        if (homeBackHex) homeBackHex.textContent = hex;
+        if (homeBackInner) {
+          homeBackInner.style.background = `linear-gradient(155deg, rgba(${r}, ${g}, ${b}, 1) 0%, rgb(${Math.max(0, r - 28)}, ${Math.max(0, g - 28)}, ${Math.max(0, b - 28)}) 100%)`;
+        }
+        if (homeBackPrism) homeBackPrism.classList.add("hidden");
       } else {
         if (homeFront) homeFront.style.background = "linear-gradient(155deg, #16161f 0%, #09090d 100%)";
         if (homeHalo) {
@@ -4213,8 +4844,8 @@
         }
         if (homeFooter) homeFooter.style.color = "#ffffff";
         if (homeRgb) homeRgb.textContent = "24-bit · 16.7M";
-        if (homeBackSwatch) homeBackSwatch.style.background = "conic-gradient(from 0deg, #ff1744, #ffd600, #00e676, #00e5ff, #2979ff, #d500f9, #ff1744)";
-        if (homeBackHex) homeBackHex.textContent = "#RGB";
+        if (homeBackInner) homeBackInner.style.background = "linear-gradient(155deg, #16161f 0%, #09090d 100%)";
+        if (homeBackPrism) homeBackPrism.classList.remove("hidden");
       }
     }
 
@@ -5501,6 +6132,16 @@
 
         setText("homeBrandTitle", t.brandTitle);
         setText("dockHomeLabel", t.homeLabel);
+        setText("dockRarityLabel", currentUiLang === "en" ? "Rarity" : "Rarità");
+        setText("colInventoryLabel", currentUiLang === "en" ? "Inventory" : "Inventario");
+        setText("rarityModalTitle", currentUiLang === "en" ? "Rarity" : "Rarità");
+        setText("rarityHeroTitle", currentUiLang === "en" ? "24-bit Spectrum" : "Spettro 24-bit");
+        setText("rarityHeroDesc", currentUiLang === "en"
+          ? "16,777,216 shades across 7 RGB tiers"
+          : "16.777.216 tonalità in 7 livelli RGB");
+        setText("rarityStatColorsLabel", currentUiLang === "en" ? "Colors" : "Colori");
+        setText("rarityStatTiersLabel", currentUiLang === "en" ? "Tiers" : "Livelli");
+        setText("removeFavColorLabel", currentUiLang === "en" ? "Remove favorite color" : "Rimuovi colore preferito");
         setText("homeBestLabel", t.bestLabel);
         setText("homeRoundsLabel", t.roundsLabel);
         setText("homeTopLabel", t.topLabel);
@@ -5517,8 +6158,6 @@
         setText("settingsLobbyTitle", "Lobby");
         setText("settingsLobbyDesc", currentUiLang === "en" ? "Choose RGB style or your favorite color theme" : "Scegli tra stile RGB o il tema del tuo colore preferito");
         setText("settingsLobbyCustomLabel", currentUiLang === "en" ? "Custom" : "Personalizzato");
-        setText("homeFavCardBackTitle", currentUiLang === "en" ? "Favorite Color" : "Colore Preferito");
-        setText("homeFavCardChangeBtn", currentUiLang === "en" ? "Change color" : "Cambia colore");
         setText("accountModalTitleText", currentUiLang === "en" ? "Profile" : "Profilo");
         setText("accountStatsSectionLabel", currentUiLang === "en" ? "Stats" : "Statistiche");
         setText("friendsSectionTitle", currentUiLang === "en" ? "Friends & Trades" : "Amici & Scambi");
@@ -6016,6 +6655,13 @@
 
       const favDrawer = document.getElementById("favPickerDrawer");
       const favMiniCard = document.getElementById("favMiniCardBtn");
+      const removeFavColorBtn = document.getElementById("removeFavColorBtn");
+      if (removeFavColorBtn) {
+        removeFavColorBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          removeFavoriteColor();
+        });
+      }
       const favModeHexBtn = document.getElementById("favModeHexBtn");
       const favModeRgbBtn = document.getElementById("favModeRgbBtn");
       const favHexGroup = document.getElementById("favHexSearchGroup");
@@ -6362,13 +7008,17 @@
           outgoingFriendReqs = outReqs;
 
           const tradesArr = [];
+          const completedTradesToDelete = [];
           tradesSnap.forEach((docSnap) => {
             const tr = { id: docSnap.id, ...(docSnap.data() || {}) };
             if (tr.fromUid === myUid || tr.toUid === myUid) {
-              tradesArr.push(tr);
+              if (tr.status && tr.status !== "pending") {
+                completedTradesToDelete.push(tr);
+              } else {
+                tradesArr.push(tr);
+              }
             }
           });
-          allTradesList = tradesArr;
 
           const seenAcceptedTradesKey = `rgb_seen_accepted_trades_${myUid}`;
           let seenAcceptedSet = new Set();
@@ -6377,7 +7027,7 @@
             if (Array.isArray(rawSeen)) seenAcceptedSet = new Set(rawSeen);
           } catch (e) {}
 
-          const newlyAcceptedSentTrade = allTradesList.find(
+          const newlyAcceptedSentTrade = completedTradesToDelete.find(
             (t) => t.fromUid === myUid && t.status === "accepted" && t.id && !seenAcceptedSet.has(t.id)
           );
 
@@ -6413,6 +7063,18 @@
             showFriendsNotice(`Scambio completato! Hai ricevuto ${hexFromColorInt(receivedColorInt)} e ceduto ${hexFromColorInt(givenColorInt)}.`);
           }
 
+          // Elimina automaticamente da Firestore tutti gli scambi già completati / rifiutati
+          if (completedTradesToDelete.length > 0 && typeof deleteDoc === "function") {
+            Promise.allSettled(
+              completedTradesToDelete
+                .filter((t) => t.id)
+                .map((t) => deleteDoc(doc(firebaseDb, "colorTrades", t.id)))
+            ).catch(() => {});
+          }
+
+          // Mantieni in lista solo gli scambi ancora in attesa
+          allTradesList = tradesArr.filter((t) => t.status === "pending");
+
           renderFriendsSystemUI();
         } catch (err) {
           showFriendsNotice("Impossibile caricare amici e scambi: verifica le regole di Cloud Firestore.", true);
@@ -6423,7 +7085,7 @@
         updateFriendRequestsSwitchUI();
 
         const pendingTradesToMe = allTradesList.filter((t) => t.status === "pending" && t.toUid === currentCloudUser?.uid);
-        const sentTradesByMe = allTradesList.filter((t) => t.fromUid === currentCloudUser?.uid);
+        const sentTradesByMe = allTradesList.filter((t) => t.status === "pending" && t.fromUid === currentCloudUser?.uid);
         const badgeEl = document.getElementById("friendsIncomingBadge");
         const alertTotal = incomingFriendReqs.length + pendingTradesToMe.length;
         if (badgeEl) {
@@ -6619,7 +7281,7 @@
           } catch (e) {}
         }
 
-        const visibleTrades = allTradesList.filter((t) => !t.id || !dismissedSet.has(t.id));
+        const visibleTrades = allTradesList.filter((t) => t.status === "pending" && (!t.id || !dismissedSet.has(t.id)));
 
         const renderTradeItem = (tr, isIncoming) => {
           const otherUid = isIncoming ? tr.fromUid : tr.toUid;
@@ -6821,6 +7483,12 @@
           }
           await syncProgressToCloud();
 
+          // Elimina subito lo scambio completato da Firestore (i colori sono già salvati su entrambi i profili)
+          if (typeof deleteDoc === "function") {
+            try { await deleteDoc(tradeRef); } catch (e) {}
+          }
+          allTradesList = allTradesList.filter((t) => t.id !== tradeId && t.status === "pending");
+
           const senderUser = allUsersMap.get(completedPayload.fromUid);
           triggerObtainedColorAnimation(
             completedPayload.receivedColorInt,
@@ -6860,11 +7528,24 @@
 
       async function rejectColorTrade(tradeId) {
         if (!currentCloudUser || !firebaseDb || !tradeId) return;
-        await setDoc(doc(firebaseDb, "colorTrades", tradeId), {
-          status: "rejected",
-          respondedAt: serverTimestamp()
-        }, { merge: true });
-        showFriendsNotice("Proposta di scambio rifiutata.");
+        const tradeRef = doc(firebaseDb, "colorTrades", tradeId);
+        if (typeof deleteDoc === "function") {
+          try {
+            await deleteDoc(tradeRef);
+          } catch (e) {
+            await setDoc(tradeRef, {
+              status: "rejected",
+              respondedAt: serverTimestamp()
+            }, { merge: true }).catch(() => {});
+          }
+        } else {
+          await setDoc(tradeRef, {
+            status: "rejected",
+            respondedAt: serverTimestamp()
+          }, { merge: true });
+        }
+        allTradesList = allTradesList.filter((t) => t.id !== tradeId && t.status === "pending");
+        showFriendsNotice("Proposta di scambio rifiutata ed eliminata.");
         await loadFriendsAndTradesData();
       }
 
@@ -7660,35 +8341,260 @@
       if (typeof window.refreshProfileAccountUI === "function") window.refreshProfileAccountUI();
     }
 
-    function renderFamiliesGrid() {
+    let activeCarouselFamilyIndex = 0;
+    let carouselScrollRaf = null;
+    let carouselEventsBound = false;
+
+    function getCarouselCardsList() {
+      const isEn = typeof window.getUiLang === "function" && window.getUiLang() === "en";
+      return [
+        {
+          id: "my_all",
+          isAllMine: true,
+          name: isEn ? "My Colors" : "I Miei Colori",
+          accent: "#ffffff",
+          dotColor: "#00e5ff",
+          bgGradient: "linear-gradient(145deg, #101018 0%, #191928 45%, #0c0c14 100%)",
+          borderColor: "rgba(255, 255, 255, 0.55)",
+          glow: "rgba(255, 255, 255, 0.34)",
+          desc: isEn ? "Unlocked" : "Sbloccati"
+        },
+        ...COLOR_FAMILIES
+      ];
+    }
+
+    function updateCollectionCarouselTransforms() {
+      const grid = document.getElementById("familiesGrid");
+      const dotsWrap = document.getElementById("familyCarouselDots");
+      const counterEl = document.getElementById("colActiveFamilyCounter");
+      const colSection = document.getElementById("phaseCollection");
+      if (!grid) return;
+      const slides = Array.from(grid.querySelectorAll(".col-family-slide"));
+      if (slides.length === 0) return;
+
+      const vpRect = grid.getBoundingClientRect();
+      const vpCenter = vpRect.left + vpRect.width / 2;
+      const maxDist = Math.max(220, vpRect.width * 0.56);
+
+      let closestIdx = 0;
+      let closestDist = Infinity;
+
+      slides.forEach((slide, idx) => {
+        const rect = slide.getBoundingClientRect();
+        const center = rect.left + rect.width / 2;
+        const delta = center - vpCenter;
+        const norm = Math.max(-1, Math.min(1, delta / maxDist));
+        const absNorm = Math.abs(norm);
+
+        const scale = 1.03 - absNorm * 0.17;
+        const rotY = -norm * 18;
+        const opacity = 1 - absNorm * 0.42;
+
+        slide.style.setProperty("--slide-scale", scale.toFixed(3));
+        slide.style.setProperty("--slide-rot", `${rotY.toFixed(1)}deg`);
+        slide.style.setProperty("--slide-opacity", opacity.toFixed(2));
+
+        if (Math.abs(delta) < closestDist) {
+          closestDist = Math.abs(delta);
+          closestIdx = idx;
+        }
+      });
+
+      activeCarouselFamilyIndex = closestIdx;
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle("is-centered", idx === closestIdx);
+      });
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll(".col-carousel-dot").forEach((dot, idx) => {
+          dot.classList.toggle("is-active", idx === closestIdx);
+        });
+      }
+      if (counterEl) {
+        counterEl.textContent = `${closestIdx + 1} / ${slides.length}`;
+      }
+      const focusedCard = getCarouselCardsList()[closestIdx];
+      if (colSection && focusedCard) {
+        colSection.style.setProperty("--col-focus-color", focusedCard.dotColor);
+        colSection.style.setProperty("--col-focus-glow", focusedCard.glow);
+      }
+    }
+
+    function scrollFamilyCarouselTo(index, smooth = true) {
       const grid = document.getElementById("familiesGrid");
       if (!grid) return;
+      const slides = grid.querySelectorAll(".col-family-slide");
+      const clamped = Math.max(0, Math.min(slides.length - 1, index));
+      const target = slides[clamped];
+      if (!target) return;
+      const leftPos = target.offsetLeft - (grid.clientWidth - target.offsetWidth) / 2;
+      grid.scrollTo({ left: leftPos, behavior: smooth ? "smooth" : "auto" });
+      if (!smooth) {
+        requestAnimationFrame(updateCollectionCarouselTransforms);
+      }
+    }
+
+    function bindCollectionCarouselEvents() {
+      if (carouselEventsBound) return;
+      carouselEventsBound = true;
+      const grid = document.getElementById("familiesGrid");
+      const prevBtn = document.getElementById("colCarouselPrevBtn");
+      const nextBtn = document.getElementById("colCarouselNextBtn");
+      if (grid) {
+        grid.addEventListener("scroll", () => {
+          if (carouselScrollRaf) return;
+          carouselScrollRaf = requestAnimationFrame(() => {
+            carouselScrollRaf = null;
+            updateCollectionCarouselTransforms();
+          });
+        }, { passive: true });
+        window.addEventListener("resize", () => {
+          if (!document.getElementById("collectionFamiliesView")?.classList.contains("hidden")) {
+            updateCollectionCarouselTransforms();
+          }
+        });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => scrollFamilyCarouselTo(activeCarouselFamilyIndex - 1, true));
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => scrollFamilyCarouselTo(activeCarouselFamilyIndex + 1, true));
+      }
+    }
+
+    function renderFamiliesGrid() {
+      const grid = document.getElementById("familiesGrid");
+      const dotsWrap = document.getElementById("familyCarouselDots");
+      if (!grid) return;
+      const isEn = typeof window.getUiLang === "function" && window.getUiLang() === "en";
       const unlockedByFam = { red: 0, orange: 0, yellow: 0, green: 0, cyan: 0, blue: 0, purple: 0, neutral: 0 };
       unlockedSet.forEach((intVal) => { const { r, g, b } = intToRgb(intVal); unlockedByFam[classifyRgb24(r, g, b)]++; });
-      grid.innerHTML = COLOR_FAMILIES.map((fam) => {
+
+      const swipeHintEl = document.getElementById("colSwipeHintText");
+      if (swipeHintEl) swipeHintEl.textContent = isEn ? "Swipe families" : "Scorri le famiglie";
+
+      const cardsList = getCarouselCardsList();
+      if (activeCarouselFamilyIndex >= cardsList.length) activeCarouselFamilyIndex = 0;
+
+      grid.innerHTML = cardsList.map((fam) => {
+        if (fam.isAllMine) {
+          const totalUnlocked = unlockedSet.size;
+          const totalAll = 16777216;
+          const pctAll = (totalUnlocked / totalAll) * 100;
+          const pctLabel = pctAll === 0 ? "0%" : (pctAll < 0.01 ? `${pctAll.toFixed(4)}%` : `${pctAll.toFixed(2)}%`);
+          const frameGrad = "var(--lobby-accent-diag)";
+          return `
+            <button type="button" data-family-id="my_all" class="col-family-slide" style="--fam-border: rgba(255,255,255,0.45); --fam-glow: var(--lobby-glow-soft, rgba(255,255,255,0.35)); --fam-frame-grad: ${frameGrad};">
+              <div class="col-family-slide-inner" style="background: radial-gradient(circle at 50% 44%, rgba(255,255,255,0.12) 0%, rgba(18,18,28,0.96) 55%, #08080e 100%);">
+                <div class="col-family-shine"></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-2 w-full">
+                  <span class="font-mono-code text-[9px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-white border border-white/25 backdrop-blur-md">
+                    ${isEn ? "Collection" : "Collezione"}
+                  </span>
+                  <span class="font-mono-code text-[10px] font-black px-2 py-0.5 rounded-full bg-black/55 text-white border border-white/25">
+                    ${pctLabel}
+                  </span>
+                </div>
+
+                <div class="relative z-10 col-family-orb-wrap">
+                  <div class="col-family-orb-ring"></div>
+                  <div class="col-family-orb" style="background: conic-gradient(from 0deg, #ff1744, #ff9100, #ffd600, #00e676, #00e5ff, #2979ff, #d500f9, #ff1744);"></div>
+                </div>
+
+                <div class="relative z-10 w-full space-y-2.5">
+                  <div class="flex items-end justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xl sm:text-2xl font-black tracking-tight text-white leading-tight drop-shadow-[0_3px_10px_rgba(0,0,0,0.85)]">${fam.name}</div>
+                      <div class="font-mono-code text-[11px] font-bold text-white/90 mt-1">
+                        <span id="allMyColorsCountBadge">${totalUnlocked.toLocaleString("it-IT")}</span>
+                        <span class="text-white/65 text-[10px]"> ${isEn ? "unlocked" : "sbloccati"}</span>
+                      </div>
+                    </div>
+                    <span class="font-mono-code text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-full bg-white text-zinc-950 shadow-lg shrink-0">
+                      ${isEn ? "Open ›" : "Apri ›"}
+                    </span>
+                  </div>
+
+                  <div class="w-full h-2 bg-black/55 rounded-full overflow-hidden border border-white/20">
+                    <div class="h-full rounded-full transition-all duration-300" style="width: ${totalUnlocked > 0 ? Math.max(5, pctAll) : 0}%; background: var(--lobby-accent-grad); background-size: 240% 100%; animation: vibrantRainbowFlow 5s linear infinite;"></div>
+                  </div>
+                </div>
+              </div>
+            </button>
+          `;
+        }
+
         const total = familyBuckets[fam.id] ? familyBuckets[fam.id].length : 0;
         const done = unlockedByFam[fam.id] || 0;
         const pct = total > 0 ? Math.min(100, (done / total) * 100) : 0;
+        const pctLabel = pct === 0 ? "0%" : (pct < 0.1 ? `${pct.toFixed(3)}%` : `${pct.toFixed(1)}%`);
+        const frameGrad = `linear-gradient(135deg, ${fam.accent}, ${fam.dotColor}, #ffffff, ${fam.dotColor}, ${fam.accent})`;
         return `
-          <button type="button" data-family-id="${fam.id}" class="family-card-btn p-3 sm:p-4 rounded-2xl text-left cursor-pointer flex flex-col justify-between" style="background: ${fam.bgGradient};">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-extrabold text-sm sm:text-base text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">${fam.name}</span>
-              <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/60" style="background: ${fam.dotColor}; box-shadow: 0 0 12px ${fam.dotColor};"></span>
-            </div>
-            <div class="mt-2 sm:mt-3">
-              <div class="flex items-baseline justify-between gap-1 font-mono-code text-[11px] sm:text-xs font-extrabold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
-                <span>${done.toLocaleString("it-IT")}</span>
-                <span class="text-white/75 text-[10px]">/ ${total.toLocaleString("it-IT")}</span>
+          <button type="button" data-family-id="${fam.id}" class="col-family-slide" style="--fam-border: ${fam.borderColor}; --fam-glow: ${fam.glow}; --fam-frame-grad: ${frameGrad};">
+            <div class="col-family-slide-inner" style="background: ${fam.bgGradient};">
+              <div class="col-family-shine"></div>
+
+              <div class="relative z-10 flex items-center justify-between gap-2 w-full">
+                <span class="font-mono-code text-[9px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/50 text-white/90 border border-white/20 backdrop-blur-md">
+                  ${fam.desc}
+                </span>
+                <span class="font-mono-code text-[10px] font-black px-2 py-0.5 rounded-full bg-black/55 text-white border border-white/25">
+                  ${pctLabel}
+                </span>
               </div>
-              <div class="w-full h-1.5 bg-black/55 rounded-full overflow-hidden mt-1.5 border border-white/15">
-                <div class="h-full rounded-full transition-all duration-300" style="width: ${done > 0 ? Math.max(4, pct) : 0}%; background: #ffffff; box-shadow: 0 0 8px rgba(255,255,255,0.7);"></div>
+
+              <div class="relative z-10 col-family-orb-wrap">
+                <div class="col-family-orb-ring"></div>
+                <div class="col-family-orb" style="background: radial-gradient(circle at 32% 28%, #ffffff 0%, ${fam.accent} 24%, ${fam.dotColor} 64%, #09090d 100%);"></div>
+              </div>
+
+              <div class="relative z-10 w-full space-y-2.5">
+                <div class="flex items-end justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-2xl font-black tracking-tight text-white leading-none drop-shadow-[0_3px_10px_rgba(0,0,0,0.85)]">${fam.name}</div>
+                    <div class="font-mono-code text-[11px] font-bold text-white/90 mt-1.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+                      <span>${done.toLocaleString("it-IT")}</span>
+                      <span class="text-white/65 text-[10px]"> / ${total.toLocaleString("it-IT")}</span>
+                    </div>
+                  </div>
+                  <span class="font-mono-code text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-full bg-white text-zinc-950 shadow-lg shrink-0">
+                    ${isEn ? "Open ›" : "Apri ›"}
+                  </span>
+                </div>
+
+                <div class="w-full h-2 bg-black/55 rounded-full overflow-hidden border border-white/20">
+                  <div class="h-full rounded-full transition-all duration-300" style="width: ${done > 0 ? Math.max(5, pct) : 0}%; background: #ffffff; box-shadow: 0 0 10px rgba(255,255,255,0.85);"></div>
+                </div>
               </div>
             </div>
           </button>
         `;
       }).join("");
-      grid.querySelectorAll("button[data-family-id]").forEach((btn) => {
-        btn.addEventListener("click", () => openFamilyShades(btn.dataset.familyId));
+
+      if (dotsWrap) {
+        dotsWrap.innerHTML = cardsList.map((fam, idx) => `
+          <button type="button" data-dot-idx="${idx}" aria-label="${fam.name}" class="col-carousel-dot ${idx === activeCarouselFamilyIndex ? "is-active" : ""}" style="--dot-col: ${fam.isAllMine ? "#ffffff" : fam.dotColor};"></button>
+        `).join("");
+        dotsWrap.querySelectorAll(".col-carousel-dot").forEach((dot) => {
+          dot.addEventListener("click", () => scrollFamilyCarouselTo(Number(dot.dataset.dotIdx), true));
+        });
+      }
+
+      grid.querySelectorAll("button[data-family-id]").forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          if (idx !== activeCarouselFamilyIndex) {
+            scrollFamilyCarouselTo(idx, true);
+            return;
+          }
+          openFamilyShades(btn.dataset.familyId);
+          syncCollectionCenterButton();
+        });
+      });
+
+      bindCollectionCarouselEvents();
+      requestAnimationFrame(() => {
+        scrollFamilyCarouselTo(activeCarouselFamilyIndex, false);
+        updateCollectionCarouselTransforms();
       });
     }
 
@@ -7747,7 +8653,7 @@
 
       if (lobbyPane) lobbyPane.style.background = `radial-gradient(circle at 50% 42%, rgba(${r}, ${g}, ${b}, 0.28) 0%, rgba(10, 10, 15, 0.94) 76%)`;
       if (lobbyCard) {
-        lobbyCard.className = `swatch-3d-card ${rarity.frameClass} w-full h-[152px] sm:h-[225px] rounded-3xl overflow-hidden flex flex-col justify-between p-4 select-none cursor-pointer`;
+        lobbyCard.className = `swatch-3d-card ${rarity.frameClass} w-full h-[96px] sm:h-[110px] md:h-[210px] rounded-2xl overflow-hidden flex flex-col justify-between p-2.5 md:p-3.5 select-none cursor-pointer`;
         lobbyCard.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
       }
       if (lobbyShadowBase) lobbyShadowBase.style.background = rarity.underGlow;
@@ -7776,30 +8682,52 @@
       if (lobbyHslText) lobbyHslText.textContent = `${Math.round(hsl.h)}°, ${Math.round(hsl.s * 100)}%, ${Math.round(hsl.l * 100)}%`;
     }
 
+    function updateVerticalScrubberUI(ratio) {
+      const clamped = Math.min(1, Math.max(0, Number(ratio) || 0));
+      const pct = Math.round(clamped * 100);
+      const fill = document.getElementById("shadesVerticalFill");
+      const thumb = document.getElementById("shadesVerticalThumb");
+      const track = document.getElementById("shadesVerticalTrack");
+      const label = document.getElementById("shadesScrubberLabel");
+      if (label) label.textContent = `${pct}%`;
+      if (track) track.setAttribute("aria-valuenow", String(pct));
+      if (track && thumb) {
+        const usableH = Math.max(12, track.clientHeight - 12);
+        const topPx = 6 + usableH * clamped;
+        thumb.style.top = `${topPx.toFixed(1)}px`;
+        if (fill) fill.style.height = `${(usableH * clamped).toFixed(1)}px`;
+      } else {
+        if (thumb) thumb.style.top = `calc(6px + ${pct}% - ${Math.round(clamped * 12)}px)`;
+        if (fill) fill.style.height = `${pct}%`;
+      }
+    }
+
     function updateFilterTabsUI() {
-      const modes = ["all", "unlocked", "locked"];
+      const modes = ["unlocked", "locked"];
       const activeIdx = Math.max(0, modes.indexOf(activeFilterMode));
       const pill = document.getElementById("filterSlidingPill");
       const bar = document.getElementById("shadesFilterTabsBar");
       if (pill && bar) {
         const innerWidth = bar.clientWidth - 6;
         if (innerWidth > 0) {
-          const tabWidth = innerWidth / 3;
+          const tabWidth = innerWidth / 2;
           pill.style.width = `${tabWidth}px`;
           pill.style.transform = `translateX(${activeIdx * tabWidth}px)`;
         } else {
+          pill.style.width = "calc((100% - 6px) / 2)";
           pill.style.transform = `translateX(${activeIdx * 100}%)`;
         }
       }
       document.querySelectorAll(".filter-tab-btn").forEach((btn) => {
         const isActive = btn.dataset.filterMode === activeFilterMode;
         btn.className = isActive
-          ? "filter-tab-btn py-1 px-1.5 sm:px-2.5 rounded-lg font-mono-code text-[9px] sm:text-[10px] font-bold text-white cursor-pointer truncate"
-          : "filter-tab-btn py-1 px-1.5 sm:px-2.5 rounded-lg font-mono-code text-[9px] sm:text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer truncate";
+          ? "filter-tab-btn relative z-10 py-1.5 px-2.5 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-bold text-white cursor-pointer truncate"
+          : "filter-tab-btn relative z-10 py-1.5 px-2.5 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-semibold text-zinc-400 hover:text-white cursor-pointer truncate";
       });
     }
 
     function updateRarityFilterUI() {
+      const isEn = typeof window.getUiLang === "function" && window.getUiLang() === "en";
       const triggerDot = document.getElementById("rarityTriggerDot");
       const triggerLabel = document.getElementById("rarityTriggerLabel");
       const dotStyles = {
@@ -7813,7 +8741,7 @@
         unique: "w-2.5 h-2.5 rounded-full bg-gradient-to-r from-rose-400 via-amber-300 to-sky-400 shadow-[0_0_10px_rgba(255,255,255,0.85)] shrink-0"
       };
       if (triggerDot) triggerDot.className = dotStyles[activeRarityFilter] || dotStyles.all;
-      if (triggerLabel) triggerLabel.textContent = activeRarityFilter === "all" ? "Tutte le rarità" : (RARITY_TIERS[activeRarityFilter]?.shortLabel || "Tutte le rarità");
+      if (triggerLabel) triggerLabel.textContent = activeRarityFilter === "all" ? (isEn ? "Rarity" : "Rarità") : (RARITY_TIERS[activeRarityFilter]?.shortLabel || (isEn ? "Rarity" : "Rarità"));
       document.querySelectorAll(".rarity-filter-btn").forEach((btn) => {
         const isAct = btn.dataset.rarityFilter === activeRarityFilter;
         btn.className = isAct
@@ -7825,23 +8753,45 @@
     function openFamilyShades(familyId) {
       activeFamilyId = familyId;
       const isMyAll = familyId === "my_all";
-      activeFilterMode = "all";
+      const isEn = typeof window.getUiLang === "function" && window.getUiLang() === "en";
       activeRarityFilter = "all";
       filteredBucketCache.list = null;
-      const fam = isMyAll ? { id: "my_all", name: "Tutti i miei colori" } : (COLOR_FAMILIES.find((f) => f.id === familyId) || COLOR_FAMILIES[0]);
+      const fam = isMyAll ? { id: "my_all", name: isEn ? "My Colors" : "I Miei Colori", dotColor: "#ffffff", glow: "rgba(255,255,255,0.3)", borderColor: "rgba(255,255,255,0.2)" } : (COLOR_FAMILIES.find((f) => f.id === familyId) || COLOR_FAMILIES[0]);
       const titleEl = document.getElementById("familyViewTitle");
       const subEl = document.getElementById("familyViewSubtitle");
+      const dotEl = document.getElementById("familyViewDot");
+      const pctChipEl = document.getElementById("familyViewPctChip");
+      const colSection = document.getElementById("phaseCollection");
       const tabsBar = document.getElementById("shadesFilterTabsBar");
+      const myAllPill = document.getElementById("myAllColorsCountPill");
+      const myAllText = document.getElementById("myAllColorsCountText");
+
       if (titleEl) titleEl.textContent = fam.name;
+      if (dotEl) {
+        dotEl.style.background = isMyAll ? "conic-gradient(#ff1744,#ffd600,#00e676,#00e5ff,#2979ff,#d500f9,#ff1744)" : fam.dotColor;
+        dotEl.style.boxShadow = `0 0 12px ${fam.glow}`;
+      }
+      if (colSection) {
+        colSection.style.setProperty("--col-focus-color", fam.dotColor);
+        colSection.style.setProperty("--col-focus-glow", fam.glow);
+      }
       if (isMyAll) {
-        if (subEl) subEl.textContent = `${unlockedSet.size.toLocaleString("it-IT")} sbloccati`;
+        activeFilterMode = "all";
+        if (subEl) subEl.textContent = `${unlockedSet.size.toLocaleString("it-IT")} ${isEn ? "unlocked" : "sbloccati"}`;
+        if (pctChipEl) pctChipEl.textContent = `${unlockedSet.size.toLocaleString("it-IT")}`;
         if (tabsBar) tabsBar.classList.add("hidden");
+        if (myAllPill) { myAllPill.classList.remove("hidden"); myAllPill.classList.add("inline-flex"); }
+        if (myAllText) myAllText.textContent = `${unlockedSet.size.toLocaleString("it-IT")} ${isEn ? "unlocked colors" : "colori sbloccati"}`;
       } else {
         const bucket = familyBuckets[familyId];
         let unlockedInFam = 0;
         for (let i = 0; i < bucket.length; i++) if (unlockedSet.has(bucket[i])) unlockedInFam++;
-        if (subEl) subEl.textContent = `${unlockedInFam.toLocaleString("it-IT")} / ${bucket.length.toLocaleString("it-IT")} sbloccati`;
+        const pct = bucket.length > 0 ? Math.min(100, (unlockedInFam / bucket.length) * 100) : 0;
+        activeFilterMode = unlockedInFam > 0 ? "unlocked" : "locked";
+        if (subEl) subEl.textContent = `${unlockedInFam.toLocaleString("it-IT")} / ${bucket.length.toLocaleString("it-IT")}`;
+        if (pctChipEl) pctChipEl.textContent = pct === 0 ? "0%" : (pct < 0.1 ? `${pct.toFixed(3)}%` : `${pct.toFixed(1)}%`);
         if (tabsBar) tabsBar.classList.remove("hidden");
+        if (myAllPill) { myAllPill.classList.add("hidden"); myAllPill.classList.remove("inline-flex"); }
       }
       updateFilterTabsUI();
       updateRarityFilterUI();
@@ -7851,10 +8801,7 @@
       shadesView.classList.add("flex", "fluid-subview-enter");
       const viewport = document.getElementById("shadesViewport");
       if (viewport) viewport.scrollTop = 0;
-      const scrubber = document.getElementById("shadesScrubberSlider");
-      const scrubberLabel = document.getElementById("shadesScrubberLabel");
-      if (scrubber) scrubber.value = 0;
-      if (scrubberLabel) scrubberLabel.textContent = "0%";
+      updateVerticalScrubberUI(0);
       const activeBucket = getActiveBucket();
       if (activeBucket.length > 0) selectLobbyColor(activeBucket[0], 0);
       requestAnimationFrame(() => { updateFilterTabsUI(); renderVirtualShades(); });
@@ -7865,9 +8812,8 @@
       const spacer = document.getElementById("shadesSpacer");
       const gridLayer = document.getElementById("shadesGridLayer");
       const emptyState = document.getElementById("emptyFilterState");
+      const emptyStateText = document.getElementById("emptyFilterStateText");
       const scrubberBar = document.getElementById("shadesScrubberBar");
-      const scrubberSlider = document.getElementById("shadesScrubberSlider");
-      const scrubberLabel = document.getElementById("shadesScrubberLabel");
       if (!viewport || !spacer || !gridLayer) return;
       const bucket = getActiveBucket();
       const totalItems = bucket.length;
@@ -7875,13 +8821,19 @@
         spacer.style.height = "0px";
         gridLayer.innerHTML = "";
         if (emptyState) { emptyState.classList.remove("hidden"); emptyState.classList.add("flex"); }
+        if (emptyStateText) {
+          const isEn = typeof window.getUiLang === "function" && window.getUiLang() === "en";
+          emptyStateText.textContent = activeFilterMode === "unlocked"
+            ? (isEn ? "No unlocked colors here yet" : "Nessun colore sbloccato qui")
+            : (isEn ? "No colors found here" : "Nessun colore presente qui");
+        }
         if (scrubberBar) scrubberBar.classList.add("hidden");
         return;
       }
       if (emptyState) { emptyState.classList.add("hidden"); emptyState.classList.remove("flex"); }
       const cols = window.innerWidth >= 640 ? 8 : 6;
       const gap = 6;
-      const innerWidth = Math.max(220, viewport.clientWidth - 16);
+      const innerWidth = Math.max(200, viewport.clientWidth - 16);
       const tileSize = Math.floor((innerWidth - gap * (cols - 1)) / cols);
       const rowHeight = tileSize + gap;
       const totalRows = Math.ceil(totalItems / cols);
@@ -7894,8 +8846,7 @@
         if (virtualHeight <= viewHeight + 8) scrubberBar.classList.add("hidden");
         else {
           scrubberBar.classList.remove("hidden");
-          if (scrubberSlider && document.activeElement !== scrubberSlider) scrubberSlider.value = Math.round(scrollRatio * 1000);
-          if (scrubberLabel) scrubberLabel.textContent = `${Math.round(scrollRatio * 100)}%`;
+          updateVerticalScrubberUI(scrollRatio);
         }
       }
       const visibleRows = Math.ceil(viewHeight / rowHeight) + 2;
@@ -7997,29 +8948,117 @@
       }
     }
 
+    const RARITY_VISUAL_META = {
+      unique: {
+        accent: "linear-gradient(180deg, #ffffff, #38bdf8, #c084fc, #fb7185)",
+        dotBg: "conic-gradient(from 0deg, #ff1744, #ff9100, #ffd600, #00e676, #00e5ff, #2979ff, #d500f9, #ff1744)",
+        glow: "rgba(192, 132, 252, 0.65)",
+        border: "rgba(255, 255, 255, 0.55)",
+        pillBg: "rgba(255, 255, 255, 0.14)",
+        pillText: "#ffffff",
+        samples: ["#FF0000", "#00FFFF", "#FFFFFF"]
+      },
+      mythic: {
+        accent: "linear-gradient(180deg, #fb7185, #e11d48)",
+        dotBg: "#fb7185",
+        glow: "rgba(244, 63, 94, 0.62)",
+        border: "rgba(251, 113, 133, 0.55)",
+        pillBg: "rgba(244, 63, 94, 0.22)",
+        pillText: "#fecdd3",
+        samples: ["#FF1744", "#F50057", "#FF4081"]
+      },
+      legendary: {
+        accent: "linear-gradient(180deg, #fde047, #f59e0b)",
+        dotBg: "#fbbf24",
+        glow: "rgba(245, 158, 11, 0.58)",
+        border: "rgba(251, 191, 36, 0.52)",
+        pillBg: "rgba(245, 158, 11, 0.2)",
+        pillText: "#fef08a",
+        samples: ["#FF8000", "#0080FF", "#80FF00"]
+      },
+      epic: {
+        accent: "linear-gradient(180deg, #e879f9, #9333ea)",
+        dotBg: "#c084fc",
+        glow: "rgba(168, 85, 247, 0.55)",
+        border: "rgba(192, 132, 252, 0.5)",
+        pillBg: "rgba(168, 85, 247, 0.22)",
+        pillText: "#e9d5ff",
+        samples: ["#AABBCC", "#00FF88", "#AB12BA"]
+      },
+      rare: {
+        accent: "linear-gradient(180deg, #7dd3fc, #0284c7)",
+        dotBg: "#38bdf8",
+        glow: "rgba(14, 165, 233, 0.5)",
+        border: "rgba(56, 189, 248, 0.45)",
+        pillBg: "rgba(14, 165, 233, 0.2)",
+        pillText: "#bae6fd",
+        samples: ["#00B4D8", "#48CAE4", "#0284C7"]
+      },
+      uncommon: {
+        accent: "linear-gradient(180deg, #6ee7b7, #059669)",
+        dotBg: "#34d399",
+        glow: "rgba(16, 185, 129, 0.46)",
+        border: "rgba(52, 211, 153, 0.42)",
+        pillBg: "rgba(16, 185, 129, 0.2)",
+        pillText: "#a7f3d0",
+        samples: ["#10B981", "#33CC66", "#24B799"]
+      },
+      common: {
+        accent: "linear-gradient(180deg, #e4e4e7, #71717a)",
+        dotBg: "#d4d4d8",
+        glow: "rgba(161, 161, 170, 0.36)",
+        border: "rgba(212, 212, 216, 0.32)",
+        pillBg: "rgba(255, 255, 255, 0.08)",
+        pillText: "#e4e4e7",
+        samples: ["#7D8B97", "#9E8479", "#6F8A7B"]
+      }
+    };
+
     function renderRarityLegendModal() {
       const container = document.getElementById("rarityLegendList");
       if (!container) return;
+      const isEn = typeof window.getUiLang === "function" && window.getUiLang() === "en";
       const orderedKeys = ["unique", "mythic", "legendary", "epic", "rare", "uncommon", "common"];
       container.innerHTML = orderedKeys.map((key) => {
         const t = RARITY_TIERS[key];
+        const v = RARITY_VISUAL_META[key] || RARITY_VISUAL_META.common;
+        const swatchesHtml = v.samples.map((hex) => {
+          const isLight = hex === "#FFFFFF" || hex === "#80FF00" || hex === "#00FFFF" || hex === "#00FF88";
+          return `<div class="rarity-sample-swatch" style="background: ${hex};"><span class="font-mono-code text-[8px] font-black tracking-tight" style="color: ${isLight ? "#09090d" : "#ffffff"}; text-shadow: ${isLight ? "none" : "0 1px 3px rgba(0,0,0,0.85)"};">${hex}</span></div>`;
+        }).join("");
         return `
-          <div role="button" tabindex="0" aria-expanded="false" style="background: ${t.cardBg}; border-color: ${t.cardBorder};" class="rarity-legend-card rounded-2xl border p-3.5 sm:p-4 cursor-pointer select-none">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="${t.badgeClass}">${t.shortLabel}</span>
-                <span class="font-mono-code text-[10px] sm:text-xs font-bold text-white">${t.countLabel}</span>
+          <div role="button" tabindex="0" aria-expanded="false" style="--tier-accent: ${v.accent}; --tier-glow: ${v.glow}; --tier-border: ${v.border}; --tier-orb-bg: ${v.dotBg};" class="rarity-legend-card rounded-2xl pl-3.5 pr-3 py-2.5 cursor-pointer select-none">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="rarity-gem-orb" style="width: 28px; height: 28px; border-radius: 10px;">
+                  <span class="w-3 h-3 rounded-full" style="background: ${v.dotBg}; box-shadow: 0 0 9px ${v.glow};"></span>
+                </div>
+                <div class="min-w-0 leading-tight">
+                  <div class="text-[13px] font-black tracking-tight text-white truncate">${t.shortLabel}</div>
+                  <div class="font-mono-code text-[9px] font-semibold text-zinc-400 truncate mt-0.5">${t.countLabel}</div>
+                </div>
               </div>
-              <div class="flex items-center gap-2 font-mono-code text-[10px] sm:text-xs font-semibold text-zinc-200">
-                <span>Spawn: <strong>${t.spawnRate}</strong></span>
-                <svg class="rarity-chevron w-3.5 h-3.5 text-zinc-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="font-mono-code text-[9px] font-extrabold px-2 py-0.5 rounded-full border border-white/12" style="background: ${v.pillBg}; color: ${v.pillText};">
+                  ${t.spawnRate.split(" ")[0]}
+                </span>
+                <svg class="rarity-chevron w-3.5 h-3.5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </div>
             </div>
             <div class="rarity-expand-grid">
               <div class="rarity-expand-inner">
-                <p class="font-mono-code text-[10px] sm:text-xs text-zinc-200/90 mt-2.5 pt-2 border-t border-white/10 leading-relaxed">${t.dedicatedTo}</p>
+                <div class="pt-2.5 mt-2.5 border-t border-white/10 space-y-2">
+                  <p class="text-[11px] text-zinc-300 leading-relaxed">${t.dedicatedTo}</p>
+                  <div class="flex items-center justify-between gap-2 font-mono-code text-[9px] text-zinc-400">
+                    <span>${isEn ? "Probability" : "Probabilità"}</span>
+                    <span class="font-bold text-zinc-100">${t.spawnRate}</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+                    ${swatchesHtml}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -8035,13 +9074,41 @@
       });
     }
 
-    function openRarityLegendModal() {
-      renderRarityLegendModal();
+    function closeRarityLegendModalIfOpen() {
       const modal = document.getElementById("rarityLegendModal");
-      if (modal) {
-        if (typeof window.openFluidModal === "function") window.openFluidModal(modal);
-        else modal.style.display = "flex";
+      if (!modal || modal.style.display === "none") return false;
+      modal.classList.remove("over-detail-modal");
+      if (typeof window.closeFluidModal === "function") window.closeFluidModal(modal);
+      else modal.style.display = "none";
+      return true;
+    }
+
+    function openRarityLegendModal(e) {
+      const modal = document.getElementById("rarityLegendModal");
+      if (!modal) return;
+      const fromDetail = Boolean(e && e.currentTarget && e.currentTarget.id === "detailOpenLegendBtn");
+      // Se tocchi di nuovo Rarità nella dock mentre è già aperta, la chiudi
+      if (!fromDetail && modal.classList.contains("modal-open")) {
+        closeRarityLegendModalIfOpen();
+        if (currentVisiblePhaseId === "phaseCollection") syncCollectionCenterButton();
+        else syncSharedSectorDock(currentVisiblePhaseId, false, false);
+        return;
       }
+      renderRarityLegendModal();
+      modal.classList.toggle("over-detail-modal", fromDetail);
+      if (!fromDetail) {
+        const rarityBtn = document.getElementById("openRarityLegendBtn");
+        const homeBtn = document.getElementById("dockHomeBtn");
+        const colBtn = document.getElementById("openCollectionBtn");
+        if (rarityBtn) {
+          homeBtn?.classList.remove("is-active");
+          colBtn?.classList.remove("is-active");
+          rarityBtn.classList.add("is-active");
+          updateDockActiveIndicator(false);
+        }
+      }
+      if (typeof window.openFluidModal === "function") window.openFluidModal(modal);
+      else modal.style.display = "flex";
     }
 
     // ---- Modello RYB (pittore): Rosso / Giallo / Blu + cursore Nero↔Bianco ----
@@ -8215,8 +9282,79 @@
       requestAnimationFrame(frame);
     }
 
+    let currentVisiblePhaseId = "phaseStart";
+
+    let phaseTransitionTimer = null;
+
+    function updateDockActiveIndicator(immediate = false) {
+      const dock = document.getElementById("sharedSectorDock");
+      const indicator = document.getElementById("dockActiveIndicator");
+      if (!dock || !indicator || dock.classList.contains("dock-is-hidden")) return;
+      const activeBtn = dock.querySelector(".sector-dock-btn.is-active");
+      const iconEl = activeBtn ? activeBtn.querySelector(".sector-bubble-icon") : null;
+      if (!activeBtn || !iconEl) {
+        indicator.style.opacity = "0";
+        return;
+      }
+      const dockRect = dock.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      const iconRect = iconEl.getBoundingClientRect();
+      if (dockRect.width === 0 || iconRect.width === 0) return;
+
+      const indW = Math.min(Math.max(iconRect.width + 24, 68), btnRect.width - 6);
+      const indH = iconRect.height;
+      const indX = (iconRect.left + iconRect.width / 2 - dockRect.left) - indW / 2;
+      const indY = iconRect.top - dockRect.top;
+
+      if (immediate) indicator.classList.add("no-anim");
+      indicator.style.width = `${indW.toFixed(1)}px`;
+      indicator.style.height = `${indH.toFixed(1)}px`;
+      indicator.style.transform = `translate3d(${indX.toFixed(1)}px, ${indY.toFixed(1)}px, 0)`;
+      indicator.style.opacity = "1";
+      if (immediate) {
+        void indicator.offsetWidth;
+        indicator.classList.remove("no-anim");
+      }
+    }
+
+    function syncSharedSectorDock(phaseId, isInsideFamily = false, immediateIndicator = false) {
+      const dock = document.getElementById("sharedSectorDock");
+      const homeBtn = document.getElementById("dockHomeBtn");
+      const colBtn = document.getElementById("openCollectionBtn");
+      const rarityBtn = document.getElementById("openRarityLegendBtn");
+      const showDock = (phaseId === "phaseStart") || (phaseId === "phaseCollection" && !isInsideFamily);
+      if (dock) {
+        dock.classList.toggle("dock-is-hidden", !showDock);
+        dock.setAttribute("aria-hidden", String(!showDock));
+      }
+      if (rarityBtn) {
+        rarityBtn.classList.remove("is-active");
+      }
+      if (homeBtn) {
+        const isHome = phaseId === "phaseStart";
+        homeBtn.classList.toggle("is-active", isHome);
+        if (isHome) homeBtn.setAttribute("aria-current", "page");
+        else homeBtn.removeAttribute("aria-current");
+      }
+      if (colBtn) {
+        const isCol = phaseId === "phaseCollection";
+        colBtn.classList.toggle("is-active", isCol);
+        if (isCol) colBtn.setAttribute("aria-current", "page");
+        else colBtn.removeAttribute("aria-current");
+      }
+      if (showDock) {
+        requestAnimationFrame(() => updateDockActiveIndicator(immediateIndicator));
+      }
+    }
+
     function showPhase(phaseId) {
+      const prevPhaseId = currentVisiblePhaseId;
+      currentVisiblePhaseId = phaseId;
       clearVictoryCelebration();
+      if (phaseTransitionTimer) {
+        clearTimeout(phaseTransitionTimer);
+        phaseTransitionTimer = null;
+      }
       const headerMenuBtn = document.getElementById("headerMenuBtn");
       const mainAppHeader = document.getElementById("mainAppHeader");
       if (mainAppHeader) mainAppHeader.classList.toggle("hidden", phaseId === "phaseCollection" || phaseId === "phaseStart");
@@ -8227,36 +9365,77 @@
           headerMenuBtn.classList.remove("hidden"); headerMenuBtn.classList.add("inline-flex");
         }
       }
+      const shadesView = document.getElementById("collectionShadesView");
+      const famView = document.getElementById("collectionFamiliesView");
+      const isInsideFamily = Boolean(phaseId === "phaseCollection" && shadesView && !shadesView.classList.contains("hidden") && famView && famView.classList.contains("hidden"));
+      syncSharedSectorDock(phaseId, isInsideFamily, false);
       if (phaseId === "phaseCollection") {
         syncCollectionCenterButton();
       }
-      document.querySelectorAll(".phase").forEach((el) => el.classList.remove("active", "visible"));
+      const isHorizontalSlide = (prevPhaseId === "phaseStart" && phaseId === "phaseCollection") || (prevPhaseId === "phaseCollection" && phaseId === "phaseStart");
+      const prevEl = prevPhaseId && prevPhaseId !== phaseId ? document.getElementById(prevPhaseId) : null;
       const targetEl = document.getElementById(phaseId);
       if (!targetEl) return;
-      targetEl.classList.add("active");
-      requestAnimationFrame(() => requestAnimationFrame(() => targetEl.classList.add("visible")));
+
+      document.querySelectorAll(".phase").forEach((el) => {
+        if (el === targetEl) return;
+        if (isHorizontalSlide && el === prevEl) return;
+        el.classList.remove("active", "visible", "slide-from-right", "slide-from-left", "is-exiting-left", "is-exiting-right");
+      });
+
+      targetEl.classList.remove("is-exiting-left", "is-exiting-right", "slide-from-right", "slide-from-left", "visible");
+
+      if (isHorizontalSlide && prevEl) {
+        const goingToCollection = phaseId === "phaseCollection";
+        targetEl.classList.add(goingToCollection ? "slide-from-right" : "slide-from-left", "active");
+        prevEl.classList.remove("slide-from-right", "slide-from-left", "is-exiting-left", "is-exiting-right");
+        prevEl.classList.add("active", "visible");
+        void targetEl.offsetWidth;
+        requestAnimationFrame(() => {
+          prevEl.classList.add(goingToCollection ? "is-exiting-left" : "is-exiting-right");
+          targetEl.classList.add("visible");
+        });
+        phaseTransitionTimer = setTimeout(() => {
+          phaseTransitionTimer = null;
+          if (currentVisiblePhaseId !== prevPhaseId) {
+            prevEl.classList.remove("active", "visible", "slide-from-right", "slide-from-left", "is-exiting-left", "is-exiting-right");
+          }
+          targetEl.classList.remove("slide-from-right", "slide-from-left");
+        }, 520);
+      } else {
+        targetEl.classList.add("active");
+        requestAnimationFrame(() => requestAnimationFrame(() => targetEl.classList.add("visible")));
+      }
     }
 
     function syncCollectionCenterButton() {
       const labelEl = document.getElementById("collectionCenterBtnLabel");
       const iconEl = document.getElementById("collectionCenterBtnIcon");
       const btnEl = document.getElementById("collectionCenterMenuBtn");
+      const colSection = document.getElementById("phaseCollection");
+      const carouselHeader = document.getElementById("colCarouselHeader");
+      const shadesHeaderBar = document.getElementById("colShadesHeaderBar");
       const shadesView = document.getElementById("collectionShadesView");
       const famView = document.getElementById("collectionFamiliesView");
       const shadesVisible = shadesView && window.getComputedStyle(shadesView).display !== "none" && !shadesView.classList.contains("hidden");
       const famVisible = famView && window.getComputedStyle(famView).display !== "none" && !famView.classList.contains("hidden");
       const isInsideFamily = Boolean(shadesVisible && !famVisible);
+      const isEn = typeof window.getUiLang === "function" && window.getUiLang() === "en";
+      if (colSection) colSection.classList.toggle("is-inside-family", isInsideFamily);
+      if (carouselHeader) carouselHeader.classList.toggle("hidden", isInsideFamily);
+      if (shadesHeaderBar) {
+        shadesHeaderBar.classList.toggle("hidden", !isInsideFamily);
+        shadesHeaderBar.classList.toggle("flex", isInsideFamily);
+      }
+      if (currentVisiblePhaseId === "phaseCollection") {
+        syncSharedSectorDock("phaseCollection", isInsideFamily, false);
+      }
       if (labelEl) {
-        labelEl.textContent = isInsideFamily ? "Famiglie" : "Menù";
+        labelEl.textContent = isInsideFamily ? (isEn ? "Families" : "Famiglie") : (isEn ? "Home" : "Menù");
       }
       if (iconEl) {
-        if (isInsideFamily) {
-          iconEl.className = "w-3.5 h-3.5 text-amber-300";
-          iconEl.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />`;
-        } else {
-          iconEl.className = "w-3.5 h-3.5 text-zinc-300";
-          iconEl.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />`;
-        }
+        iconEl.className = "w-3.5 h-3.5 text-zinc-200";
+        iconEl.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />`;
       }
       if (btnEl) {
         btnEl.setAttribute("aria-label", isInsideFamily ? "Torna alle Famiglie" : "Torna al Menù");
@@ -8448,6 +9627,11 @@
     startHeroEl.addEventListener("keydown", (e) => { if (e.target === startHeroEl && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); startNewRound(); } });
 
     document.getElementById("openCollectionBtn").addEventListener("click", () => {
+      const closedRarity = closeRarityLegendModalIfOpen();
+      if (currentVisiblePhaseId === "phaseCollection") {
+        if (closedRarity) syncCollectionCenterButton();
+        return;
+      }
       loadShowcaseQueue();
       renderFamiliesGrid();
       const famView = document.getElementById("collectionFamiliesView");
@@ -8458,6 +9642,10 @@
         shadesView.classList.remove("flex", "fluid-subview-enter");
       }
       showPhase("phaseCollection");
+      requestAnimationFrame(() => {
+        scrollFamilyCarouselTo(activeCarouselFamilyIndex, false);
+        updateCollectionCarouselTransforms();
+      });
       openNewlyUnlockedShowcaseIfNeeded();
     });
 
@@ -8478,10 +9666,7 @@
         updateFilterTabsUI();
         const viewport = document.getElementById("shadesViewport");
         if (viewport) viewport.scrollTop = 0;
-        const scrubber = document.getElementById("shadesScrubberSlider");
-        const scrubberLabel = document.getElementById("shadesScrubberLabel");
-        if (scrubber) scrubber.value = 0;
-        if (scrubberLabel) scrubberLabel.textContent = "0%";
+        updateVerticalScrubberUI(0);
         const activeBucket = getActiveBucket();
         if (activeBucket.length > 0) {
           selectLobbyColor(activeBucket[0], 0);
@@ -8491,21 +9676,39 @@
     });
 
     const shadesViewportEl = document.getElementById("shadesViewport");
-    const shadesScrubberSliderEl = document.getElementById("shadesScrubberSlider");
+    const shadesVerticalTrackEl = document.getElementById("shadesVerticalTrack");
     if (shadesViewportEl) {
       shadesViewportEl.addEventListener("scroll", () => {
         renderVirtualShades();
       }, { passive: true });
     }
-    if (shadesScrubberSliderEl && shadesViewportEl) {
-      shadesScrubberSliderEl.addEventListener("input", () => {
-        const ratio = Math.min(1, Math.max(0, Number(shadesScrubberSliderEl.value) / 1000));
+    if (shadesVerticalTrackEl && shadesViewportEl) {
+      let isDraggingRail = false;
+      const scrubToClientY = (clientY) => {
+        const rect = shadesVerticalTrackEl.getBoundingClientRect();
+        const usableH = Math.max(12, rect.height - 12);
+        const ratio = Math.min(1, Math.max(0, (clientY - (rect.top + 6)) / usableH));
         const maxScroll = Math.max(0, shadesViewportEl.scrollHeight - shadesViewportEl.clientHeight);
         shadesViewportEl.scrollTop = Math.round(ratio * maxScroll);
-        const scrubberLabel = document.getElementById("shadesScrubberLabel");
-        if (scrubberLabel) scrubberLabel.textContent = `${Math.round(ratio * 100)}%`;
+        updateVerticalScrubberUI(ratio);
         renderVirtualShades();
+      };
+      shadesVerticalTrackEl.addEventListener("pointerdown", (e) => {
+        isDraggingRail = true;
+        shadesVerticalTrackEl.classList.add("is-dragging");
+        shadesVerticalTrackEl.setPointerCapture?.(e.pointerId);
+        scrubToClientY(e.clientY);
       });
+      shadesVerticalTrackEl.addEventListener("pointermove", (e) => {
+        if (!isDraggingRail) return;
+        scrubToClientY(e.clientY);
+      });
+      const stopRailDrag = () => {
+        isDraggingRail = false;
+        shadesVerticalTrackEl.classList.remove("is-dragging");
+      };
+      shadesVerticalTrackEl.addEventListener("pointerup", stopRailDrag);
+      shadesVerticalTrackEl.addEventListener("pointercancel", stopRailDrag);
     }
 
     const rarityDropdownBtn = document.getElementById("rarityDropdownBtn");
@@ -8586,6 +9789,11 @@
           if (typeof window.closeFluidModal === "function") window.closeFluidModal(modal);
           else modal.style.display = "none";
         }
+        if (currentVisiblePhaseId === "phaseCollection") {
+          syncCollectionCenterButton();
+        } else {
+          syncSharedSectorDock(currentVisiblePhaseId, false, false);
+        }
       });
     }
 
@@ -8619,10 +9827,7 @@
         }
         const viewport = document.getElementById("shadesViewport");
         if (viewport) viewport.scrollTop = 0;
-        const scrubber = document.getElementById("shadesScrubberSlider");
-        const scrubberLabel = document.getElementById("shadesScrubberLabel");
-        if (scrubber) scrubber.value = 0;
-        if (scrubberLabel) scrubberLabel.textContent = "0%";
+        updateVerticalScrubberUI(0);
         const activeBucket = getActiveBucket();
         if (activeBucket.length > 0) selectLobbyColor(activeBucket[0], 0);
         syncCollectionCenterButton();
@@ -8681,11 +9886,28 @@
           famView.classList.add("fluid-subview-enter");
         }
         syncCollectionCenterButton();
+        requestAnimationFrame(() => {
+          scrollFamilyCarouselTo(activeCarouselFamilyIndex, false);
+          updateCollectionCarouselTransforms();
+        });
       } else {
         returnToMainMenu();
       }
     };
 
+    const dockHomeBtnEl = document.getElementById("dockHomeBtn");
+    if (dockHomeBtnEl) {
+      dockHomeBtnEl.addEventListener("click", () => {
+        const closedRarity = closeRarityLegendModalIfOpen();
+        if (currentVisiblePhaseId === "phaseStart") {
+          if (closedRarity) syncSharedSectorDock("phaseStart", false, false);
+          return;
+        }
+        returnToMainMenu();
+      });
+    }
+    window.addEventListener("resize", () => updateDockActiveIndicator(true));
+    requestAnimationFrame(() => requestAnimationFrame(() => updateDockActiveIndicator(true)));
     document.getElementById("headerMenuBtn").addEventListener("click", returnToMainMenu);
     document.getElementById("collectionCenterMenuBtn").addEventListener("click", handleCollectionCenterAction);
     document.getElementById("skipBtn").addEventListener("click", () => goToGuessPhase(GAMUTS[activeGamut].defaultVal));
@@ -8696,7 +9918,6 @@
     // Interazioni 3D (tilt puntatore, flip animato e burst RGB al click) sulla Carta Colore Preferito
     const homeFavStage = document.getElementById("homeFavCardStage");
     const homeFavCard3d = document.getElementById("homeFavCard3d");
-    const homeFavCardChangeBtn = document.getElementById("homeFavCardChangeBtn");
     if (homeFavStage && homeFavCard3d) {
       let burstTimer = null;
       let popTimer = null;
@@ -8717,8 +9938,7 @@
         burstTimer = setTimeout(() => homeFavStage.classList.remove("is-bursting"), 650);
       };
 
-      homeFavCard3d.addEventListener("click", (e) => {
-        if (e.target.closest("#homeFavCardChangeBtn")) return;
+      homeFavCard3d.addEventListener("click", () => {
         triggerFavCardClickAnim();
       });
       homeFavCard3d.addEventListener("keydown", (e) => {
@@ -8751,15 +9971,6 @@
         if (e.pointerType === "mouse") handleCardMove(e.clientX, e.clientY);
       });
       homeFavStage.addEventListener("pointerleave", resetCardTilt);
-    }
-    if (homeFavCardChangeBtn) {
-      homeFavCardChangeBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        document.getElementById("openAccountModalBtn")?.click();
-        setTimeout(() => {
-          document.getElementById("favMiniCardBtn")?.click();
-        }, 120);
-      });
     }
 
     const homeLeaderboardBtn = document.getElementById("homeLeaderboardBtn");
