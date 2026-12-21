@@ -4935,15 +4935,15 @@
                   </div>
                 </div>
 
-                <!-- PANNELLO DEV VISIBILE SOLO PER simone.senini.10@gmail.com -->
+                <!-- PANNELLO DEV (VERIFICATO LATO SERVER DA FIREBASE) -->
                 <div id="officialDevToolsSection" class="hidden rounded-2xl bg-amber-500/10 border border-amber-300/35 p-3.5 space-y-3">
                   <div>
                     <div class="text-xs font-extrabold text-amber-200 flex items-center gap-1.5 flex-wrap">
                       <span>Strumenti Sviluppatore Ufficiali</span>
-                      <span class="px-1.5 py-0.2 rounded bg-amber-400/20 border border-amber-300/40 font-mono-code text-[9px] text-amber-100">simone.senini.10@gmail.com</span>
+                      <span class="px-1.5 py-0.2 rounded bg-amber-400/20 border border-amber-300/40 font-mono-code text-[9px] text-amber-100">Firebase Verified</span>
                     </div>
                     <div class="font-mono-code text-[10px] text-amber-100/75 mt-0.5">
-                      Visibili e attivi solo quando sei autenticato con il tuo account Google ufficiale
+                      Autorizzazione controllata lato server tramite Firebase
                     </div>
                   </div>
 
@@ -6123,13 +6123,13 @@
       measurementId: "G-Y7E5YJLMMH"
     };
 
-    const OFFICIAL_DEV_EMAIL = "simone.senini.10@gmail.com";
     const LOCAL_PREFS_KEY = "rgb_calib_profile_prefs_v1";
     const LOCAL_STATS_KEY = "rgb_calib_player_stats_v1";
     let firebaseApp = null;
     let firebaseAuth = null;
     let firebaseDb = null;
     let currentCloudUser = null;
+    let isServerVerifiedDev = false;
     let customDisplayName = null;
     let customPhotoDataUrl = null;
     let favoriteColorInt = null;
@@ -6144,10 +6144,22 @@
     let allTradesList = [];
 
     function isOfficialDevAccount() {
-      const email = currentCloudUser && typeof currentCloudUser.email === "string"
-        ? currentCloudUser.email.trim().toLowerCase()
-        : "";
-      return Boolean(email && email === OFFICIAL_DEV_EMAIL);
+      return Boolean(currentCloudUser && isServerVerifiedDev === true);
+    }
+
+    async function verifyDevRoleFromFirebase(user) {
+      isServerVerifiedDev = false;
+      if (!firebaseDb || !user || !user.uid) return false;
+      try {
+        const roleSnap = await getDoc(doc(firebaseDb, "appRoles", user.uid));
+        if (roleSnap.exists() && roleSnap.data()?.role === "dev") {
+          isServerVerifiedDev = true;
+        }
+      } catch (e) {
+        // Normale per tutti gli account non autorizzati: Firestore risponde permission-denied
+        isServerVerifiedDev = false;
+      }
+      return isServerVerifiedDev;
     }
 
     window.isOfficialDevAccount = isOfficialDevAccount;
@@ -7779,9 +7791,12 @@
 
         onAuthStateChanged(firebaseAuth, async (user) => {
           currentCloudUser = user || null;
+          isServerVerifiedDev = false;
           window.currentFirebaseUser = currentCloudUser;
           updateProfileAccountUI();
           if (user) {
+            await verifyDevRoleFromFirebase(user);
+            updateProfileAccountUI();
             await pullAndMergeCloudData(user);
             fetchGlobalLeaderboardData();
           } else {
@@ -8112,7 +8127,7 @@
       applyUiLanguage(currentUiLang);
       applyLobbyThemePref(currentLobbyTheme);
 
-      // Azioni riservate esclusivamente all'account Google simone.senini.10@gmail.com
+      // Azioni riservate esclusivamente agli account Dev autorizzati lato server su Firebase
       const devHexInput = document.getElementById("devHexInput");
       const devUnlockHexBtn = document.getElementById("devUnlockHexBtn");
       const devLockHexBtn = document.getElementById("devLockHexBtn");
@@ -8124,7 +8139,7 @@
 
       function parseDevHexInput() {
         if (!isOfficialDevAccount()) {
-          showAccountNotice("Accesso Dev negato: riservato a simone.senini.10@gmail.com.", true);
+          showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
           return null;
         }
         const cleaned = (devHexInput ? devHexInput.value : "").trim().replace(/^#/, "");
@@ -8157,7 +8172,7 @@
       if (devUnlockSampleBatchBtn) {
         devUnlockSampleBatchBtn.addEventListener("click", async () => {
           if (!isOfficialDevAccount()) {
-            showAccountNotice("Accesso Dev negato: riservato a simone.senini.10@gmail.com.", true);
+            showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
             return;
           }
           if (typeof window.devUnlockBatchColors === "function") {
@@ -8170,7 +8185,7 @@
       if (devBoostStreakBtn) {
         devBoostStreakBtn.addEventListener("click", async () => {
           if (!isOfficialDevAccount()) {
-            showAccountNotice("Accesso Dev negato: riservato a simone.senini.10@gmail.com.", true);
+            showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
             return;
           }
           if (typeof window.devAdjustStats === "function") {
@@ -8183,7 +8198,7 @@
       if (devAddPerfectRoundBtn) {
         devAddPerfectRoundBtn.addEventListener("click", async () => {
           if (!isOfficialDevAccount()) {
-            showAccountNotice("Accesso Dev negato: riservato a simone.senini.10@gmail.com.", true);
+            showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
             return;
           }
           if (typeof window.devAdjustStats === "function") {
@@ -8196,7 +8211,7 @@
       if (devResetStreakBtn) {
         devResetStreakBtn.addEventListener("click", async () => {
           if (!isOfficialDevAccount()) {
-            showAccountNotice("Accesso Dev negato: riservato a simone.senini.10@gmail.com.", true);
+            showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
             return;
           }
           if (typeof window.devSetExactStats === "function") {
@@ -8209,7 +8224,7 @@
       if (devApplyExactStatsBtn) {
         devApplyExactStatsBtn.addEventListener("click", async () => {
           if (!isOfficialDevAccount()) {
-            showAccountNotice("Accesso Dev negato: riservato a simone.senini.10@gmail.com.", true);
+            showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
             return;
           }
           if (typeof window.devSetExactStats !== "function") return;
@@ -8239,7 +8254,7 @@
         if (!btn) return;
         btn.addEventListener("click", () => {
           if (!isOfficialDevAccount()) {
-            showAccountNotice("Accesso Dev negato: riservato a simone.senini.10@gmail.com.", true);
+            showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
             return;
           }
           if (typeof window.devCompleteMissions === "function" && window.devCompleteMissions(scope)) {
@@ -9301,12 +9316,14 @@
 
             tx.set(otherRef, {
               unlockedColors: Array.from(otherColors),
-              unlockedCount: otherColors.size
+              unlockedCount: otherColors.size,
+              lastTradeId: tradeId
             }, { merge: true });
 
             tx.set(myRef, {
               unlockedColors: Array.from(myColors),
-              unlockedCount: myColors.size
+              unlockedCount: myColors.size,
+              lastTradeId: tradeId
             }, { merge: true });
 
             tx.set(tradeRef, {
@@ -9491,6 +9508,8 @@
     } catch (e) {}
 
     let _audioCtx = null;
+    let _masterGain = null;
+    let _noiseBuf = null;
     let _lastRichSfxAt = 0;
 
     function _getAudioCtx() {
@@ -9498,7 +9517,24 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       if (!_audioCtx) {
-        try { _audioCtx = new AC(); } catch (e) { return null; }
+        try {
+          _audioCtx = new AC();
+          const lp = _audioCtx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.value = 6200;
+          lp.Q.value = 0.7;
+          _masterGain = _audioCtx.createGain();
+          _masterGain.gain.value = 0.85;
+          lp.connect(_masterGain);
+          _masterGain.connect(_audioCtx.destination);
+          _audioCtx._outNode = lp;
+          // Pre-bake a crisp 80ms white noise buffer for zero-alloc clicks
+          const sr = _audioCtx.sampleRate || 44100;
+          const len = Math.floor(sr * 0.08);
+          _noiseBuf = _audioCtx.createBuffer(1, len, sr);
+          const ch = _noiseBuf.getChannelData(0);
+          for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+        } catch (e) { return null; }
       }
       if (_audioCtx && _audioCtx.state === "suspended") {
         _audioCtx.resume().catch(() => {});
@@ -9506,149 +9542,217 @@
       return _audioCtx;
     }
 
-    function _tone(ctx, freq, startOffset, duration, type = "sine", gainPeak = 0.08, endFreq = null) {
-      if (!ctx) return;
+    function _out(ctx) {
+      return ctx._outNode || ctx.destination;
+    }
+
+    // Short physical mechanical click transient (Apple / tactile switch feel)
+    function _clickTick(ctx, offset = 0, freq = 2800, dur = 0.012, gainPeak = 0.14, q = 2.4) {
+      if (!ctx || !_noiseBuf) return;
       try {
-        const now = ctx.currentTime + Math.max(0, startOffset || 0);
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        if (endFreq !== null && endFreq > 0) {
-          osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
-        }
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(gainPeak, now + Math.min(0.015, duration * 0.25));
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + duration + 0.03);
+        const t = ctx.currentTime + offset;
+        const src = ctx.createBufferSource();
+        src.buffer = _noiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(freq, t);
+        bp.Q.value = q;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(gainPeak, t + 0.0015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(_out(ctx));
+        src.start(t);
+        src.stop(t + dur + 0.01);
       } catch (e) {}
     }
 
-    function _noiseBurst(ctx, startOffset, duration, gainPeak = 0.05, filterFreq = 1800) {
+    // Tight damped body knock (wood/matte plastic tap — zero cheesy sweep)
+    function _popKnock(ctx, offset = 0, fStart = 320, fEnd = 120, dur = 0.04, gainPeak = 0.14) {
       if (!ctx) return;
       try {
-        const sr = ctx.sampleRate || 44100;
-        const len = Math.max(1, Math.floor(sr * duration));
-        const buf = ctx.createBuffer(1, len, sr);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        const filt = ctx.createBiquadFilter();
-        filt.type = "bandpass";
-        filt.frequency.value = filterFreq;
-        filt.Q.value = 1.2;
-        const gain = ctx.createGain();
-        const now = ctx.currentTime + Math.max(0, startOffset || 0);
-        gain.gain.setValueAtTime(gainPeak, now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-        src.connect(filt);
-        filt.connect(gain);
-        gain.connect(ctx.destination);
-        src.start(now);
+        const t = ctx.currentTime + offset;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(fStart, t);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, fEnd), t + dur);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(gainPeak, t + 0.002);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(g);
+        g.connect(_out(ctx));
+        osc.start(t);
+        osc.stop(t + dur + 0.015);
+      } catch (e) {}
+    }
+
+    // Clean crystalline bell/marimba pluck for rewards & reveals
+    function _glassPluck(ctx, freq, offset = 0, dur = 0.22, gainPeak = 0.09) {
+      if (!ctx) return;
+      try {
+        const t = ctx.currentTime + offset;
+        const osc = ctx.createOscillator();
+        const over = ctx.createOscillator();
+        const g = ctx.createGain();
+        const og = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, t);
+        over.type = "sine";
+        over.frequency.setValueAtTime(freq * 2, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(gainPeak, t + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        og.gain.setValueAtTime(0.0001, t);
+        og.gain.linearRampToValueAtTime(gainPeak * 0.28, t + 0.002);
+        og.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.42);
+        osc.connect(g);
+        over.connect(og);
+        og.connect(g);
+        g.connect(_out(ctx));
+        osc.start(t);
+        over.start(t);
+        osc.stop(t + dur + 0.02);
+        over.stop(t + dur + 0.02);
       } catch (e) {}
     }
 
     function playSfx(kind, opt = {}) {
       if (!_soundEnabled) return;
       const nowMs = performance.now();
-      if (kind === "click" && nowMs - _lastRichSfxAt < 75) return;
+      if (kind === "click" && nowMs - _lastRichSfxAt < 65) return;
       if (kind !== "click" && kind !== "step") _lastRichSfxAt = nowMs;
       const ctx = _getAudioCtx();
       if (!ctx) return;
 
       switch (kind) {
         case "click":
-          _tone(ctx, 780, 0, 0.045, "triangle", 0.055, 520);
+          // Crisp matte-tactile click (like a clean phone button tap)
+          _clickTick(ctx, 0, 2900, 0.011, 0.14, 2.2);
+          _popKnock(ctx, 0, 420, 175, 0.024, 0.075);
           break;
         case "step":
-          _tone(ctx, 640, 0, 0.025, "sine", 0.025, 580);
+          // Tiny precision dial detent tick
+          _clickTick(ctx, 0, 3800, 0.007, 0.075, 3.2);
+          _popKnock(ctx, 0, 680, 360, 0.014, 0.028);
           break;
         case "toggle":
-          _tone(ctx, opt.on === false ? 420 : 560, 0, 0.055, "triangle", 0.06, opt.on === false ? 290 : 760);
+          // Crisp mechanical snap switch
+          if (opt.on === false) {
+            _clickTick(ctx, 0, 1800, 0.012, 0.13, 2.2);
+            _popKnock(ctx, 0, 260, 110, 0.032, 0.11);
+          } else {
+            _popKnock(ctx, 0, 300, 160, 0.022, 0.09);
+            _clickTick(ctx, 0.004, 3400, 0.012, 0.16, 2.0);
+            _popKnock(ctx, 0.022, 540, 310, 0.026, 0.075);
+          }
           break;
         case "nav":
-          _tone(ctx, 360, 0, 0.075, "sine", 0.05, 540);
-          _tone(ctx, 540, 0.035, 0.08, "triangle", 0.03, 660);
+          // Clean soft double-tap pop
+          _clickTick(ctx, 0, 2100, 0.011, 0.09, 1.9);
+          _popKnock(ctx, 0, 330, 150, 0.034, 0.09);
           break;
         case "play":
-          _tone(ctx, 392, 0, 0.11, "triangle", 0.075);
-          _tone(ctx, 523.25, 0.065, 0.11, "triangle", 0.075);
-          _tone(ctx, 659.25, 0.13, 0.18, "sine", 0.09);
+          // Crisp double snap + clean start pluck
+          _clickTick(ctx, 0, 2600, 0.012, 0.15, 2.0);
+          _popKnock(ctx, 0, 280, 130, 0.038, 0.14);
+          _clickTick(ctx, 0.06, 3600, 0.01, 0.12, 2.4);
+          _glassPluck(ctx, 587.33, 0.055, 0.16, 0.075);
+          _glassPluck(ctx, 880, 0.11, 0.22, 0.08);
           break;
         case "memorizeEnd":
-          _tone(ctx, 659.25, 0, 0.09, "sine", 0.05, 493.88);
-          _tone(ctx, 493.88, 0.06, 0.12, "triangle", 0.045, 392);
+          // Subtle shutter double-tick
+          _clickTick(ctx, 0, 3200, 0.01, 0.1, 2.6);
+          _popKnock(ctx, 0, 480, 210, 0.022, 0.06);
+          _clickTick(ctx, 0.055, 2400, 0.012, 0.08, 2.4);
           break;
         case "confirm":
-          _tone(ctx, 440, 0, 0.06, "triangle", 0.07, 660);
+          // Firm crisp button lock click
+          _clickTick(ctx, 0, 2300, 0.014, 0.16, 1.8);
+          _popKnock(ctx, 0, 360, 125, 0.042, 0.15);
+          _clickTick(ctx, 0.018, 4100, 0.008, 0.09, 2.8);
           break;
         case "miss":
-          _tone(ctx, 293.66, 0, 0.14, "triangle", 0.06, 220);
-          _tone(ctx, 220, 0.09, 0.2, "sine", 0.05, 175);
+          // Clean muted double knock
+          _popKnock(ctx, 0, 210, 95, 0.055, 0.13);
+          _clickTick(ctx, 0, 950, 0.016, 0.07, 1.6);
+          _popKnock(ctx, 0.085, 165, 78, 0.07, 0.1);
           break;
         case "win":
-          _tone(ctx, 523.25, 0, 0.14, "triangle", 0.075);
-          _tone(ctx, 659.25, 0.07, 0.14, "triangle", 0.075);
-          _tone(ctx, 783.99, 0.14, 0.22, "sine", 0.085);
-          _tone(ctx, 1046.5, 0.21, 0.34, "sine", 0.07);
+          // Clean click + bright glassy pop duo
+          _clickTick(ctx, 0, 3000, 0.012, 0.14, 2.2);
+          _popKnock(ctx, 0, 320, 145, 0.036, 0.12);
+          _glassPluck(ctx, 659.25, 0.02, 0.22, 0.085);
+          _glassPluck(ctx, 987.77, 0.085, 0.3, 0.085);
           break;
         case "perfect":
-          _tone(ctx, 523.25, 0, 0.16, "triangle", 0.08);
-          _tone(ctx, 659.25, 0.06, 0.16, "triangle", 0.08);
-          _tone(ctx, 783.99, 0.12, 0.18, "triangle", 0.08);
-          _tone(ctx, 1046.5, 0.18, 0.42, "sine", 0.095);
-          _tone(ctx, 1318.5, 0.25, 0.44, "sine", 0.075);
-          _tone(ctx, 1568, 0.32, 0.52, "sine", 0.06);
-          _noiseBurst(ctx, 0.2, 0.18, 0.025, 3600);
+          // Crisp snap + sparkling clean chord
+          _clickTick(ctx, 0, 3400, 0.014, 0.16, 2.2);
+          _popKnock(ctx, 0, 380, 150, 0.04, 0.14);
+          _glassPluck(ctx, 523.25, 0.02, 0.28, 0.085);
+          _glassPluck(ctx, 659.25, 0.075, 0.32, 0.085);
+          _glassPluck(ctx, 783.99, 0.13, 0.36, 0.09);
+          _glassPluck(ctx, 1046.5, 0.19, 0.48, 0.095);
+          _clickTick(ctx, 0.19, 4600, 0.018, 0.06, 3.0);
           break;
         case "boxOpen":
-          _tone(ctx, 329.63, 0, 0.09, "triangle", 0.07, 440);
-          _tone(ctx, 493.88, 0.05, 0.14, "sine", 0.07, 587.33);
+          // Crisp magnetic latch pop
+          _clickTick(ctx, 0, 2200, 0.014, 0.16, 2.0);
+          _popKnock(ctx, 0, 250, 105, 0.045, 0.15);
+          _clickTick(ctx, 0.045, 3500, 0.01, 0.11, 2.5);
+          _popKnock(ctx, 0.045, 520, 260, 0.03, 0.08);
           break;
         case "boxTap": {
+          // Escalating crisp physical crack/tap (1 -> 2 -> 3)
           const step = Math.max(1, Math.min(3, Number(opt.tap || 1)));
-          const base = 240 + step * 95;
-          _tone(ctx, base, 0, 0.09, "triangle", 0.095, base * 0.55);
-          _tone(ctx, base * 1.5, 0.015, 0.07, "sine", 0.055, base * 1.95);
-          _noiseBurst(ctx, 0, 0.05, 0.04, 1200 + step * 450);
+          const fClick = 2000 + step * 700;
+          const fBody = 210 + step * 85;
+          _clickTick(ctx, 0, fClick, 0.015, 0.19 + step * 0.02, 1.9);
+          _popKnock(ctx, 0, fBody, fBody * 0.42, 0.048, 0.18 + step * 0.02);
+          _clickTick(ctx, 0.022, fClick + 1200, 0.009, 0.1, 2.6);
+          if (step >= 2) _glassPluck(ctx, 520 + step * 165, 0.015, 0.12, 0.055);
           break;
         }
         case "boxUpgrade":
-          _tone(ctx, 440, 0, 0.09, "triangle", 0.08);
-          _tone(ctx, 554.37, 0.055, 0.09, "triangle", 0.08);
-          _tone(ctx, 659.25, 0.11, 0.11, "triangle", 0.085);
-          _tone(ctx, 880, 0.165, 0.26, "sine", 0.095);
-          _tone(ctx, 1174.66, 0.22, 0.3, "sine", 0.06);
-          _noiseBurst(ctx, 0.12, 0.18, 0.035, 3200);
+          // Punchy snap + ascending crisp marimba/glass pops
+          _clickTick(ctx, 0, 3200, 0.016, 0.2, 2.0);
+          _popKnock(ctx, 0, 340, 140, 0.048, 0.18);
+          _glassPluck(ctx, 587.33, 0.015, 0.18, 0.085);
+          _glassPluck(ctx, 739.99, 0.065, 0.2, 0.085);
+          _glassPluck(ctx, 880, 0.115, 0.28, 0.095);
+          _clickTick(ctx, 0.115, 4400, 0.014, 0.09, 2.8);
           break;
         case "boxReveal": {
+          // Crisp capsule pop + clean warm reveal chime scaled by tier
           const tier = opt.tier || "rare";
           const big = tier === "legendary" || tier === "mythic" || tier === "unique";
-          _noiseBurst(ctx, 0, 0.24, big ? 0.07 : 0.045, big ? 2200 : 1800);
-          _tone(ctx, 165, 0, 0.22, "sawtooth", big ? 0.06 : 0.04, 72);
-          _tone(ctx, 523.25, 0.06, 0.2, "triangle", 0.08);
-          _tone(ctx, 659.25, 0.12, 0.22, "triangle", 0.08);
-          _tone(ctx, 783.99, 0.18, 0.34, "sine", 0.085);
-          _tone(ctx, 1046.5, 0.24, 0.48, "sine", big ? 0.095 : 0.07);
+          _clickTick(ctx, 0, 2600, 0.024, big ? 0.24 : 0.19, 1.6);
+          _popKnock(ctx, 0, 240, 68, 0.09, big ? 0.22 : 0.17);
+          _clickTick(ctx, 0.03, 4200, 0.018, 0.12, 2.4);
+          _glassPluck(ctx, 523.25, 0.04, 0.3, 0.085);
+          _glassPluck(ctx, 659.25, 0.09, 0.34, 0.085);
+          _glassPluck(ctx, 783.99, 0.14, 0.4, 0.09);
+          _glassPluck(ctx, 1046.5, 0.195, 0.52, big ? 0.1 : 0.075);
           if (big) {
-            _tone(ctx, 1318.5, 0.3, 0.52, "sine", 0.075);
-            _tone(ctx, 1567.98, 0.36, 0.58, "sine", 0.06);
+            _glassPluck(ctx, 1318.5, 0.255, 0.55, 0.08);
           }
           if (tier === "unique") {
-            _tone(ctx, 2093, 0.42, 0.65, "sine", 0.055);
+            _glassPluck(ctx, 1567.98, 0.32, 0.62, 0.075);
           }
           break;
         }
         case "trade":
-          _tone(ctx, 659.25, 0, 0.1, "sine", 0.07);
-          _tone(ctx, 987.77, 0.08, 0.22, "sine", 0.08);
+          // Crisp coin-glass double tap
+          _clickTick(ctx, 0, 3400, 0.01, 0.12, 2.4);
+          _glassPluck(ctx, 783.99, 0, 0.16, 0.075);
+          _clickTick(ctx, 0.065, 4200, 0.01, 0.1, 2.6);
+          _glassPluck(ctx, 1174.66, 0.065, 0.24, 0.085);
           break;
         default:
-          _tone(ctx, 720, 0, 0.04, "triangle", 0.045, 500);
+          _clickTick(ctx, 0, 2900, 0.011, 0.14, 2.2);
+          _popKnock(ctx, 0, 400, 170, 0.024, 0.075);
       }
     }
 
@@ -10470,7 +10574,7 @@
       }
     }
 
-    // API Dev protetta: eseguibile solo quando l'utente autenticato è simone.senini.10@gmail.com
+    // API Dev protetta: eseguibile solo quando il ruolo Dev è verificato lato server su Firebase
     window.devSetColorUnlockedState = async (colorInt, shouldUnlock) => {
       if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) {
         return false;
