@@ -3122,6 +3122,85 @@
       transform: translateX(-50%) translateY(-14px) scale(0.96);
       pointer-events: none;
     }
+    #unifiedTopHudPill.is-online-theme {
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.24) 0%, rgba(46, 16, 101, 0.42) 52%, rgba(12, 8, 22, 0.84) 100%);
+      border-color: rgba(192, 132, 252, 0.42);
+      box-shadow:
+        0 12px 30px -10px rgba(0, 0, 0, 0.9),
+        0 0 28px -8px rgba(168, 85, 247, 0.52),
+        inset 0 1px 0 rgba(233, 213, 255, 0.34);
+    }
+    #unifiedTopHudPill.is-online-theme::after {
+      background: linear-gradient(90deg, #7e22ce, #c084fc, #a855f7, #818cf8, #c084fc, #7e22ce);
+      background-size: 220% 100%;
+      opacity: 0.92;
+    }
+    #unifiedTopHudPill.is-online-theme.is-shop-theme {
+      background: linear-gradient(180deg, rgba(217, 70, 239, 0.24) 0%, rgba(88, 28, 135, 0.4) 52%, rgba(16, 10, 24, 0.86) 100%);
+      border-color: rgba(250, 204, 21, 0.48);
+      box-shadow:
+        0 12px 30px -10px rgba(0, 0, 0, 0.9),
+        0 0 30px -8px rgba(217, 70, 239, 0.48),
+        inset 0 1px 0 rgba(254, 249, 195, 0.34);
+    }
+    #unifiedTopHudPill.is-online-theme.is-shop-theme::after {
+      background: linear-gradient(90deg, #d946ef, #facc15, #c084fc, #f59e0b, #d946ef);
+      background-size: 220% 100%;
+      opacity: 0.95;
+    }
+    .hud-online-pts-seg {
+      background: radial-gradient(circle at 26% 50%, rgba(168, 85, 247, 0.32) 0%, rgba(109, 40, 217, 0.1) 62%, transparent 100%);
+    }
+    .online-side-shop-btn {
+      position: fixed;
+      right: max(14px, env(safe-area-inset-right));
+      bottom: calc(96px + env(safe-area-inset-bottom));
+      z-index: 26;
+      border-color: rgba(216, 180, 254, 0.48);
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.28) 0%, rgba(46, 16, 101, 0.82) 55%, rgba(14, 10, 26, 0.9) 100%);
+      box-shadow:
+        0 14px 30px -8px rgba(0, 0, 0, 0.9),
+        0 0 26px -6px rgba(168, 85, 247, 0.58),
+        inset 0 1px 0 rgba(243, 232, 255, 0.38);
+      transition: transform 0.26s var(--ease-spring), border-color 0.24s ease, box-shadow 0.26s ease, opacity 0.2s ease;
+    }
+    .online-side-shop-btn.hidden {
+      display: none !important;
+    }
+    .online-side-shop-btn:hover {
+      border-color: rgba(250, 204, 21, 0.65);
+      box-shadow:
+        0 16px 34px -8px rgba(0, 0, 0, 0.92),
+        0 0 32px -4px rgba(192, 132, 252, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    }
+    .online-side-shop-btn .home-rail-label {
+      color: #f3e8ff;
+    }
+    @media (min-width: 720px) {
+      .online-side-shop-btn {
+        top: 50%;
+        bottom: auto;
+        right: max(18px, calc(50% - 356px));
+        transform: translateY(-50%);
+      }
+      .online-side-shop-btn:hover {
+        transform: translateY(-50%) scale(1.06);
+      }
+      .online-side-shop-btn:active {
+        transform: translateY(-50%) scale(0.92);
+      }
+    }
+    #phaseOnline.is-shop-open .online-side-shop-btn {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.88);
+    }
+    @media (min-width: 720px) {
+      #phaseOnline.is-shop-open .online-side-shop-btn {
+        transform: translateY(-50%) scale(0.88);
+      }
+    }
     .hud-capsule-layer {
       position: absolute;
       inset: 0;
@@ -4512,25 +4591,29 @@
         </button>
       </div>
 
-      <!-- Stato Online 1vs1 -->
+      <!-- Stato Online 1vs1 (Punti Fulmine · Streak Fulmine · Online) -->
       <div class="hud-capsule-layer" data-hud-mode="online">
-        <div class="home-hud-seg home-hud-seg--static" style="flex: 1.05;">
-          <svg class="w-3.5 h-3.5 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
+        <button type="button" id="hudOnlinePointsBtn" title="Punti Fulmine — Apri Negozio" class="home-hud-seg hud-online-pts-seg cursor-pointer hover:bg-purple-500/15 active:scale-95 transition" style="flex: 1.15;">
+          <svg class="w-4 h-4 text-purple-300 online-bolt-icon shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" />
           </svg>
+          <strong id="hudOnlinePointsVal" class="font-mono-code text-xs font-black text-purple-50 tabular-nums truncate">0</strong>
+        </button>
+
+        <span class="home-hud-divider" aria-hidden="true"></span>
+
+        <div id="hudOnlineStreakSeg" title="Streak vittorie online" class="home-hud-seg home-hud-seg--static" style="flex: 0.92;">
+          <svg id="hudOnlineStreakBolt" class="w-3.5 h-3.5 text-zinc-500 shrink-0 transition-all" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" />
+          </svg>
+          <strong id="hudOnlineStreakVal" class="font-mono-code text-xs font-black text-zinc-100 tabular-nums truncate">0</strong>
+        </div>
+
+        <span class="home-hud-divider" aria-hidden="true"></span>
+
+        <button type="button" id="hudOnlineRefreshBtn" title="Aggiorna amici e sfide" class="home-hud-seg cursor-pointer hover:bg-purple-500/15 active:scale-95 transition" style="flex: 0.98;">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.95)] shrink-0"></span>
           <span id="hudOnlineTitleText" class="text-xs font-black tracking-tight text-white truncate">Online</span>
-        </div>
-
-        <span class="home-hud-divider" aria-hidden="true"></span>
-
-        <div class="home-hud-seg home-hud-seg--static" style="flex: 1.15;">
-          <strong id="hudOnlineRecordVal" class="font-mono-code text-[11px] font-black text-zinc-100 tabular-nums whitespace-nowrap">0V · 0P</strong>
-        </div>
-
-        <span class="home-hud-divider" aria-hidden="true"></span>
-
-        <button type="button" id="hudOnlineRefreshBtn" title="Aggiorna amici e sfide" class="home-hud-seg cursor-pointer hover:bg-white/10 active:scale-95 transition" style="flex: 0.72;">
-          <span class="text-xs font-black text-sky-300">↻</span>
         </button>
       </div>
 
@@ -6377,7 +6460,18 @@
     <section id="phaseOnline" class="phase flex-col overflow-hidden">
       <div class="online-ambient-orb online-ambient-orb--a" aria-hidden="true"></div>
       <div class="online-ambient-orb online-ambient-orb--b" aria-hidden="true"></div>
-      <div class="relative z-10 flex-1 min-h-0 flex flex-col max-w-2xl w-full mx-auto gap-4 overflow-y-auto overscroll-contain vault-scroll pb-4 px-0.5">
+
+      <!-- Pulsante laterale Negozio in stile Lobby/Home -->
+      <button type="button" id="onlineOpenShopBtn" title="Negozio Online" class="hidden home-rail-bubble online-side-shop-btn">
+        <span id="onlineShopBadgeDot" class="hidden absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_10px_rgba(252,211,77,0.98)] ring-2 ring-purple-950" aria-hidden="true"></span>
+        <svg class="w-6 h-6 text-purple-100 shrink-0 drop-shadow-[0_0_10px_rgba(192,132,252,0.75)]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 7h12l1 12H5L6 7z" />
+          <path d="M9 7a3 3 0 016 0" />
+        </svg>
+        <span id="onlineOpenShopLabel" class="home-rail-label">Negozio</span>
+      </button>
+
+      <div class="relative z-10 flex-1 min-h-0 flex flex-col max-w-xl w-full mx-auto gap-3 overflow-y-auto overscroll-contain vault-scroll pb-24 sm:pb-4 px-0.5">
         <!-- Stato non autenticato -->
         <div id="onlineAuthGate" class="hidden flex-1 flex flex-col items-center justify-center text-center p-8 duel-panel my-auto">
           <div class="w-16 h-16 rounded-2xl bg-purple-500/20 border border-purple-300/45 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(168,85,247,0.4)]">
@@ -6390,64 +6484,20 @@
           <button type="button" id="onlineSignInBtn" class="mt-5 px-6 py-3 rounded-2xl bg-white text-zinc-950 font-black text-xs hover:bg-zinc-200 active:scale-95 transition cursor-pointer whitespace-nowrap">Accedi con Google</button>
         </div>
 
-        <!-- Contenuto principale loggato -->
-        <div id="onlineMainContent" class="flex-1 flex flex-col gap-4">
-          <!-- Hero Arena Online centrata in stile Home + Punti Fulmine Viola + Negozio -->
-          <div class="online-arena-hero p-5 sm:p-6 flex flex-col gap-4">
-            <div class="relative z-10 flex flex-col items-center text-center gap-2 pt-1">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/30 via-violet-600/25 to-indigo-700/30 border border-purple-300/50 flex items-center justify-center shadow-[0_0_32px_rgba(168,85,247,0.48)] mb-0.5">
-                <svg class="w-7 h-7 text-purple-100" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
-                </svg>
-              </div>
-              <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-purple-500/18 border border-purple-300/35 font-mono-code text-[9.5px] font-black uppercase tracking-widest text-purple-200">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.95)]"></span>
-                <span>Arena 1vs1</span>
-              </div>
-              <h2 id="onlineHeroTitle" class="text-2xl sm:text-[26px] font-black text-white leading-tight tracking-tight">Duello 1vs1 Online</h2>
-              <p id="onlineHeroSub" class="text-xs text-zinc-300/85 max-w-sm leading-snug">5s per memorizzare · 60s per ricreare · il più vicino vince</p>
+        <!-- Contenuto principale loggato: tutta la pagina dedicata alle sfide tra amici -->
+        <div id="onlineMainContent" class="flex-1 flex flex-col gap-3">
+          <!-- Striscia compatta Bilancio & Amici Online -->
+          <div class="flex items-center justify-between gap-2 px-1 pt-0.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.045] border border-purple-300/20">
+              <span id="onlineStatRecordLabel" class="font-mono-code text-[9px] font-bold uppercase tracking-wider text-purple-200/75">Bilancio</span>
+              <span id="onlineWldSummary" class="font-mono-code text-xs font-black text-white tabular-nums whitespace-nowrap">0V · 0S · 0P</span>
             </div>
-
-            <!-- Cassaforte Punti Fulmine + Bottone Negozio -->
-            <div class="relative z-10 online-bolt-vault sm:px-4 sm:py-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-400 via-violet-600 to-indigo-700 border border-purple-200/75 flex items-center justify-center shrink-0 shadow-[0_0_24px_rgba(168,85,247,0.8)]">
-                  <svg class="w-5.5 h-5.5 text-white online-bolt-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" />
-                  </svg>
-                </div>
-                <div class="min-w-0">
-                  <div id="onlinePointsLabel" class="font-mono-code text-[9.5px] font-bold uppercase tracking-widest text-purple-200/85">Punti Fulmine</div>
-                  <div id="onlinePointsValue" class="font-mono-code text-2xl font-black text-white leading-none tabular-nums mt-0.5">0</div>
-                </div>
-              </div>
-              <button type="button" id="onlineOpenShopBtn" class="online-shop-cta-btn !px-5 !py-3 !text-sm shrink-0">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6 7h12l1 12H5L6 7z" />
-                  <path d="M9 7a3 3 0 016 0" />
-                </svg>
-                <span id="onlineOpenShopLabel">Negozio</span>
-                <span id="onlineShopBadgeDot" class="hidden w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.95)]" aria-hidden="true"></span>
-              </button>
-            </div>
-
-            <!-- Riga statistiche veloci -->
-            <div class="relative z-10 grid grid-cols-3 gap-2.5">
-              <div class="online-stat-tile py-2.5">
-                <div id="onlineStatRecordLabel" class="font-mono-code text-[9px] font-bold uppercase tracking-wider text-zinc-400">Bilancio</div>
-                <div id="onlineWldSummary" class="font-mono-code text-sm font-black text-white tabular-nums mt-0.5 whitespace-nowrap">0V · 0S · 0P</div>
-              </div>
-              <div class="online-stat-tile py-2.5">
-                <div id="onlineStatStreakLabel" class="font-mono-code text-[9px] font-bold uppercase tracking-wider text-zinc-400">Streak</div>
-                <div id="onlineStreakSummary" class="font-mono-code text-sm font-black text-purple-200 tabular-nums mt-0.5">0 ⚡</div>
-              </div>
-              <div class="online-stat-tile py-2.5">
-                <div id="onlineStatOnlineLabel" class="font-mono-code text-[9px] font-bold uppercase tracking-wider text-zinc-400">Online</div>
-                <div id="onlineFriendsCountSummary" class="font-mono-code text-sm font-black text-emerald-300 tabular-nums mt-0.5 flex items-center justify-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
-                  <span>0</span>
-                </div>
-              </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/12 border border-emerald-400/28">
+              <span id="onlineFriendsCountSummary" class="font-mono-code text-xs font-black text-emerald-300 tabular-nums flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span>
+                <span>0</span>
+              </span>
+              <span id="onlineStatOnlineLabel" class="font-mono-code text-[9px] font-bold uppercase tracking-wider text-emerald-200/80">Online</span>
             </div>
           </div>
 
@@ -6466,14 +6516,14 @@
             <div id="onlineOutgoingList" class="flex flex-col gap-2"></div>
           </div>
 
-          <!-- Lista amici da sfidare espansa -->
-          <div class="duel-panel flex-1 min-h-[210px] p-4 sm:p-5 flex flex-col gap-3 border-purple-400/20">
-            <div class="flex items-center justify-between gap-2">
+          <!-- Lista amici da sfidare espansa su tutto il resto della pagina -->
+          <div class="duel-panel flex-1 min-h-[280px] p-4 sm:p-5 flex flex-col gap-3 border-purple-400/25">
+            <div class="flex items-center justify-between gap-2 pb-1 border-b border-white/[0.06]">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.92)]"></span>
                 <div id="onlineFriendsHeading" class="text-sm font-black text-white">Sfida un amico</div>
               </div>
-              <button type="button" id="onlineOpenFriendsDrawerBtn" class="px-3 py-1 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-purple-200 hover:text-white cursor-pointer whitespace-nowrap transition">Gestisci amici</button>
+              <button type="button" id="onlineOpenFriendsDrawerBtn" class="px-3 py-1.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-300/30 text-[11px] font-bold text-purple-100 hover:text-white cursor-pointer whitespace-nowrap transition">Gestisci amici</button>
             </div>
             <div id="onlineFriendsList" class="flex flex-col gap-2.5"></div>
           </div>
@@ -6481,7 +6531,7 @@
 
         <!-- Sotto-vista NEGOZIO ONLINE (Box giornaliere + Bundle giornaliero) -->
         <div id="onlineShopView" class="hidden flex-col gap-4 pb-2">
-          <div class="shop-hero-card p-4 sm:p-5 flex items-center justify-between gap-3">
+          <div class="shop-hero-card p-4 flex items-center justify-between gap-3">
             <div class="relative z-10 flex items-center gap-3 min-w-0">
               <button type="button" id="onlineShopBackBtn" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/16 border border-white/18 flex items-center justify-center text-white cursor-pointer active:scale-95 transition shrink-0" aria-label="Torna all'Online">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
@@ -6497,12 +6547,7 @@
                 <div id="shopResetCountdown" class="font-mono-code text-[10px] font-bold text-amber-200/90 tabular-nums">Reset giornaliero</div>
               </div>
             </div>
-            <div class="relative z-10 online-points-pill !py-2 !px-3.5 shrink-0">
-              <svg class="w-4 h-4 text-purple-200 online-bolt-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" />
-              </svg>
-              <span id="shopPointsValue" class="font-mono-code text-base font-black tabular-nums">0</span>
-            </div>
+            <span id="shopPointsValue" class="hidden">0</span>
           </div>
 
           <div id="shopNoticeBanner" class="hidden px-4 py-2.5 rounded-2xl border border-amber-400/40 bg-amber-500/12 font-mono-code text-[11px] font-bold text-amber-100 text-center"></div>
@@ -9607,6 +9652,9 @@
       else if (phaseId === "phaseMemorize" || phaseId === "phaseGuess" || phaseId === "phaseResult") mode = "game";
       const showHud = mode !== null;
       pill.classList.toggle("hud-is-hidden", !showHud);
+      pill.classList.toggle("is-online-theme", mode === "online");
+      const shopOpenNow = mode === "online" && Boolean(document.getElementById("phaseOnline")?.classList.contains("is-shop-open"));
+      pill.classList.toggle("is-shop-theme", shopOpenNow);
       pill.setAttribute("aria-hidden", String(!showHud));
       if (mode) {
         pill.querySelectorAll(".hud-capsule-layer").forEach((layer) => {
@@ -11248,8 +11296,11 @@
     function renderOnlineShopUI() {
       const sState = ensureOnlineShopState();
       const loc = getIsEn() ? "en-US" : "it-IT";
+      const ptsFormatted = Number(onlinePoints || 0).toLocaleString(loc);
       const ptsEl = document.getElementById("shopPointsValue");
-      if (ptsEl) ptsEl.textContent = Number(onlinePoints || 0).toLocaleString(loc);
+      if (ptsEl) ptsEl.textContent = ptsFormatted;
+      const hudPtsEl = document.getElementById("hudOnlinePointsVal");
+      if (hudPtsEl) hudPtsEl.textContent = ptsFormatted;
       const resetEl = document.getElementById("shopResetCountdown");
       if (resetEl) {
         resetEl.textContent = getIsEn()
@@ -15543,19 +15594,26 @@
       function renderOnlineLobbyUI() {
         const gate = document.getElementById("onlineAuthGate");
         const content = document.getElementById("onlineMainContent");
-        const hudRecord = document.getElementById("hudOnlineRecordVal");
+        const sideShopBtn = document.getElementById("onlineOpenShopBtn");
         const wldEl = document.getElementById("onlineWldSummary");
+        const hudPtsEl = document.getElementById("hudOnlinePointsVal");
+        const hudStreakEl = document.getElementById("hudOnlineStreakVal");
+        const hudStreakBolt = document.getElementById("hudOnlineStreakBolt");
 
         if (!currentCloudUser) {
           if (gate) gate.classList.remove("hidden");
           if (content) content.classList.add("hidden");
-          if (hudRecord) hudRecord.textContent = `0${duelTr("V", "W")} · 0${duelTr("S", "L")}`;
+          if (sideShopBtn) sideShopBtn.classList.add("hidden");
+          if (hudPtsEl) hudPtsEl.textContent = "0";
+          if (hudStreakEl) hudStreakEl.textContent = "0";
+          if (hudStreakBolt) hudStreakBolt.setAttribute("class", "w-3.5 h-3.5 text-zinc-500 shrink-0 transition-all");
           renderDuelInviteToast();
           return;
         }
 
         if (gate) gate.classList.add("hidden");
         if (content) content.classList.remove("hidden");
+        if (sideShopBtn) sideShopBtn.classList.remove("hidden");
 
         const myUid = currentCloudUser.uid;
         const all = getAllDuelsSorted();
@@ -15564,17 +15622,26 @@
         const active = all.find((d) => d.status === "active" || d.status === "lobby");
         const finished = all.filter((d) => d.status === "finished");
 
-        const ptsEl = document.getElementById("onlinePointsValue");
-        if (ptsEl && typeof _gameBridge.getOnlinePointsValue === "function") {
-          ptsEl.textContent = Number(_gameBridge.getOnlinePointsValue() || 0).toLocaleString(isEnUi() ? "en-US" : "it-IT");
-        }
+        const ptsFormatted = typeof _gameBridge.getOnlinePointsValue === "function"
+          ? Number(_gameBridge.getOnlinePointsValue() || 0).toLocaleString(isEnUi() ? "en-US" : "it-IT")
+          : "0";
+        if (hudPtsEl) hudPtsEl.textContent = ptsFormatted;
+
         const shopDot = document.getElementById("onlineShopBadgeDot");
         if (shopDot && typeof _gameBridge.getShopPendingCount === "function") {
           shopDot.classList.toggle("hidden", _gameBridge.getShopPendingCount() <= 0);
         }
         const oStats = typeof _gameBridge.getOnlineStatsValue === "function" ? _gameBridge.getOnlineStatsValue() : { currentWinStreak: 0 };
-        const streakEl = document.getElementById("onlineStreakSummary");
-        if (streakEl) streakEl.textContent = `${Number(oStats.currentWinStreak || 0)} ⚡`;
+        const curStreak = Math.max(0, Number(oStats.currentWinStreak || 0));
+        if (hudStreakEl) hudStreakEl.textContent = String(curStreak);
+        if (hudStreakBolt) {
+          hudStreakBolt.setAttribute(
+            "class",
+            curStreak > 0
+              ? "w-3.5 h-3.5 text-amber-300 shrink-0 transition-all drop-shadow-[0_0_8px_rgba(250,204,21,0.9)]"
+              : "w-3.5 h-3.5 text-zinc-500 shrink-0 transition-all"
+          );
+        }
         const onlineFriendsCount = Array.from(myFriendsUids).filter((uid) => typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(allUsersMap.get(uid))).length;
         const fcEl = document.getElementById("onlineFriendsCountSummary");
         if (fcEl) {
@@ -15582,12 +15649,8 @@
         }
         const shopBtnLbl = document.getElementById("onlineOpenShopLabel");
         if (shopBtnLbl) shopBtnLbl.textContent = duelTr("Negozio", "Shop");
-        const ptsLbl = document.getElementById("onlinePointsLabel");
-        if (ptsLbl) ptsLbl.textContent = duelTr("Punti Fulmine", "Bolt Points");
         const recLbl = document.getElementById("onlineStatRecordLabel");
         if (recLbl) recLbl.textContent = duelTr("Bilancio", "Record");
-        const stLbl = document.getElementById("onlineStatStreakLabel");
-        if (stLbl) stLbl.textContent = duelTr("Streak", "Streak");
         const onLbl = document.getElementById("onlineStatOnlineLabel");
         if (onLbl) onLbl.textContent = duelTr("Online", "Online");
 
@@ -15600,7 +15663,6 @@
         const wLabel = duelTr("V", "W");
         const lLabel = duelTr("S", "L");
         const dLabel = duelTr("P", "D");
-        if (hudRecord) hudRecord.textContent = `${wins}${wLabel} · ${losses}${lLabel}`;
         if (wldEl) wldEl.textContent = `${wins}${wLabel} · ${losses}${lLabel} · ${draws}${dLabel}`;
         if (typeof _gameBridge.renderOnlineShopUi === "function" && !document.getElementById("onlineShopView")?.classList.contains("hidden")) {
           _gameBridge.renderOnlineShopUi();
@@ -16370,6 +16432,8 @@
         if (!currentCloudUser) return;
         const phaseEl = document.getElementById("phaseOnline");
         if (phaseEl) phaseEl.classList.add("is-shop-open");
+        const hudPill = document.getElementById("unifiedTopHudPill");
+        if (hudPill) hudPill.classList.add("is-shop-theme");
         const mainC = document.getElementById("onlineMainContent");
         const shopV = document.getElementById("onlineShopView");
         if (mainC) mainC.classList.add("hidden");
@@ -16381,6 +16445,8 @@
       function closeOnlineShopView() {
         const phaseEl = document.getElementById("phaseOnline");
         if (phaseEl) phaseEl.classList.remove("is-shop-open");
+        const hudPill = document.getElementById("unifiedTopHudPill");
+        if (hudPill) hudPill.classList.remove("is-shop-theme");
         const mainC = document.getElementById("onlineMainContent");
         const shopV = document.getElementById("onlineShopView");
         if (shopV) { shopV.classList.add("hidden"); shopV.classList.remove("flex"); }
@@ -16398,6 +16464,15 @@
       if (dockOnlineBtnEl) dockOnlineBtnEl.addEventListener("click", openOnlinePage);
       const onlineOpenShopBtnEl = document.getElementById("onlineOpenShopBtn");
       if (onlineOpenShopBtnEl) onlineOpenShopBtnEl.addEventListener("click", openOnlineShopView);
+      const hudOnlinePointsBtnEl = document.getElementById("hudOnlinePointsBtn");
+      if (hudOnlinePointsBtnEl) {
+        hudOnlinePointsBtnEl.addEventListener("click", () => {
+          if (!currentCloudUser) return;
+          const shopV = document.getElementById("onlineShopView");
+          if (shopV && !shopV.classList.contains("hidden")) closeOnlineShopView();
+          else openOnlineShopView();
+        });
+      }
       const onlineShopBackBtnEl = document.getElementById("onlineShopBackBtn");
       if (onlineShopBackBtnEl) onlineShopBackBtnEl.addEventListener("click", closeOnlineShopView);
       const shopOpenPendingQueueBtnEl = document.getElementById("shopOpenPendingQueueBtn");
