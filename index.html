@@ -2264,12 +2264,12 @@
       left: 50%;
       bottom: max(12px, env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      width: min(calc(100% - 28px), 356px);
+      width: min(calc(100% - 16px), 424px);
       margin-top: 0;
-      padding: 8px 10px;
-      gap: 6px;
+      padding: 7px 6px;
+      gap: 2px;
       justify-content: space-between;
-      border-radius: 28px;
+      border-radius: 26px;
       z-index: 25;
       transition: opacity 0.26s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -2282,9 +2282,9 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 72px;
-      height: 46px;
-      border-radius: 17px;
+      width: 64px;
+      height: 42px;
+      border-radius: 16px;
       border: 2px solid transparent;
       background:
         linear-gradient(180deg, #ffffff 0%, #eaeaf0 100%) padding-box,
@@ -2310,17 +2310,20 @@
     #sharedSectorDock .sector-dock-btn {
       flex: 1 1 0;
       min-width: 0;
-      padding: 3px 2px;
+      padding: 3px 1px;
       z-index: 1;
     }
     #sharedSectorDock .sector-dock-label {
-      font-size: 9.5px;
+      font-size: 8.5px;
       letter-spacing: 0.01em;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     #sharedSectorDock .sector-bubble-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
       background: transparent;
       border-color: transparent;
       box-shadow: none;
@@ -2328,7 +2331,7 @@
       transition: color 0.26s ease, transform 0.28s var(--ease-spring);
     }
     #sharedSectorDock .sector-dock-btn.is-active .sector-bubble-icon {
-      width: 44px;
+      width: 40px;
       background: transparent !important;
       border-color: transparent !important;
       box-shadow: none !important;
@@ -3888,6 +3891,121 @@
         animation: none !important;
       }
     }
+
+    /* ===== 1VS1 ONLINE LOBBY & ARENA ===== */
+    #phaseOnline,
+    #phaseDuel {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100svh;
+      height: 100dvh;
+      max-width: none !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: opacity 0.16s ease-out !important;
+      padding-top: max(68px, calc(env(safe-area-inset-top) + 56px));
+      padding-right: max(14px, env(safe-area-inset-right));
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      padding-left: max(14px, env(safe-area-inset-left));
+      background: radial-gradient(circle at 50% 0%, rgba(16, 28, 42, 0.96) 0%, rgba(8, 8, 13, 0.995) 54%, #050508 100%);
+      z-index: 12;
+      overflow: hidden;
+    }
+    #phaseDuel {
+      padding-bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 28;
+      background: radial-gradient(circle at 50% 0%, rgba(22, 18, 42, 0.98) 0%, rgba(8, 8, 13, 1) 58%, #040407 100%);
+    }
+    .duel-panel {
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(11, 11, 17, 0.92) 100%);
+      box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .duel-invite-row {
+      border-radius: 18px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14) 0%, rgba(15, 15, 24, 0.96) 100%);
+      box-shadow: 0 12px 26px -14px rgba(14, 165, 233, 0.45);
+    }
+    .duel-friend-row {
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .duel-friend-row:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.065);
+    }
+    .duel-result-card {
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      transition: border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .duel-result-card.is-winner {
+      border-color: rgba(52, 211, 153, 0.72);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.16) 0%, rgba(12, 16, 22, 0.96) 100%);
+      box-shadow: 0 16px 34px -16px rgba(16, 185, 129, 0.45);
+    }
+    .duel-result-card.is-draw {
+      border-color: rgba(251, 191, 36, 0.6);
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.12) 0%, rgba(14, 14, 20, 0.96) 100%);
+    }
+    .duel-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      outline: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+    }
+    .duel-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2.5px solid #09090d;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+    }
+    .duel-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2.5px solid #09090d;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+    }
+    #duelInviteToast {
+      position: fixed;
+      top: max(68px, calc(env(safe-area-inset-top) + 58px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      width: min(calc(100% - 24px), 392px);
+      z-index: 65;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    #duelInviteToast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    #duelTimerFill.is-urgent {
+      background: linear-gradient(90deg, #f43f5e, #fb923c) !important;
+    }
   </style>
 </head>
 <body>
@@ -4036,6 +4154,50 @@
           </svg>
           <span class="font-mono-code text-[9.5px] font-black text-zinc-100 whitespace-nowrap tracking-tight">Drop</span>
         </button>
+      </div>
+
+      <!-- Stato Online 1vs1 -->
+      <div class="hud-capsule-layer" data-hud-mode="online">
+        <div class="home-hud-seg home-hud-seg--static" style="flex: 1.05;">
+          <svg class="w-3.5 h-3.5 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
+          </svg>
+          <span id="hudOnlineTitleText" class="text-xs font-black tracking-tight text-white truncate">Online</span>
+        </div>
+
+        <span class="home-hud-divider" aria-hidden="true"></span>
+
+        <div class="home-hud-seg home-hud-seg--static" style="flex: 1.15;">
+          <strong id="hudOnlineRecordVal" class="font-mono-code text-[11px] font-black text-zinc-100 tabular-nums whitespace-nowrap">0V · 0P</strong>
+        </div>
+
+        <span class="home-hud-divider" aria-hidden="true"></span>
+
+        <button type="button" id="hudOnlineRefreshBtn" title="Aggiorna amici e sfide" class="home-hud-seg cursor-pointer hover:bg-white/10 active:scale-95 transition" style="flex: 0.72;">
+          <span class="text-xs font-black text-sky-300">↻</span>
+        </button>
+      </div>
+
+      <!-- Stato Duello 1vs1 in corso -->
+      <div class="hud-capsule-layer" data-hud-mode="duel">
+        <button type="button" id="duelHudExitBtn" title="Esci dal duello" class="home-hud-seg cursor-pointer hover:bg-white/10 active:scale-95 transition" style="flex: 0.78;">
+          <svg class="w-3.5 h-3.5 text-zinc-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span id="duelHudExitLabel" class="text-[11px] font-black text-zinc-100 truncate">Esci</span>
+        </button>
+
+        <span class="home-hud-divider" aria-hidden="true"></span>
+
+        <div class="home-hud-seg home-hud-seg--static" style="flex: 1.18;">
+          <span id="duelHudPhaseLabel" class="font-mono-code text-[10px] font-black text-sky-300 truncate">1vs1</span>
+        </div>
+
+        <span class="home-hud-divider" aria-hidden="true"></span>
+
+        <div class="home-hud-seg home-hud-seg--static" style="flex: 0.94;">
+          <strong id="duelHudTimerVal" class="font-mono-code text-xs font-black text-white tabular-nums">60.0s</strong>
+        </div>
       </div>
     </div>
     <!-- 1. INTESTAZIONE PULITA (visibile in partita) -->
@@ -4514,12 +4676,8 @@
                 </div>
               </div>
 
-              <!-- Info tecniche RGB/HSL + Dev button -->
+              <!-- Info tecniche RGB/HSL -->
               <div class="flex-1 md:flex-initial min-w-0 shrink-0 space-y-1.5 md:space-y-2">
-                <button type="button" id="lobbyDevObtainBtn" class="hidden smooth-action-btn w-full py-1.5 md:py-2 px-2.5 rounded-xl font-mono-code text-[10px] md:text-[11px] font-extrabold uppercase tracking-wider bg-amber-300 hover:bg-amber-200 text-zinc-950 shadow-[0_6px_18px_rgba(251,191,36,0.32)] cursor-pointer items-center justify-center gap-1.5">
-                  <span>⚡ Ottieni (Dev)</span>
-                </button>
-
                 <div class="rounded-xl bg-black/50 border border-white/12 p-2 md:p-2.5 font-mono-code space-y-1 md:space-y-1.5">
                   <div class="flex items-center justify-between text-[10px] md:text-[11px] gap-2">
                     <span class="text-zinc-400">RGB</span>
@@ -4616,10 +4774,6 @@
               Spettro standard
             </span>
           </div>
-
-          <button type="button" id="tempToggleUnlockBtn" class="hidden smooth-action-btn mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-extrabold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-black shadow-[0_8px_20px_rgba(251,191,36,0.35)] cursor-pointer items-center justify-center gap-1.5">
-            <span>⚡ Sblocca Colore (Dev)</span>
-          </button>
         </div>
       </div>
     </div>
@@ -4824,14 +4978,11 @@
                 <input type="file" id="profileAvatarFileInput" accept="image/*" class="hidden" />
               </div>
 
-              <!-- Nome utente + badge dev + modifica -->
+              <!-- Nome utente + modifica -->
               <div id="profileNameDisplayRow" class="flex items-center justify-center gap-2 mt-3.5 max-w-full">
                 <h2 id="accountDisplayName" class="text-[22px] font-black tracking-tight text-white truncate drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
                   Giocatore Ospite
                 </h2>
-                <span id="officialDevBadge" class="hidden px-2 py-0.5 rounded-full font-mono-code text-[9px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/50 shrink-0">
-                  DEV
-                </span>
                 <button type="button" id="editProfileNameBtn" title="Modifica nome utente" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-xs text-zinc-100 hover:text-white cursor-pointer shrink-0 active:scale-95">
                   ✎
                 </button>
@@ -4896,7 +5047,7 @@
                 </div>
               </div>
 
-              <!-- Drawer Impostazioni + Dev Tools -->
+              <!-- Drawer Impostazioni -->
               <div id="accountSettingsDrawer" class="hidden w-full text-left mt-4 pt-4 border-t border-white/15 space-y-3">
                 <div>
                   <div id="settingsTitleText" class="text-xs font-extrabold text-white">Impostazioni di Gioco</div>
@@ -4932,102 +5083,6 @@
                     <button type="button" id="accountSoundOffBtn" data-sound-choice="off" class="smooth-action-btn px-2.5 py-1.5 rounded-lg text-zinc-300 hover:text-white cursor-pointer">
                       OFF
                     </button>
-                  </div>
-                </div>
-
-                <!-- PANNELLO DEV (VERIFICATO LATO SERVER DA FIREBASE) -->
-                <div id="officialDevToolsSection" class="hidden rounded-2xl bg-amber-500/10 border border-amber-300/35 p-3.5 space-y-3">
-                  <div>
-                    <div class="text-xs font-extrabold text-amber-200 flex items-center gap-1.5 flex-wrap">
-                      <span>Strumenti Sviluppatore Ufficiali</span>
-                      <span class="px-1.5 py-0.2 rounded bg-amber-400/20 border border-amber-300/40 font-mono-code text-[9px] text-amber-100">Firebase Verified</span>
-                    </div>
-                    <div class="font-mono-code text-[10px] text-amber-100/75 mt-0.5">
-                      Autorizzazione controllata lato server tramite Firebase
-                    </div>
-                  </div>
-
-                  <div class="flex flex-col gap-2">
-                    <input type="text" id="devHexInput" maxlength="7" placeholder="#FF00AA (sblocca o blocca colore)" class="w-full bg-black/75 text-white placeholder-zinc-500 border border-amber-300/30 rounded-xl px-3 py-2 font-mono-code text-xs uppercase focus:outline-none focus:border-amber-300" />
-                    <div class="grid grid-cols-2 gap-2">
-                      <button type="button" id="devUnlockHexBtn" class="smooth-action-btn px-3 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-zinc-950 font-mono-code text-[11px] font-extrabold cursor-pointer">
-                        Sblocca HEX
-                      </button>
-                      <button type="button" id="devLockHexBtn" class="smooth-action-btn px-3 py-2 rounded-xl bg-black/65 hover:bg-black/85 text-amber-200 border border-amber-300/30 font-mono-code text-[11px] font-bold cursor-pointer">
-                        Blocca HEX
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="grid grid-cols-2 gap-2 font-mono-code text-[10px]">
-                    <button type="button" id="devUnlockSampleBatchBtn" class="smooth-action-btn px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold cursor-pointer text-left">
-                      +24 Colori Test
-                    </button>
-                    <button type="button" id="devBoostStreakBtn" class="smooth-action-btn px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-emerald-200 border border-emerald-300/25 font-bold cursor-pointer text-left">
-                      +5 Streak Test
-                    </button>
-                    <button type="button" id="devAddPerfectRoundBtn" class="smooth-action-btn col-span-2 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/25 font-bold cursor-pointer text-left">
-                      +1 Round 100%
-                    </button>
-                  </div>
-
-                  <div class="rounded-xl bg-black/55 border border-amber-300/20 p-2.5 space-y-2 font-mono-code text-[10px]">
-                    <div class="text-[9px] uppercase tracking-wider text-amber-200/90 font-bold">
-                      Controllo Fine Streak e Statistiche
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                      <label class="space-y-1">
-                        <span class="text-zinc-400 block text-[9px]">Streak Attuale</span>
-                        <input type="number" id="devSetCurrentStreakInput" min="0" max="9999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-amber-300" />
-                      </label>
-                      <label class="space-y-1">
-                        <span class="text-zinc-400 block text-[9px]">Record Streak</span>
-                        <input type="number" id="devSetBestStreakInput" min="0" max="9999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-amber-300" />
-                      </label>
-                      <label class="space-y-1">
-                        <span class="text-zinc-400 block text-[9px]">Round Giocati</span>
-                        <input type="number" id="devSetRoundsInput" min="0" max="999999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-amber-300" />
-                      </label>
-                      <label class="space-y-1">
-                        <span class="text-zinc-400 block text-[9px]">Perfetti 100%</span>
-                        <input type="number" id="devSetPerfectsInput" min="0" max="999999" placeholder="0" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-amber-300" />
-                      </label>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                      <label class="space-y-1">
-                        <span class="text-zinc-400 block text-[9px]">Media (0–100%)</span>
-                        <input type="number" id="devSetAvgAccuracyInput" min="0" max="100" step="0.1" placeholder="es. 94.5" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-amber-300" />
-                      </label>
-                      <label class="space-y-1">
-                        <span class="text-zinc-400 block text-[9px]">Record (0–100%)</span>
-                        <input type="number" id="devSetBestScoreInput" min="0" max="100" step="0.1" placeholder="es. 100" class="w-full bg-black/80 text-white border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-amber-300" />
-                      </label>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                      <button type="button" id="devResetStreakBtn" class="smooth-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30 font-bold cursor-pointer">
-                        Azzera Streak
-                      </button>
-                      <button type="button" id="devApplyExactStatsBtn" class="smooth-action-btn px-3 py-1.5 rounded-lg bg-amber-300 hover:bg-amber-200 text-zinc-950 font-extrabold cursor-pointer">
-                        Applica
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="rounded-xl bg-black/55 border border-amber-300/20 p-2.5 space-y-2 font-mono-code text-[10px]">
-                    <div class="text-[9px] uppercase tracking-wider text-amber-200/90 font-bold">
-                      Missioni Dev (apri subito le Color Box)
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                      <button type="button" id="devCompleteDailyMissionsBtn" class="smooth-action-btn px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/25 font-bold cursor-pointer">
-                        Completa Giornaliere
-                      </button>
-                      <button type="button" id="devCompleteWeeklyMissionsBtn" class="smooth-action-btn px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-rose-200 border border-rose-300/25 font-bold cursor-pointer">
-                        Completa Settimanali
-                      </button>
-                      <button type="button" id="devCompleteAllMissionsBtn" class="smooth-action-btn col-span-2 px-3 py-2 rounded-lg bg-amber-300 hover:bg-amber-200 text-zinc-950 font-extrabold cursor-pointer">
-                        Completa Tutte (Giornaliere + Settimanali)
-                      </button>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -5916,6 +5971,231 @@
       </div>
     </section>
 
+    <!-- TOAST INVITO 1VS1 IN ARRIVO (globale su qualsiasi pagina) -->
+    <div id="duelInviteToast" role="alert" aria-live="polite">
+      <div class="rounded-[22px] border border-sky-400/60 bg-[#0d121d]/[0.97] p-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
+        <div class="flex items-center gap-3">
+          <div id="duelToastAvatar" class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-300/40 flex items-center justify-center font-mono-code text-xs font-black text-white shrink-0 overflow-hidden">VS</div>
+          <div class="min-w-0 flex-1">
+            <div id="duelToastKicker" class="font-mono-code text-[10px] font-bold text-sky-300">Sfida 1vs1 in arrivo</div>
+            <div id="duelToastSender" class="text-sm font-black text-white truncate">Amico</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="duelToastDeclineBtn" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-zinc-200 cursor-pointer active:scale-95 transition whitespace-nowrap">Rifiuta</button>
+            <button type="button" id="duelToastAcceptBtn" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[11px] font-black text-zinc-950 cursor-pointer active:scale-95 transition whitespace-nowrap">Accetta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2E. SCHERMATA DEDICATA ONLINE 1VS1 (Sfida amici in tempo reale) -->
+    <section id="phaseOnline" class="phase flex-col overflow-hidden">
+      <div class="relative z-10 flex-1 min-h-0 flex flex-col max-w-xl w-full mx-auto gap-3 overflow-y-auto overscroll-contain vault-scroll pb-3">
+        <!-- Stato non autenticato -->
+        <div id="onlineAuthGate" class="hidden flex-1 flex flex-col items-center justify-center text-center p-6 duel-panel my-auto">
+          <div class="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-300/35 flex items-center justify-center mb-4">
+            <svg class="w-7 h-7 text-sky-300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
+            </svg>
+          </div>
+          <h2 id="onlineGateTitle" class="text-lg font-black text-white">Modalità 1vs1 Online</h2>
+          <p id="onlineGateDesc" class="text-xs text-zinc-400 mt-1.5 max-w-xs leading-relaxed">Accedi con Google per sfidare i tuoi amici in duelli RGB da 60 secondi in tempo reale.</p>
+          <button type="button" id="onlineSignInBtn" class="mt-4 px-5 py-2.5 rounded-2xl bg-white text-zinc-950 font-black text-xs hover:bg-zinc-200 active:scale-95 transition cursor-pointer whitespace-nowrap">Accedi con Google</button>
+        </div>
+
+        <!-- Contenuto principale loggato -->
+        <div id="onlineMainContent" class="flex flex-col gap-3">
+          <!-- Hero compatto regole -->
+          <div class="duel-panel px-4 py-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h2 id="onlineHeroTitle" class="text-base font-black text-white leading-tight truncate">Duello 1vs1 Online</h2>
+              <p id="onlineHeroSub" class="text-[11px] text-zinc-400 mt-0.5 leading-snug">5s per memorizzare · 60s per ricreare il colore · il più vicino vince</p>
+            </div>
+            <div id="onlineWldSummary" class="font-mono-code text-[11px] font-black text-zinc-200 tabular-nums whitespace-nowrap shrink-0">0V · 0S · 0P</div>
+          </div>
+
+          <!-- Feedback inline -->
+          <div id="onlineNoticeBanner" class="hidden px-3.5 py-2 rounded-xl border border-sky-400/35 bg-sky-500/12 font-mono-code text-[11px] font-bold text-sky-100"></div>
+
+          <!-- Inviti in arrivo -->
+          <div id="onlineIncomingSection" class="hidden flex-col gap-2">
+            <div id="onlineIncomingHeading" class="text-[11px] font-black text-sky-300 px-1">Inviti ricevuti</div>
+            <div id="onlineIncomingList" class="flex flex-col gap-2"></div>
+          </div>
+
+          <!-- Inviti inviati in attesa -->
+          <div id="onlineOutgoingSection" class="hidden flex-col gap-2">
+            <div id="onlineOutgoingHeading" class="text-[11px] font-bold text-zinc-400 px-1">In attesa di risposta</div>
+            <div id="onlineOutgoingList" class="flex flex-col gap-2"></div>
+          </div>
+
+          <!-- Lista amici da sfidare -->
+          <div class="duel-panel p-3.5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div id="onlineFriendsHeading" class="text-xs font-black text-white">Sfida un amico</div>
+              <button type="button" id="onlineOpenFriendsDrawerBtn" class="text-[11px] font-bold text-sky-300 hover:text-sky-200 cursor-pointer whitespace-nowrap">Gestisci amici</button>
+            </div>
+            <div id="onlineFriendsList" class="flex flex-col gap-2"></div>
+          </div>
+
+          <!-- Ultime sfide -->
+          <div id="onlineHistorySection" class="duel-panel p-3.5 flex flex-col gap-2">
+            <div id="onlineHistoryHeading" class="text-xs font-black text-white">Ultime sfide</div>
+            <div id="onlineHistoryList" class="flex flex-col gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2F. ARENA 1VS1 IN TEMPO REALE (Memorizza 5s · Miscela 60s · Risultato) -->
+    <section id="phaseDuel" class="phase flex-col overflow-hidden">
+      <div class="relative z-10 flex-1 min-h-0 flex flex-col max-w-md w-full mx-auto gap-3">
+        <!-- Striscia avversari -->
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white/[0.045] border border-white/10 shrink-0">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <div id="duelMeAvatar" class="w-8 h-8 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center font-mono-code text-[10px] font-black text-white shrink-0 overflow-hidden">TU</div>
+            <div class="min-w-0">
+              <div id="duelMeName" class="text-xs font-black text-white truncate">Tu</div>
+              <div id="duelMeStatus" class="font-mono-code text-[9.5px] text-zinc-400 truncate">In gioco</div>
+            </div>
+          </div>
+          <span class="font-mono-code text-[10px] font-black text-zinc-500 shrink-0">VS</span>
+          <div class="flex items-center gap-2 min-w-0 flex-1 justify-end text-right">
+            <div class="min-w-0">
+              <div id="duelOppName" class="text-xs font-black text-white truncate">Avversario</div>
+              <div id="duelOppStatus" class="font-mono-code text-[9.5px] text-sky-300 truncate">In gioco</div>
+            </div>
+            <div id="duelOppAvatar" class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-300/35 flex items-center justify-center font-mono-code text-[10px] font-black text-white shrink-0 overflow-hidden">AV</div>
+          </div>
+        </div>
+
+        <!-- Barra timer sincronizzata -->
+        <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden shrink-0">
+          <div id="duelTimerFill" class="h-full rounded-full transition-[width] duration-100 ease-linear" style="width: 100%; background: linear-gradient(90deg, #38bdf8, #34d399);"></div>
+        </div>
+
+        <!-- SOTTOVISTA A: Memorizza colore (5s) -->
+        <div id="duelMemorizeView" class="flex-1 min-h-0 flex flex-col items-center justify-center gap-4 text-center">
+          <div>
+            <div id="duelMemorizeTitle" class="text-lg font-black text-white">Memorizza questo colore</div>
+            <div id="duelMemorizeSub" class="text-xs text-zinc-400 mt-1">Tra pochi secondi partono i 60 secondi di sfida!</div>
+          </div>
+          <div id="duelTargetSwatch" class="w-full max-w-[260px] aspect-square rounded-[32px] border border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.75)]"></div>
+          <div id="duelMemorizeCountdown" class="font-mono-code text-3xl font-black text-white tabular-nums">5.0s</div>
+        </div>
+
+        <!-- SOTTOVISTA B: Miscela e indovina (60s) -->
+        <div id="duelGuessView" class="hidden flex-1 min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain vault-scroll">
+          <!-- Anteprima colore live -->
+          <div id="duelLivePreview" class="relative w-full h-36 sm:h-44 rounded-[26px] border border-white/20 shadow-[0_18px_40px_rgba(0,0,0,0.65)] shrink-0 flex items-end justify-between p-3" style="background: rgb(128, 128, 128);">
+            <span id="duelLiveHex" class="px-2.5 py-1 rounded-lg font-mono-code text-[11px] font-black bg-black/55 text-white tabular-nums">#808080</span>
+            <span id="duelLiveRgb" class="px-2.5 py-1 rounded-lg font-mono-code text-[11px] font-bold bg-black/55 text-white tabular-nums">128, 128, 128</span>
+          </div>
+
+          <!-- Slider RGB -->
+          <div class="duel-panel p-3.5 space-y-3 shrink-0">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="duelRangeR" class="font-mono-code text-xs font-black text-rose-300">R</label>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-duel-step="R" data-duel-dir="-1" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-black text-sm cursor-pointer active:scale-95 transition">−</button>
+                  <input type="number" id="duelNumR" min="0" max="255" value="128" class="w-14 h-8 rounded-lg bg-black/45 border border-white/15 text-center font-mono-code text-xs font-black text-white tabular-nums focus:outline-none focus:border-white/40" />
+                  <button type="button" data-duel-step="R" data-duel-dir="1" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-black text-sm cursor-pointer active:scale-95 transition">+</button>
+                </div>
+              </div>
+              <input type="range" id="duelRangeR" min="0" max="255" value="128" class="duel-slider" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="duelRangeG" class="font-mono-code text-xs font-black text-emerald-300">G</label>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-duel-step="G" data-duel-dir="-1" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-black text-sm cursor-pointer active:scale-95 transition">−</button>
+                  <input type="number" id="duelNumG" min="0" max="255" value="128" class="w-14 h-8 rounded-lg bg-black/45 border border-white/15 text-center font-mono-code text-xs font-black text-white tabular-nums focus:outline-none focus:border-white/40" />
+                  <button type="button" data-duel-step="G" data-duel-dir="1" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-black text-sm cursor-pointer active:scale-95 transition">+</button>
+                </div>
+              </div>
+              <input type="range" id="duelRangeG" min="0" max="255" value="128" class="duel-slider" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="duelRangeB" class="font-mono-code text-xs font-black text-sky-300">B</label>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-duel-step="B" data-duel-dir="-1" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-black text-sm cursor-pointer active:scale-95 transition">−</button>
+                  <input type="number" id="duelNumB" min="0" max="255" value="128" class="w-14 h-8 rounded-lg bg-black/45 border border-white/15 text-center font-mono-code text-xs font-black text-white tabular-nums focus:outline-none focus:border-white/40" />
+                  <button type="button" data-duel-step="B" data-duel-dir="1" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-black text-sm cursor-pointer active:scale-95 transition">+</button>
+                </div>
+              </div>
+              <input type="range" id="duelRangeB" min="0" max="255" value="128" class="duel-slider" />
+            </div>
+          </div>
+
+          <button type="button" id="duelSubmitBtn" class="w-full py-3.5 rounded-2xl bg-white text-zinc-950 font-black text-sm hover:bg-zinc-200 active:scale-[0.98] transition cursor-pointer shadow-[0_12px_30px_rgba(255,255,255,0.18)] shrink-0">
+            Invia colore
+          </button>
+        </div>
+
+        <!-- SOTTOVISTA C: In attesa che l'avversario invii -->
+        <div id="duelWaitingView" class="hidden flex-1 min-h-0 flex-col items-center justify-center gap-4 text-center">
+          <div id="duelLockedSwatch" class="w-28 h-28 rounded-[26px] border border-white/25 shadow-[0_18px_40px_rgba(0,0,0,0.75)]"></div>
+          <div>
+            <div id="duelWaitingTitle" class="text-lg font-black text-white">Risposta inviata!</div>
+            <div id="duelWaitingSub" class="text-xs text-zinc-400 mt-1">In attesa del colore del tuo avversario...</div>
+          </div>
+          <div id="duelWaitingMeta" class="font-mono-code text-sm font-black text-sky-300 tabular-nums">#808080</div>
+        </div>
+
+        <!-- SOTTOVISTA D: Risultato finale 1vs1 -->
+        <div id="duelResultView" class="hidden flex-1 min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain vault-scroll pb-2">
+          <div class="text-center pt-1">
+            <div id="duelResultBanner" class="text-2xl font-black text-white">Risultato</div>
+            <div id="duelResultSub" class="text-xs text-zinc-400 mt-0.5">Sfida 1vs1 completata</div>
+          </div>
+
+          <!-- Colore originale -->
+          <div class="duel-panel p-3 flex items-center gap-3 shrink-0">
+            <div id="duelResOrigSwatch" class="w-16 h-16 rounded-2xl border border-white/25 shrink-0"></div>
+            <div class="min-w-0">
+              <div id="duelResOrigLabel" class="text-[11px] font-bold text-zinc-400">Colore originale</div>
+              <div id="duelResOrigHex" class="font-mono-code text-lg font-black text-white tabular-nums">#000000</div>
+              <div id="duelResOrigRgb" class="font-mono-code text-[11px] text-zinc-300 tabular-nums">0, 0, 0</div>
+            </div>
+          </div>
+
+          <!-- Confronto Tu vs Avversario -->
+          <div class="grid grid-cols-2 gap-2.5 shrink-0">
+            <div id="duelResMeCard" class="duel-result-card p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-1">
+                <span id="duelResMeLabel" class="text-xs font-black text-white truncate">Tu</span>
+                <span id="duelResMeTag" class="font-mono-code text-[10px] font-black text-emerald-300 hidden">WIN</span>
+              </div>
+              <div id="duelResMeSwatch" class="w-full h-20 rounded-xl border border-white/20"></div>
+              <div id="duelResMePct" class="font-mono-code text-xl font-black text-white tabular-nums leading-none">0.0%</div>
+              <div id="duelResMeHex" class="font-mono-code text-[10.5px] text-zinc-300 tabular-nums">#808080</div>
+              <div id="duelResMeDelta" class="font-mono-code text-[10px] text-zinc-400 tabular-nums">Δ —</div>
+            </div>
+
+            <div id="duelResOppCard" class="duel-result-card p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-1">
+                <span id="duelResOppLabel" class="text-xs font-black text-white truncate">Avversario</span>
+                <span id="duelResOppTag" class="font-mono-code text-[10px] font-black text-emerald-300 hidden">WIN</span>
+              </div>
+              <div id="duelResOppSwatch" class="w-full h-20 rounded-xl border border-white/20"></div>
+              <div id="duelResOppPct" class="font-mono-code text-xl font-black text-white tabular-nums leading-none">0.0%</div>
+              <div id="duelResOppHex" class="font-mono-code text-[10.5px] text-zinc-300 tabular-nums">#808080</div>
+              <div id="duelResOppDelta" class="font-mono-code text-[10px] text-zinc-400 tabular-nums">Δ —</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 mt-auto pt-1 shrink-0">
+            <button type="button" id="duelBackOnlineBtn" class="py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-black text-white cursor-pointer active:scale-95 transition">Torna all'Online</button>
+            <button type="button" id="duelRematchBtn" class="py-3 rounded-2xl bg-white hover:bg-zinc-200 text-xs font-black text-zinc-950 cursor-pointer active:scale-95 transition">Rivincita</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- MODALE PERCENTUALE DROP COLOR BOX -->
     <div id="dropRatesModal" style="display: none;" class="fixed inset-0 z-[72] bg-[#040408]/[0.92] backdrop-blur-2xl flex-col items-center justify-center p-4 overflow-hidden select-none">
       <div class="w-full max-w-md rounded-[28px] border border-white/15 bg-gradient-to-b from-[#12121b]/95 to-[#09090f]/98 shadow-[0_24px_60px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col max-h-[84dvh]">
@@ -6033,32 +6313,32 @@
       </div>
     </div>
 
-    <!-- DOCK CONDIVISO IN BASSO (Classifica · Missioni · Home · Collezione) -->
+    <!-- DOCK CONDIVISO IN BASSO (Classifica · Online · Home · Collezione · Missioni) -->
     <nav id="sharedSectorDock" class="home-bottom-dock shrink-0" aria-label="Settori principali">
       <div id="dockActiveIndicator" class="dock-active-indicator" aria-hidden="true"></div>
 
       <button type="button" id="dockLeaderboardBtn" title="Classifica Globale" class="sector-dock-btn">
         <span class="sector-bubble-icon">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 3h-2V2a1 1 0 00-1-1H9a1 1 0 00-1 1v1H6a2 2 0 00-2 2v2a4 4 0 003.44 3.96A5.01 5.01 0 0011 14.9V18H8a1 1 0 00-1 1v2h10v-2a1 1 0 00-1-1h-3v-3.1a5.01 5.01 0 003.56-3.94A4 4 0 0020 7V5a2 2 0 00-2-2zM6 7V5h2v4a2 2 0 01-2-2zm12 0a2 2 0 01-2 2V5h2v2z" />
           </svg>
         </span>
         <span id="dockLeaderboardLabel" class="sector-dock-label">Classifica</span>
       </button>
 
-      <button type="button" id="dockMissionsBtn" title="Missioni" class="sector-dock-btn">
+      <button type="button" id="dockOnlineBtn" title="Online 1vs1" class="sector-dock-btn">
         <span class="sector-bubble-icon">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
           </svg>
-          <span id="dockMissionsBadge" class="dock-missions-badge hidden">0</span>
+          <span id="dockOnlineBadge" class="dock-missions-badge hidden">0</span>
         </span>
-        <span id="dockMissionsLabel" class="sector-dock-label">Missioni</span>
+        <span id="dockOnlineLabel" class="sector-dock-label">Online</span>
       </button>
 
       <button type="button" id="dockHomeBtn" class="sector-dock-btn is-active" aria-current="page">
         <span class="sector-bubble-icon">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1h11a1 1 0 001-1V9.5" />
           </svg>
         </span>
@@ -6067,10 +6347,20 @@
 
       <button type="button" id="openCollectionBtn" class="sector-dock-btn">
         <span class="sector-bubble-icon">
-          <span class="w-5 h-5 rounded-full rainbow-dot border border-white/60"></span>
+          <span class="w-[18px] h-[18px] rounded-full rainbow-dot border border-white/60"></span>
           <span id="dockUnlockedBadge" class="sector-badge-count">0</span>
         </span>
         <span class="sector-dock-label">Collezione</span>
+      </button>
+
+      <button type="button" id="dockMissionsBtn" title="Missioni" class="sector-dock-btn">
+        <span class="sector-bubble-icon">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+          <span id="dockMissionsBadge" class="dock-missions-badge hidden">0</span>
+        </span>
+        <span id="dockMissionsLabel" class="sector-dock-label">Missioni</span>
       </button>
     </nav>
   </div>
@@ -6088,7 +6378,7 @@
     ];
     let initializeApp, getApps, getAnalytics;
     let getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged;
-    let getFirestore, doc, getDoc, setDoc, deleteDoc, runTransaction, getDocs, collection, serverTimestamp;
+    let getFirestore, doc, getDoc, setDoc, deleteDoc, runTransaction, getDocs, collection, serverTimestamp, onSnapshot, query, where;
     let firebaseLoaded = false;
 
     const firebaseReady = (async () => {
@@ -6102,7 +6392,7 @@
           const analyticsMod = await import(buildUrl("analytics")).catch(() => null);
           ({ initializeApp, getApps } = appMod);
           ({ getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } = authMod);
-          ({ getFirestore, doc, getDoc, setDoc, deleteDoc, runTransaction, getDocs, collection, serverTimestamp } = fsMod);
+          ({ getFirestore, doc, getDoc, setDoc, deleteDoc, runTransaction, getDocs, collection, serverTimestamp, onSnapshot, query, where } = fsMod);
           if (analyticsMod) ({ getAnalytics } = analyticsMod);
           firebaseLoaded = true;
           return true;
@@ -6129,7 +6419,6 @@
     let firebaseAuth = null;
     let firebaseDb = null;
     let currentCloudUser = null;
-    let isServerVerifiedDev = false;
     let customDisplayName = null;
     let customPhotoDataUrl = null;
     let favoriteColorInt = null;
@@ -6143,26 +6432,6 @@
     let outgoingFriendReqs = [];
     let allTradesList = [];
 
-    function isOfficialDevAccount() {
-      return Boolean(currentCloudUser && isServerVerifiedDev === true);
-    }
-
-    async function verifyDevRoleFromFirebase(user) {
-      isServerVerifiedDev = false;
-      if (!firebaseDb || !user || !user.uid) return false;
-      try {
-        const roleSnap = await getDoc(doc(firebaseDb, "appRoles", user.uid));
-        if (roleSnap.exists() && roleSnap.data()?.role === "dev") {
-          isServerVerifiedDev = true;
-        }
-      } catch (e) {
-        // Normale per tutti gli account non autorizzati: Firestore risponde permission-denied
-        isServerVerifiedDev = false;
-      }
-      return isServerVerifiedDev;
-    }
-
-    window.isOfficialDevAccount = isOfficialDevAccount;
     window.currentFirebaseUser = null;
     window.loadLocalPlayerStats = function () {
       try {
@@ -6577,27 +6846,6 @@
       }
     }
 
-    function syncDevStatInputsFromSnapshot(snap) {
-      if (!snap) return;
-      const curStreakInp = document.getElementById("devSetCurrentStreakInput");
-      const bestStreakInp = document.getElementById("devSetBestStreakInput");
-      const roundsInp = document.getElementById("devSetRoundsInput");
-      const perfectsInp = document.getElementById("devSetPerfectsInput");
-      const avgInp = document.getElementById("devSetAvgAccuracyInput");
-      const bestScoreInp = document.getElementById("devSetBestScoreInput");
-
-      if (curStreakInp && document.activeElement !== curStreakInp) curStreakInp.value = String(snap.currentStreak ?? 0);
-      if (bestStreakInp && document.activeElement !== bestStreakInp) bestStreakInp.value = String(snap.bestStreak ?? 0);
-      if (roundsInp && document.activeElement !== roundsInp) roundsInp.value = String(snap.rounds ?? 0);
-      if (perfectsInp && document.activeElement !== perfectsInp) perfectsInp.value = String(snap.perfectCount ?? 0);
-      if (avgInp && document.activeElement !== avgInp) {
-        avgInp.value = snap.rounds > 0 ? String(Number((snap.totalScore / snap.rounds).toFixed(1))) : "";
-      }
-      if (bestScoreInp && document.activeElement !== bestScoreInp) {
-        bestScoreInp.value = snap.bestScore !== null && snap.bestScore !== undefined ? String(Number(Number(snap.bestScore).toFixed(1))) : "";
-      }
-    }
-
     function updateProfileAccountUI() {
       const headerIconWrap = document.getElementById("headerAccountIconWrap");
       const headerAvatar = document.getElementById("headerAccountAvatar");
@@ -6613,24 +6861,8 @@
       const editAvatarBtnEl = document.getElementById("editProfileAvatarBtn");
       const nameEditRowEl = document.getElementById("profileNameEditRow");
       const nameDisplayRowEl = document.getElementById("profileNameDisplayRow");
-      const devBadgeEl = document.getElementById("officialDevBadge");
-      const devToolsSectionEl = document.getElementById("officialDevToolsSection");
-      const tempToggleBtnEl = document.getElementById("tempToggleUnlockBtn");
-      const lobbyDevObtainBtnEl = document.getElementById("lobbyDevObtainBtn");
 
       const isSignedIn = Boolean(currentCloudUser);
-      const isDev = isOfficialDevAccount();
-
-      if (devBadgeEl) devBadgeEl.classList.toggle("hidden", !isDev);
-      if (devToolsSectionEl) devToolsSectionEl.classList.toggle("hidden", !isDev);
-      if (tempToggleBtnEl) {
-        tempToggleBtnEl.classList.toggle("hidden", !isDev);
-        tempToggleBtnEl.classList.toggle("flex", isDev);
-      }
-      if (lobbyDevObtainBtnEl) {
-        lobbyDevObtainBtnEl.classList.toggle("hidden", !isDev);
-        lobbyDevObtainBtnEl.classList.toggle("flex", isDev);
-      }
 
       if (editNameBtnEl) {
         editNameBtnEl.classList.toggle("hidden", !isSignedIn);
@@ -6647,10 +6879,6 @@
       const snap = typeof window.getGameStatsSnapshot === "function"
         ? window.getGameStatsSnapshot()
         : { rounds: 0, totalScore: 0, bestScore: null, currentStreak: 0, bestStreak: 0, perfectCount: 0, unlockedCount: 0, unlockedColors: [] };
-
-      if (isDev) {
-        syncDevStatInputsFromSnapshot(snap);
-      }
 
       const avgVal = snap.rounds > 0 ? (snap.totalScore / snap.rounds) : null;
       const accBestEl = document.getElementById("accountStatBest");
@@ -7791,16 +8019,17 @@
 
         onAuthStateChanged(firebaseAuth, async (user) => {
           currentCloudUser = user || null;
-          isServerVerifiedDev = false;
           window.currentFirebaseUser = currentCloudUser;
           updateProfileAccountUI();
           if (user) {
-            await verifyDevRoleFromFirebase(user);
-            updateProfileAccountUI();
+            if (typeof window.startDuelsListeners === "function") window.startDuelsListeners(user);
             await pullAndMergeCloudData(user);
             fetchGlobalLeaderboardData();
+            if (typeof window.renderOnlineUi === "function") window.renderOnlineUi();
           } else {
+            if (typeof window.stopDuelsListeners === "function") window.stopDuelsListeners();
             fetchGlobalLeaderboardData();
+            if (typeof window.renderOnlineUi === "function") window.renderOnlineUi();
           }
         });
       } catch (err) {
@@ -8126,145 +8355,6 @@
 
       applyUiLanguage(currentUiLang);
       applyLobbyThemePref(currentLobbyTheme);
-
-      // Azioni riservate esclusivamente agli account Dev autorizzati lato server su Firebase
-      const devHexInput = document.getElementById("devHexInput");
-      const devUnlockHexBtn = document.getElementById("devUnlockHexBtn");
-      const devLockHexBtn = document.getElementById("devLockHexBtn");
-      const devUnlockSampleBatchBtn = document.getElementById("devUnlockSampleBatchBtn");
-      const devBoostStreakBtn = document.getElementById("devBoostStreakBtn");
-      const devAddPerfectRoundBtn = document.getElementById("devAddPerfectRoundBtn");
-      const devResetStreakBtn = document.getElementById("devResetStreakBtn");
-      const devApplyExactStatsBtn = document.getElementById("devApplyExactStatsBtn");
-
-      function parseDevHexInput() {
-        if (!isOfficialDevAccount()) {
-          showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
-          return null;
-        }
-        const cleaned = (devHexInput ? devHexInput.value : "").trim().replace(/^#/, "");
-        if (!/^[0-9a-fA-F]{3}$|^[0-9a-fA-F]{6}$/.test(cleaned)) {
-          showAccountNotice("Inserisci un codice #HEX valido (es. #FF00AA).", true);
-          return null;
-        }
-        const full = cleaned.length === 3 ? cleaned.split("").map((c) => c + c).join("") : cleaned;
-        return parseInt(full, 16);
-      }
-
-      if (devUnlockHexBtn) {
-        devUnlockHexBtn.addEventListener("click", async () => {
-          const colorInt = parseDevHexInput();
-          if (colorInt === null || typeof window.devSetColorUnlockedState !== "function") return;
-          await window.devSetColorUnlockedState(colorInt, true);
-          showAccountNotice(`Colore ${hexFromColorInt(colorInt)} sbloccato in modalità Dev.`);
-        });
-      }
-
-      if (devLockHexBtn) {
-        devLockHexBtn.addEventListener("click", async () => {
-          const colorInt = parseDevHexInput();
-          if (colorInt === null || typeof window.devSetColorUnlockedState !== "function") return;
-          await window.devSetColorUnlockedState(colorInt, false);
-          showAccountNotice(`Colore ${hexFromColorInt(colorInt)} bloccato in modalità Dev.`);
-        });
-      }
-
-      if (devUnlockSampleBatchBtn) {
-        devUnlockSampleBatchBtn.addEventListener("click", async () => {
-          if (!isOfficialDevAccount()) {
-            showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
-            return;
-          }
-          if (typeof window.devUnlockBatchColors === "function") {
-            const added = await window.devUnlockBatchColors(24);
-            showAccountNotice(`Sbloccati ${added} nuovi colori campione in modalità Dev.`);
-          }
-        });
-      }
-
-      if (devBoostStreakBtn) {
-        devBoostStreakBtn.addEventListener("click", async () => {
-          if (!isOfficialDevAccount()) {
-            showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
-            return;
-          }
-          if (typeof window.devAdjustStats === "function") {
-            await window.devAdjustStats({ streakDelta: 5 });
-            showAccountNotice("Streak aumentata di +5 in modalità Dev.");
-          }
-        });
-      }
-
-      if (devAddPerfectRoundBtn) {
-        devAddPerfectRoundBtn.addEventListener("click", async () => {
-          if (!isOfficialDevAccount()) {
-            showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
-            return;
-          }
-          if (typeof window.devAdjustStats === "function") {
-            await window.devAdjustStats({ perfectDelta: 1, score: 100 });
-            showAccountNotice("Aggiunto 1 round perfetto (100%) in modalità Dev.");
-          }
-        });
-      }
-
-      if (devResetStreakBtn) {
-        devResetStreakBtn.addEventListener("click", async () => {
-          if (!isOfficialDevAccount()) {
-            showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
-            return;
-          }
-          if (typeof window.devSetExactStats === "function") {
-            await window.devSetExactStats({ currentStreak: 0 });
-            showAccountNotice("Streak attuale azzerata a 0 in modalità Dev.");
-          }
-        });
-      }
-
-      if (devApplyExactStatsBtn) {
-        devApplyExactStatsBtn.addEventListener("click", async () => {
-          if (!isOfficialDevAccount()) {
-            showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
-            return;
-          }
-          if (typeof window.devSetExactStats !== "function") return;
-
-          const curStreakVal = document.getElementById("devSetCurrentStreakInput")?.value;
-          const bestStreakVal = document.getElementById("devSetBestStreakInput")?.value;
-          const roundsVal = document.getElementById("devSetRoundsInput")?.value;
-          const perfectsVal = document.getElementById("devSetPerfectsInput")?.value;
-          const avgVal = document.getElementById("devSetAvgAccuracyInput")?.value;
-          const bestScoreVal = document.getElementById("devSetBestScoreInput")?.value;
-
-          const payload = {};
-          if (curStreakVal !== "") payload.currentStreak = Number(curStreakVal);
-          if (bestStreakVal !== "") payload.bestStreak = Number(bestStreakVal);
-          if (roundsVal !== "") payload.rounds = Number(roundsVal);
-          if (perfectsVal !== "") payload.perfectCount = Number(perfectsVal);
-          if (avgVal !== "") payload.avgAccuracy = Number(avgVal);
-          if (bestScoreVal !== "") payload.bestScore = Number(bestScoreVal);
-
-          await window.devSetExactStats(payload);
-          showAccountNotice("Statistiche e streak aggiornate in modalità Dev.");
-        });
-      }
-
-      const bindDevMissionBtn = (btnId, scope, msg) => {
-        const btn = document.getElementById(btnId);
-        if (!btn) return;
-        btn.addEventListener("click", () => {
-          if (!isOfficialDevAccount()) {
-            showAccountNotice("Accesso Dev negato: account non autorizzato su Firebase.", true);
-            return;
-          }
-          if (typeof window.devCompleteMissions === "function" && window.devCompleteMissions(scope)) {
-            showAccountNotice(msg);
-          }
-        });
-      };
-      bindDevMissionBtn("devCompleteDailyMissionsBtn", "daily", "Tutte le missioni giornaliere completate (Box pronte).");
-      bindDevMissionBtn("devCompleteWeeklyMissionsBtn", "weekly", "Tutte le missioni settimanali completate (Box pronte).");
-      bindDevMissionBtn("devCompleteAllMissionsBtn", "all", "Tutte le missioni giornaliere e settimanali completate (Box pronte).");
 
       const leaderboardModal = document.getElementById("leaderboardModal");
       const openLeaderboardBtn = document.getElementById("openLeaderboardModalBtn");
@@ -8860,6 +8950,7 @@
           myFriendsUids = friendsSet;
           incomingFriendReqs = incReqs;
           outgoingFriendReqs = outReqs;
+          if (typeof window.renderOnlineUi === "function") window.renderOnlineUi();
 
           const tradesArr = [];
           const completedTradesToDelete = [];
@@ -9494,6 +9585,899 @@
           }
         });
       }
+
+      // ===== MOTORE REAL-TIME 1VS1 ONLINE (FIRESTORE onSnapshot + TRANSAZIONI) =====
+      const DUEL_MEMORIZE_MS = 5000;
+      const DUEL_GUESS_MS = 60000;
+      const DUEL_GRACE_MS = 3500;
+      let duelsIncomingMap = new Map();
+      let duelsOutgoingMap = new Map();
+      let unsubDuelsIn = null;
+      let unsubDuelsOut = null;
+      let activeDuelId = null;
+      let activeDuelData = null;
+      let lastNotifiedDuelIds = new Set();
+      let duelsListenersStartedAt = 0;
+      let duelTickTimer = null;
+      let duelFinalizeTimer = null;
+      let duelAutoSubmittedForId = null;
+      let duelResultSfxPlayedForId = null;
+      let duelLocalGuess = { r: 128, g: 128, b: 128 };
+      let duelToastActiveId = null;
+      let duelNoticeTimer = null;
+
+      function isEnUi() {
+        return typeof window.getUiLang === "function" && window.getUiLang() === "en";
+      }
+
+      function duelTr(it, en) {
+        return isEnUi() ? en : it;
+      }
+
+      function computeRgbAccuracy(guessRgb, targetRgb) {
+        const dR = guessRgb.r - targetRgb.r;
+        const dG = guessRgb.g - targetRgb.g;
+        const dB = guessRgb.b - targetRgb.b;
+        const dist = Math.sqrt(dR * dR + dG * dG + dB * dB);
+        const maxDist = Math.sqrt(3 * 255 * 255);
+        return Math.round(Math.max(0, (1 - dist / maxDist) * 100) * 10) / 10;
+      }
+
+      function rgbCss(c) {
+        return `rgb(${c.r}, ${c.g}, ${c.b})`;
+      }
+
+      function rgbHex(c) {
+        return `#${c.r.toString(16).padStart(2, "0")}${c.g.toString(16).padStart(2, "0")}${c.b.toString(16).padStart(2, "0")}`.toUpperCase();
+      }
+
+      function showOnlineNotice(msg, isError = false) {
+        const el = document.getElementById("onlineNoticeBanner");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("hidden", "border-rose-400/45", "bg-rose-500/15", "text-rose-100", "border-sky-400/35", "bg-sky-500/12", "text-sky-100");
+        if (isError) {
+          el.classList.add("border-rose-400/45", "bg-rose-500/15", "text-rose-100");
+        } else {
+          el.classList.add("border-sky-400/35", "bg-sky-500/12", "text-sky-100");
+        }
+        clearTimeout(duelNoticeTimer);
+        duelNoticeTimer = setTimeout(() => el.classList.add("hidden"), 4200);
+      }
+
+      function getAllDuelsSorted() {
+        const merged = new Map();
+        duelsIncomingMap.forEach((v, k) => merged.set(k, v));
+        duelsOutgoingMap.forEach((v, k) => merged.set(k, v));
+        return Array.from(merged.values()).sort((a, b) => {
+          const ta = Number(a.createdAtMs || (a.createdAt?.toMillis ? a.createdAt.toMillis() : 0));
+          const tb = Number(b.createdAtMs || (b.createdAt?.toMillis ? b.createdAt.toMillis() : 0));
+          return tb - ta;
+        });
+      }
+
+      function stopDuelTimers() {
+        if (duelTickTimer) {
+          clearInterval(duelTickTimer);
+          duelTickTimer = null;
+        }
+        if (duelFinalizeTimer) {
+          clearTimeout(duelFinalizeTimer);
+          duelFinalizeTimer = null;
+        }
+      }
+
+      function updateDuelAvatarEl(el, name, photoURL) {
+        if (!el) return;
+        if (photoURL) {
+          el.innerHTML = `<img src="${escapeHtml(photoURL)}" alt="" class="w-full h-full object-cover" />`;
+        } else {
+          el.textContent = String(name || "??").slice(0, 2).toUpperCase();
+        }
+      }
+
+      function updateDuelLivePreview() {
+        const preview = document.getElementById("duelLivePreview");
+        const hexEl = document.getElementById("duelLiveHex");
+        const rgbEl = document.getElementById("duelLiveRgb");
+        const { r, g, b } = duelLocalGuess;
+        if (preview) preview.style.background = `rgb(${r}, ${g}, ${b})`;
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        const badgeBg = lum > 155 ? "rgba(0,0,0,0.68)" : "rgba(0,0,0,0.52)";
+        if (hexEl) {
+          hexEl.textContent = rgbHex(duelLocalGuess);
+          hexEl.style.background = badgeBg;
+        }
+        if (rgbEl) {
+          rgbEl.textContent = `${r}, ${g}, ${b}`;
+          rgbEl.style.background = badgeBg;
+        }
+        const channels = [
+          { ch: "R", id: "duelRangeR", num: "duelNumR" },
+          { ch: "G", id: "duelRangeG", num: "duelNumG" },
+          { ch: "B", id: "duelRangeB", num: "duelNumB" }
+        ];
+        channels.forEach(({ ch, id, num }) => {
+          const range = document.getElementById(id);
+          const input = document.getElementById(num);
+          const val = duelLocalGuess[ch.toLowerCase()];
+          if (range && Number(range.value) !== val) range.value = String(val);
+          if (input && document.activeElement !== input) input.value = String(val);
+          if (range) {
+            const c0 = { ...duelLocalGuess, [ch.toLowerCase()]: 0 };
+            const c1 = { ...duelLocalGuess, [ch.toLowerCase()]: 255 };
+            range.style.background = `linear-gradient(90deg, ${rgbCss(c0)}, ${rgbCss(c1)})`;
+          }
+        });
+      }
+
+      function renderDuelInviteToast() {
+        const toast = document.getElementById("duelInviteToast");
+        if (!toast) return;
+        const isInDuel = Boolean(activeDuelId && document.getElementById("phaseDuel")?.classList.contains("active"));
+        const pendingIn = getAllDuelsSorted().filter((d) => d.status === "pending" && d.toUid === currentCloudUser?.uid);
+        const badge = document.getElementById("dockOnlineBadge");
+        if (badge) {
+          if (pendingIn.length > 0) {
+            badge.textContent = String(pendingIn.length);
+            badge.classList.remove("hidden");
+          } else {
+            badge.classList.add("hidden");
+          }
+        }
+        if (!currentCloudUser || isInDuel || pendingIn.length === 0) {
+          toast.classList.remove("is-visible");
+          duelToastActiveId = null;
+          return;
+        }
+        const latest = pendingIn[0];
+        duelToastActiveId = latest.id;
+        updateDuelAvatarEl(document.getElementById("duelToastAvatar"), latest.fromName, latest.fromPhoto);
+        const kicker = document.getElementById("duelToastKicker");
+        const sender = document.getElementById("duelToastSender");
+        const declineBtn = document.getElementById("duelToastDeclineBtn");
+        const acceptBtn = document.getElementById("duelToastAcceptBtn");
+        if (kicker) kicker.textContent = duelTr("Sfida 1vs1 in arrivo", "Incoming 1v1 challenge");
+        if (sender) sender.textContent = latest.fromName || duelTr("Amico", "Friend");
+        if (declineBtn) declineBtn.textContent = duelTr("Rifiuta", "Decline");
+        if (acceptBtn) acceptBtn.textContent = duelTr("Accetta", "Accept");
+        toast.classList.add("is-visible");
+      }
+
+      function renderOnlineLobbyUI() {
+        const gate = document.getElementById("onlineAuthGate");
+        const content = document.getElementById("onlineMainContent");
+        const hudRecord = document.getElementById("hudOnlineRecordVal");
+        const wldEl = document.getElementById("onlineWldSummary");
+
+        if (!currentCloudUser) {
+          if (gate) gate.classList.remove("hidden");
+          if (content) content.classList.add("hidden");
+          if (hudRecord) hudRecord.textContent = `0${duelTr("V", "W")} · 0${duelTr("S", "L")}`;
+          renderDuelInviteToast();
+          return;
+        }
+
+        if (gate) gate.classList.add("hidden");
+        if (content) content.classList.remove("hidden");
+
+        const myUid = currentCloudUser.uid;
+        const all = getAllDuelsSorted();
+        const incoming = all.filter((d) => d.status === "pending" && d.toUid === myUid);
+        const outgoing = all.filter((d) => d.status === "pending" && d.fromUid === myUid);
+        const active = all.find((d) => d.status === "active");
+        const finished = all.filter((d) => d.status === "finished");
+
+        let wins = 0, losses = 0, draws = 0;
+        finished.forEach((d) => {
+          if (d.winnerUid === "draw") draws++;
+          else if (d.winnerUid === myUid) wins++;
+          else losses++;
+        });
+        const wLabel = duelTr("V", "W");
+        const lLabel = duelTr("S", "L");
+        const dLabel = duelTr("P", "D");
+        if (hudRecord) hudRecord.textContent = `${wins}${wLabel} · ${losses}${lLabel}`;
+        if (wldEl) wldEl.textContent = `${wins}${wLabel} · ${losses}${lLabel} · ${draws}${dLabel}`;
+
+        // Active resume card (if user backed out mid-match)
+        const incSec = document.getElementById("onlineIncomingSection");
+        const incList = document.getElementById("onlineIncomingList");
+        const incHead = document.getElementById("onlineIncomingHeading");
+        if (incHead) incHead.textContent = active ? duelTr("Partita attiva e inviti", "Active match & invites") : duelTr("Inviti ricevuti", "Incoming invites");
+        if (incSec && incList) {
+          const rows = [];
+          if (active) {
+            const isFrom = active.fromUid === myUid;
+            const oppName = isFrom ? active.toName : active.fromName;
+            const oppPhoto = isFrom ? active.toPhoto : active.fromPhoto;
+            rows.push(`
+              <div class="duel-invite-row p-3 flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${oppPhoto
+                    ? `<img src="${escapeHtml(oppPhoto)}" alt="" class="w-9 h-9 rounded-xl object-cover border border-emerald-300/60 shrink-0" />`
+                    : `<div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-300/60 flex items-center justify-center font-mono-code text-[11px] font-black text-white shrink-0">${escapeHtml(String(oppName || "VS").slice(0, 2).toUpperCase())}</div>`}
+                  <div class="min-w-0">
+                    <div class="text-xs font-black text-white truncate">${escapeHtml(oppName || duelTr("Avversario", "Opponent"))}</div>
+                    <div class="font-mono-code text-[10px] text-emerald-300">${duelTr("Duello in corso", "Duel in progress")}</div>
+                  </div>
+                </div>
+                <button type="button" data-resume-duel="${escapeHtml(active.id)}" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[11px] font-black text-zinc-950 cursor-pointer active:scale-95 transition whitespace-nowrap">${duelTr("Rientra", "Join")}</button>
+              </div>
+            `);
+          }
+          incoming.forEach((d) => {
+            rows.push(`
+              <div class="duel-invite-row p-3 flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${d.fromPhoto
+                    ? `<img src="${escapeHtml(d.fromPhoto)}" alt="" class="w-9 h-9 rounded-xl object-cover border border-sky-300/50 shrink-0" />`
+                    : `<div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-300/50 flex items-center justify-center font-mono-code text-[11px] font-black text-white shrink-0">${escapeHtml(String(d.fromName || "VS").slice(0, 2).toUpperCase())}</div>`}
+                  <div class="min-w-0">
+                    <div class="text-xs font-black text-white truncate">${escapeHtml(d.fromName || duelTr("Amico", "Friend"))}</div>
+                    <div class="font-mono-code text-[10px] text-sky-300">${duelTr("Ti sfida in 1vs1", "Challenges you to 1v1")}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-decline-duel="${escapeHtml(d.id)}" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-zinc-200 cursor-pointer active:scale-95 transition whitespace-nowrap">${duelTr("Rifiuta", "Decline")}</button>
+                  <button type="button" data-accept-duel="${escapeHtml(d.id)}" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[11px] font-black text-zinc-950 cursor-pointer active:scale-95 transition whitespace-nowrap">${duelTr("Accetta", "Accept")}</button>
+                </div>
+              </div>
+            `);
+          });
+          if (rows.length > 0) {
+            incSec.classList.remove("hidden");
+            incSec.classList.add("flex");
+            incList.innerHTML = rows.join("");
+            incList.querySelectorAll("[data-resume-duel]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const found = getAllDuelsSorted().find((x) => x.id === btn.dataset.resumeDuel);
+                if (found) enterActiveDuel(found);
+              });
+            });
+            incList.querySelectorAll("[data-accept-duel]").forEach((btn) => {
+              btn.addEventListener("click", () => acceptDuelInvite(btn.dataset.acceptDuel));
+            });
+            incList.querySelectorAll("[data-decline-duel]").forEach((btn) => {
+              btn.addEventListener("click", () => declineDuelInvite(btn.dataset.declineDuel));
+            });
+          } else {
+            incSec.classList.add("hidden");
+            incSec.classList.remove("flex");
+            incList.innerHTML = "";
+          }
+        }
+
+        // Outgoing invites
+        const outSec = document.getElementById("onlineOutgoingSection");
+        const outList = document.getElementById("onlineOutgoingList");
+        if (outSec && outList) {
+          if (outgoing.length > 0) {
+            outSec.classList.remove("hidden");
+            outSec.classList.add("flex");
+            outList.innerHTML = outgoing.map((d) => `
+              <div class="duel-friend-row p-2.5 flex items-center justify-between gap-2.5">
+                <div class="min-w-0">
+                  <div class="text-xs font-black text-white truncate">${escapeHtml(d.toName || duelTr("Amico", "Friend"))}</div>
+                  <div class="font-mono-code text-[10px] text-amber-300">${duelTr("In attesa che accetti...", "Waiting for friend to accept...")}</div>
+                </div>
+                <button type="button" data-cancel-duel="${escapeHtml(d.id)}" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-rose-500/25 border border-white/15 text-[11px] font-bold text-zinc-200 cursor-pointer active:scale-95 transition whitespace-nowrap">${duelTr("Annulla", "Cancel")}</button>
+              </div>
+            `).join("");
+            outList.querySelectorAll("[data-cancel-duel]").forEach((btn) => {
+              btn.addEventListener("click", () => cancelDuelInvite(btn.dataset.cancelDuel));
+            });
+          } else {
+            outSec.classList.add("hidden");
+            outSec.classList.remove("flex");
+            outList.innerHTML = "";
+          }
+        }
+
+        // Friends list
+        const friendsEl = document.getElementById("onlineFriendsList");
+        if (friendsEl) {
+          const friends = Array.from(myFriendsUids).map((uid) => allUsersMap.get(uid) || {
+            uid,
+            name: duelTr("Giocatore RGB", "RGB Player"),
+            photoURL: null,
+            favoriteColor: null,
+            avgAccuracy: 0
+          });
+          if (friends.length === 0) {
+            friendsEl.innerHTML = `
+              <div class="py-5 text-center space-y-2">
+                <div class="text-xs text-zinc-400">${duelTr("Non hai ancora amici da sfidare.", "No friends to challenge yet.")}</div>
+                <div class="font-mono-code text-[10px] text-zinc-500">${duelTr("Aggiungi un amico da Gestisci amici qui sopra.", "Add a friend from Manage friends above.")}</div>
+              </div>
+            `;
+          } else {
+            const busyUids = new Set();
+            outgoing.forEach((d) => busyUids.add(d.toUid));
+            incoming.forEach((d) => busyUids.add(d.fromUid));
+            if (active) {
+              busyUids.add(active.fromUid === myUid ? active.toUid : active.fromUid);
+            }
+            friendsEl.innerHTML = friends.map((fr) => {
+              const hasFav = Number.isInteger(fr.favoriteColor) && fr.favoriteColor >= 0 && fr.favoriteColor < 16777216;
+              const r = hasFav ? ((fr.favoriteColor >> 16) & 255) : 56;
+              const g = hasFav ? ((fr.favoriteColor >> 8) & 255) : 189;
+              const b = hasFav ? (fr.favoriteColor & 255) : 248;
+              const isBusy = busyUids.has(fr.uid);
+              return `
+                <div class="duel-friend-row p-2.5 flex items-center justify-between gap-2.5">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    ${fr.photoURL
+                      ? `<img src="${escapeHtml(fr.photoURL)}" alt="" class="w-9 h-9 rounded-xl object-cover shrink-0" style="border: 1.5px solid rgb(${r}, ${g}, ${b});" />`
+                      : `<div class="w-9 h-9 rounded-xl bg-black/50 flex items-center justify-center font-mono-code text-[11px] font-black text-white shrink-0" style="border: 1.5px solid rgb(${r}, ${g}, ${b});">${escapeHtml(String(fr.name || "??").slice(0, 2).toUpperCase())}</div>`}
+                    <div class="min-w-0">
+                      <div class="text-xs font-black text-white truncate">${escapeHtml(fr.name || duelTr("Giocatore RGB", "RGB Player"))}</div>
+                      <div class="font-mono-code text-[10px] text-zinc-400 tabular-nums">Ø ${Number(fr.avgAccuracy || 0).toFixed(1)}%</div>
+                    </div>
+                  </div>
+                  <button type="button" data-challenge-uid="${escapeHtml(fr.uid)}" ${isBusy ? "disabled" : ""} class="px-3.5 py-2 rounded-xl text-[11px] font-black whitespace-nowrap shrink-0 transition ${isBusy ? "bg-white/10 text-zinc-400 cursor-not-allowed" : "bg-white hover:bg-zinc-200 text-zinc-950 cursor-pointer active:scale-95"}">
+                    ${isBusy ? duelTr("In corso", "Pending") : duelTr("Sfida", "Challenge")}
+                  </button>
+                </div>
+              `;
+            }).join("");
+            friendsEl.querySelectorAll("[data-challenge-uid]").forEach((btn) => {
+              btn.addEventListener("click", () => sendDuelInvite(btn.dataset.challengeUid));
+            });
+          }
+        }
+
+        // Recent finished duels
+        const histEl = document.getElementById("onlineHistoryList");
+        if (histEl) {
+          const recent = finished.slice(0, 5);
+          if (recent.length === 0) {
+            histEl.innerHTML = `<div class="py-3 text-center text-[11px] text-zinc-500">${duelTr("Nessuna sfida completata ancora.", "No finished duels yet.")}</div>`;
+          } else {
+            histEl.innerHTML = recent.map((d) => {
+              const isFrom = d.fromUid === myUid;
+              const oppName = isFrom ? d.toName : d.fromName;
+              const myAcc = Number(isFrom ? d.fromAccuracy : d.toAccuracy) || 0;
+              const oppAcc = Number(isFrom ? d.toAccuracy : d.fromAccuracy) || 0;
+              const isDraw = d.winnerUid === "draw";
+              const isWin = d.winnerUid === myUid;
+              const label = isDraw ? duelTr("Pareggio", "Draw") : (isWin ? duelTr("Vittoria", "Win") : duelTr("Sconfitta", "Loss"));
+              const cls = isDraw ? "text-amber-300" : (isWin ? "text-emerald-300" : "text-rose-300");
+              return `
+                <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                  <div class="min-w-0 flex items-center gap-2">
+                    <span class="font-mono-code text-[10px] font-black ${cls} shrink-0">${label}</span>
+                    <span class="text-xs font-bold text-zinc-200 truncate">vs ${escapeHtml(oppName || duelTr("Amico", "Friend"))}</span>
+                  </div>
+                  <span class="font-mono-code text-[10.5px] font-bold text-zinc-300 tabular-nums shrink-0">${myAcc.toFixed(1)}% · ${oppAcc.toFixed(1)}%</span>
+                </div>
+              `;
+            }).join("");
+          }
+        }
+
+        renderDuelInviteToast();
+      }
+
+      async function sendDuelInvite(targetUid) {
+        if (!firebaseDb || !currentCloudUser || !targetUid) return;
+        const targetProfile = allUsersMap.get(targetUid);
+        const toName = targetProfile?.name || duelTr("Amico", "Friend");
+        const toPhoto = targetProfile?.photoURL || null;
+        const myName = customDisplayName || currentCloudUser.displayName || duelTr("Giocatore RGB", "RGB Player");
+        const myPhoto = customPhotoDataUrl || currentCloudUser.photoURL || null;
+        const duelId = `${currentCloudUser.uid}_${targetUid}_${Date.now()}`;
+        try {
+          await setDoc(doc(firebaseDb, "duels", duelId), {
+            fromUid: currentCloudUser.uid,
+            fromName: myName,
+            fromPhoto: myPhoto,
+            toUid: targetUid,
+            toName,
+            toPhoto,
+            status: "pending",
+            createdAtMs: Date.now(),
+            createdAt: serverTimestamp()
+          });
+          if (typeof window.playSfx === "function") window.playSfx("confirm");
+          showOnlineNotice(duelTr(`Invito 1vs1 inviato a ${toName}!`, `1v1 invite sent to ${toName}!`));
+        } catch (err) {
+          showOnlineNotice(duelTr("Impossibile inviare l'invito 1vs1.", "Could not send 1v1 invite."), true);
+        }
+      }
+
+      async function acceptDuelInvite(duelId) {
+        if (!firebaseDb || !currentCloudUser || !duelId) return;
+        const ref = doc(firebaseDb, "duels", duelId);
+        try {
+          const targetR = Math.floor(Math.random() * 256);
+          const targetG = Math.floor(Math.random() * 256);
+          const targetB = Math.floor(Math.random() * 256);
+          const nowMs = Date.now();
+          let startedDuel = null;
+          await runTransaction(firebaseDb, async (tx) => {
+            const snap = await tx.get(ref);
+            if (!snap.exists()) throw new Error("NOT_FOUND");
+            const data = snap.data();
+            if (data.status !== "pending" || data.toUid !== currentCloudUser.uid) {
+              throw new Error("INVALID_STATUS");
+            }
+            const updatePayload = {
+              status: "active",
+              targetR,
+              targetG,
+              targetB,
+              startedAtMs: nowMs,
+              memorizeEndsAtMs: nowMs + DUEL_MEMORIZE_MS,
+              guessEndsAtMs: nowMs + DUEL_MEMORIZE_MS + DUEL_GUESS_MS,
+              startedAt: serverTimestamp(),
+              fromSubmitted: false,
+              toSubmitted: false
+            };
+            tx.update(ref, updatePayload);
+            startedDuel = { id: duelId, ...data, ...updatePayload };
+          });
+          if (typeof window.playSfx === "function") window.playSfx("play");
+          if (startedDuel) enterActiveDuel(startedDuel);
+        } catch (err) {
+          showOnlineNotice(duelTr("Invito non più disponibile.", "Invite is no longer available."), true);
+        }
+      }
+
+      async function declineDuelInvite(duelId) {
+        if (!firebaseDb || !currentCloudUser || !duelId) return;
+        try {
+          await setDoc(doc(firebaseDb, "duels", duelId), { status: "declined", respondedAtMs: Date.now() }, { merge: true });
+          if (typeof window.playSfx === "function") window.playSfx("click");
+        } catch (e) {}
+      }
+
+      async function cancelDuelInvite(duelId) {
+        if (!firebaseDb || !currentCloudUser || !duelId) return;
+        try {
+          await deleteDoc(doc(firebaseDb, "duels", duelId));
+          if (typeof window.playSfx === "function") window.playSfx("click");
+        } catch (e) {}
+      }
+
+      function computeDuelWinnerUid(d) {
+        const fSub = Boolean(d.fromSubmitted);
+        const tSub = Boolean(d.toSubmitted);
+        const fAcc = fSub ? Number(d.fromAccuracy ?? 0) : -1;
+        const tAcc = tSub ? Number(d.toAccuracy ?? 0) : -1;
+        if (fAcc === tAcc) return "draw";
+        return fAcc > tAcc ? d.fromUid : d.toUid;
+      }
+
+      async function finalizeDuelIfExpired(duelId) {
+        if (!firebaseDb || !currentCloudUser || !duelId) return;
+        const ref = doc(firebaseDb, "duels", duelId);
+        try {
+          await runTransaction(firebaseDb, async (tx) => {
+            const snap = await tx.get(ref);
+            if (!snap.exists()) return;
+            const d = snap.data();
+            if (d.status !== "active") return;
+            const both = Boolean(d.fromSubmitted && d.toSubmitted);
+            const expired = Date.now() >= Number(d.guessEndsAtMs || 0) + DUEL_GRACE_MS;
+            if (!both && !expired) return;
+            const finalFromAcc = d.fromSubmitted ? Number(d.fromAccuracy ?? 0) : 0;
+            const finalToAcc = d.toSubmitted ? Number(d.toAccuracy ?? 0) : 0;
+            const winnerUid = computeDuelWinnerUid({ ...d, fromAccuracy: finalFromAcc, toAccuracy: finalToAcc });
+            tx.update(ref, {
+              status: "finished",
+              winnerUid,
+              finishedAtMs: Date.now(),
+              finishedAt: serverTimestamp()
+            });
+          });
+        } catch (e) {}
+      }
+
+      async function submitDuelGuess(duelId, isAuto = false) {
+        if (!firebaseDb || !currentCloudUser || !duelId) return;
+        const dCurrent = activeDuelData;
+        if (!dCurrent || dCurrent.id !== duelId || dCurrent.status !== "active") return;
+        const isFrom = dCurrent.fromUid === currentCloudUser.uid;
+        if ((isFrom && dCurrent.fromSubmitted) || (!isFrom && dCurrent.toSubmitted)) return;
+
+        const guessCopy = { ...duelLocalGuess };
+        const targetRgb = { r: Number(dCurrent.targetR), g: Number(dCurrent.targetG), b: Number(dCurrent.targetB) };
+        const accuracy = computeRgbAccuracy(guessCopy, targetRgb);
+        const submitBtn = document.getElementById("duelSubmitBtn");
+        if (submitBtn) submitBtn.disabled = true;
+        duelAutoSubmittedForId = duelId;
+
+        const ref = doc(firebaseDb, "duels", duelId);
+        try {
+          await runTransaction(firebaseDb, async (tx) => {
+            const snap = await tx.get(ref);
+            if (!snap.exists()) return;
+            const d = snap.data();
+            if (d.status !== "active") return;
+            const already = isFrom ? d.fromSubmitted : d.toSubmitted;
+            if (already) return;
+            const patch = isFrom
+              ? { fromSubmitted: true, fromGuess: guessCopy, fromAccuracy: accuracy }
+              : { toSubmitted: true, toGuess: guessCopy, toAccuracy: accuracy };
+            const merged = { ...d, ...patch };
+            if (merged.fromSubmitted && merged.toSubmitted) {
+              patch.status = "finished";
+              patch.winnerUid = computeDuelWinnerUid(merged);
+              patch.finishedAtMs = Date.now();
+              patch.finishedAt = serverTimestamp();
+            }
+            tx.update(ref, patch);
+          });
+          if (!isAuto && typeof window.playSfx === "function") window.playSfx("confirm");
+        } catch (err) {
+          if (submitBtn) submitBtn.disabled = false;
+          duelAutoSubmittedForId = null;
+        }
+      }
+
+      function renderActiveDuelArena(d) {
+        if (!d || !currentCloudUser) return;
+        activeDuelData = d;
+        activeDuelId = d.id;
+
+        const myUid = currentCloudUser.uid;
+        const isFrom = d.fromUid === myUid;
+        const myName = isFrom ? d.fromName : d.toName;
+        const myPhoto = isFrom ? d.fromPhoto : d.toPhoto;
+        const oppName = isFrom ? d.toName : d.fromName;
+        const oppPhoto = isFrom ? d.toPhoto : d.fromPhoto;
+        const mySubmitted = Boolean(isFrom ? d.fromSubmitted : d.toSubmitted);
+        const oppSubmitted = Boolean(isFrom ? d.toSubmitted : d.fromSubmitted);
+
+        updateDuelAvatarEl(document.getElementById("duelMeAvatar"), myName, myPhoto);
+        updateDuelAvatarEl(document.getElementById("duelOppAvatar"), oppName, oppPhoto);
+        const meNameEl = document.getElementById("duelMeName");
+        const oppNameEl = document.getElementById("duelOppName");
+        const meStatusEl = document.getElementById("duelMeStatus");
+        const oppStatusEl = document.getElementById("duelOppStatus");
+        if (meNameEl) meNameEl.textContent = duelTr("Tu", "You");
+        if (oppNameEl) oppNameEl.textContent = oppName || duelTr("Avversario", "Opponent");
+
+        const memView = document.getElementById("duelMemorizeView");
+        const guessView = document.getElementById("duelGuessView");
+        const waitView = document.getElementById("duelWaitingView");
+        const resView = document.getElementById("duelResultView");
+        const timerFill = document.getElementById("duelTimerFill");
+        const hudTimer = document.getElementById("duelHudTimerVal");
+        const hudPhase = document.getElementById("duelHudPhaseLabel");
+
+        const hideAll = () => {
+          [memView, guessView, waitView, resView].forEach((el) => {
+            if (el) { el.classList.add("hidden"); el.classList.remove("flex"); }
+          });
+        };
+
+        if (d.status === "finished") {
+          stopDuelTimers();
+          hideAll();
+          if (resView) { resView.classList.remove("hidden"); resView.classList.add("flex"); }
+          if (hudPhase) hudPhase.textContent = duelTr("Fine sfida", "Match over");
+          if (hudTimer) hudTimer.textContent = "0.0s";
+          if (timerFill) { timerFill.style.width = "0%"; timerFill.classList.remove("is-urgent"); }
+          if (meStatusEl) meStatusEl.textContent = duelTr("Completato", "Done");
+          if (oppStatusEl) oppStatusEl.textContent = duelTr("Completato", "Done");
+
+          const targetRgb = { r: Number(d.targetR || 0), g: Number(d.targetG || 0), b: Number(d.targetB || 0) };
+          const myGuess = (isFrom ? d.fromGuess : d.toGuess) || null;
+          const oppGuess = (isFrom ? d.toGuess : d.fromGuess) || null;
+          const myAcc = myGuess ? Number(isFrom ? d.fromAccuracy : d.toAccuracy) : 0;
+          const oppAcc = oppGuess ? Number(isFrom ? d.toAccuracy : d.fromAccuracy) : 0;
+          const isDraw = d.winnerUid === "draw";
+          const isWin = d.winnerUid === myUid;
+
+          const bannerEl = document.getElementById("duelResultBanner");
+          const subEl = document.getElementById("duelResultSub");
+          if (bannerEl) {
+            bannerEl.textContent = isDraw ? duelTr("Pareggio!", "Draw!") : (isWin ? duelTr("Hai vinto!", "You won!") : duelTr("Hai perso", "You lost"));
+            bannerEl.className = `text-2xl font-black ${isDraw ? "text-amber-300" : (isWin ? "text-emerald-300" : "text-rose-300")}`;
+          }
+          if (subEl) {
+            subEl.textContent = isDraw
+              ? duelTr("Stessa precisione al decimo!", "Exact same accuracy!")
+              : (isWin ? duelTr(`Più vicino di ${oppName || "avversario"}`, `Closer than ${oppName || "opponent"}`) : duelTr(`${oppName || "Avversario"} è stato più vicino`, `${oppName || "Opponent"} was closer`));
+          }
+
+          document.getElementById("duelResOrigSwatch").style.background = rgbCss(targetRgb);
+          document.getElementById("duelResOrigHex").textContent = rgbHex(targetRgb);
+          document.getElementById("duelResOrigRgb").textContent = `${targetRgb.r}, ${targetRgb.g}, ${targetRgb.b}`;
+
+          const fmtDelta = (gRgb) => gRgb ? `Δ R${gRgb.r - targetRgb.r >= 0 ? "+" : ""}${gRgb.r - targetRgb.r} G${gRgb.g - targetRgb.g >= 0 ? "+" : ""}${gRgb.g - targetRgb.g} B${gRgb.b - targetRgb.b >= 0 ? "+" : ""}${gRgb.b - targetRgb.b}` : duelTr("Non inviato", "Not sent");
+          document.getElementById("duelResMeSwatch").style.background = myGuess ? rgbCss(myGuess) : "#18181b";
+          document.getElementById("duelResMePct").textContent = `${myAcc.toFixed(1)}%`;
+          document.getElementById("duelResMeHex").textContent = myGuess ? rgbHex(myGuess) : "—";
+          document.getElementById("duelResMeDelta").textContent = fmtDelta(myGuess);
+
+          document.getElementById("duelResOppLabel").textContent = oppName || duelTr("Avversario", "Opponent");
+          document.getElementById("duelResOppSwatch").style.background = oppGuess ? rgbCss(oppGuess) : "#18181b";
+          document.getElementById("duelResOppPct").textContent = `${oppAcc.toFixed(1)}%`;
+          document.getElementById("duelResOppHex").textContent = oppGuess ? rgbHex(oppGuess) : "—";
+          document.getElementById("duelResOppDelta").textContent = fmtDelta(oppGuess);
+
+          const meCard = document.getElementById("duelResMeCard");
+          const oppCard = document.getElementById("duelResOppCard");
+          const meTag = document.getElementById("duelResMeTag");
+          const oppTag = document.getElementById("duelResOppTag");
+          [meCard, oppCard].forEach((c) => c.classList.remove("is-winner", "is-draw"));
+          [meTag, oppTag].forEach((t) => t.classList.add("hidden"));
+          if (isDraw) {
+            meCard.classList.add("is-draw");
+            oppCard.classList.add("is-draw");
+          } else if (isWin) {
+            meCard.classList.add("is-winner");
+            meTag.textContent = duelTr("VINCE", "WIN");
+            meTag.classList.remove("hidden");
+          } else {
+            oppCard.classList.add("is-winner");
+            oppTag.textContent = duelTr("VINCE", "WIN");
+            oppTag.classList.remove("hidden");
+          }
+
+          const rematchBtn = document.getElementById("duelRematchBtn");
+          if (rematchBtn) rematchBtn.dataset.rematchUid = isFrom ? d.toUid : d.fromUid;
+
+          if (duelResultSfxPlayedForId !== d.id) {
+            duelResultSfxPlayedForId = d.id;
+            if (typeof window.playSfx === "function") {
+              if (myAcc === 100) window.playSfx("perfect");
+              else if (isWin || isDraw) window.playSfx("win");
+              else window.playSfx("miss");
+            }
+          }
+          return;
+        }
+
+        if (meStatusEl) meStatusEl.textContent = mySubmitted ? duelTr("Inviato!", "Locked!") : duelTr("In gioco", "Mixing");
+        if (oppStatusEl) oppStatusEl.textContent = oppSubmitted ? duelTr("Inviato!", "Locked!") : duelTr("Sta miscelando...", "Mixing...");
+
+        const startTick = () => {
+          stopDuelTimers();
+          const tick = () => {
+            if (!activeDuelData || activeDuelData.id !== d.id || activeDuelData.status !== "active") {
+              stopDuelTimers();
+              return;
+            }
+            const now = Date.now();
+            const memEnd = Number(activeDuelData.memorizeEndsAtMs || (now + DUEL_MEMORIZE_MS));
+            const guessEnd = Number(activeDuelData.guessEndsAtMs || (memEnd + DUEL_GUESS_MS));
+            if (now < memEnd) {
+              const rem = Math.max(0, memEnd - now);
+              hideAll();
+              if (memView) { memView.classList.remove("hidden"); memView.classList.add("flex"); }
+              document.getElementById("duelTargetSwatch").style.background = `rgb(${activeDuelData.targetR}, ${activeDuelData.targetG}, ${activeDuelData.targetB})`;
+              const txt = `${(rem / 1000).toFixed(1)}s`;
+              document.getElementById("duelMemorizeCountdown").textContent = txt;
+              if (hudTimer) hudTimer.textContent = txt;
+              if (hudPhase) hudPhase.textContent = duelTr("Memorizza", "Memorize");
+              if (timerFill) {
+                timerFill.style.width = `${(rem / DUEL_MEMORIZE_MS) * 100}%`;
+                timerFill.classList.remove("is-urgent");
+              }
+            } else {
+              const rem = Math.max(0, guessEnd - now);
+              const txt = `${(rem / 1000).toFixed(1)}s`;
+              if (hudTimer) hudTimer.textContent = txt;
+              if (hudPhase) hudPhase.textContent = duelTr("Sfida 60s", "60s Duel");
+              if (timerFill) {
+                timerFill.style.width = `${(rem / DUEL_GUESS_MS) * 100}%`;
+                timerFill.classList.toggle("is-urgent", rem <= 10000);
+              }
+              const mineDone = Boolean(isFrom ? activeDuelData.fromSubmitted : activeDuelData.toSubmitted);
+              if (mineDone) {
+                hideAll();
+                if (waitView) { waitView.classList.remove("hidden"); waitView.classList.add("flex"); }
+                document.getElementById("duelLockedSwatch").style.background = rgbCss(duelLocalGuess);
+                document.getElementById("duelWaitingMeta").textContent = `${rgbHex(duelLocalGuess)} · ${txt}`;
+                if (rem <= 0 && !duelFinalizeTimer) {
+                  duelFinalizeTimer = setTimeout(() => {
+                    duelFinalizeTimer = null;
+                    finalizeDuelIfExpired(d.id);
+                  }, DUEL_GRACE_MS + 100);
+                }
+              } else {
+                hideAll();
+                if (guessView) { guessView.classList.remove("hidden"); guessView.classList.add("flex"); }
+                updateDuelLivePreview();
+                if (rem <= 0 && duelAutoSubmittedForId !== d.id) {
+                  submitDuelGuess(d.id, true);
+                }
+              }
+            }
+          };
+          tick();
+          duelTickTimer = setInterval(tick, 100);
+        };
+        startTick();
+      }
+
+      function enterActiveDuel(d) {
+        if (!d) return;
+        const isNewMatch = activeDuelId !== d.id;
+        if (isNewMatch) {
+          duelLocalGuess = { r: 128, g: 128, b: 128 };
+          duelAutoSubmittedForId = null;
+          duelResultSfxPlayedForId = null;
+          const submitBtn = document.getElementById("duelSubmitBtn");
+          if (submitBtn) submitBtn.disabled = false;
+        }
+        activeDuelId = d.id;
+        activeDuelData = d;
+        if (typeof window.showPhase === "function") window.showPhase("phaseDuel");
+        renderDuelInviteToast();
+        renderActiveDuelArena(d);
+      }
+
+      function handleDuelsSnapshotChange(prevMap, nextSnap, isIncoming) {
+        const nextMap = new Map();
+        const prevActiveIds = new Set();
+        prevMap.forEach((v, k) => { if (v.status === "active") prevActiveIds.add(k); });
+
+        nextSnap.forEach((docSnap) => {
+          const d = { id: docSnap.id, ...(docSnap.data() || {}) };
+          nextMap.set(docSnap.id, d);
+
+          // Notify on genuinely new incoming invite
+          if (isIncoming && d.status === "pending" && d.toUid === currentCloudUser?.uid && !lastNotifiedDuelIds.has(d.id)) {
+            const createdMs = Number(d.createdAtMs || (d.createdAt?.toMillis ? d.createdAt.toMillis() : 0));
+            lastNotifiedDuelIds.add(d.id);
+            if (createdMs >= duelsListenersStartedAt - 15000 && typeof window.playSfx === "function") {
+              window.playSfx("invite");
+            }
+          }
+
+          // Auto-launch active duel for sender when friend accepts!
+          if (!isIncoming && d.status === "active" && !prevActiveIds.has(d.id) && activeDuelId !== d.id) {
+            const startedMs = Number(d.startedAtMs || 0);
+            if (startedMs >= duelsListenersStartedAt - 10000) {
+              if (typeof window.playSfx === "function") window.playSfx("play");
+              enterActiveDuel(d);
+            }
+          }
+
+          // Live update if currently inside this duel
+          if (activeDuelId === d.id) {
+            renderActiveDuelArena(d);
+          }
+        });
+
+        if (isIncoming) duelsIncomingMap = nextMap;
+        else duelsOutgoingMap = nextMap;
+
+        renderOnlineLobbyUI();
+      }
+
+      function stopDuelsListeners() {
+        if (unsubDuelsIn) { try { unsubDuelsIn(); } catch (e) {} unsubDuelsIn = null; }
+        if (unsubDuelsOut) { try { unsubDuelsOut(); } catch (e) {} unsubDuelsOut = null; }
+        stopDuelTimers();
+        duelsIncomingMap.clear();
+        duelsOutgoingMap.clear();
+        activeDuelId = null;
+        activeDuelData = null;
+        renderDuelInviteToast();
+      }
+
+      function startDuelsListeners(user) {
+        stopDuelsListeners();
+        if (!firebaseDb || !user || !onSnapshot || !query || !where) return;
+        duelsListenersStartedAt = Date.now();
+        try {
+          const qIn = query(collection(firebaseDb, "duels"), where("toUid", "==", user.uid));
+          const qOut = query(collection(firebaseDb, "duels"), where("fromUid", "==", user.uid));
+          unsubDuelsIn = onSnapshot(qIn, (snap) => handleDuelsSnapshotChange(duelsIncomingMap, snap, true), () => {});
+          unsubDuelsOut = onSnapshot(qOut, (snap) => handleDuelsSnapshotChange(duelsOutgoingMap, snap, false), () => {});
+        } catch (e) {}
+      }
+
+      function openOnlinePage() {
+        if (typeof closeRarityLegendModalIfOpen === "function") closeRarityLegendModalIfOpen();
+        renderOnlineLobbyUI();
+        if (typeof window.showPhase === "function") window.showPhase("phaseOnline");
+        if (currentCloudUser && typeof loadFriendsAndTradesData === "function") {
+          loadFriendsAndTradesData();
+        }
+      }
+
+      window.openOnlinePage = openOnlinePage;
+      window.renderOnlineUi = renderOnlineLobbyUI;
+      window.startDuelsListeners = startDuelsListeners;
+      window.stopDuelsListeners = stopDuelsListeners;
+      if (currentCloudUser) startDuelsListeners(currentCloudUser);
+
+      const dockOnlineBtnEl = document.getElementById("dockOnlineBtn");
+      if (dockOnlineBtnEl) dockOnlineBtnEl.addEventListener("click", openOnlinePage);
+      const hudOnlineRefreshBtnEl = document.getElementById("hudOnlineRefreshBtn");
+      if (hudOnlineRefreshBtnEl) {
+        hudOnlineRefreshBtnEl.addEventListener("click", () => {
+          if (currentCloudUser && typeof loadFriendsAndTradesData === "function") loadFriendsAndTradesData();
+          renderOnlineLobbyUI();
+        });
+      }
+      const onlineSignInBtnEl = document.getElementById("onlineSignInBtn");
+      if (onlineSignInBtnEl) onlineSignInBtnEl.addEventListener("click", () => document.getElementById("googleSignInBtn")?.click());
+      const onlineOpenFriendsBtnEl = document.getElementById("onlineOpenFriendsDrawerBtn");
+      if (onlineOpenFriendsBtnEl) {
+        onlineOpenFriendsBtnEl.addEventListener("click", () => {
+          document.getElementById("homeAccountBtn")?.click();
+          setTimeout(() => {
+            document.getElementById("friendsSoftCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 180);
+        });
+      }
+      const duelToastAcceptEl = document.getElementById("duelToastAcceptBtn");
+      if (duelToastAcceptEl) duelToastAcceptEl.addEventListener("click", () => { if (duelToastActiveId) acceptDuelInvite(duelToastActiveId); });
+      const duelToastDeclineEl = document.getElementById("duelToastDeclineBtn");
+      if (duelToastDeclineEl) duelToastDeclineEl.addEventListener("click", () => { if (duelToastActiveId) declineDuelInvite(duelToastActiveId); });
+      const duelHudExitBtnEl = document.getElementById("duelHudExitBtn");
+      if (duelHudExitBtnEl) {
+        duelHudExitBtnEl.addEventListener("click", () => {
+          stopDuelTimers();
+          activeDuelId = null;
+          activeDuelData = null;
+          openOnlinePage();
+        });
+      }
+      const duelBackOnlineBtnEl = document.getElementById("duelBackOnlineBtn");
+      if (duelBackOnlineBtnEl) {
+        duelBackOnlineBtnEl.addEventListener("click", () => {
+          stopDuelTimers();
+          activeDuelId = null;
+          activeDuelData = null;
+          openOnlinePage();
+        });
+      }
+      const duelRematchBtnEl = document.getElementById("duelRematchBtn");
+      if (duelRematchBtnEl) {
+        duelRematchBtnEl.addEventListener("click", async () => {
+          const oppUid = duelRematchBtnEl.dataset.rematchUid;
+          stopDuelTimers();
+          activeDuelId = null;
+          activeDuelData = null;
+          openOnlinePage();
+          if (oppUid) await sendDuelInvite(oppUid);
+        });
+      }
+      const duelSubmitBtnEl = document.getElementById("duelSubmitBtn");
+      if (duelSubmitBtnEl) duelSubmitBtnEl.addEventListener("click", () => { if (activeDuelId) submitDuelGuess(activeDuelId, false); });
+
+      ["R", "G", "B"].forEach((ch) => {
+        const key = ch.toLowerCase();
+        const range = document.getElementById(`duelRange${ch}`);
+        const num = document.getElementById(`duelNum${ch}`);
+        const apply = (raw) => {
+          let v = parseInt(raw, 10);
+          if (isNaN(v)) v = 0;
+          duelLocalGuess[key] = Math.max(0, Math.min(255, v));
+          updateDuelLivePreview();
+        };
+        if (range) range.addEventListener("input", () => apply(range.value));
+        if (num) {
+          num.addEventListener("input", () => { if (num.value !== "") apply(num.value); });
+          num.addEventListener("blur", () => apply(num.value));
+        }
+        document.querySelectorAll(`button[data-duel-step="${ch}"]`).forEach((btn) => {
+          const delta = Number(btn.dataset.duelDir) || 0;
+          let ht = null, hi = null;
+          const stop = () => { clearTimeout(ht); clearInterval(hi); };
+          const step = () => {
+            if (typeof window.playSfx === "function") window.playSfx("step");
+            apply(duelLocalGuess[key] + delta);
+          };
+          btn.addEventListener("pointerdown", (e) => {
+            if (e.button !== undefined && e.button !== 0) return;
+            e.preventDefault(); step(); stop();
+            ht = setTimeout(() => { hi = setInterval(step, 48); }, 340);
+          });
+          btn.addEventListener("pointerup", stop);
+          btn.addEventListener("pointerleave", stop);
+          btn.addEventListener("pointercancel", stop);
+        });
+      });
     });
   </script>
 
@@ -9653,6 +10637,12 @@
           // Clean soft double-tap pop
           _clickTick(ctx, 0, 2100, 0.011, 0.09, 1.9);
           _popKnock(ctx, 0, 330, 150, 0.034, 0.09);
+          break;
+        case "invite":
+          // Crisp notification double-pluck for incoming 1v1 challenge
+          _clickTick(ctx, 0, 3100, 0.01, 0.11, 2.5);
+          _glassPluck(ctx, 783.99, 0.01, 0.18, 0.08);
+          _glassPluck(ctx, 1046.5, 0.09, 0.24, 0.09);
           break;
         case "play":
           // Crisp double snap + clean start pluck
@@ -9902,7 +10892,6 @@
       "Sbloccato": "Unlocked",
       "Tocca per aprire la scheda completa del colore": "Tap to open full color card",
       "≥ 90% per sbloccare": "≥ 90% to unlock",
-      "⚡ Ottieni (Dev)": "⚡ Obtain (Dev)",
       "Tocca la carta per i dettagli ›": "Tap card for details ›",
       "Codice Esadecimale": "Hex Code",
       "Valori RGB": "RGB Values",
@@ -9910,7 +10899,6 @@
       "Grado Rarità": "Rarity Tier",
       "Apri Legenda Rarità": "Open Rarity Legend",
       "Spettro standard": "Standard spectrum",
-      "⚡ Sblocca Colore (Dev)": "⚡ Unlock Color (Dev)",
       "Colori": "Colors",
       "Livelli": "Tiers",
       "Chiudi legenda rarità": "Close rarity legend",
@@ -9942,28 +10930,7 @@
       "Impostazioni di Gioco": "Game Settings",
       "Lingua interfaccia": "Interface language",
       "Passa tra Italiano e Inglese": "Switch between Italian and English",
-      "Strumenti Sviluppatore Ufficiali": "Official Developer Tools",
-      "Visibili e attivi solo quando sei autenticato con il tuo account Google ufficiale": "Visible and active only when signed in with the official Google account",
-      "#FF00AA (sblocca o blocca colore)": "#FF00AA (unlock or lock color)",
-      "Sblocca HEX": "Unlock HEX",
-      "Blocca HEX": "Lock HEX",
-      "+24 Colori Test": "+24 Test Colors",
-      "+5 Streak Test": "+5 Test Streak",
-      "+1 Round 100%": "+1 100% Round",
-      "Controllo Fine Streak e Statistiche": "Fine Streak & Stats Controls",
-      "Streak Attuale": "Current Streak",
-      "Round Giocati": "Rounds Played",
-      "Perfetti 100%": "Perfect 100%",
-      "Media (0–100%)": "Average (0–100%)",
-      "es. 94.5": "e.g. 94.5",
-      "Record (0–100%)": "Best (0–100%)",
-      "es. 100": "e.g. 100",
-      "Azzera Streak": "Reset Streak",
       "Applica": "Apply",
-      "Missioni Dev (apri subito le Color Box)": "Dev Missions (open Color Boxes now)",
-      "Completa Giornaliere": "Complete Daily",
-      "Completa Settimanali": "Complete Weekly",
-      "Completa Tutte (Giornaliere + Settimanali)": "Complete All (Daily + Weekly)",
       "Tocca per scegliere il tuo colore preferito": "Tap to pick your favorite color",
       "Preferito": "Favorite",
       "Rimuovi colore preferito": "Remove favorite color",
@@ -10060,7 +11027,32 @@
       "Rarità Colore": "Color Rarity",
       "Fantastico!": "Awesome!",
       "Settori principali": "Main sections",
-      "Top Streak": "Top Streak"
+      "Top Streak": "Top Streak",
+      "Online": "Online",
+      "Online 1vs1": "Online 1v1",
+      "Modalità 1vs1 Online": "1v1 Online Mode",
+      "Duello 1vs1 Online": "1v1 Online Duel",
+      "Accedi con Google per sfidare i tuoi amici in duelli RGB da 60 secondi in tempo reale.": "Sign in with Google to challenge friends in real-time 60-second RGB duels.",
+      "5s per memorizzare · 60s per ricreare il colore · il più vicino vince": "5s to memorize · 60s to match the color · closest wins",
+      "Inviti ricevuti": "Incoming invites",
+      "In attesa di risposta": "Waiting for response",
+      "Sfida un amico": "Challenge a friend",
+      "Gestisci amici": "Manage friends",
+      "Ultime sfide": "Recent duels",
+      "Sfida 1vs1 in arrivo": "Incoming 1v1 challenge",
+      "Rifiuta": "Decline",
+      "Accetta": "Accept",
+      "Esci": "Exit",
+      "Memorizza questo colore": "Memorize this color",
+      "Tra pochi secondi partono i 60 secondi di sfida!": "The 60-second duel starts in a moment!",
+      "Invia colore": "Submit color",
+      "Risposta inviata!": "Answer locked!",
+      "In attesa del colore del tuo avversario...": "Waiting for your opponent's color...",
+      "Colore originale": "Original color",
+      "Torna all'Online": "Back to Online",
+      "Rivincita": "Rematch",
+      "Sfida 1vs1 completata": "1v1 duel completed",
+      "Aggiorna amici e sfide": "Refresh friends & duels"
     };
 
     const _origTextNodeMap = new WeakMap();
@@ -10223,6 +11215,7 @@
         openDropRatesModal();
       }
       if (typeof window.renderLeaderboard === "function") window.renderLeaderboard();
+      if (typeof window.renderOnlineUi === "function") window.renderOnlineUi();
       if (typeof updateCollectionCenterButton === "function") updateCollectionCenterButton();
     };
 
@@ -10573,112 +11566,6 @@
         renderVirtualShades();
       }
     }
-
-    // API Dev protetta: eseguibile solo quando il ruolo Dev è verificato lato server su Firebase
-    window.devSetColorUnlockedState = async (colorInt, shouldUnlock) => {
-      if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) {
-        return false;
-      }
-      if (!Number.isInteger(colorInt) || colorInt < 0 || colorInt >= 16777216) return false;
-      if (shouldUnlock) unlockedSet.add(colorInt);
-      else unlockedSet.delete(colorInt);
-      saveUnlockedColors();
-      refreshOpenCollectionViews();
-      if (currentDetailColorInt === colorInt) {
-        openColorDetailModal(colorInt, selectedLobbyBucketIdx);
-      }
-      return true;
-    };
-
-    window.devUnlockBatchColors = async (count = 24) => {
-      if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) {
-        return 0;
-      }
-      const targetCount = Math.max(1, Math.min(200, Number(count) || 24));
-      let added = 0;
-      let guard = 0;
-      while (added < targetCount && guard < targetCount * 30) {
-        guard++;
-        const candidate = Math.floor(Math.random() * 16777216);
-        if (!unlockedSet.has(candidate)) {
-          unlockedSet.add(candidate);
-          added++;
-        }
-      }
-      saveUnlockedColors();
-      refreshOpenCollectionViews();
-      return added;
-    };
-
-    window.devAdjustStats = async ({ streakDelta = 0, perfectDelta = 0, score = null } = {}) => {
-      if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) {
-        return false;
-      }
-      if (streakDelta) {
-        currentStreak = Math.max(0, currentStreak + Number(streakDelta));
-        if (currentStreak > bestStreak) bestStreak = currentStreak;
-      }
-      if (perfectDelta) {
-        perfectCount = Math.max(0, perfectCount + Number(perfectDelta));
-        rounds += Math.abs(Number(perfectDelta));
-        totalScore += 100 * Math.abs(Number(perfectDelta));
-        if (bestScore === null || bestScore < 100) bestScore = 100;
-      }
-      if (typeof score === "number" && !Number.isNaN(score)) {
-        const clamped = Math.max(0, Math.min(100, score));
-        rounds += 1;
-        totalScore += clamped;
-        if (bestScore === null || clamped > bestScore) bestScore = clamped;
-      }
-      persistLocalStatsNow();
-      updatePlayerStatsUI();
-      if (typeof window.syncGameProgressToCloud === "function") {
-        await window.syncGameProgressToCloud();
-      }
-      return true;
-    };
-
-    window.devSetExactStats = async (patch = {}) => {
-      if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) {
-        return false;
-      }
-      if (Number.isFinite(patch.currentStreak)) {
-        currentStreak = Math.max(0, Math.floor(patch.currentStreak));
-        if (currentStreak > bestStreak && !Number.isFinite(patch.bestStreak)) {
-          bestStreak = currentStreak;
-        }
-      }
-      if (Number.isFinite(patch.bestStreak)) {
-        bestStreak = Math.max(0, Math.floor(patch.bestStreak));
-      }
-      if (Number.isFinite(patch.rounds)) {
-        rounds = Math.max(0, Math.floor(patch.rounds));
-        if (rounds === 0) {
-          totalScore = 0;
-        } else if (Number.isFinite(patch.avgAccuracy)) {
-          totalScore = Math.max(0, Math.min(100, patch.avgAccuracy)) * rounds;
-        } else {
-          const prevAvg = rounds > 0 ? (totalScore / Math.max(1, rounds)) : 0;
-          totalScore = Math.max(0, prevAvg * rounds);
-        }
-      } else if (Number.isFinite(patch.avgAccuracy)) {
-        const clampedAvg = Math.max(0, Math.min(100, patch.avgAccuracy));
-        if (rounds <= 0) rounds = 1;
-        totalScore = clampedAvg * rounds;
-      }
-      if (Number.isFinite(patch.perfectCount)) {
-        perfectCount = Math.max(0, Math.floor(patch.perfectCount));
-      }
-      if (Number.isFinite(patch.bestScore)) {
-        bestScore = Math.max(0, Math.min(100, Number(patch.bestScore)));
-      }
-      persistLocalStatsNow();
-      updatePlayerStatsUI();
-      if (typeof window.syncGameProgressToCloud === "function") {
-        await window.syncGameProgressToCloud();
-      }
-      return true;
-    };
 
     window.getGameStatsSnapshot = () => ({
       rounds,
@@ -11259,7 +12146,6 @@
       const hsl = rgbToHslValues(r, g, b);
       const isUnlocked = unlockedSet.has(colorInt);
       const rarity = getColorRarity(r, g, b);
-      const isDev = typeof window.isOfficialDevAccount === "function" && window.isOfficialDevAccount();
       const lum = 0.2126 * (r / 255) + 0.7152 * (g / 255) + 0.0722 * (b / 255);
       const contrastColor = lum > 0.56 ? "#09090d" : "#ffffff";
 
@@ -11273,7 +12159,6 @@
       const lobbyVeil = document.getElementById("lobbyLockedVeil");
       const lobbyRgbText = document.getElementById("lobbyRgbText");
       const lobbyHslText = document.getElementById("lobbyHslText");
-      const lobbyDevObtainBtn = document.getElementById("lobbyDevObtainBtn");
 
       if (lobbyPane) lobbyPane.style.background = `radial-gradient(circle at 50% 42%, rgba(${r}, ${g}, ${b}, 0.28) 0%, rgba(10, 10, 15, 0.94) 76%)`;
       if (lobbyCard) {
@@ -11296,11 +12181,6 @@
       if (lobbyVeil) {
         if (isUnlocked) lobbyVeil.classList.add("hidden");
         else lobbyVeil.classList.remove("hidden");
-      }
-      if (lobbyDevObtainBtn) {
-        const showObtainBtn = Boolean(isDev && !isUnlocked);
-        lobbyDevObtainBtn.classList.toggle("hidden", !showObtainBtn);
-        lobbyDevObtainBtn.classList.toggle("flex", showObtainBtn);
       }
       if (lobbyRgbText) lobbyRgbText.textContent = `${r}, ${g}, ${b}`;
       if (lobbyHslText) lobbyHslText.textContent = `${Math.round(hsl.h)}°, ${Math.round(hsl.s * 100)}%, ${Math.round(hsl.l * 100)}%`;
@@ -11505,7 +12385,6 @@
       const fam = COLOR_FAMILIES.find((f) => f.id === famId) || COLOR_FAMILIES[0];
       const isUnlocked = unlockedSet.has(colorInt);
       const rarity = getColorRarity(r, g, b);
-      const isDev = typeof window.isOfficialDevAccount === "function" && window.isOfficialDevAccount();
       const modal = document.getElementById("colorDetailModal");
       const swatchBox = document.getElementById("detailSwatchBox");
       const detailShadowBase = document.getElementById("detailSwatchShadowBase");
@@ -11516,7 +12395,6 @@
       const rarityBadge = document.getElementById("detailRarityBadge");
       const rarityTitleEl = document.getElementById("detailRarityTitle");
       const rarityDropDescEl = document.getElementById("detailRarityDropDesc");
-      const tempUnlockBtn = document.getElementById("tempToggleUnlockBtn");
       const hexVal = document.getElementById("detailHexVal");
       const rgbVal = document.getElementById("detailRgbVal");
       const rVal = document.getElementById("detailRVal");
@@ -11544,19 +12422,12 @@
       const cardBorder = `rgba(${r}, ${g}, ${b}, 0.42)`;
       [hexCard, rgbCard, metaCard, rarityInfoCard].forEach((card) => { if (card) { card.style.background = cardBg; card.style.borderColor = cardBorder; } });
 
-      if (tempUnlockBtn) {
-        tempUnlockBtn.classList.toggle("hidden", !isDev);
-        tempUnlockBtn.classList.toggle("flex", isDev);
-      }
-
       if (isUnlocked) {
         if (lockedVeil) lockedVeil.classList.add("hidden");
         if (statusBadge) { statusBadge.textContent = tr("Sbloccato", "Unlocked"); statusBadge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-300 border border-emerald-400/35"; }
-        if (tempUnlockBtn) { tempUnlockBtn.innerHTML = `<span>${tr("🔒 Blocca di nuovo (Dev)", "🔒 Lock again (Dev)")}</span>`; tempUnlockBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/15 text-zinc-200 border border-white/20 active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"; }
       } else {
         if (lockedVeil) lockedVeil.classList.remove("hidden");
         if (statusBadge) { statusBadge.textContent = tr("Bloccato", "Locked"); statusBadge.className = "glass-pill px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-bold uppercase tracking-wider text-zinc-300"; }
-        if (tempUnlockBtn) { tempUnlockBtn.innerHTML = `<span>${tr("⚡ Sblocca Colore (Dev)", "⚡ Unlock Color (Dev)")}</span>`; tempUnlockBtn.className = "mt-1 w-full py-2.5 px-3 rounded-xl font-mono-code text-xs font-extrabold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-black shadow-[0_8px_20px_rgba(251,191,36,0.35)] active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"; }
       }
 
       if (hexVal) hexVal.textContent = hex;
@@ -11914,7 +12785,7 @@
       const iconRect = iconEl.getBoundingClientRect();
       if (dockRect.width === 0 || iconRect.width === 0) return;
 
-      const indW = Math.min(Math.max(iconRect.width + 24, 68), btnRect.width - 6);
+      const indW = Math.min(Math.max(iconRect.width + 16, 52), Math.max(40, btnRect.width - 4));
       const indH = iconRect.height;
       const indX = (iconRect.left + iconRect.width / 2 - dockRect.left) - indW / 2;
       const indY = iconRect.top - dockRect.top;
@@ -11937,6 +12808,8 @@
       if (phaseId === "phaseStart") mode = "home";
       else if (phaseId === "phaseCollection" && !isInsideFamily) mode = "collection";
       else if (phaseId === "phaseLeaderboard") mode = "leaderboard";
+      else if (phaseId === "phaseOnline") mode = "online";
+      else if (phaseId === "phaseDuel") mode = "duel";
       else if (phaseId === "phaseMissions") mode = "missions";
       else if (phaseId === "phaseMemorize" || phaseId === "phaseGuess" || phaseId === "phaseResult") mode = "game";
       const showHud = mode !== null;
@@ -11953,10 +12826,11 @@
     function syncSharedSectorDock(phaseId, isInsideFamily = false, immediateIndicator = false) {
       const dock = document.getElementById("sharedSectorDock");
       const lbBtn = document.getElementById("dockLeaderboardBtn");
+      const onlineBtn = document.getElementById("dockOnlineBtn");
       const missionsBtn = document.getElementById("dockMissionsBtn");
       const homeBtn = document.getElementById("dockHomeBtn");
       const colBtn = document.getElementById("openCollectionBtn");
-      const showDock = (phaseId === "phaseStart") || (phaseId === "phaseCollection" && !isInsideFamily) || (phaseId === "phaseLeaderboard") || (phaseId === "phaseMissions");
+      const showDock = (phaseId === "phaseStart") || (phaseId === "phaseCollection" && !isInsideFamily) || (phaseId === "phaseLeaderboard") || (phaseId === "phaseOnline") || (phaseId === "phaseMissions");
       if (dock) {
         dock.classList.toggle("dock-is-hidden", !showDock);
         dock.setAttribute("aria-hidden", String(!showDock));
@@ -11966,6 +12840,12 @@
         lbBtn.classList.toggle("is-active", isLb);
         if (isLb) lbBtn.setAttribute("aria-current", "page");
         else lbBtn.removeAttribute("aria-current");
+      }
+      if (onlineBtn) {
+        const isOn = phaseId === "phaseOnline";
+        onlineBtn.classList.toggle("is-active", isOn);
+        if (isOn) onlineBtn.setAttribute("aria-current", "page");
+        else onlineBtn.removeAttribute("aria-current");
       }
       if (missionsBtn) {
         const isMis = phaseId === "phaseMissions";
@@ -11994,7 +12874,7 @@
     function showPhase(phaseId) {
       const prevPhaseId = currentVisiblePhaseId;
       currentVisiblePhaseId = phaseId;
-      if (prevPhaseId && prevPhaseId !== phaseId && (phaseId === "phaseLobby" || phaseId === "phaseCollection" || phaseId === "phaseLeaderboard" || phaseId === "phaseMissions")) {
+      if (prevPhaseId && prevPhaseId !== phaseId && (phaseId === "phaseLobby" || phaseId === "phaseCollection" || phaseId === "phaseLeaderboard" || phaseId === "phaseOnline" || phaseId === "phaseMissions")) {
         playSfx("nav");
       }
       clearVictoryCelebration();
@@ -13312,26 +14192,6 @@
     }
 
     window.getDailyMissionsSnapshot = () => ensureDailyMissionsState();
-    window.devCompleteMissions = (scope = "all") => {
-      if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) return false;
-      const st = ensureDailyMissionsState();
-      if (scope === "daily" || scope === "all") {
-        st.daily.rounds = Math.max(st.daily.rounds, 50);
-        st.daily.wins = Math.max(st.daily.wins, 50);
-        st.daily.bestStreak = Math.max(st.daily.bestStreak, 10);
-        st.daily.claimed = {};
-      }
-      if (scope === "weekly" || scope === "all") {
-        st.weekly.rounds = Math.max(st.weekly.rounds, 250);
-        st.weekly.wins = Math.max(st.weekly.wins, 100);
-        st.weekly.bestStreak = Math.max(st.weekly.bestStreak, 20);
-        st.weekly.elite = Math.max(st.weekly.elite || 0, 5);
-        st.weekly.claimed = {};
-      }
-      saveMissionsState();
-      renderDailyMissionsUI();
-      return true;
-    };
 
     initAll16MillionBuckets();
     loadUnlockedColors();
@@ -13484,18 +14344,6 @@
       });
     }
 
-    const lobbyDevObtainBtn = document.getElementById("lobbyDevObtainBtn");
-    if (lobbyDevObtainBtn) {
-      lobbyDevObtainBtn.addEventListener("click", async (e) => {
-        e.stopPropagation();
-        if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) return;
-        if (!Number.isInteger(selectedLobbyColorInt)) return;
-        if (typeof window.devSetColorUnlockedState === "function") {
-          await window.devSetColorUnlockedState(selectedLobbyColorInt, true);
-        }
-      });
-    }
-
     const newlyUnlockedNextBtn = document.getElementById("newlyUnlockedNextBtn");
     if (newlyUnlockedNextBtn) {
       newlyUnlockedNextBtn.addEventListener("click", () => {
@@ -13591,15 +14439,6 @@
       lobby3dCardEl.addEventListener("click", () => openColorDetailModal(selectedLobbyColorInt, selectedLobbyBucketIdx));
       lobby3dCardEl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openColorDetailModal(selectedLobbyColorInt, selectedLobbyBucketIdx); } });
     }
-
-    document.getElementById("tempToggleUnlockBtn").addEventListener("click", async () => {
-      if (typeof window.isOfficialDevAccount !== "function" || !window.isOfficialDevAccount()) return;
-      if (currentDetailColorInt === null) return;
-      const shouldUnlock = !unlockedSet.has(currentDetailColorInt);
-      if (typeof window.devSetColorUnlockedState === "function") {
-        await window.devSetColorUnlockedState(currentDetailColorInt, shouldUnlock);
-      }
-    });
 
     const returnToMainMenu = () => {
       clearInterval(timerInterval);
