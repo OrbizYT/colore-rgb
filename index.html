@@ -8017,6 +8017,149 @@
 
         getRedirectResult(firebaseAuth).catch(() => {});
 
+        let unsubColorGifts = null;
+        const processingGiftIds = new Set();
+
+        function parseSingleGiftColor(raw) {
+          if (typeof raw === "number" && Number.isInteger(raw) && raw >= 0 && raw < 16777216) {
+            return raw;
+          }
+          if (typeof raw !== "string") return null;
+          const s = raw.trim();
+          if (!s) return null;
+          if (/^#?[0-9a-fA-F]{6}$/.test(s)) {
+            return parseInt(s.replace(/^#/, ""), 16);
+          }
+          if (/^#?[0-9a-fA-F]{3}$/.test(s)) {
+            const h = s.replace(/^#/, "");
+            return parseInt(h[0] + h[0] + h[1] + h[1] + h[2] + h[2], 16);
+          }
+          if (/^\d{1,8}$/.test(s)) {
+            const n = parseInt(s, 10);
+            if (Number.isInteger(n) && n >= 0 && n < 16777216) return n;
+          }
+          return null;
+        }
+
+        function parseGiftColorList(raw) {
+          const out = [];
+          if (raw === undefined || raw === null) return out;
+          if (Array.isArray(raw)) {
+            for (const item of raw) {
+              const parsed = parseSingleGiftColor(item);
+              if (parsed !== null) out.push(parsed);
+            }
+          } else if (typeof raw === "string") {
+            const parts = raw.split(/[\s,;]+/).filter(Boolean);
+            for (const part of parts) {
+              const parsed = parseSingleGiftColor(part);
+              if (parsed !== null) out.push(parsed);
+            }
+          } else {
+            const parsed = parseSingleGiftColor(raw);
+            if (parsed !== null) out.push(parsed);
+          }
+          return out;
+        }
+
+        function stopColorGiftsListener() {
+          if (typeof unsubColorGifts === "function") {
+            try { unsubColorGifts(); } catch (e) {}
+            unsubColorGifts = null;
+          }
+          processingGiftIds.clear();
+        }
+
+        async function processIncomingColorGift(giftDoc) {
+          if (!firebaseDb || !currentCloudUser || !giftDoc) return;
+          const giftId = giftDoc.id;
+          if (processingGiftIds.has(giftId)) return;
+          const data = giftDoc.data() || {};
+          if (data.toUid !== currentCloudUser.uid) return;
+
+          const toAddSet = new Set([
+            ...parseGiftColorList(data.hex),
+            ...parseGiftColorList(data.colors),
+            ...parseGiftColorList(data.colorInt)
+          ]);
+          const toRemoveSet = new Set([
+            ...parseGiftColorList(data.removeHex),
+            ...parseGiftColorList(data.remove),
+            ...parseGiftColorList(data.removeColorInt)
+          ]);
+
+          const randomCountRaw = Number(data.random);
+          if (Number.isFinite(randomCountRaw) && randomCountRaw > 0) {
+            const count = Math.min(200, Math.floor(randomCountRaw));
+            const existing = new Set(
+              typeof window.getGameStatsSnapshot === "function"
+                ? (window.getGameStatsSnapshot().unlockedColors || [])
+                : []
+            );
+            let added = 0;
+            let guard = 0;
+            while (added < count && guard < count * 30) {
+              guard++;
+              const candidate = Math.floor(Math.random() * 16777216);
+              if (!existing.has(candidate) && !toAddSet.has(candidate)) {
+                toAddSet.add(candidate);
+                added++;
+              }
+            }
+          }
+
+          if (toAddSet.size === 0 && toRemoveSet.size === 0) return;
+          if (typeof window.applyTradeColorsToLocalCollection !== "function") return;
+
+          processingGiftIds.add(giftId);
+          try {
+            for (const c of toAddSet) {
+              window.applyTradeColorsToLocalCollection(c, null, "gift");
+            }
+            for (const c of toRemoveSet) {
+              window.applyTradeColorsToLocalCollection(null, c, "gift");
+            }
+            await syncProgressToCloud();
+
+            const clearPatch = {};
+            if (data.hex !== undefined && String(data.hex).trim() !== "") clearPatch.hex = "";
+            if (Array.isArray(data.colors) && data.colors.length > 0) clearPatch.colors = [];
+            if (data.colorInt !== undefined && data.colorInt !== null) clearPatch.colorInt = null;
+            if (Number.isFinite(Number(data.random)) && Number(data.random) > 0) clearPatch.random = 0;
+            if (data.removeHex !== undefined && String(data.removeHex).trim() !== "") clearPatch.removeHex = "";
+            if (Array.isArray(data.remove) && data.remove.length > 0) clearPatch.remove = [];
+            if (data.removeColorInt !== undefined && data.removeColorInt !== null) clearPatch.removeColorInt = null;
+            if (Object.keys(clearPatch).length > 0) {
+              try {
+                await setDoc(doc(firebaseDb, "colorGifts", giftId), clearPatch, { merge: true });
+              } catch (e) {}
+            }
+
+            if (toAddSet.size > 0) {
+              const duelPhase = document.getElementById("phaseDuel");
+              const inDuel = duelPhase && !duelPhase.classList.contains("hidden");
+              if (!inDuel && typeof window.openPendingShowcaseIfReady === "function") {
+                window.openPendingShowcaseIfReady();
+              }
+            }
+          } finally {
+            processingGiftIds.delete(giftId);
+          }
+        }
+
+        function startColorGiftsListener(user) {
+          stopColorGiftsListener();
+          if (!firebaseDb || !user || !onSnapshot || !query || !where) return;
+          try {
+            const qGifts = query(collection(firebaseDb, "colorGifts"), where("toUid", "==", user.uid));
+            unsubColorGifts = onSnapshot(qGifts, (snap) => {
+              snap.docs.forEach((giftDoc) => {
+                processIncomingColorGift(giftDoc);
+              });
+            }, () => {});
+          } catch (e) {}
+        }
+
         onAuthStateChanged(firebaseAuth, async (user) => {
           currentCloudUser = user || null;
           window.currentFirebaseUser = currentCloudUser;
@@ -8024,9 +8167,11 @@
           if (user) {
             if (typeof window.startDuelsListeners === "function") window.startDuelsListeners(user);
             await pullAndMergeCloudData(user);
+            startColorGiftsListener(user);
             fetchGlobalLeaderboardData();
             if (typeof window.renderOnlineUi === "function") window.renderOnlineUi();
           } else {
+            stopColorGiftsListener();
             if (typeof window.stopDuelsListeners === "function") window.stopDuelsListeners();
             fetchGlobalLeaderboardData();
             if (typeof window.renderOnlineUi === "function") window.renderOnlineUi();
@@ -11669,14 +11814,23 @@
       const enterBtn = document.getElementById("newlyUnlockedEnterInventoryBtn");
 
       const isTrade = item.source === "trade";
+      const isGift = item.source === "gift";
       const rLoc = rarityLoc(rarity);
       const fLoc = famLoc(famObj);
-      if (isTrade && typeof window.playSfx === "function") window.playSfx("trade");
+      if ((isTrade || isGift) && typeof window.playSfx === "function") window.playSfx("trade");
       if (sourceBadge) {
-        sourceBadge.textContent = isTrade ? tr("Nuovo Colore da Scambio", "New Color from Trade") : tr("Nuovo Colore Sbloccato", "New Color Unlocked");
+        sourceBadge.textContent = isGift
+          ? tr("Regalo Ricevuto", "Gift Received")
+          : isTrade
+            ? tr("Nuovo Colore da Scambio", "New Color from Trade")
+            : tr("Nuovo Colore Sbloccato", "New Color Unlocked");
       }
       if (originTag) {
-        originTag.textContent = isTrade ? tr("Scambio", "Trade") : tr("Partita", "Match");
+        originTag.textContent = isGift
+          ? tr("Regalo", "Gift")
+          : isTrade
+            ? tr("Scambio", "Trade")
+            : tr("Partita", "Match");
       }
       if (counterBadge) {
         counterBadge.textContent = `${activeShowcaseIndex + 1} / ${pendingShowcaseQueue.length}`;
@@ -11746,6 +11900,8 @@
       });
       return true;
     }
+
+    window.openPendingShowcaseIfReady = openNewlyUnlockedShowcaseIfNeeded;
 
     function dismissNewlyUnlockedShowcase() {
       const overlay = document.getElementById("newlyUnlockedShowcaseOverlay");
