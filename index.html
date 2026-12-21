@@ -3980,13 +3980,218 @@
     .online-points-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
+      gap: 6px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.26) 0%, rgba(88, 28, 135, 0.32) 100%);
-      border: 1px solid rgba(192, 132, 252, 0.55);
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      color: #f3e8ff;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.34) 0%, rgba(109, 40, 217, 0.36) 55%, rgba(59, 7, 100, 0.45) 100%);
+      border: 1px solid rgba(216, 180, 254, 0.65);
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      color: #faf5ff;
+    }
+    .online-bolt-icon {
+      filter: drop-shadow(0 0 7px rgba(192, 132, 252, 0.95));
+      flex-shrink: 0;
+    }
+    .online-arena-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      border: 1px solid rgba(192, 132, 252, 0.34);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(168, 85, 247, 0.3) 0%, rgba(168, 85, 247, 0) 56%),
+        radial-gradient(circle at 92% 18%, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 54%),
+        radial-gradient(circle at 50% 100%, rgba(52, 211, 153, 0.12) 0%, rgba(0, 0, 0, 0) 60%),
+        linear-gradient(155deg, rgba(22, 18, 38, 0.96) 0%, rgba(9, 9, 15, 0.96) 100%);
+      box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.92), 0 0 36px -14px rgba(168, 85, 247, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .online-arena-hero::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(192, 132, 252, 0.11) 60deg, transparent 140deg, rgba(56, 189, 248, 0.08) 220deg, transparent 300deg);
+      animation: boxRaysSpin 18s linear infinite;
+      pointer-events: none;
+    }
+    .online-bolt-vault {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(216, 180, 254, 0.4);
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.28) 0%, rgba(28, 12, 54, 0.65) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px -12px rgba(168, 85, 247, 0.55);
+    }
+    .online-shop-cta-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #c084fc 0%, #9333ea 52%, #6366f1 100%);
+      border: 1px solid rgba(243, 232, 255, 0.65);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 26px -10px rgba(147, 51, 234, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), filter 0.2s ease;
+    }
+    .online-shop-cta-btn:hover { filter: brightness(1.08); }
+    .online-shop-cta-btn:active { transform: scale(0.96); }
+    .online-shop-cta-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%);
+      transform: translateX(-110%);
+      animation: shopBtnSheen 4.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shopBtnSheen {
+      0%, 62% { transform: translateX(-110%); }
+      100% { transform: translateX(115%); }
+    }
+    .online-stat-tile {
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(8, 8, 14, 0.72) 100%);
+      padding: 8px 10px;
+      text-align: center;
+    }
+    /* Shop Bundle & Rarity Box Cards */
+    .shop-bundle-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      border: 1.5px solid rgba(250, 204, 21, 0.65);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(250, 204, 21, 0.22) 0%, rgba(250, 204, 21, 0) 52%),
+        radial-gradient(circle at 88% 12%, rgba(244, 63, 94, 0.26) 0%, rgba(244, 63, 94, 0) 54%),
+        radial-gradient(circle at 50% 100%, rgba(168, 85, 247, 0.28) 0%, rgba(168, 85, 247, 0) 60%),
+        linear-gradient(155deg, rgba(24, 16, 38, 0.96) 0%, rgba(10, 10, 16, 0.97) 100%);
+      box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.95), 0 0 38px -12px rgba(250, 204, 21, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .shop-bundle-card::before {
+      content: "";
+      position: absolute;
+      inset: -35%;
+      background: linear-gradient(120deg, transparent 36%, rgba(255, 255, 255, 0.14) 48%, rgba(250, 204, 21, 0.16) 52%, transparent 64%);
+      animation: favCardHoloShimmer 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .shop-box-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid var(--shop-border, rgba(255, 255, 255, 0.18));
+      background:
+        radial-gradient(circle at 50% 18%, var(--shop-glow, rgba(192, 132, 252, 0.26)) 0%, rgba(0, 0, 0, 0) 62%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(9, 9, 15, 0.95) 100%);
+      box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.92), 0 0 22px -12px var(--shop-glow, rgba(192, 132, 252, 0.35)), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .shop-box-card:hover { transform: translateY(-2px); }
+    .shop-box-card.is-soldout {
+      opacity: 0.62;
+      filter: grayscale(0.35);
+    }
+    .shop-box-art-wrap {
+      animation: boxCardFloat 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65));
+    }
+    @keyframes boxCardFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .shop-buy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 12px;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.92) 0%, rgba(109, 40, 217, 0.95) 100%);
+      border: 1px solid rgba(233, 213, 255, 0.5);
+      box-shadow: 0 8px 20px -8px rgba(147, 51, 234, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-spring), filter 0.18s ease, opacity 0.18s ease;
+    }
+    .shop-buy-btn:hover:not(:disabled) { filter: brightness(1.1); }
+    .shop-buy-btn:active:not(:disabled) { transform: scale(0.96); }
+    .shop-buy-btn:disabled {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: rgba(212, 212, 216, 0.6);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .shop-buy-btn--gold {
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 52%, #d97706 100%);
+      border-color: rgba(254, 249, 195, 0.85);
+      color: #09090d;
+      box-shadow: 0 10px 26px -8px rgba(245, 158, 11, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    /* Enhanced Color Box Modal rarity styling */
+    #colorBoxModal[data-tier="epic"] .color-box-3d {
+      border-color: rgba(233, 213, 255, 0.95);
+      box-shadow: 0 28px 54px -10px rgba(0,0,0,0.95), 0 0 58px -2px rgba(192,132,252,0.75), inset 0 2px 16px rgba(255,255,255,0.75), inset 0 -16px 28px rgba(46,16,101,0.62);
+    }
+    #colorBoxModal[data-tier="legendary"] .color-box-3d {
+      border-color: rgba(254, 249, 195, 0.98);
+      box-shadow: 0 28px 58px -10px rgba(0,0,0,0.95), 0 0 68px 2px rgba(250,204,21,0.82), inset 0 2px 18px rgba(255,255,255,0.85), inset 0 -16px 28px rgba(120,53,15,0.6);
+    }
+    #colorBoxModal[data-tier="mythic"] .color-box-3d {
+      border-color: rgba(254, 205, 211, 0.98);
+      box-shadow: 0 28px 60px -10px rgba(0,0,0,0.95), 0 0 74px 2px rgba(244,63,94,0.86), inset 0 2px 18px rgba(255,255,255,0.8), inset 0 -18px 30px rgba(136,19,55,0.7);
+    }
+    #colorBoxModal[data-tier="unique"] .color-box-3d {
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0) 45%),
+        linear-gradient(135deg, #f472b6 0%, #c084fc 28%, #38bdf8 56%, #34d399 78%, #facc15 100%);
+      background-size: 200% 200%;
+      animation: boxUniqueShift 3.8s ease-in-out infinite;
+      border-color: #ffffff;
+      box-shadow: 0 28px 64px -8px rgba(0,0,0,0.95), 0 0 82px 4px rgba(232,121,249,0.72), 0 0 42px rgba(56,189,248,0.62), inset 0 2px 20px rgba(255,255,255,0.9);
+    }
+    @keyframes boxUniqueShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .duel-mem-stage-card {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 220px;
+      max-height: 440px;
+      border-radius: 28px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      overflow: hidden;
+      box-shadow: 0 28px 62px -12px rgba(0, 0, 0, 0.92), inset 0 1px 1px rgba(255, 255, 255, 0.36), inset 0 -18px 40px rgba(0, 0, 0, 0.18);
+      transition: box-shadow 0.25s ease;
+    }
+    .duel-mem-stage-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 36%, rgba(0, 0, 0, 0.08) 100%);
+      pointer-events: none;
+    }
+    #duelMemTimerFill {
+      background: var(--lobby-accent-grad);
+      background-size: 220% 100%;
+      animation: vibrantRainbowFlow 4s linear infinite;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
     }
     .duel-lobby-play-wrap {
       position: relative;
@@ -6098,27 +6303,71 @@
 
         <!-- Contenuto principale loggato -->
         <div id="onlineMainContent" class="flex flex-col gap-3">
-          <!-- Hero compatto regole + Punti Online -->
-          <div class="duel-panel px-4 py-3.5 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <h2 id="onlineHeroTitle" class="text-base font-black text-white leading-tight truncate">Duello 1vs1 Online</h2>
-              <p id="onlineHeroSub" class="text-[11px] text-zinc-400 mt-0.5 leading-snug">5s per memorizzare · 60s per ricreare il colore · il più vicino vince</p>
-            </div>
-            <div class="flex flex-col items-end gap-1.5 shrink-0">
-              <div class="online-points-pill" title="Punti Online">
-                <svg class="w-3.5 h-3.5 text-purple-300 drop-shadow-[0_0_6px_rgba(192,132,252,0.9)]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" />
-                </svg>
-                <span id="onlinePointsValue" class="font-mono-code text-xs font-black tabular-nums">0</span>
+          <!-- Hero Arena Online + Punti Fulmine Viola + Pulsante Negozio -->
+          <div class="online-arena-hero p-4 flex flex-col gap-3">
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 font-mono-code text-[9.5px] font-black uppercase tracking-wider text-purple-200 mb-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.95)]"></span>
+                  <span>Arena 1vs1</span>
+                </div>
+                <h2 id="onlineHeroTitle" class="text-xl font-black text-white leading-tight tracking-tight truncate">Duello 1vs1 Online</h2>
+                <p id="onlineHeroSub" class="text-[11px] text-zinc-300/85 mt-0.5 leading-snug">5s per memorizzare · 60s per ricreare · il più vicino vince</p>
               </div>
-              <div id="onlineWldSummary" class="font-mono-code text-[10px] font-bold text-zinc-300 tabular-nums whitespace-nowrap">0V · 0S · 0P</div>
+              <div class="w-11 h-11 rounded-2xl bg-purple-500/20 border border-purple-300/45 flex items-center justify-center shrink-0 shadow-[0_0_24px_rgba(168,85,247,0.38)]">
+                <svg class="w-6 h-6 text-purple-200" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Cassaforte Punti Fulmine + Bottone Negozio -->
+            <div class="relative z-10 online-bolt-vault">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-400 via-violet-600 to-indigo-700 border border-purple-200/70 flex items-center justify-center shrink-0 shadow-[0_0_22px_rgba(168,85,247,0.75)]">
+                  <svg class="w-5 h-5 text-white online-bolt-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div id="onlinePointsLabel" class="font-mono-code text-[9px] font-bold uppercase tracking-widest text-purple-200/80">Punti Fulmine</div>
+                  <div id="onlinePointsValue" class="font-mono-code text-xl font-black text-white leading-none tabular-nums mt-0.5">0</div>
+                </div>
+              </div>
+              <button type="button" id="onlineOpenShopBtn" class="online-shop-cta-btn shrink-0">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 7h12l1 12H5L6 7z" />
+                  <path d="M9 7a3 3 0 016 0" />
+                </svg>
+                <span id="onlineOpenShopLabel">Negozio</span>
+                <span id="onlineShopBadgeDot" class="hidden w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.95)]" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <!-- Riga statistiche veloci -->
+            <div class="relative z-10 grid grid-cols-3 gap-2">
+              <div class="online-stat-tile">
+                <div id="onlineStatRecordLabel" class="font-mono-code text-[8.5px] font-bold uppercase tracking-wider text-zinc-400">Bilancio</div>
+                <div id="onlineWldSummary" class="font-mono-code text-xs font-black text-white tabular-nums mt-0.5 whitespace-nowrap">0V · 0S · 0P</div>
+              </div>
+              <div class="online-stat-tile">
+                <div id="onlineStatStreakLabel" class="font-mono-code text-[8.5px] font-bold uppercase tracking-wider text-zinc-400">Streak</div>
+                <div id="onlineStreakSummary" class="font-mono-code text-xs font-black text-purple-200 tabular-nums mt-0.5">0 ⚡</div>
+              </div>
+              <div class="online-stat-tile">
+                <div id="onlineStatOnlineLabel" class="font-mono-code text-[8.5px] font-bold uppercase tracking-wider text-zinc-400">Online</div>
+                <div id="onlineFriendsCountSummary" class="font-mono-code text-xs font-black text-emerald-300 tabular-nums mt-0.5 flex items-center justify-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span>
+                  <span>0</span>
+                </div>
+              </div>
             </div>
           </div>
 
           <!-- Feedback inline -->
           <div id="onlineNoticeBanner" class="hidden px-3.5 py-2 rounded-xl border border-sky-400/35 bg-sky-500/12 font-mono-code text-[11px] font-bold text-sky-100"></div>
 
-          <!-- Inviti in arrivo -->
+          <!-- Inviti in arrivo / Lobby attiva -->
           <div id="onlineIncomingSection" class="hidden flex-col gap-2">
             <div id="onlineIncomingHeading" class="text-[11px] font-black text-sky-300 px-1">Inviti ricevuti</div>
             <div id="onlineIncomingList" class="flex flex-col gap-2"></div>
@@ -6133,7 +6382,10 @@
           <!-- Lista amici da sfidare -->
           <div class="duel-panel p-3.5 flex flex-col gap-2.5">
             <div class="flex items-center justify-between gap-2">
-              <div id="onlineFriendsHeading" class="text-xs font-black text-white">Sfida un amico</div>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
+                <div id="onlineFriendsHeading" class="text-xs font-black text-white">Sfida un amico</div>
+              </div>
               <button type="button" id="onlineOpenFriendsDrawerBtn" class="text-[11px] font-bold text-sky-300 hover:text-sky-200 cursor-pointer whitespace-nowrap">Gestisci amici</button>
             </div>
             <div id="onlineFriendsList" class="flex flex-col gap-2"></div>
@@ -6144,6 +6396,50 @@
             <div id="onlineHistoryHeading" class="text-xs font-black text-white">Ultime sfide</div>
             <div id="onlineHistoryList" class="flex flex-col gap-1.5"></div>
           </div>
+        </div>
+
+        <!-- Sotto-vista NEGOZIO ONLINE (Box giornaliere + Bundle giornaliero) -->
+        <div id="onlineShopView" class="hidden flex-col gap-3">
+          <div class="online-arena-hero p-3.5 flex items-center justify-between gap-2.5">
+            <div class="relative z-10 flex items-center gap-2.5 min-w-0">
+              <button type="button" id="onlineShopBackBtn" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white cursor-pointer active:scale-95 transition shrink-0" aria-label="Torna all'Online">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+              </button>
+              <div class="min-w-0">
+                <h2 id="shopTitle" class="text-lg font-black text-white leading-tight truncate">Negozio Online</h2>
+                <div id="shopResetCountdown" class="font-mono-code text-[9.5px] font-bold text-purple-200/80 tabular-nums">Reset giornaliero</div>
+              </div>
+            </div>
+            <div class="relative z-10 online-points-pill shrink-0">
+              <svg class="w-4 h-4 text-purple-200 online-bolt-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" />
+              </svg>
+              <span id="shopPointsValue" class="font-mono-code text-sm font-black tabular-nums">0</span>
+            </div>
+          </div>
+
+          <div id="shopNoticeBanner" class="hidden px-3.5 py-2.5 rounded-xl border border-amber-400/40 bg-amber-500/12 font-mono-code text-[11px] font-bold text-amber-100 text-center"></div>
+
+          <!-- Banner recupero box non ancora aperte dal bundle -->
+          <div id="shopPendingQueueBanner" class="hidden duel-panel p-3 flex items-center justify-between gap-2.5 border-purple-400/50">
+            <div class="min-w-0">
+              <div id="shopPendingQueueTitle" class="text-xs font-black text-white">Hai box pronte da aprire!</div>
+              <div id="shopPendingQueueSub" class="font-mono-code text-[10px] text-purple-200">Tocca per continuare l'apertura</div>
+            </div>
+            <button type="button" id="shopOpenPendingQueueBtn" class="online-shop-cta-btn !py-2 !px-3.5 !text-[11px] shrink-0">Apri ora</button>
+          </div>
+
+          <!-- Bundle Giornaliero in evidenza -->
+          <div id="shopBundleContainer"></div>
+
+          <!-- Intestazione Box Singole -->
+          <div class="flex items-center justify-between px-1">
+            <div id="shopBoxesHeading" class="text-xs font-black text-white uppercase tracking-wider">Box Giornaliere</div>
+            <div id="shopBoxesLimitHint" class="font-mono-code text-[9.5px] font-bold text-zinc-400">Max 3 per rarità al giorno</div>
+          </div>
+
+          <!-- Griglia 2x2 Box di Rarità -->
+          <div id="shopBoxesGrid" class="grid grid-cols-2 gap-2.5"></div>
         </div>
       </div>
     </section>
@@ -6217,14 +6513,28 @@
           <button type="button" id="duelLobbyCancelBtn" class="px-4 py-2 rounded-full bg-white/10 hover:bg-rose-500/20 border border-white/15 text-xs font-bold text-zinc-200 cursor-pointer active:scale-95 transition">Annulla sfida</button>
         </div>
 
-        <!-- SOTTOVISTA A: Memorizza colore (5s) -->
-        <div id="duelMemorizeView" class="flex-1 min-h-0 flex flex-col items-center justify-center gap-4 text-center">
-          <div>
-            <div id="duelMemorizeTitle" class="text-lg font-black text-white">Memorizza questo colore</div>
-            <div id="duelMemorizeSub" class="text-xs text-zinc-400 mt-1">Tra pochi secondi partono i 60 secondi di sfida!</div>
+        <!-- SOTTOVISTA A: Memorizza colore (5s · stile identico al gioco originale) -->
+        <div id="duelMemorizeView" class="flex-1 min-h-0 flex flex-col gap-3 sm:gap-4 w-full">
+          <div class="game-timer-shell shrink-0">
+            <div class="flex justify-between items-center mb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full rainbow-dot shrink-0"></span>
+                <span id="duelMemorizeTitle" class="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-black text-zinc-200">Memorizza</span>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/55 border border-white/15">
+                <strong id="duelMemorizeCountdown" class="font-mono-code text-xs sm:text-sm text-white font-black tabular-nums">5.0s</strong>
+              </span>
+            </div>
+            <div class="game-timer-track">
+              <div id="duelMemTimerFill" class="h-full rounded-full transition-all duration-75 ease-linear" style="width: 100%;"></div>
+            </div>
           </div>
-          <div id="duelTargetSwatch" class="w-full max-w-[260px] aspect-square rounded-[32px] border border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.75)]"></div>
-          <div id="duelMemorizeCountdown" class="font-mono-code text-3xl font-black text-white tabular-nums">5.0s</div>
+
+          <div class="flex-1 min-h-0 flex flex-col items-center justify-center w-full">
+            <div id="duelTargetSwatch" class="duel-mem-stage-card"></div>
+          </div>
+
+          <div id="duelMemorizeSub" class="text-center font-mono-code text-[11px] font-bold text-zinc-400 shrink-0">Tra pochi secondi partono i 60 secondi di sfida!</div>
         </div>
 
         <!-- SOTTOVISTA B: Miscela e indovina (60s) -->
@@ -6375,6 +6685,7 @@
       <!-- Fase 1: Box interattiva 4 tocchi -->
       <div id="colorBoxTapPhase" class="relative z-10 flex flex-col items-center gap-5 w-full max-w-xs text-center">
         <div class="space-y-1.5">
+          <div id="colorBoxQueuePill" class="hidden mx-auto w-fit font-mono-code text-[10px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full bg-purple-500/25 text-purple-100 border border-purple-300/50">Box 1 / 5</div>
           <span id="colorBoxTierBadge" class="inline-flex items-center gap-1.5 font-mono-code text-xs font-black uppercase tracking-widest px-4 py-1.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-300/65 shadow-[0_0_24px_rgba(52,211,153,0.45)]">
             Non Comune
           </span>
@@ -6391,9 +6702,7 @@
           <div class="color-box-float-wrap">
             <button type="button" id="colorBoxTapTarget" aria-label="Tocca per aprire la Color Box" class="color-box-3d">
               <div class="color-box-crest">
-                <svg class="w-16 h-16 text-white drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                </svg>
+                <div id="colorBoxCrestArt" class="flex items-center justify-center"></div>
                 <span id="colorBoxTapCountIcon" class="font-mono-code text-[10px] font-black uppercase tracking-widest text-white/95 drop-shadow">4 tocchi</span>
               </div>
             </button>
@@ -7616,9 +7925,138 @@
     }
 
     const ONLINE_META_KEY = "rgb_online_meta_v1";
+    const SHOP_ITEMS = [
+      { id: "epic", boxType: "epic", price: 200, dailyLimit: 3 },
+      { id: "legendary", boxType: "legendary", price: 500, dailyLimit: 3 },
+      { id: "mythic", boxType: "mythic", price: 1000, dailyLimit: 3 },
+      { id: "unique", boxType: "unique", price: 10000, dailyLimit: 3 }
+    ];
+    const SHOP_BUNDLE = {
+      id: "bundle",
+      price: 1600,
+      originalPrice: 2100,
+      dailyLimit: 1,
+      contents: ["epic", "epic", "epic", "legendary", "mythic"]
+    };
+
     let onlinePoints = 0;
     let onlineStats = { totalWins: 0, totalMatches: 0, currentWinStreak: 0, bestWinStreak: 0 };
     let processedDuelIds = [];
+    let onlineShopState = {
+      dateKey: "",
+      counts: { epic: 0, legendary: 0, mythic: 0, unique: 0, bundle: 0 },
+      pendingQueue: []
+    };
+    let activeShopQueueBatch = { total: 0, opened: 0 };
+
+    function ensureOnlineShopState() {
+      const todayKey = typeof getLocalDateKey === "function" ? getLocalDateKey() : new Date().toISOString().slice(0, 10);
+      if (!onlineShopState || typeof onlineShopState !== "object") {
+        onlineShopState = { dateKey: todayKey, counts: { epic: 0, legendary: 0, mythic: 0, unique: 0, bundle: 0 }, pendingQueue: [] };
+      }
+      if (onlineShopState.dateKey !== todayKey) {
+        onlineShopState.dateKey = todayKey;
+        onlineShopState.counts = { epic: 0, legendary: 0, mythic: 0, unique: 0, bundle: 0 };
+      }
+      if (!onlineShopState.counts || typeof onlineShopState.counts !== "object") {
+        onlineShopState.counts = { epic: 0, legendary: 0, mythic: 0, unique: 0, bundle: 0 };
+      }
+      if (!Array.isArray(onlineShopState.pendingQueue)) onlineShopState.pendingQueue = [];
+      return onlineShopState;
+    }
+
+    function getLightningBoltSvg(cls = "w-3.5 h-3.5") {
+      return `<svg class="${cls} online-bolt-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" /></svg>`;
+    }
+
+    function getColorBoxArtSvg(boxType, size = 56) {
+      const idSuffix = `${boxType}_${size}`;
+      if (boxType === "legendary") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="lgBody_${idSuffix}" x1="10" y1="12" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef08a"/><stop offset="48%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/>
+            </linearGradient>
+            <linearGradient id="lgTrim_${idSuffix}" x1="8" y1="16" x2="56" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#fde047"/>
+            </linearGradient>
+          </defs>
+          <path d="M22 14L27 7L32 13L37 7L42 14Z" fill="#fde047" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M32 13L54 24V45L32 57L10 45V24L32 13Z" fill="url(#lgBody_${idSuffix})" stroke="url(#lgTrim_${idSuffix})" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M10 24L32 35L54 24" stroke="#fef9c3" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M32 35V57" stroke="#fef9c3" stroke-width="2.2"/>
+          <path d="M20 19L44 30M44 19L20 30" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M32 25L37 33L32 41L27 33L32 25Z" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+          <circle cx="32" cy="33" r="2.6" fill="#facc15"/>
+        </svg>`;
+      }
+      if (boxType === "mythic") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="myBody_${idSuffix}" x1="10" y1="10" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fda4af"/><stop offset="45%" stop-color="#e11d48"/><stop offset="100%" stop-color="#4c0519"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 8L55 21L50 48L32 58L14 48L9 21L32 8Z" fill="url(#myBody_${idSuffix})" stroke="#fecdd3" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M9 21L32 33L55 21" stroke="#ffe4e6" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M32 33V58" stroke="#ffe4e6" stroke-width="2"/>
+          <path d="M32 16C34 22 41 25 40 34C39 40 35 43 32 44C29 43 25 40 24 34C23 25 30 22 32 16Z" fill="#fff1f2" stroke="#9f1239" stroke-width="1.6"/>
+          <path d="M32 24C34 28 36 30 35.5 34.5C35 37 33.5 38.5 32 39C30.5 38.5 29 37 28.5 34.5C28 30 30 28 32 24Z" fill="#fb7185"/>
+          <path d="M16 14L19 19M48 14L45 19" stroke="#fecdd3" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (boxType === "unique") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="uqBody_${idSuffix}" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f472b6"/><stop offset="30%" stop-color="#c084fc"/><stop offset="55%" stop-color="#38bdf8"/><stop offset="80%" stop-color="#34d399"/><stop offset="100%" stop-color="#facc15"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="32" cy="34" rx="26" ry="10" transform="rotate(-18 32 34)" stroke="rgba(255,255,255,0.8)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <path d="M32 7L54 22L48 48L32 58L16 48L10 22L32 7Z" fill="url(#uqBody_${idSuffix})" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M10 22L32 34L54 22M32 34V58" stroke="rgba(255,255,255,0.9)" stroke-width="2"/>
+          <path d="M32 17L35.5 28L47 31.5L35.5 35L32 46L28.5 35L17 31.5L28.5 28L32 17Z" fill="#ffffff" stroke="rgba(124,58,237,0.4)" stroke-width="1"/>
+          <circle cx="32" cy="31.5" r="3" fill="#e879f9"/>
+        </svg>`;
+      }
+      if (boxType === "rare") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="rrBody_${idSuffix}" x1="12" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#bae6fd"/><stop offset="50%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#075985"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 11L53 22V44L32 55L11 44V22L32 11Z" fill="url(#rrBody_${idSuffix})" stroke="#e0f2fe" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M11 22L32 33L53 22M32 33V55" stroke="#e0f2fe" stroke-width="2"/>
+          <path d="M32 24L38 33L32 42L26 33L32 24Z" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
+        </svg>`;
+      }
+      if (boxType === "uncommon") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ucBody_${idSuffix}" x1="12" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a7f3d0"/><stop offset="50%" stop-color="#10b981"/><stop offset="100%" stop-color="#065f46"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 11L53 22V44L32 55L11 44V22L32 11Z" fill="url(#ucBody_${idSuffix})" stroke="#d1fae5" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M11 22L32 33L53 22M32 33V55" stroke="#d1fae5" stroke-width="2"/>
+          <circle cx="32" cy="33" r="5" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+        </svg>`;
+      }
+      // Default: epic
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="epBody_${idSuffix}" x1="10" y1="10" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#e9d5ff"/><stop offset="48%" stop-color="#9333ea"/><stop offset="100%" stop-color="#3b0764"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 10L54 22V44L32 56L10 44V22L32 10Z" fill="url(#epBody_${idSuffix})" stroke="#f3e8ff" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M10 22L32 34L54 22M32 34V56" stroke="#f3e8ff" stroke-width="2.1"/>
+        <path d="M21 16L43 28M43 16L21 28" stroke="rgba(255,255,255,0.42)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M32 25L39 33L32 42L25 33L32 25Z" fill="#ffffff" stroke="#6b21a8" stroke-width="1.5"/>
+        <circle cx="32" cy="33.5" r="2.8" fill="#c084fc"/>
+      </svg>`;
+    }
 
     function loadOnlineMeta() {
       try {
@@ -7635,25 +8073,50 @@
             bestWinStreak: Math.max(0, Math.floor(Number(st.bestWinStreak) || 0))
           };
           processedDuelIds = Array.isArray(p.processedDuelIds) ? p.processedDuelIds.filter((x) => typeof x === "string").slice(-100) : [];
+          if (p.shopState && typeof p.shopState === "object") {
+            const todayKey = typeof getLocalDateKey === "function" ? getLocalDateKey() : new Date().toISOString().slice(0, 10);
+            const rawCounts = (p.shopState.dateKey === todayKey && p.shopState.counts && typeof p.shopState.counts === "object")
+              ? p.shopState.counts : {};
+            onlineShopState = {
+              dateKey: todayKey,
+              counts: {
+                epic: Math.max(0, Math.floor(Number(rawCounts.epic) || 0)),
+                legendary: Math.max(0, Math.floor(Number(rawCounts.legendary) || 0)),
+                mythic: Math.max(0, Math.floor(Number(rawCounts.mythic) || 0)),
+                unique: Math.max(0, Math.floor(Number(rawCounts.unique) || 0)),
+                bundle: Math.max(0, Math.floor(Number(rawCounts.bundle) || 0))
+              },
+              pendingQueue: Array.isArray(p.shopState.pendingQueue)
+                ? p.shopState.pendingQueue.filter((x) => x === "epic" || x === "legendary" || x === "mythic" || x === "unique")
+                : []
+            };
+          }
         }
       } catch (e) {}
     }
 
     function saveOnlineMeta() {
       try {
+        ensureOnlineShopState();
         window.localStorage.setItem(ONLINE_META_KEY, JSON.stringify({
           onlinePoints,
           onlineStats,
-          processedDuelIds: processedDuelIds.slice(-100)
+          processedDuelIds: processedDuelIds.slice(-100),
+          shopState: onlineShopState
         }));
       } catch (e) {}
     }
 
     _gameBridge.getOnlinePointsValue = () => onlinePoints;
+    _gameBridge.getOnlineStatsValue = () => ({ ...onlineStats });
+    _gameBridge.getShopPendingCount = () => ensureOnlineShopState().pendingQueue.length;
     _gameBridge.isColorUnlockedLocally = (colorInt) => unlockedSet.has(colorInt);
 
     _gameBridge.getGameStatsSnapshot = () => {
       const mSnap = typeof ensureDailyMissionsState === "function" ? ensureDailyMissionsState() : null;
+      const sState = ensureOnlineShopState();
+      const missionsPayload = mSnap ? JSON.parse(JSON.stringify(mSnap)) : {};
+      missionsPayload.shopDaily = { dateKey: sState.dateKey, counts: { ...sState.counts } };
       return {
         rounds,
         totalScore,
@@ -7665,7 +8128,7 @@
         unlockedColors: Array.from(unlockedSet),
         onlinePoints,
         onlineStats: { ...onlineStats },
-        missions: mSnap ? JSON.parse(JSON.stringify(mSnap)) : null
+        missions: missionsPayload
       };
     };
 
@@ -7795,6 +8258,23 @@
         mergePeriod("daily", getLocalDateKey(), false);
         mergePeriod("onlineDaily", getLocalDateKey(), true);
         mergePeriod("weekly", getLocalWeekKey(), false);
+
+        // 3) Shop daily purchase limits (sync across devices so limits never reset on switch)
+        if (cm.shopDaily && typeof cm.shopDaily === "object" && cm.shopDaily.dateKey === getLocalDateKey() && cm.shopDaily.counts) {
+          const sState = ensureOnlineShopState();
+          let shopChanged = false;
+          ["epic", "legendary", "mythic", "unique", "bundle"].forEach((k) => {
+            const cv = Math.max(0, Math.floor(Number(cm.shopDaily.counts[k]) || 0));
+            if (cv > (sState.counts[k] || 0)) {
+              sState.counts[k] = cv;
+              shopChanged = true;
+            }
+          });
+          if (shopChanged) {
+            saveOnlineMeta();
+            changed = true;
+          }
+        }
 
         if (missionsChanged) {
           saveMissionsState();
@@ -9938,8 +10418,8 @@
           const actionHtml = allDone
             ? `<span class="font-mono-code text-[9.5px] font-black text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-1 rounded-full shrink-0">MAX ✓</span>`
             : (isReady
-                ? `<button type="button" data-open-chain="${chain.id}" class="open-mission-box-btn relative z-10 glass-btn-primary px-3 py-1.5 rounded-xl font-black text-[11px] cursor-pointer shadow-[0_6px_18px_rgba(255,255,255,0.22)] active:scale-95 transition shrink-0">${tr("Apri", "Open")}</button>`
-                : `<span class="font-mono-code text-[9.5px] font-black border px-2 py-1 rounded-full shrink-0 inline-flex items-center gap-1 ${bt.pillClass}"><span class="w-1.5 h-1.5 rounded-full" style="background:${bt.dotColor};"></span>${bt.shortName}</span>`
+                ? `<button type="button" data-open-chain="${chain.id}" class="open-mission-box-btn relative z-10 glass-btn-primary px-3 py-1.5 rounded-xl font-black text-[11px] cursor-pointer shadow-[0_6px_18px_rgba(255,255,255,0.22)] active:scale-95 transition shrink-0 inline-flex items-center gap-1.5">${getColorBoxArtSvg(bt.id, 18)}<span>${tr("Apri", "Open")}</span></button>`
+                : `<span class="font-mono-code text-[9.5px] font-black border px-2 py-1 rounded-full shrink-0 inline-flex items-center gap-1.5 ${bt.pillClass}">${getColorBoxArtSvg(bt.id, 16)}<span>${bt.shortName}</span></span>`
               );
 
           return `
@@ -9996,8 +10476,8 @@
         const actionHtml = isClaimed
           ? `<span class="font-mono-code text-[9.5px] font-black text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-1 rounded-full shrink-0">${tr("Presa ✓", "Claimed ✓")}</span>`
           : (isReady
-              ? `<button type="button" data-open-box-mission="${def.id}" class="open-mission-box-btn relative z-10 glass-btn-primary px-3 py-1.5 rounded-xl font-black text-[11px] cursor-pointer shadow-[0_6px_18px_rgba(255,255,255,0.22)] active:scale-95 transition shrink-0">${tr("Apri", "Open")}</button>`
-              : `<span class="font-mono-code text-[9.5px] font-black border px-2 py-1 rounded-full shrink-0 inline-flex items-center gap-1 ${bt.pillClass}"><span class="w-1.5 h-1.5 rounded-full" style="background:${bt.dotColor};"></span>${bt.shortName}</span>`
+              ? `<button type="button" data-open-box-mission="${def.id}" class="open-mission-box-btn relative z-10 glass-btn-primary px-3 py-1.5 rounded-xl font-black text-[11px] cursor-pointer shadow-[0_6px_18px_rgba(255,255,255,0.22)] active:scale-95 transition shrink-0 inline-flex items-center gap-1.5">${getColorBoxArtSvg(bt.id, 18)}<span>${tr("Apri", "Open")}</span></button>`
+              : `<span class="font-mono-code text-[9.5px] font-black border px-2 py-1 rounded-full shrink-0 inline-flex items-center gap-1.5 ${bt.pillClass}">${getColorBoxArtSvg(bt.id, 16)}<span>${bt.shortName}</span></span>`
             );
 
         return `
@@ -10206,6 +10686,8 @@
     function applyColorBoxTierVisuals(tierId) {
       const modal = document.getElementById("colorBoxModal");
       const badge = document.getElementById("colorBoxTierBadge");
+      const crestArt = document.getElementById("colorBoxCrestArt");
+      const queuePill = document.getElementById("colorBoxQueuePill");
       const tier = BOX_TIERS[tierId] || BOX_TIERS.uncommon;
       if (modal) {
         modal.dataset.tier = tier.id;
@@ -10213,6 +10695,17 @@
         modal.style.setProperty("--box-color-2", tier.color2);
         modal.style.setProperty("--box-glow", tier.glow);
         modal.style.setProperty("--box-scale", String(tier.scale));
+      }
+      if (crestArt) {
+        crestArt.innerHTML = getColorBoxArtSvg(tier.id, 84);
+      }
+      if (queuePill) {
+        if (activeBoxSession && activeBoxSession.isShopQueue && activeShopQueueBatch.total > 1) {
+          queuePill.textContent = `Box ${Math.min(activeShopQueueBatch.total, activeShopQueueBatch.opened + 1)} / ${activeShopQueueBatch.total}`;
+          queuePill.classList.remove("hidden");
+        } else {
+          queuePill.classList.add("hidden");
+        }
       }
       if (badge) {
         const tierL = boxTierLoc(tier);
@@ -10378,19 +10871,30 @@
       const famObj = COLOR_FAMILIES.find((f) => f.id === classifyRgb24(r, g, b)) || COLOR_FAMILIES[0];
       const isNew = !unlockedSet.has(colorInt);
 
-      // Riscatta missione / avanza di livello il traguardo e salva subito (locale + cloud)
-      const st = ensureDailyMissionsState();
-      if (activeBoxSession.isChain) {
-        const curLvl = getChainLevelIndex(activeBoxSession.missionId, st);
-        st.progress.chainLevels[activeBoxSession.missionId] = Math.min(5, curLvl + 1);
-      } else if (st[activeBoxSession.cat]) {
-        st[activeBoxSession.cat].claimed[activeBoxSession.missionId] = true;
+      // Riscatta missione / avanza traguardo (o consuma la box dalla coda Negozio) e salva subito
+      if (activeBoxSession.isShop) {
+        if (activeBoxSession.isShopQueue) {
+          const sState = ensureOnlineShopState();
+          if (sState.pendingQueue.length > 0) sState.pendingQueue.shift();
+          activeShopQueueBatch.opened += 1;
+          saveOnlineMeta();
+        }
+      } else {
+        const st = ensureDailyMissionsState();
+        if (activeBoxSession.isChain) {
+          const curLvl = getChainLevelIndex(activeBoxSession.missionId, st);
+          st.progress.chainLevels[activeBoxSession.missionId] = Math.min(5, curLvl + 1);
+        } else if (st[activeBoxSession.cat]) {
+          st[activeBoxSession.cat].claimed[activeBoxSession.missionId] = true;
+        }
+        saveMissionsState();
       }
-      saveMissionsState();
       unlockedSet.add(colorInt);
       saveUnlockedColors();
       refreshOpenCollectionViews();
       renderDailyMissionsUI();
+      if (typeof _gameBridge.renderOnlineShopUi === "function") _gameBridge.renderOnlineShopUi();
+      if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
 
       if (boxBtn) {
         boxBtn.classList.remove("is-shaking", "is-upgraded");
@@ -10458,14 +10962,256 @@
         }
         if (hexEl) hexEl.textContent = hex;
         if (rgbEl) rgbEl.textContent = rgbStr;
+        const claimBtn = document.getElementById("colorBoxClaimCloseBtn");
+        const remainingQueue = ensureOnlineShopState().pendingQueue.length;
+        if (claimBtn) {
+          if (activeBoxSession && activeBoxSession.isShopQueue && remainingQueue > 0) {
+            claimBtn.textContent = getIsEn() ? `Next Box (${remainingQueue}) →` : `Prossima Box (${remainingQueue}) →`;
+          } else {
+            claimBtn.textContent = tr("Fantastico!", "Awesome!");
+          }
+        }
       }, 360);
     }
 
+    function openShopBoxSession(boxType, isShopQueue = false) {
+      const bt = BOX_TYPES[boxType] || BOX_TYPES.epic;
+      activeBoxSession = {
+        missionId: null,
+        isChain: false,
+        isShop: true,
+        isShopQueue: Boolean(isShopQueue),
+        cat: "shop",
+        boxType: bt.id,
+        tier: bt.startTier,
+        taps: 0,
+        busy: false
+      };
+      const modal = document.getElementById("colorBoxModal");
+      const tapPhase = document.getElementById("colorBoxTapPhase");
+      const revealPhase = document.getElementById("colorBoxRevealPhase");
+      const boxBtn = document.getElementById("colorBoxTapTarget");
+      const banner = document.getElementById("colorBoxUpgradeBanner");
+      const pLayer = document.getElementById("colorBoxParticlesLayer");
+      if (pLayer) pLayer.innerHTML = "";
+      if (banner) banner.style.opacity = "0";
+      if (boxBtn) boxBtn.classList.remove("is-shaking", "is-upgraded", "is-opening");
+      if (tapPhase) tapPhase.classList.remove("hidden");
+      if (revealPhase) { revealPhase.classList.add("hidden"); revealPhase.classList.remove("flex"); }
+      applyColorBoxTierVisuals(bt.startTier);
+      updateColorBoxTapUI();
+      if (modal) modal.style.display = "flex";
+      playSfx("boxOpen");
+    }
+
+    function openNextQueuedShopBox() {
+      const sState = ensureOnlineShopState();
+      if (sState.pendingQueue.length === 0) return false;
+      if (activeShopQueueBatch.total <= activeShopQueueBatch.opened) {
+        activeShopQueueBatch = { total: sState.pendingQueue.length, opened: 0 };
+      }
+      openShopBoxSession(sState.pendingQueue[0], true);
+      return true;
+    }
+
+    let shopNoticeTimer = null;
+    function showShopNotice(msg, isError = false) {
+      const el = document.getElementById("shopNoticeBanner");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isError
+        ? "px-3.5 py-2.5 rounded-xl border border-rose-400/45 bg-rose-500/14 font-mono-code text-[11px] font-bold text-rose-100 text-center"
+        : "px-3.5 py-2.5 rounded-xl border border-emerald-400/45 bg-emerald-500/14 font-mono-code text-[11px] font-bold text-emerald-100 text-center";
+      el.classList.remove("hidden");
+      clearTimeout(shopNoticeTimer);
+      shopNoticeTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function formatTimeUntilMidnight() {
+      const now = new Date();
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+      const diffMs = Math.max(0, midnight.getTime() - now.getTime());
+      const hrs = Math.floor(diffMs / 3600000);
+      const mins = Math.floor((diffMs % 3600000) / 60000);
+      return `${String(hrs).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m`;
+    }
+
+    function buyShopItem(itemId) {
+      const sState = ensureOnlineShopState();
+      const isBundle = itemId === "bundle";
+      const cfg = isBundle ? SHOP_BUNDLE : SHOP_ITEMS.find((x) => x.id === itemId);
+      if (!cfg) return;
+      const used = Math.max(0, Number(sState.counts[cfg.id]) || 0);
+      if (used >= cfg.dailyLimit) {
+        showShopNotice(tr("Limite giornaliero raggiunto! Torna domani.", "Daily limit reached! Come back tomorrow."), true);
+        playSfx("miss");
+        return;
+      }
+      if (onlinePoints < cfg.price) {
+        const diff = cfg.price - onlinePoints;
+        showShopNotice(
+          getIsEn()
+            ? `Need ${diff.toLocaleString("en-US")} more Bolt Points — win 1v1 duels!`
+            : `Servono altri ${diff.toLocaleString("it-IT")} Punti Fulmine — gioca sfide 1vs1!`,
+          true
+        );
+        playSfx("miss");
+        return;
+      }
+      onlinePoints -= cfg.price;
+      sState.counts[cfg.id] = used + 1;
+      if (isBundle) {
+        sState.pendingQueue = [...sState.pendingQueue, ...SHOP_BUNDLE.contents];
+        activeShopQueueBatch = { total: sState.pendingQueue.length, opened: 0 };
+        saveOnlineMeta();
+        if (typeof _gameBridge.syncGameProgressToCloud === "function") _gameBridge.syncGameProgressToCloud();
+        renderOnlineShopUI();
+        if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+        openNextQueuedShopBox();
+      } else {
+        saveOnlineMeta();
+        if (typeof _gameBridge.syncGameProgressToCloud === "function") _gameBridge.syncGameProgressToCloud();
+        renderOnlineShopUI();
+        if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+        activeShopQueueBatch = { total: 0, opened: 0 };
+        openShopBoxSession(cfg.boxType, false);
+      }
+    }
+
+    function renderOnlineShopUI() {
+      const sState = ensureOnlineShopState();
+      const loc = getIsEn() ? "en-US" : "it-IT";
+      const ptsEl = document.getElementById("shopPointsValue");
+      if (ptsEl) ptsEl.textContent = Number(onlinePoints || 0).toLocaleString(loc);
+      const resetEl = document.getElementById("shopResetCountdown");
+      if (resetEl) {
+        resetEl.textContent = getIsEn()
+          ? `Resets in ${formatTimeUntilMidnight()}`
+          : `Reset tra ${formatTimeUntilMidnight()}`;
+      }
+      const shopTitleEl = document.getElementById("shopTitle");
+      if (shopTitleEl) shopTitleEl.textContent = tr("Negozio Online", "Online Shop");
+      const boxesHeadEl = document.getElementById("shopBoxesHeading");
+      if (boxesHeadEl) boxesHeadEl.textContent = tr("Box Giornaliere", "Daily Boxes");
+      const limitHintEl = document.getElementById("shopBoxesLimitHint");
+      if (limitHintEl) limitHintEl.textContent = tr("Max 3 per rarità al giorno", "Max 3 per rarity daily");
+
+      // Pending bundle queue banner
+      const qBanner = document.getElementById("shopPendingQueueBanner");
+      if (qBanner) {
+        const qLen = sState.pendingQueue.length;
+        if (qLen > 0) {
+          qBanner.classList.remove("hidden");
+          const qTitle = document.getElementById("shopPendingQueueTitle");
+          const qSub = document.getElementById("shopPendingQueueSub");
+          const qBtn = document.getElementById("shopOpenPendingQueueBtn");
+          if (qTitle) qTitle.textContent = getIsEn() ? `${qLen} box${qLen > 1 ? "es" : ""} ready to open!` : `Hai ${qLen} box pronte da aprire!`;
+          if (qSub) qSub.textContent = tr("Dal tuo Bundle giornaliero", "From your Daily Bundle");
+          if (qBtn) qBtn.textContent = tr("Apri ora", "Open now");
+        } else {
+          qBanner.classList.add("hidden");
+        }
+      }
+
+      // Daily Bundle Card
+      const bundleWrap = document.getElementById("shopBundleContainer");
+      if (bundleWrap) {
+        const bUsed = Math.max(0, Number(sState.counts.bundle) || 0);
+        const bSold = bUsed >= SHOP_BUNDLE.dailyLimit;
+        const canAfford = onlinePoints >= SHOP_BUNDLE.price;
+        bundleWrap.innerHTML = `
+          <div class="shop-bundle-card p-4 flex flex-col gap-3">
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span class="font-mono-code text-[9.5px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/25 text-amber-200 border border-amber-300/60">
+                ${tr("Offerta del giorno", "Daily Bundle")}
+              </span>
+              <span class="font-mono-code text-[9.5px] font-black px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-300/50">
+                -500 ⚡
+              </span>
+            </div>
+
+            <div class="relative z-10 flex items-center justify-center gap-1 py-1">
+              <div class="shop-box-art-wrap -rotate-6">${getColorBoxArtSvg("epic", 44)}</div>
+              <div class="shop-box-art-wrap -mt-2" style="animation-delay:0.25s;">${getColorBoxArtSvg("epic", 46)}</div>
+              <div class="shop-box-art-wrap -mt-4 z-10" style="animation-delay:0.5s;">${getColorBoxArtSvg("mythic", 58)}</div>
+              <div class="shop-box-art-wrap -mt-2" style="animation-delay:0.75s;">${getColorBoxArtSvg("legendary", 50)}</div>
+              <div class="shop-box-art-wrap rotate-6" style="animation-delay:1s;">${getColorBoxArtSvg("epic", 44)}</div>
+            </div>
+
+            <div class="relative z-10 text-center space-y-0.5">
+              <div class="text-base font-black text-white leading-tight">${tr("Bundle Giornaliero (5 Box)", "Daily Bundle (5 Boxes)")}</div>
+              <div class="font-mono-code text-[10.5px] font-bold text-amber-100/90">
+                ${tr("3 Epiche · 1 Leggendaria · 1 Mitica", "3 Epic · 1 Legendary · 1 Mythic")}
+              </div>
+              <div class="font-mono-code text-[9.5px] font-bold ${bSold ? "text-rose-300" : "text-zinc-300"}">
+                ${bSold ? tr("Acquistato oggi · si rinnova domani", "Purchased today · renews tomorrow") : `${tr("Disponibile oggi", "Available today")}: ${SHOP_BUNDLE.dailyLimit - bUsed} / ${SHOP_BUNDLE.dailyLimit}`}
+              </div>
+            </div>
+
+            <button type="button" data-shop-buy="bundle" ${bSold ? "disabled" : ""} class="relative z-10 shop-buy-btn shop-buy-btn--gold ${!canAfford && !bSold ? "opacity-80" : ""}">
+              ${bSold
+                ? `<span>${tr("Esaurito oggi", "Sold out today")}</span>`
+                : `<span class="line-through opacity-60 text-[10.5px] mr-1">${SHOP_BUNDLE.originalPrice.toLocaleString(loc)}</span>${getLightningBoltSvg("w-4 h-4")}<span>${SHOP_BUNDLE.price.toLocaleString(loc)}</span>`
+              }
+            </button>
+          </div>
+        `;
+      }
+
+      // 2x2 Daily Rarity Boxes
+      const grid = document.getElementById("shopBoxesGrid");
+      if (grid) {
+        grid.innerHTML = SHOP_ITEMS.map((item, idx) => {
+          const bt = boxTypeLoc(BOX_TYPES[item.boxType]);
+          const tier = BOX_TIERS[item.boxType];
+          const used = Math.max(0, Number(sState.counts[item.id]) || 0);
+          const rem = Math.max(0, item.dailyLimit - used);
+          const isSold = rem <= 0;
+          const canAfford = onlinePoints >= item.price;
+          const borderCol = item.boxType === "legendary" ? "rgba(250,204,21,0.5)" : (item.boxType === "mythic" ? "rgba(251,113,133,0.5)" : (item.boxType === "unique" ? "rgba(232,121,249,0.6)" : "rgba(192,132,252,0.5)"));
+          return `
+            <div class="shop-box-card ${isSold ? "is-soldout" : ""} p-3 flex flex-col items-center gap-2 text-center" style="--shop-border:${borderCol}; --shop-glow:${tier.glow};">
+              <div class="w-full flex items-center justify-between gap-1 font-mono-code text-[9px] font-black">
+                <span class="${isSold ? "text-rose-300" : "text-emerald-300"}">${isSold ? tr("0 rim.", "0 left") : `${rem}/${item.dailyLimit}`}</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-white/10 text-zinc-200">${tr("oggi", "today")}</span>
+              </div>
+              <div class="shop-box-art-wrap py-1" style="animation-delay:${(idx * 0.35).toFixed(2)}s;">
+                ${getColorBoxArtSvg(item.boxType, 58)}
+              </div>
+              <div class="space-y-0.5">
+                <div class="text-xs font-black text-white leading-tight">${bt.name}</div>
+                <div class="font-mono-code text-[9px] text-zinc-400">${tr("Max:", "Max:")} ${boxTierLoc(BOX_TIERS[bt.maxTier]).shortLabel}</div>
+              </div>
+              <button type="button" data-shop-buy="${item.id}" ${isSold ? "disabled" : ""} class="shop-buy-btn ${!canAfford && !isSold ? "opacity-80" : ""}">
+                ${isSold
+                  ? `<span>${tr("Esaurita", "Sold out")}</span>`
+                  : `${getLightningBoltSvg("w-3.5 h-3.5")}<span>${item.price.toLocaleString(loc)}</span>`
+                }
+              </button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.querySelectorAll("[data-shop-buy]").forEach((btn) => {
+        btn.addEventListener("click", () => buyShopItem(btn.dataset.shopBuy));
+      });
+    }
+    _gameBridge.renderOnlineShopUi = renderOnlineShopUI;
+    _gameBridge.openNextQueuedShopBox = openNextQueuedShopBox;
+
     function closeColorBoxModal() {
+      if (activeBoxSession && activeBoxSession.isShopQueue && ensureOnlineShopState().pendingQueue.length > 0 && activeBoxSession.busy) {
+        openNextQueuedShopBox();
+        return;
+      }
       const modal = document.getElementById("colorBoxModal");
       if (modal) modal.style.display = "none";
       activeBoxSession = null;
+      if (ensureOnlineShopState().pendingQueue.length === 0) activeShopQueueBatch = { total: 0, opened: 0 };
       renderDailyMissionsUI();
+      renderOnlineShopUI();
+      if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
     }
 
     const _sessionDuelRewardCache = new Map();
@@ -14622,6 +15368,28 @@
         if (ptsEl && typeof _gameBridge.getOnlinePointsValue === "function") {
           ptsEl.textContent = Number(_gameBridge.getOnlinePointsValue() || 0).toLocaleString(isEnUi() ? "en-US" : "it-IT");
         }
+        const shopDot = document.getElementById("onlineShopBadgeDot");
+        if (shopDot && typeof _gameBridge.getShopPendingCount === "function") {
+          shopDot.classList.toggle("hidden", _gameBridge.getShopPendingCount() <= 0);
+        }
+        const oStats = typeof _gameBridge.getOnlineStatsValue === "function" ? _gameBridge.getOnlineStatsValue() : { currentWinStreak: 0 };
+        const streakEl = document.getElementById("onlineStreakSummary");
+        if (streakEl) streakEl.textContent = `${Number(oStats.currentWinStreak || 0)} ⚡`;
+        const onlineFriendsCount = Array.from(myFriendsUids).filter((uid) => typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(allUsersMap.get(uid))).length;
+        const fcEl = document.getElementById("onlineFriendsCountSummary");
+        if (fcEl) {
+          fcEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span><span>${onlineFriendsCount}</span>`;
+        }
+        const shopBtnLbl = document.getElementById("onlineOpenShopLabel");
+        if (shopBtnLbl) shopBtnLbl.textContent = duelTr("Negozio", "Shop");
+        const ptsLbl = document.getElementById("onlinePointsLabel");
+        if (ptsLbl) ptsLbl.textContent = duelTr("Punti Fulmine", "Bolt Points");
+        const recLbl = document.getElementById("onlineStatRecordLabel");
+        if (recLbl) recLbl.textContent = duelTr("Bilancio", "Record");
+        const stLbl = document.getElementById("onlineStatStreakLabel");
+        if (stLbl) stLbl.textContent = duelTr("Streak", "Streak");
+        const onLbl = document.getElementById("onlineStatOnlineLabel");
+        if (onLbl) onLbl.textContent = duelTr("Online", "Online");
 
         let wins = 0, losses = 0, draws = 0;
         finished.forEach((d) => {
@@ -14634,6 +15402,9 @@
         const dLabel = duelTr("P", "D");
         if (hudRecord) hudRecord.textContent = `${wins}${wLabel} · ${losses}${lLabel}`;
         if (wldEl) wldEl.textContent = `${wins}${wLabel} · ${losses}${lLabel} · ${draws}${dLabel}`;
+        if (typeof _gameBridge.renderOnlineShopUi === "function" && !document.getElementById("onlineShopView")?.classList.contains("hidden")) {
+          _gameBridge.renderOnlineShopUi();
+        }
 
         // Active / lobby resume card (if user backed out mid-match or lobby)
         const incSec = document.getElementById("onlineIncomingSection");
@@ -14745,6 +15516,10 @@
             photoURL: null,
             favoriteColor: null,
             avgAccuracy: 0
+          }).sort((a, b) => {
+            const ao = (typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(a)) ? 1 : 0;
+            const bo = (typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(b)) ? 1 : 0;
+            return bo - ao;
           });
           if (friends.length === 0) {
             friendsEl.innerHTML = `
@@ -15256,13 +16031,23 @@
               const rem = Math.max(0, memEnd - now);
               hideAll();
               if (memView) { memView.classList.remove("hidden"); memView.classList.add("flex"); }
-              document.getElementById("duelTargetSwatch").style.background = `rgb(${activeDuelData.targetR}, ${activeDuelData.targetG}, ${activeDuelData.targetB})`;
+              const swatchEl = document.getElementById("duelTargetSwatch");
+              if (swatchEl) {
+                const trgb = `rgb(${activeDuelData.targetR}, ${activeDuelData.targetG}, ${activeDuelData.targetB})`;
+                swatchEl.style.background = trgb;
+                swatchEl.style.boxShadow = `0 28px 66px -10px rgba(${activeDuelData.targetR}, ${activeDuelData.targetG}, ${activeDuelData.targetB}, 0.55), 0 18px 40px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.36)`;
+              }
               const txt = `${(rem / 1000).toFixed(1)}s`;
+              const pct = `${(rem / DUEL_MEMORIZE_MS) * 100}%`;
               document.getElementById("duelMemorizeCountdown").textContent = txt;
+              const memBar = document.getElementById("duelMemTimerFill");
+              if (memBar) memBar.style.width = pct;
+              const memTitle = document.getElementById("duelMemorizeTitle");
+              if (memTitle) memTitle.textContent = duelTr("Memorizza", "Memorize");
               if (hudTimer) hudTimer.textContent = txt;
               if (hudPhase) hudPhase.textContent = duelTr("Memorizza", "Memorize");
               if (timerFill) {
-                timerFill.style.width = `${(rem / DUEL_MEMORIZE_MS) * 100}%`;
+                timerFill.style.width = pct;
                 timerFill.classList.remove("is-urgent");
               }
             } else {
@@ -15397,11 +16182,33 @@
 
       function openOnlinePage() {
         if (typeof _gameBridge.closeRarityLegendModalIfOpen === "function") _gameBridge.closeRarityLegendModalIfOpen();
+        const mainC = document.getElementById("onlineMainContent");
+        const shopV = document.getElementById("onlineShopView");
+        if (shopV) { shopV.classList.add("hidden"); shopV.classList.remove("flex"); }
+        if (mainC && currentCloudUser) mainC.classList.remove("hidden");
         renderOnlineLobbyUI();
         if (typeof _gameBridge.showPhase === "function") _gameBridge.showPhase("phaseOnline");
         if (currentCloudUser && typeof loadFriendsAndTradesData === "function") {
           loadFriendsAndTradesData();
         }
+      }
+
+      function openOnlineShopView() {
+        if (!currentCloudUser) return;
+        const mainC = document.getElementById("onlineMainContent");
+        const shopV = document.getElementById("onlineShopView");
+        if (mainC) mainC.classList.add("hidden");
+        if (shopV) { shopV.classList.remove("hidden"); shopV.classList.add("flex"); }
+        if (typeof _gameBridge.renderOnlineShopUi === "function") _gameBridge.renderOnlineShopUi();
+        if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
+      }
+
+      function closeOnlineShopView() {
+        const mainC = document.getElementById("onlineMainContent");
+        const shopV = document.getElementById("onlineShopView");
+        if (shopV) { shopV.classList.add("hidden"); shopV.classList.remove("flex"); }
+        if (mainC && currentCloudUser) mainC.classList.remove("hidden");
+        renderOnlineLobbyUI();
       }
 
       _gameBridge.openOnlinePage = openOnlinePage;
@@ -15412,6 +16219,16 @@
 
       const dockOnlineBtnEl = document.getElementById("dockOnlineBtn");
       if (dockOnlineBtnEl) dockOnlineBtnEl.addEventListener("click", openOnlinePage);
+      const onlineOpenShopBtnEl = document.getElementById("onlineOpenShopBtn");
+      if (onlineOpenShopBtnEl) onlineOpenShopBtnEl.addEventListener("click", openOnlineShopView);
+      const onlineShopBackBtnEl = document.getElementById("onlineShopBackBtn");
+      if (onlineShopBackBtnEl) onlineShopBackBtnEl.addEventListener("click", closeOnlineShopView);
+      const shopOpenPendingQueueBtnEl = document.getElementById("shopOpenPendingQueueBtn");
+      if (shopOpenPendingQueueBtnEl) {
+        shopOpenPendingQueueBtnEl.addEventListener("click", () => {
+          if (typeof _gameBridge.openNextQueuedShopBox === "function") _gameBridge.openNextQueuedShopBox();
+        });
+      }
       const hudOnlineRefreshBtnEl = document.getElementById("hudOnlineRefreshBtn");
       if (hudOnlineRefreshBtnEl) {
         hudOnlineRefreshBtnEl.addEventListener("click", () => {
