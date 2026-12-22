@@ -3347,15 +3347,17 @@
     /* Anello fulmine viola rotante attorno al pulsante */
     .online-play-lightning-ring {
       position: absolute;
-      inset: 2px -4px;
+      box-sizing: border-box;
+      inset: 1px -4px;
       border-radius: 28px;
-      padding: 3.5px;
+      padding: 4px;
       overflow: hidden;
       pointer-events: none;
       opacity: 0;
       z-index: 3;
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       mask-composite: exclude;
       transition: opacity 0.3s ease;
     }
@@ -7094,13 +7096,20 @@
 
           <div id="duelLobbyReadyCount" class="font-mono-code text-sm font-black text-purple-200 px-4 py-1.5 rounded-full bg-purple-500/18 border border-purple-300/40 tabular-nums">0 / 2 pronti</div>
 
-          <div class="duel-lobby-play-wrap w-full">
-            <div class="home-play-rgb-aura" aria-hidden="true"></div>
-            <button type="button" id="duelLobbyReadyBtn" class="duel-lobby-play-btn">
-              <svg id="duelLobbyReadyIcon" class="w-6 h-6 text-black shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5.14v13.72c0 .9 1 1.44 1.77.96l10.6-6.86a1.13 1.13 0 000-1.92L9.77 4.18A1.14 1.14 0 008 5.14z" />
-              </svg>
-              <span id="duelLobbyReadyLabel" class="text-2xl font-black tracking-tight text-black leading-none">Gioca</span>
+          <div id="duelLobbyPlayWrap" class="online-play-band-wrap is-unlocked-wrap w-full">
+            <div class="online-play-aura" aria-hidden="true"></div>
+            <div class="online-play-lightning-ring" aria-hidden="true"></div>
+            <svg class="online-play-spark online-play-spark--tl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 11-12h-6l-1-8z" /></svg>
+            <svg class="online-play-spark online-play-spark--tr" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 11-12h-6l-1-8z" /></svg>
+            <svg class="online-play-spark online-play-spark--bl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 11-12h-6l-1-8z" /></svg>
+            <svg class="online-play-spark online-play-spark--br" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 11-12h-6l-1-8z" /></svg>
+            <button type="button" id="duelLobbyReadyBtn" class="online-play-ribbon is-unlocked">
+              <span class="w-8 h-8 rounded-xl bg-white/20 border border-white/35 flex items-center justify-center shrink-0">
+                <svg id="duelLobbyReadyIcon" class="w-5 h-5 text-white shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5.14v13.72c0 .9 1 1.44 1.77.96l10.6-6.86a1.13 1.13 0 000-1.92L9.77 4.18A1.14 1.14 0 008 5.14z" />
+                </svg>
+              </span>
+              <span id="duelLobbyReadyLabel" class="text-2xl sm:text-[26px] font-black tracking-tight uppercase text-white leading-none">Gioca</span>
             </button>
           </div>
 
@@ -9246,6 +9255,7 @@
         markColorPendingSync(intVal);
         enqueueNewlyUnlockedShowcase(intVal, "match");
         saveUnlockedColors();
+        refreshOpenCollectionViews();
       }
       return { intVal, r8, g8, b8, isNew };
     }
@@ -12131,11 +12141,16 @@
       if (_sessionDuelRewardCache.has(duelId)) return _sessionDuelRewardCache.get(duelId);
       const pointsEarned = isWin ? 10 : (isDraw ? 5 : 0);
       if (processedDuelIds.includes(duelId)) {
+        let healedNew = false;
         const existingInt = targetRgb ? rgbToInt(Math.round(targetRgb.r), Math.round(targetRgb.g), Math.round(targetRgb.b)) : null;
+        if (myAcc >= 90 && targetRgb && existingInt !== null && !unlockedSet.has(existingInt)) {
+          const res = unlockOriginalTargetColor(targetRgb.r, targetRgb.g, targetRgb.b, "srgb");
+          healedNew = Boolean(res && res.isNew);
+        }
         return {
           alreadyProcessed: true,
           pointsEarned: 0,
-          unlockedIsNew: false,
+          unlockedIsNew: healedNew,
           alreadyOwned: existingInt !== null && unlockedSet.has(existingInt)
         };
       }
@@ -12171,7 +12186,8 @@
       updateMissionsBadgesUI();
 
       let unlockedIsNew = false;
-      if (myAcc >= 90 && targetRgb) {
+      const canUnlock = myAcc >= 90 && targetRgb && Number.isFinite(targetRgb.r) && Number.isFinite(targetRgb.g) && Number.isFinite(targetRgb.b);
+      if (canUnlock) {
         const res = unlockOriginalTargetColor(targetRgb.r, targetRgb.g, targetRgb.b, "srgb");
         unlockedIsNew = Boolean(res && res.isNew);
       }
@@ -12179,6 +12195,8 @@
       if (!unlockedIsNew && typeof _gameBridge.syncGameProgressToCloud === "function") {
         _gameBridge.syncGameProgressToCloud();
       }
+      updatePlayerStatsUI();
+      if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
       const info = { alreadyProcessed: false, pointsEarned, unlockedIsNew };
       _sessionDuelRewardCache.set(duelId, info);
       return info;
@@ -17219,7 +17237,7 @@
           if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("confirm");
           if (lobbyDuel) {
             duelsIncomingMap.set(lobbyDuel.id, lobbyDuel);
-            enterActiveDuel(lobbyDuel);
+            openOnlinePage();
             ensureDuelLobbyPoll(lobbyDuel.id);
           }
         } catch (err) {
@@ -17560,8 +17578,16 @@
           if (lOppBadge) { lOppBadge.textContent = oppReady ? duelTr("Pronto ✓", "Ready ✓") : duelTr("In attesa", "Waiting"); lOppBadge.className = oppReady ? readyCls : waitCls; }
           if (lMeCard) lMeCard.style.borderColor = myReady ? "rgba(52, 211, 153, 0.72)" : "";
           if (lOppCard) lOppCard.style.borderColor = oppReady ? "rgba(52, 211, 153, 0.72)" : "";
-          if (lBtn) lBtn.classList.toggle("is-ready-state", myReady);
-          if (lLabel) lLabel.textContent = myReady ? duelTr("Pronto!", "Ready!") : duelTr("Gioca", "Play");
+          const lPlayWrap = document.getElementById("duelLobbyPlayWrap");
+          if (lPlayWrap) {
+            lPlayWrap.classList.add("is-unlocked-wrap");
+            lPlayWrap.classList.toggle("is-ready-wrap", myReady);
+          }
+          if (lBtn) {
+            lBtn.classList.toggle("is-unlocked", !myReady);
+            lBtn.classList.toggle("is-ready-state", myReady);
+          }
+          if (lLabel) lLabel.textContent = myReady ? duelTr("Pronto ✓", "Ready ✓") : duelTr("Gioca", "Play");
           return;
         }
 
@@ -17578,8 +17604,10 @@
           const targetRgb = { r: Number(d.targetR || 0), g: Number(d.targetG || 0), b: Number(d.targetB || 0) };
           const myGuess = (isFrom ? d.fromGuess : d.toGuess) || null;
           const oppGuess = (isFrom ? d.toGuess : d.fromGuess) || null;
-          const myAcc = myGuess ? Number(isFrom ? d.fromAccuracy : d.toAccuracy) : 0;
-          const oppAcc = oppGuess ? Number(isFrom ? d.toAccuracy : d.fromAccuracy) : 0;
+          const rawMyAcc = isFrom ? d.fromAccuracy : d.toAccuracy;
+          const rawOppAcc = isFrom ? d.toAccuracy : d.fromAccuracy;
+          const myAcc = (myGuess || (rawMyAcc !== undefined && rawMyAcc !== null && Number.isFinite(Number(rawMyAcc)))) ? Number(rawMyAcc || 0) : 0;
+          const oppAcc = (oppGuess || (rawOppAcc !== undefined && rawOppAcc !== null && Number.isFinite(Number(rawOppAcc)))) ? Number(rawOppAcc || 0) : 0;
           const isDraw = d.winnerUid === "draw";
           const isWin = d.winnerUid === myUid;
 
@@ -17622,12 +17650,15 @@
           if (unlBadge) {
             if (myAcc >= 90) {
               const isNewUnlock = resultInfo && resultInfo.unlockedIsNew;
+              unlBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/55 font-mono-code text-[10.5px] font-black text-emerald-200";
               unlBadge.textContent = isNewUnlock
                 ? duelTr("✦ Colore sbloccato in Collezione!", "✦ Color unlocked in Collection!")
                 : duelTr("✓ ≥90% · Già in Collezione", "✓ ≥90% · Already collected");
               unlBadge.classList.remove("hidden");
             } else {
-              unlBadge.classList.add("hidden");
+              unlBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 font-mono-code text-[10px] font-bold text-zinc-300";
+              unlBadge.textContent = duelTr("Serve ≥90% per sbloccare il colore", "Reach ≥90% to unlock this color");
+              unlBadge.classList.remove("hidden");
             }
           }
 
@@ -17802,10 +17833,11 @@
             }
           }
 
-          // Transizione live: pending -> lobby (entrambi i giocatori, immune a differenze d'orologio tra telefoni!)
+          // Transizione live: pending -> lobby (rimani sulla schermata Online con lobby inline + pulsante Gioca viola fulmine!)
           if (wasInitialDone && prevStatus === "pending" && d.status === "lobby" && !isIncoming) {
+            duelsOutgoingMap.set(d.id, d);
             if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("confirm");
-            enterActiveDuel(d);
+            openOnlinePage();
             ensureDuelLobbyPoll(d.id);
             return;
           }
