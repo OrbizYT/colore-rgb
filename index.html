@@ -3151,55 +3151,267 @@
     .hud-online-pts-seg {
       background: radial-gradient(circle at 26% 50%, rgba(168, 85, 247, 0.32) 0%, rgba(109, 40, 217, 0.1) 62%, transparent 100%);
     }
-    .online-side-shop-btn {
-      position: fixed;
-      right: max(14px, env(safe-area-inset-right));
-      bottom: calc(96px + env(safe-area-inset-bottom));
-      z-index: 26;
-      border-color: rgba(216, 180, 254, 0.48);
-      background: linear-gradient(180deg, rgba(168, 85, 247, 0.28) 0%, rgba(46, 16, 101, 0.82) 55%, rgba(14, 10, 26, 0.9) 100%);
+    /* ===== BANNER NEGOZIO ONLINE (BOX 3D FLUTTUANTI) ===== */
+    .online-shop-banner {
+      position: relative;
+      width: 100%;
+      border-radius: 24px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      background:
+        radial-gradient(circle at 82% 45%, rgba(217, 70, 239, 0.34) 0%, rgba(168, 85, 247, 0.22) 34%, transparent 66%),
+        radial-gradient(circle at 18% 12%, rgba(250, 204, 21, 0.2) 0%, transparent 52%),
+        linear-gradient(128deg, rgba(24, 12, 42, 0.96) 0%, rgba(59, 16, 102, 0.92) 52%, rgba(20, 9, 34, 0.97) 100%);
       box-shadow:
-        0 14px 30px -8px rgba(0, 0, 0, 0.9),
-        0 0 26px -6px rgba(168, 85, 247, 0.58),
-        inset 0 1px 0 rgba(243, 232, 255, 0.38);
-      transition: transform 0.26s var(--ease-spring), border-color 0.24s ease, box-shadow 0.26s ease, opacity 0.2s ease;
+        0 18px 36px -14px rgba(0, 0, 0, 0.9),
+        0 0 32px -10px rgba(217, 70, 239, 0.48),
+        inset 0 1px 0 rgba(254, 249, 195, 0.36);
+      transition: transform 0.26s var(--ease-spring), border-color 0.24s ease, box-shadow 0.26s ease;
+      flex-shrink: 0;
     }
-    .online-side-shop-btn.hidden {
-      display: none !important;
+    .online-shop-banner::before {
+      content: "";
+      position: absolute;
+      inset: -60% -20%;
+      background: conic-gradient(from 0deg at 78% 50%, transparent 0deg, rgba(250, 204, 21, 0.14) 24deg, transparent 58deg, rgba(232, 121, 249, 0.16) 110deg, transparent 160deg, rgba(192, 132, 252, 0.12) 240deg, transparent 360deg);
+      animation: shopBannerRaysSpin 16s linear infinite;
+      pointer-events: none;
     }
-    .online-side-shop-btn:hover {
-      border-color: rgba(250, 204, 21, 0.65);
+    .online-shop-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%);
+      transform: translateX(-130%);
+      transition: transform 0.7s var(--ease-fluid);
+      pointer-events: none;
+    }
+    .online-shop-banner:hover {
+      transform: translateY(-2px) scale(1.012);
+      border-color: rgba(253, 224, 71, 0.72);
       box-shadow:
-        0 16px 34px -8px rgba(0, 0, 0, 0.92),
-        0 0 32px -4px rgba(192, 132, 252, 0.72),
+        0 22px 42px -14px rgba(0, 0, 0, 0.92),
+        0 0 42px -8px rgba(217, 70, 239, 0.65),
         inset 0 1px 0 rgba(255, 255, 255, 0.48);
     }
-    .online-side-shop-btn .home-rail-label {
-      color: #f3e8ff;
+    .online-shop-banner:hover::after {
+      transform: translateX(130%);
     }
-    @media (min-width: 720px) {
-      .online-side-shop-btn {
-        top: 50%;
-        bottom: auto;
-        right: max(18px, calc(50% - 356px));
-        transform: translateY(-50%);
-      }
-      .online-side-shop-btn:hover {
-        transform: translateY(-50%) scale(1.06);
-      }
-      .online-side-shop-btn:active {
-        transform: translateY(-50%) scale(0.92);
-      }
+    .online-shop-banner:active {
+      transform: scale(0.985);
     }
-    #phaseOnline.is-shop-open .online-side-shop-btn {
+    @keyframes shopBannerRaysSpin {
+      to { transform: rotate(360deg); }
+    }
+    .online-banner-boxes {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 122px;
+      height: 68px;
+      flex-shrink: 0;
+      perspective: 420px;
+    }
+    .online-banner-box {
+      position: absolute;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.68));
+      transform-style: preserve-3d;
+    }
+    .online-banner-box--left {
+      left: -2px;
+      bottom: 2px;
+      transform: rotate(-14deg) scale(0.86);
+      filter: drop-shadow(0 0 12px rgba(192, 132, 252, 0.7)) drop-shadow(0 10px 12px rgba(0, 0, 0, 0.65));
+      animation: bannerBoxFloatL 3.8s ease-in-out infinite;
+    }
+    .online-banner-box--center {
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%) scale(1.06);
+      z-index: 3;
+      filter: drop-shadow(0 0 18px rgba(232, 121, 249, 0.85)) drop-shadow(0 12px 16px rgba(0, 0, 0, 0.72));
+      animation: bannerBoxFloatC 3.2s ease-in-out infinite;
+    }
+    .online-banner-box--right {
+      right: -2px;
+      bottom: 3px;
+      transform: rotate(14deg) scale(0.88);
+      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.72)) drop-shadow(0 10px 12px rgba(0, 0, 0, 0.65));
+      animation: bannerBoxFloatR 4.1s ease-in-out infinite;
+    }
+    @keyframes bannerBoxFloatL {
+      0%, 100% { transform: rotate(-14deg) translateY(2px) scale(0.86); }
+      50% { transform: rotate(-10deg) translateY(-6px) scale(0.9); }
+    }
+    @keyframes bannerBoxFloatC {
+      0%, 100% { transform: translateX(-50%) translateY(0px) scale(1.06); }
+      50% { transform: translateX(-50%) translateY(-8px) scale(1.11); }
+    }
+    @keyframes bannerBoxFloatR {
+      0%, 100% { transform: rotate(14deg) translateY(3px) scale(0.88); }
+      50% { transform: rotate(10deg) translateY(-5px) scale(0.92); }
+    }
+    .online-banner-spark {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: #fef08a;
+      box-shadow: 0 0 10px #facc15, 0 0 18px #e879f9;
+      pointer-events: none;
+      animation: bannerSparkPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes bannerSparkPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* ===== LOBBY INLINE 1VS1 ===== */
+    .online-lobby-inline-card {
+      border-radius: 24px;
+      border: 1px solid rgba(192, 132, 252, 0.48);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.24) 0%, transparent 62%),
+        linear-gradient(165deg, rgba(28, 16, 48, 0.94) 0%, rgba(12, 9, 20, 0.96) 100%);
+      box-shadow:
+        0 18px 40px -16px rgba(0, 0, 0, 0.88),
+        0 0 28px -10px rgba(168, 85, 247, 0.42),
+        inset 0 1px 0 rgba(233, 213, 255, 0.28);
+    }
+
+    /* ===== PULSANTE GIOCA VIOLA ONLINE (BLOCCATO / SBLOCCATO) ===== */
+    .online-play-band-wrap {
+      position: relative;
+      width: 100%;
+      padding: 4px 0 2px;
+      flex-shrink: 0;
+      transition: transform 0.26s var(--ease-spring);
+    }
+    .online-play-band-wrap.is-unlocked-wrap {
+      animation: playBtnGentleSway 4.6s ease-in-out infinite;
+    }
+    .online-play-band-wrap.is-unlocked-wrap:hover {
+      animation-play-state: paused;
+      transform: translateY(-2px) scale(1.016);
+    }
+    .online-play-band-wrap:active {
+      transform: translateY(1px) scale(0.978);
+    }
+    .online-play-aura {
+      position: absolute;
+      inset: 4px -2px;
+      border-radius: 26px;
+      background: linear-gradient(90deg, #7e22ce, #c084fc, #e879f9, #818cf8, #a855f7, #7e22ce);
+      background-size: 260% 100%;
+      filter: blur(20px);
       opacity: 0;
       pointer-events: none;
-      transform: scale(0.88);
+      transition: opacity 0.35s ease;
     }
-    @media (min-width: 720px) {
-      #phaseOnline.is-shop-open .online-side-shop-btn {
-        transform: translateY(-50%) scale(0.88);
-      }
+    .online-play-band-wrap.is-unlocked-wrap .online-play-aura {
+      opacity: 0.78;
+      animation: vibrantRainbowFlow 3.2s linear infinite, playAuraBreath 3.8s ease-in-out infinite;
+    }
+    .online-play-band-wrap.is-ready-wrap .online-play-aura {
+      background: linear-gradient(90deg, #10b981, #a855f7, #34d399, #c084fc, #10b981);
+      background-size: 260% 100%;
+      opacity: 0.72;
+    }
+    .online-play-ribbon {
+      position: relative;
+      width: 100%;
+      min-height: 70px;
+      padding: 13px 22px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.25s ease, color 0.25s ease;
+    }
+    .online-play-ribbon.is-locked {
+      border: 2px solid rgba(168, 85, 247, 0.26);
+      background: linear-gradient(180deg, rgba(46, 20, 78, 0.62) 0%, rgba(20, 12, 34, 0.86) 100%);
+      color: rgba(216, 180, 254, 0.65);
+      box-shadow:
+        0 14px 28px -10px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(216, 180, 254, 0.14);
+    }
+    .online-play-ribbon.is-unlocked {
+      border: 2.5px solid transparent;
+      background:
+        linear-gradient(180deg, #c084fc 0%, #9333ea 58%, #6b21a8 100%) padding-box,
+        linear-gradient(90deg, #f5d0fe, #e879f9, #818cf8, #fde047, #e879f9, #f5d0fe) border-box;
+      background-size: 100% 100%, 260% 100%;
+      animation: vibrantRainbowFlow 3.4s linear infinite;
+      color: #ffffff;
+      box-shadow:
+        0 18px 38px -8px rgba(126, 34, 206, 0.72),
+        0 6px 0 rgba(59, 7, 100, 0.92),
+        inset 0 2px 0 rgba(255, 255, 255, 0.5);
+    }
+    .online-play-ribbon.is-ready-state {
+      border: 2.5px solid transparent;
+      background:
+        linear-gradient(180deg, #34d399 0%, #7c3aed 100%) padding-box,
+        linear-gradient(90deg, #a7f3d0, #c084fc, #34d399, #f0abfc, #a7f3d0) border-box;
+      background-size: 100% 100%, 260% 100%;
+      animation: vibrantRainbowFlow 3.8s linear infinite;
+      color: #ffffff;
+      box-shadow:
+        0 18px 36px -8px rgba(16, 185, 129, 0.45),
+        0 6px 0 rgba(30, 27, 75, 0.92),
+        inset 0 2px 0 rgba(255, 255, 255, 0.46);
+    }
+    .online-play-ribbon.is-unlocked::after,
+    .online-play-ribbon.is-ready-state::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 24%, rgba(255, 255, 255, 0.48) 50%, transparent 76%);
+      transform: translateX(-130%);
+      animation: onlinePlaySheen 4.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes onlinePlaySheen {
+      0%, 62% { transform: translateX(-130%); }
+      100% { transform: translateX(130%); }
+    }
+
+    /* ===== PULSANTE SEGNALA ===== */
+    .report-flag-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+      color: rgba(253, 164, 175, 0.9);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.16s ease, color 0.18s ease;
+    }
+    .report-flag-btn:hover {
+      background: rgba(244, 63, 94, 0.24);
+      border-color: rgba(251, 113, 133, 0.65);
+      color: #fff1f2;
+    }
+    .report-flag-btn:active {
+      transform: scale(0.9);
     }
     .hud-capsule-layer {
       position: absolute;
@@ -4617,6 +4829,36 @@
         </button>
       </div>
 
+      <!-- Stato Negozio Online (Punti Fulmine · Drop · Punti partita) -->
+      <div class="hud-capsule-layer" data-hud-mode="shop">
+        <div class="home-hud-seg home-hud-seg--static hud-online-pts-seg" style="flex: 1.08;">
+          <svg class="w-4 h-4 text-purple-300 online-bolt-icon shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" />
+          </svg>
+          <strong id="hudShopPointsVal" class="font-mono-code text-xs font-black text-purple-50 tabular-nums truncate">0</strong>
+        </div>
+
+        <span class="home-hud-divider" aria-hidden="true"></span>
+
+        <button type="button" id="hudShopDropBtn" title="Percentuali drop Color Box" class="home-hud-seg cursor-pointer hover:bg-white/10 active:scale-95 transition" style="flex: 0.95; gap: 4px;">
+          <svg class="w-3.5 h-3.5 text-fuchsia-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 5L5 19" />
+            <circle cx="7.5" cy="7.5" r="2.5" />
+            <circle cx="16.5" cy="16.5" r="2.5" />
+          </svg>
+          <span id="hudShopDropLabel" class="font-mono-code text-[10px] font-black text-zinc-100 whitespace-nowrap tracking-tight">Drop</span>
+        </button>
+
+        <span class="home-hud-divider" aria-hidden="true"></span>
+
+        <button type="button" id="hudShopPointsRulesBtn" title="Come ottenere i punti fulmine" class="home-hud-seg cursor-pointer hover:bg-amber-400/15 active:scale-95 transition" style="flex: 1.02; gap: 4px;">
+          <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" />
+          </svg>
+          <span id="hudShopPointsRulesLabel" class="font-mono-code text-[10px] font-black text-amber-100 whitespace-nowrap tracking-tight">Punti</span>
+        </button>
+      </div>
+
       <!-- Stato Duello 1vs1 in corso -->
       <div class="hud-capsule-layer" data-hud-mode="duel">
         <button type="button" id="duelHudExitBtn" title="Esci dal duello" class="home-hud-seg cursor-pointer hover:bg-white/10 active:scale-95 transition" style="flex: 0.78;">
@@ -5369,6 +5611,41 @@
             </div>
           </div>
 
+          <!-- Zona pericolosa: Eliminazione definitiva account -->
+          <div id="settingsDeleteAccountCard" class="hidden rounded-3xl bg-rose-950/25 border border-rose-500/30 p-4 sm:p-5 space-y-3 shadow-[0_14px_34px_rgba(0,0,0,0.65)]">
+            <div class="space-y-0.5">
+              <div id="settingsDeleteAccountTitle" class="text-sm font-extrabold text-rose-200 flex items-center gap-2">
+                <svg class="w-4 h-4 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m3 0l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6m5 5v6m4-6v6" />
+                </svg>
+                <span id="settingsDeleteAccountTitleText">Elimina account</span>
+              </div>
+              <div id="settingsDeleteAccountDesc" class="font-mono-code text-[11px] text-zinc-400 leading-relaxed">
+                Scollega la tua email Google ed elimina definitivamente il tuo account da classifica, amici e sfide.
+              </div>
+            </div>
+
+            <button type="button" id="deleteAccountStartBtn" class="w-full py-2.5 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-xs font-black text-rose-200 cursor-pointer active:scale-[0.98] transition">
+              Elimina account
+            </button>
+
+            <div id="deleteAccountConfirmWrap" class="hidden rounded-2xl bg-black/50 border border-rose-500/45 p-3 space-y-2.5">
+              <div id="deleteAccountConfirmText" class="font-mono-code text-[10.5px] font-bold text-rose-200 leading-relaxed text-center">
+                Azione irreversibile! Confermi di voler cancellare per sempre il tuo profilo, i colori online e scollegare l'email?
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="deleteAccountCancelBtn" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-zinc-100 cursor-pointer active:scale-95 transition">
+                  Annulla
+                </button>
+                <button type="button" id="deleteAccountConfirmBtn" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-[11px] font-black text-white cursor-pointer active:scale-95 transition shadow-[0_0_18px_rgba(225,29,72,0.45)]">
+                  Conferma definitiva
+                </button>
+              </div>
+            </div>
+
+            <div id="deleteAccountStatus" class="hidden font-mono-code text-[10.5px] text-center px-3 py-2 rounded-xl border"></div>
+          </div>
+
           <div id="settingsModalFutureNote" class="text-center font-mono-code text-[10px] text-zinc-500 px-2">
             Le preferenze vengono salvate automaticamente su questo dispositivo.
           </div>
@@ -5928,14 +6205,22 @@
       <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll p-3 sm:p-5 flex flex-col items-center justify-center">
         <div class="max-w-md w-full mx-auto space-y-3 my-auto">
           <div id="publicPlayerHeroCard" class="home-style-profile-card w-full p-4 sm:p-5 relative overflow-hidden transition-all duration-500" style="background: linear-gradient(145deg, #0b0b12 0%, #14141f 52%, #1e1e2c 100%);">
-            <!-- Barra superiore interna alla scheda: Posizione + X chiusura -->
+            <!-- Barra superiore interna alla scheda: Posizione + Segnala + X chiusura -->
             <div class="relative z-20 flex items-center justify-between gap-2 mb-2">
               <span id="publicPlayerRankBadge" class="font-mono-code text-[11px] font-black px-2.5 py-1 rounded-full bg-black/55 border border-white/20 text-white backdrop-blur-md shadow-md">
                 Community
               </span>
-              <button type="button" id="closePublicPlayerModalBtn" aria-label="Chiudi scheda giocatore" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-100 hover:text-white active:scale-90 transition cursor-pointer shrink-0 bg-black/50 border-white/25">
-                ✕
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="publicPlayerReportBtn" title="Segnala nome o foto volgare" aria-label="Segnala giocatore" class="hidden report-flag-btn !w-8 !h-8 !rounded-full">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                    <line x1="4" y1="22" x2="4" y2="15" />
+                  </svg>
+                </button>
+                <button type="button" id="closePublicPlayerModalBtn" aria-label="Chiudi scheda giocatore" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-100 hover:text-white active:scale-90 transition cursor-pointer shrink-0 bg-black/50 border-white/25">
+                  ✕
+                </button>
+              </div>
             </div>
 
             <div class="relative z-10 flex flex-col items-center text-center gap-2.5 sm:gap-3">
@@ -6461,16 +6746,6 @@
       <div class="online-ambient-orb online-ambient-orb--a" aria-hidden="true"></div>
       <div class="online-ambient-orb online-ambient-orb--b" aria-hidden="true"></div>
 
-      <!-- Pulsante laterale Negozio in stile Lobby/Home -->
-      <button type="button" id="onlineOpenShopBtn" title="Negozio Online" class="hidden home-rail-bubble online-side-shop-btn">
-        <span id="onlineShopBadgeDot" class="hidden absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_10px_rgba(252,211,77,0.98)] ring-2 ring-purple-950" aria-hidden="true"></span>
-        <svg class="w-6 h-6 text-purple-100 shrink-0 drop-shadow-[0_0_10px_rgba(192,132,252,0.75)]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 7h12l1 12H5L6 7z" />
-          <path d="M9 7a3 3 0 016 0" />
-        </svg>
-        <span id="onlineOpenShopLabel" class="home-rail-label">Negozio</span>
-      </button>
-
       <div class="relative z-10 flex-1 min-h-0 flex flex-col max-w-xl w-full mx-auto gap-3 overflow-y-auto overscroll-contain vault-scroll pb-24 sm:pb-4 px-0.5">
         <!-- Stato non autenticato -->
         <div id="onlineAuthGate" class="hidden flex-1 flex flex-col items-center justify-center text-center p-8 duel-panel my-auto">
@@ -6484,10 +6759,24 @@
           <button type="button" id="onlineSignInBtn" class="mt-5 px-6 py-3 rounded-2xl bg-white text-zinc-950 font-black text-xs hover:bg-zinc-200 active:scale-95 transition cursor-pointer whitespace-nowrap">Accedi con Google</button>
         </div>
 
-        <!-- Contenuto principale loggato: tutta la pagina dedicata alle sfide tra amici -->
+        <!-- Contenuto principale loggato: Banner Negozio 3D in alto · Amici/Lobby al centro · Gioca viola in basso -->
         <div id="onlineMainContent" class="flex-1 flex flex-col gap-3">
+          <!-- Banner NEGOZIO ONLINE in alto con 3 Color Box 3D fluttuanti -->
+          <button type="button" id="onlineOpenShopBtn" class="online-shop-banner" aria-label="Apri Negozio Online">
+            <span id="onlineShopBadgeDot" class="hidden absolute top-2.5 right-2.5 z-20 w-3 h-3 rounded-full bg-amber-300 shadow-[0_0_12px_rgba(252,211,77,0.98)] ring-2 ring-purple-950" aria-hidden="true"></span>
+            <div class="relative z-10 min-w-0 flex-1 space-y-1">
+              <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-400/18 border border-amber-300/45 font-mono-code text-[8.5px] font-black uppercase tracking-wider text-amber-200">
+                <svg class="w-2.5 h-2.5 text-amber-300 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" /></svg>
+                <span id="onlineShopBannerTag">Negozio</span>
+              </div>
+              <div id="onlineOpenShopLabel" class="text-lg sm:text-xl font-black text-white leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">Negozio Color Box</div>
+              <div id="onlineShopBannerSub" class="font-mono-code text-[10px] text-purple-100/85 leading-snug">Box giornaliere, Bundle e cassa Ultra</div>
+            </div>
+            <div id="onlineShopBannerBoxes" class="online-banner-boxes" aria-hidden="true"></div>
+          </button>
+
           <!-- Striscia compatta Bilancio & Amici Online -->
-          <div class="flex items-center justify-between gap-2 px-1 pt-0.5">
+          <div class="flex items-center justify-between gap-2 px-0.5">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.045] border border-purple-300/20">
               <span id="onlineStatRecordLabel" class="font-mono-code text-[9px] font-bold uppercase tracking-wider text-purple-200/75">Bilancio</span>
               <span id="onlineWldSummary" class="font-mono-code text-xs font-black text-white tabular-nums whitespace-nowrap">0V · 0S · 0P</span>
@@ -6504,7 +6793,7 @@
           <!-- Feedback inline -->
           <div id="onlineNoticeBanner" class="hidden px-4 py-2.5 rounded-2xl border border-purple-400/40 bg-purple-500/12 font-mono-code text-[11px] font-bold text-purple-100 text-center"></div>
 
-          <!-- Inviti in arrivo / Lobby attiva -->
+          <!-- Inviti in arrivo / Partita in corso -->
           <div id="onlineIncomingSection" class="hidden flex-col gap-2">
             <div id="onlineIncomingHeading" class="text-[11px] font-black text-purple-300 uppercase tracking-wider px-1">Inviti ricevuti</div>
             <div id="onlineIncomingList" class="flex flex-col gap-2"></div>
@@ -6516,8 +6805,11 @@
             <div id="onlineOutgoingList" class="flex flex-col gap-2"></div>
           </div>
 
-          <!-- Lista amici da sfidare espansa su tutto il resto della pagina -->
-          <div class="duel-panel flex-1 min-h-[280px] p-4 sm:p-5 flex flex-col gap-3 border-purple-400/25">
+          <!-- Lobby 1vs1 attiva (sostituisce la lista amici quando sei già in lobby) -->
+          <div id="onlineLobbyInlinePanel" class="hidden flex-col gap-3 flex-1 min-h-[210px] online-lobby-inline-card p-4 sm:p-5"></div>
+
+          <!-- Lista amici da sfidare (visibile quando non sei in lobby) -->
+          <div id="onlineFriendsPanel" class="duel-panel flex-1 min-h-[210px] p-4 sm:p-5 flex flex-col gap-3 border-purple-400/25">
             <div class="flex items-center justify-between gap-2 pb-1 border-b border-white/[0.06]">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.92)]"></span>
@@ -6526,6 +6818,28 @@
               <button type="button" id="onlineOpenFriendsDrawerBtn" class="px-3 py-1.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-300/30 text-[11px] font-bold text-purple-100 hover:text-white cursor-pointer whitespace-nowrap transition">Gestisci amici</button>
             </div>
             <div id="onlineFriendsList" class="flex flex-col gap-2.5"></div>
+          </div>
+
+          <!-- Pulsante GIOCA VIOLA (stile Home): lucchetto fuori dalla lobby, luminoso in lobby -->
+          <div id="onlinePlayLobbyWrap" class="online-play-band-wrap mt-auto pt-1">
+            <div class="online-play-aura" aria-hidden="true"></div>
+            <button type="button" id="onlinePlayLobbyBtn" class="online-play-ribbon is-locked" aria-label="Gioca 1vs1 Online">
+              <span id="onlinePlayLockIcon" class="w-8 h-8 rounded-xl bg-purple-500/18 border border-purple-300/30 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-purple-200" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 018 0v4" />
+                </svg>
+              </span>
+              <span id="onlinePlayArrowIcon" class="hidden w-8 h-8 rounded-xl bg-white/20 border border-white/35 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5.5v13l10-6.5L8 5.5z" />
+                </svg>
+              </span>
+              <span class="flex flex-col items-center leading-tight min-w-0">
+                <span id="onlinePlayBtnLabel" class="text-xl sm:text-2xl font-black tracking-[0.04em] uppercase">Gioca</span>
+                <span id="onlinePlayBtnSub" class="font-mono-code text-[9.5px] font-bold tracking-wide opacity-85 truncate max-w-[230px]">Entra in una lobby per sbloccare</span>
+              </span>
+            </button>
           </div>
         </div>
 
@@ -6806,6 +7120,91 @@
           </button>
         </div>
         <div id="dropRatesModalBody" class="p-3.5 space-y-2.5 overflow-y-auto overscroll-contain vault-scroll"></div>
+      </div>
+    </div>
+
+    <!-- MODALE INFO PUNTI FULMINE ONLINE -->
+    <div id="onlinePointsInfoModal" style="display: none;" class="fixed inset-0 z-[72] bg-[#040408]/[0.92] backdrop-blur-2xl flex-col items-center justify-center p-4 overflow-hidden select-none">
+      <div class="w-full max-w-sm rounded-[28px] border border-purple-400/35 bg-gradient-to-b from-[#1a102b]/95 to-[#0b0714]/98 shadow-[0_24px_60px_rgba(0,0,0,0.88),0_0_40px_rgba(168,85,247,0.28)] overflow-hidden">
+        <div class="flex items-center justify-between gap-3 px-4 py-3.5 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-purple-500/25 border border-purple-300/45 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-purple-200" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" /></svg>
+            </div>
+            <div>
+              <h3 id="onlinePointsInfoTitle" class="text-base font-black text-white leading-none">Punti Fulmine</h3>
+              <p id="onlinePointsInfoSub" class="font-mono-code text-[9.5px] text-purple-200/80 mt-1">Ricompense per ogni partita 1vs1</p>
+            </div>
+          </div>
+          <button type="button" id="closeOnlinePointsInfoBtn" class="w-8 h-8 rounded-full bg-white/10 border border-white/15 text-zinc-200 hover:text-white flex items-center justify-center cursor-pointer active:scale-95 transition" aria-label="Chiudi">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div class="p-4 space-y-2.5">
+          <div class="flex items-center justify-between px-3.5 py-3 rounded-2xl bg-emerald-500/12 border border-emerald-400/35">
+            <span id="ptsRuleWinLabel" class="text-sm font-black text-emerald-200">Vittoria</span>
+            <span class="inline-flex items-center gap-1 font-mono-code text-sm font-black text-emerald-300 tabular-nums">
+              +10
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" /></svg>
+            </span>
+          </div>
+          <div class="flex items-center justify-between px-3.5 py-3 rounded-2xl bg-amber-500/12 border border-amber-400/35">
+            <span id="ptsRuleDrawLabel" class="text-sm font-black text-amber-200">Pareggio</span>
+            <span class="inline-flex items-center gap-1 font-mono-code text-sm font-black text-amber-300 tabular-nums">
+              +5
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" /></svg>
+            </span>
+          </div>
+          <div class="flex items-center justify-between px-3.5 py-3 rounded-2xl bg-white/[0.04] border border-white/12">
+            <span id="ptsRuleLossLabel" class="text-sm font-black text-zinc-300">Sconfitta</span>
+            <span class="inline-flex items-center gap-1 font-mono-code text-sm font-black text-zinc-400 tabular-nums">
+              0
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" /></svg>
+            </span>
+          </div>
+          <p id="ptsRuleFootnote" class="font-mono-code text-[10px] text-zinc-400 text-center pt-1 leading-relaxed">
+            Usa i Punti Fulmine nel Negozio per aprire Color Box e Bundle giornalieri.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE SEGNALA ACCOUNT -->
+    <div id="reportPlayerModal" style="display: none;" class="fixed inset-0 z-[74] bg-[#040408]/[0.92] backdrop-blur-2xl flex-col items-center justify-center p-4 overflow-hidden select-none">
+      <div class="w-full max-w-sm rounded-[28px] border border-rose-400/35 bg-gradient-to-b from-[#1e1017]/95 to-[#0b070d]/98 shadow-[0_24px_60px_rgba(0,0,0,0.88),0_0_36px_rgba(244,63,94,0.22)] overflow-hidden">
+        <div class="flex items-center justify-between gap-3 px-4 py-3.5 border-b border-white/10">
+          <div class="min-w-0">
+            <h3 id="reportModalTitle" class="text-base font-black text-white leading-none">Segnala account</h3>
+            <p class="font-mono-code text-[10px] text-rose-200/85 mt-1 truncate">
+              <span id="reportModalTargetPrefix">Utente:</span> <strong id="reportTargetName" class="text-white">—</strong>
+            </p>
+          </div>
+          <button type="button" id="closeReportPlayerModalBtn" class="w-8 h-8 rounded-full bg-white/10 border border-white/15 text-zinc-200 hover:text-white flex items-center justify-center cursor-pointer active:scale-95 transition shrink-0" aria-label="Chiudi">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div class="p-4 space-y-3">
+          <div class="space-y-2" role="radiogroup" aria-label="Motivo segnalazione">
+            <label class="flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-white/[0.04] border border-white/12 hover:border-rose-400/45 cursor-pointer transition">
+              <input type="radio" name="reportReason" value="offensive_name" checked class="accent-rose-500" />
+              <span id="reportReasonNameLabel" class="text-xs font-bold text-zinc-100">Nome volgare o offensivo</span>
+            </label>
+            <label class="flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-white/[0.04] border border-white/12 hover:border-rose-400/45 cursor-pointer transition">
+              <input type="radio" name="reportReason" value="offensive_photo" class="accent-rose-500" />
+              <span id="reportReasonPhotoLabel" class="text-xs font-bold text-zinc-100">Immagine profilo inappropriata</span>
+            </label>
+            <label class="flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-white/[0.04] border border-white/12 hover:border-rose-400/45 cursor-pointer transition">
+              <input type="radio" name="reportReason" value="both" class="accent-rose-500" />
+              <span id="reportReasonBothLabel" class="text-xs font-bold text-zinc-100">Nome e immagine</span>
+            </label>
+          </div>
+          <textarea id="reportNoteInput" maxlength="200" rows="2" placeholder="Dettaglio opzionale (max 200 caratteri)" class="w-full rounded-2xl bg-black/45 border border-white/15 focus:border-rose-400/60 focus:outline-none px-3 py-2 text-xs text-white placeholder-zinc-500 resize-none"></textarea>
+          <div id="reportFeedback" class="hidden rounded-xl px-3 py-2 font-mono-code text-[10.5px] text-center border"></div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="reportCancelBtn" class="py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-zinc-200 cursor-pointer active:scale-95 transition">Annulla</button>
+            <button type="button" id="reportSubmitBtn" class="py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-xs font-black text-white cursor-pointer active:scale-95 transition shadow-[0_0_20px_rgba(225,29,72,0.4)]">Invia segnalazione</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -7941,24 +8340,74 @@
       } catch (e) {}
     }
 
+    const PENDING_SYNC_COLORS_KEY = "rgb_pending_sync_colors_v1";
+    const FALLBACK_LOCAL_STATS_KEY = "rgb_calib_player_stats_v1";
+    let pendingSyncColorsSet = new Set();
+
+    function loadPendingSyncColors() {
+      try {
+        const raw = window.localStorage.getItem(PENDING_SYNC_COLORS_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          pendingSyncColorsSet = new Set(parsed.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
+        }
+      } catch (e) {}
+    }
+    loadPendingSyncColors();
+
+    function persistPendingSyncColors() {
+      try {
+        if (pendingSyncColorsSet.size === 0) {
+          window.localStorage.removeItem(PENDING_SYNC_COLORS_KEY);
+        } else {
+          window.localStorage.setItem(PENDING_SYNC_COLORS_KEY, JSON.stringify(Array.from(pendingSyncColorsSet)));
+        }
+      } catch (e) {}
+    }
+
+    function markColorPendingSync(colorInt) {
+      if (!Number.isInteger(colorInt) || colorInt < 0 || colorInt >= 16777216) return;
+      if (!pendingSyncColorsSet.has(colorInt)) {
+        pendingSyncColorsSet.add(colorInt);
+        persistPendingSyncColors();
+      }
+    }
+
+    _gameBridge.getPendingSyncColors = () => Array.from(pendingSyncColorsSet);
+    _gameBridge.clearSyncedPendingColors = (syncedList) => {
+      if (!Array.isArray(syncedList) || syncedList.length === 0) return;
+      let changed = false;
+      for (const c of syncedList) {
+        if (pendingSyncColorsSet.delete(c)) changed = true;
+      }
+      if (changed) persistPendingSyncColors();
+    };
+
+    function writeUnlockedColorsLocalOnly() {
+      const serialized = JSON.stringify(Array.from(unlockedSet));
+      try { window.localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+      try { window.name = "RGB16M:" + serialized; } catch (e) {}
+      updateCollectionCounters();
+    }
+
     _gameBridge.applyTradeColorsToLocalCollection = (receivedColorInt, givenColorInt, source = "trade") => {
       if (Number.isInteger(receivedColorInt) && receivedColorInt >= 0 && receivedColorInt < 16777216) {
         const wasAlreadyUnlocked = unlockedSet.has(receivedColorInt);
         unlockedSet.add(receivedColorInt);
+        if (source !== "gift") markColorPendingSync(receivedColorInt);
         if (!wasAlreadyUnlocked) {
           enqueueNewlyUnlockedShowcase(receivedColorInt, source);
         }
       }
       if (Number.isInteger(givenColorInt) && givenColorInt >= 0 && givenColorInt < 16777216) {
         unlockedSet.delete(givenColorInt);
+        if (pendingSyncColorsSet.delete(givenColorInt)) persistPendingSyncColors();
         pendingShowcaseQueue = pendingShowcaseQueue.filter((item) => item.colorInt !== givenColorInt);
         persistShowcaseQueue();
       }
-      const serialized = JSON.stringify(Array.from(unlockedSet));
-      try { window.localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
-      try { window.name = "RGB16M:" + serialized; } catch (e) {}
+      writeUnlockedColorsLocalOnly();
       filteredBucketCache.list = null;
-      updateCollectionCounters();
       updatePlayerStatsUI();
       if (!document.getElementById("collectionFamiliesView")?.classList.contains("hidden")) renderFamiliesGrid();
       if (!document.getElementById("collectionShadesView")?.classList.contains("hidden")) renderVirtualShades();
@@ -7972,17 +8421,15 @@
       }
     }
 
-    function saveUnlockedColors() {
-      const serialized = JSON.stringify(Array.from(unlockedSet));
-      try { window.localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
-      try { window.name = "RGB16M:" + serialized; } catch (e) {}
-      updateCollectionCounters();
-      if (typeof _gameBridge.syncGameProgressToCloud === "function") {
+    function saveUnlockedColors(skipCloudSync = false) {
+      writeUnlockedColorsLocalOnly();
+      if (!skipCloudSync && typeof _gameBridge.syncGameProgressToCloud === "function") {
         _gameBridge.syncGameProgressToCloud();
       }
     }
 
     function loadUnlockedColors() {
+      loadPendingSyncColors();
       let raw = null;
       try { raw = window.localStorage.getItem(STORAGE_KEY); } catch (e) {}
       if (!raw) {
@@ -7992,40 +8439,61 @@
           }
         } catch (e) {}
       }
-      if (!raw) return;
-      try {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          unlockedSet = new Set(parsed.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            unlockedSet = new Set(parsed.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
+          }
+        } catch (e) {}
+      }
+      if (pendingSyncColorsSet.size > 0) {
+        for (const pCol of pendingSyncColorsSet) {
+          unlockedSet.add(pCol);
         }
-      } catch (e) {}
+      }
       updateCollectionCounters();
     }
 
     function persistLocalStatsNow() {
+      const payload = {
+        rounds,
+        totalScore,
+        bestScore,
+        currentStreak,
+        bestStreak,
+        perfectCount
+      };
       if (typeof _gameBridge.saveLocalPlayerStats === "function") {
-        _gameBridge.saveLocalPlayerStats({
-          rounds,
-          totalScore,
-          bestScore,
-          currentStreak,
-          bestStreak,
-          perfectCount
-        });
+        _gameBridge.saveLocalPlayerStats(payload);
+      } else {
+        try { window.localStorage.setItem(FALLBACK_LOCAL_STATS_KEY, JSON.stringify(payload)); } catch (e) {}
       }
     }
 
     function hydrateLocalStatsOnBoot() {
-      if (typeof _gameBridge.loadLocalPlayerStats !== "function") return;
-      const saved = _gameBridge.loadLocalPlayerStats();
+      let saved = null;
+      if (typeof _gameBridge.loadLocalPlayerStats === "function") {
+        saved = _gameBridge.loadLocalPlayerStats();
+      } else {
+        try {
+          const raw = window.localStorage.getItem(FALLBACK_LOCAL_STATS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") saved = parsed;
+          }
+        } catch (e) {}
+      }
       if (!saved) return;
-      if (Number.isFinite(saved.rounds)) rounds = Math.max(0, Math.floor(saved.rounds));
-      if (Number.isFinite(saved.totalScore)) totalScore = Math.max(0, Number(saved.totalScore));
-      if (saved.bestScore === null || saved.bestScore === undefined) bestScore = null;
-      else if (Number.isFinite(Number(saved.bestScore))) bestScore = Math.max(0, Math.min(100, Number(saved.bestScore)));
-      if (Number.isFinite(saved.currentStreak)) currentStreak = Math.max(0, Math.floor(saved.currentStreak));
-      if (Number.isFinite(saved.bestStreak)) bestStreak = Math.max(0, Math.floor(saved.bestStreak));
-      if (Number.isFinite(saved.perfectCount)) perfectCount = Math.max(0, Math.floor(saved.perfectCount));
+      if (Number.isFinite(saved.rounds)) rounds = Math.max(rounds, Math.max(0, Math.floor(saved.rounds)));
+      if (Number.isFinite(saved.totalScore)) totalScore = Math.max(totalScore, Math.max(0, Number(saved.totalScore)));
+      if (saved.bestScore !== null && saved.bestScore !== undefined && Number.isFinite(Number(saved.bestScore))) {
+        const clamped = Math.max(0, Math.min(100, Number(saved.bestScore)));
+        bestScore = bestScore === null ? clamped : Math.max(bestScore, clamped);
+      }
+      if (Number.isFinite(saved.currentStreak)) currentStreak = Math.max(currentStreak, Math.max(0, Math.floor(saved.currentStreak)));
+      if (Number.isFinite(saved.bestStreak)) bestStreak = Math.max(bestStreak, Math.max(0, Math.floor(saved.bestStreak)));
+      if (Number.isFinite(saved.perfectCount)) perfectCount = Math.max(perfectCount, Math.max(0, Math.floor(saved.perfectCount)));
     }
 
     function refreshOpenCollectionViews() {
@@ -8312,8 +8780,10 @@
     };
 
     _gameBridge.mergeCloudDataIntoGame = (cloudData) => {
-      if (!cloudData || typeof cloudData !== "object") return;
+      if (!cloudData || typeof cloudData !== "object") return { hasLocalNewer: false };
       let changed = false;
+      let hasLocalNewer = false;
+      const cloudColorsSet = new Set();
       if (Array.isArray(cloudData.unlockedColors)) {
         const isCurrentCloudOwner = Boolean(
           _gameBridge.currentFirebaseUser &&
@@ -8324,11 +8794,30 @@
         for (const c of cloudData.unlockedColors) {
           if (Number.isInteger(c) && c >= 0 && c < 16777216) {
             nextUnlocked.add(c);
+            cloudColorsSet.add(c);
           }
         }
-        if (!isCurrentCloudOwner) {
+        // Rimuovi dalla coda pending solo i colori già confermati sul server
+        let pendingChanged = false;
+        for (const pCol of Array.from(pendingSyncColorsSet)) {
+          if (cloudColorsSet.has(pCol)) {
+            pendingSyncColorsSet.delete(pCol);
+            pendingChanged = true;
+          } else {
+            nextUnlocked.add(pCol);
+            hasLocalNewer = true;
+          }
+        }
+        if (pendingChanged) persistPendingSyncColors();
+
+        // Se l'account non coincide o c'è un salvataggio locale in attesa, fai sempre unione (mai cancellare progressi locali!)
+        const isSyncDirty = typeof _gameBridge.isCloudSyncDirty === "function" && _gameBridge.isCloudSyncDirty();
+        if (!isCurrentCloudOwner || isSyncDirty) {
           for (const localColor of unlockedSet) {
-            nextUnlocked.add(localColor);
+            if (!nextUnlocked.has(localColor)) {
+              nextUnlocked.add(localColor);
+              hasLocalNewer = true;
+            }
           }
         }
         if (nextUnlocked.size !== unlockedSet.size || Array.from(nextUnlocked).some((v) => !unlockedSet.has(v))) {
@@ -8337,23 +8826,33 @@
           filteredBucketCache.list = null;
           updateCollectionCounters();
         }
+      } else if (unlockedSet.size > 0) {
+        hasLocalNewer = true;
       }
+
       const st = cloudData.stats || {};
       if (Number.isFinite(st.rounds) && st.rounds > rounds) { rounds = st.rounds; changed = true; }
+      else if (rounds > (Number(st.rounds) || 0)) { hasLocalNewer = true; }
       if (Number.isFinite(st.totalScore) && st.totalScore > totalScore) { totalScore = st.totalScore; changed = true; }
       if (Number.isFinite(st.bestScore) && (bestScore === null || st.bestScore > bestScore)) { bestScore = st.bestScore; changed = true; }
+      else if (bestScore !== null && (st.bestScore == null || bestScore > Number(st.bestScore))) { hasLocalNewer = true; }
       if (Number.isFinite(st.bestStreak) && st.bestStreak > bestStreak) { bestStreak = st.bestStreak; changed = true; }
       if (Number.isFinite(st.perfectCount) && st.perfectCount > perfectCount) { perfectCount = st.perfectCount; changed = true; }
 
-      // Merge Online Points & Online Stats
-      if (Number.isFinite(cloudData.onlinePoints) && cloudData.onlinePoints > onlinePoints) {
-        onlinePoints = Math.floor(cloudData.onlinePoints);
+      // Merge Online Points & Online Stats (non rimborsare punti spesi se un sync è in attesa)
+      const isSyncDirtyPts = typeof _gameBridge.isCloudSyncDirty === "function" && _gameBridge.isCloudSyncDirty();
+      const cloudPts = Number.isFinite(cloudData.onlinePoints) ? Math.floor(cloudData.onlinePoints) : 0;
+      if (!isSyncDirtyPts && cloudPts > onlinePoints) {
+        onlinePoints = cloudPts;
         changed = true;
+      } else if (onlinePoints !== cloudPts) {
+        hasLocalNewer = true;
       }
       if (cloudData.onlineStats && typeof cloudData.onlineStats === "object") {
         const cs = cloudData.onlineStats;
         if (Number.isFinite(cs.totalWins) && cs.totalWins > onlineStats.totalWins) { onlineStats.totalWins = cs.totalWins; changed = true; }
         if (Number.isFinite(cs.totalMatches) && cs.totalMatches > onlineStats.totalMatches) { onlineStats.totalMatches = cs.totalMatches; changed = true; }
+        else if (onlineStats.totalMatches > (Number(cs.totalMatches) || 0)) { hasLocalNewer = true; }
         if (Number.isFinite(cs.bestWinStreak) && cs.bestWinStreak > onlineStats.bestWinStreak) { onlineStats.bestWinStreak = cs.bestWinStreak; changed = true; }
         if (Number.isFinite(cs.currentWinStreak) && cs.currentWinStreak > onlineStats.currentWinStreak) { onlineStats.currentWinStreak = cs.currentWinStreak; changed = true; }
       }
@@ -8445,12 +8944,14 @@
       }
 
       if (changed) {
-        saveUnlockedColors();
+        // Scrivi solo in locale per non far scattare un altro write cloud inutile al boot
+        saveUnlockedColors(true);
         persistLocalStatsNow();
         saveOnlineMeta();
         updatePlayerStatsUI();
         if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
       }
+      return { hasLocalNewer: hasLocalNewer || pendingSyncColorsSet.size > 0 };
     };
 
     function renderNewlyUnlockedShowcaseCard() {
@@ -8594,6 +9095,7 @@
       const isNew = !unlockedSet.has(intVal);
       if (isNew) {
         unlockedSet.add(intVal);
+        markColorPendingSync(intVal);
         enqueueNewlyUnlockedShowcase(intVal, "match");
         saveUnlockedColors();
       }
@@ -9646,15 +10148,17 @@
       if (phaseId === "phaseStart") mode = "home";
       else if (phaseId === "phaseCollection" && !isInsideFamily) mode = "collection";
       else if (phaseId === "phaseLeaderboard") mode = "leaderboard";
-      else if (phaseId === "phaseOnline") mode = "online";
+      else if (phaseId === "phaseOnline") {
+        const shopOpenNow = Boolean(document.getElementById("phaseOnline")?.classList.contains("is-shop-open"));
+        mode = shopOpenNow ? "shop" : "online";
+      }
       else if (phaseId === "phaseDuel") mode = "duel";
       else if (phaseId === "phaseMissions") mode = "missions";
       else if (phaseId === "phaseMemorize" || phaseId === "phaseGuess" || phaseId === "phaseResult") mode = "game";
       const showHud = mode !== null;
       pill.classList.toggle("hud-is-hidden", !showHud);
-      pill.classList.toggle("is-online-theme", mode === "online");
-      const shopOpenNow = mode === "online" && Boolean(document.getElementById("phaseOnline")?.classList.contains("is-shop-open"));
-      pill.classList.toggle("is-shop-theme", shopOpenNow);
+      pill.classList.toggle("is-online-theme", mode === "online" || mode === "shop");
+      pill.classList.toggle("is-shop-theme", mode === "shop");
       pill.setAttribute("aria-hidden", String(!showHud));
       if (mode) {
         pill.querySelectorAll(".hud-capsule-layer").forEach((layer) => {
@@ -9663,6 +10167,7 @@
       }
     }
     _gameBridge.syncUnifiedTopHud = syncUnifiedTopHud;
+    _gameBridge.getColorBoxArtSvg = getColorBoxArtSvg;
 
     function syncSharedSectorDock(phaseId, isInsideFamily = false, immediateIndicator = false) {
       const dock = document.getElementById("sharedSectorDock");
@@ -11105,6 +11610,7 @@
         saveMissionsState();
       }
       unlockedSet.add(colorInt);
+      markColorPendingSync(colorInt);
       saveUnlockedColors();
       refreshOpenCollectionViews();
       renderDailyMissionsUI();
@@ -11301,6 +11807,12 @@
       if (ptsEl) ptsEl.textContent = ptsFormatted;
       const hudPtsEl = document.getElementById("hudOnlinePointsVal");
       if (hudPtsEl) hudPtsEl.textContent = ptsFormatted;
+      const hudShopPtsEl = document.getElementById("hudShopPointsVal");
+      if (hudShopPtsEl) hudShopPtsEl.textContent = ptsFormatted;
+      const hudShopDropLbl = document.getElementById("hudShopDropLabel");
+      if (hudShopDropLbl) hudShopDropLbl.textContent = tr("Drop", "Drop");
+      const hudShopPtsRulesLbl = document.getElementById("hudShopPointsRulesLabel");
+      if (hudShopPtsRulesLbl) hudShopPtsRulesLbl.textContent = tr("Punti", "Points");
       const resetEl = document.getElementById("shopResetCountdown");
       if (resetEl) {
         resetEl.textContent = getIsEn()
@@ -11405,7 +11917,7 @@
                 </div>
                 <div class="relative z-10 flex-1 min-w-0 space-y-1">
                   <div class="flex items-center justify-center sm:justify-start gap-2 font-mono-code text-[9.5px] font-black">
-                    <span class="px-2 py-0.5 rounded-full rarity-unique-pill uppercase tracking-wider">${tr("Rarità Suprema", "Supreme Tier")}</span>
+                    <span class="px-2 py-0.5 rounded-full rarity-unique-pill uppercase tracking-wider">${tr("Ultra", "Ultra")}</span>
                     <span class="${isSold ? "text-rose-300" : "text-emerald-300"}">${isSold ? tr("0 rim.", "0 left") : `${rem}/${item.dailyLimit} ${tr("oggi", "today")}`}</span>
                   </div>
                   <div class="text-base font-black text-white leading-tight">${bt.name}</div>
@@ -11469,9 +11981,7 @@
     _gameBridge.recordOnlineDuelResult = ({ duelId, isWin, isDraw, myAcc, oppAcc, targetRgb }) => {
       if (!duelId) return null;
       if (_sessionDuelRewardCache.has(duelId)) return _sessionDuelRewardCache.get(duelId);
-      const pointsEarned = isWin
-        ? (25 + (myAcc === 100 ? 50 : (myAcc >= 90 ? 10 : 0)))
-        : (isDraw ? 15 : 5);
+      const pointsEarned = isWin ? 10 : (isDraw ? 5 : 0);
       if (processedDuelIds.includes(duelId)) {
         const existingInt = targetRgb ? rgbToInt(Math.round(targetRgb.r), Math.round(targetRgb.g), Math.round(targetRgb.b)) : null;
         return {
@@ -11845,12 +12355,45 @@
     }
     const hudDropRatesBtnEl = document.getElementById("hudDropRatesBtn");
     if (hudDropRatesBtnEl) hudDropRatesBtnEl.addEventListener("click", openDropRatesModal);
+    const hudShopDropBtnEl = document.getElementById("hudShopDropBtn");
+    if (hudShopDropBtnEl) hudShopDropBtnEl.addEventListener("click", openDropRatesModal);
     const closeDropRatesModalBtnEl = document.getElementById("closeDropRatesModalBtn");
     if (closeDropRatesModalBtnEl) closeDropRatesModalBtnEl.addEventListener("click", closeDropRatesModal);
     const dropRatesModalEl = document.getElementById("dropRatesModal");
     if (dropRatesModalEl) {
       dropRatesModalEl.addEventListener("click", (e) => {
         if (e.target === dropRatesModalEl) closeDropRatesModal();
+      });
+    }
+    function openOnlinePointsInfoModal() {
+      const modal = document.getElementById("onlinePointsInfoModal");
+      if (!modal) return;
+      const tEl = document.getElementById("onlinePointsInfoTitle");
+      if (tEl) tEl.textContent = tr("Punti Fulmine", "Bolt Points");
+      const sEl = document.getElementById("onlinePointsInfoSub");
+      if (sEl) sEl.textContent = tr("Ricompense per ogni partita 1vs1", "Rewards per 1v1 match");
+      const wEl = document.getElementById("ptsRuleWinLabel");
+      if (wEl) wEl.textContent = tr("Vittoria", "Win");
+      const dEl = document.getElementById("ptsRuleDrawLabel");
+      if (dEl) dEl.textContent = tr("Pareggio", "Draw");
+      const lEl = document.getElementById("ptsRuleLossLabel");
+      if (lEl) lEl.textContent = tr("Sconfitta", "Loss");
+      const fEl = document.getElementById("ptsRuleFootnote");
+      if (fEl) fEl.textContent = tr("Usa i Punti Fulmine nel Negozio per aprire Color Box e Bundle giornalieri.", "Spend Bolt Points in the Shop on daily Color Boxes and Bundles.");
+      modal.style.display = "flex";
+    }
+    function closeOnlinePointsInfoModal() {
+      const modal = document.getElementById("onlinePointsInfoModal");
+      if (modal) modal.style.display = "none";
+    }
+    const hudShopPointsRulesBtnEl = document.getElementById("hudShopPointsRulesBtn");
+    if (hudShopPointsRulesBtnEl) hudShopPointsRulesBtnEl.addEventListener("click", openOnlinePointsInfoModal);
+    const closeOnlinePointsInfoBtnEl = document.getElementById("closeOnlinePointsInfoBtn");
+    if (closeOnlinePointsInfoBtnEl) closeOnlinePointsInfoBtnEl.addEventListener("click", closeOnlinePointsInfoModal);
+    const onlinePointsInfoModalEl = document.getElementById("onlinePointsInfoModal");
+    if (onlinePointsInfoModalEl) {
+      onlinePointsInfoModalEl.addEventListener("click", (e) => {
+        if (e.target === onlinePointsInfoModalEl) closeOnlinePointsInfoModal();
       });
     }
     const colorBoxTapTargetEl = document.getElementById("colorBoxTapTarget");
@@ -12017,7 +12560,7 @@
       (name) => `https://cdn.jsdelivr.net/npm/firebase@${FIREBASE_VERSION}/${name}/+esm`
     ];
     let initializeApp, getApps, getAnalytics;
-    let getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged;
+    let getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, deleteUser, onAuthStateChanged;
     let getFirestore, doc, getDoc, setDoc, deleteDoc, runTransaction, getDocs, collection, serverTimestamp, onSnapshot, query, where;
     let firebaseLoaded = false;
 
@@ -12031,7 +12574,7 @@
           ]);
           const analyticsMod = await import(buildUrl("analytics")).catch(() => null);
           ({ initializeApp, getApps } = appMod);
-          ({ getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } = authMod);
+          ({ getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, deleteUser, onAuthStateChanged } = authMod);
           ({ getFirestore, doc, getDoc, setDoc, deleteDoc, runTransaction, getDocs, collection, serverTimestamp, onSnapshot, query, where } = fsMod);
           if (analyticsMod) ({ getAnalytics } = analyticsMod);
           firebaseLoaded = true;
@@ -12614,6 +13157,27 @@
         if (emailEl) emailEl.textContent = currentCloudUser.email || "Account Google collegato";
         if (signInBtn) signInBtn.classList.add("hidden");
         if (signOutBtn) signOutBtn.classList.remove("hidden");
+        const delCardOn = document.getElementById("settingsDeleteAccountCard");
+        if (delCardOn) {
+          delCardOn.classList.remove("hidden");
+          const isEnDel = typeof _gameBridge.getUiLang === "function" && _gameBridge.getUiLang() === "en";
+          const dTitle = document.getElementById("settingsDeleteAccountTitleText");
+          if (dTitle) dTitle.textContent = isEnDel ? "Delete account" : "Elimina account";
+          const dDesc = document.getElementById("settingsDeleteAccountDesc");
+          if (dDesc) dDesc.textContent = isEnDel
+            ? "Unlink your Google email and permanently remove your account from the leaderboard, friends and duels."
+            : "Scollega la tua email Google ed elimina definitivamente il tuo account da classifica, amici e sfide.";
+          const dStart = document.getElementById("deleteAccountStartBtn");
+          if (dStart) dStart.textContent = isEnDel ? "Delete account" : "Elimina account";
+          const dConfirmTxt = document.getElementById("deleteAccountConfirmText");
+          if (dConfirmTxt) dConfirmTxt.textContent = isEnDel
+            ? "This action cannot be undone! Permanently delete your profile, online data and unlink your email?"
+            : "Azione irreversibile! Confermi di voler cancellare per sempre il tuo profilo, i colori online e scollegare l'email?";
+          const dCancel = document.getElementById("deleteAccountCancelBtn");
+          if (dCancel) dCancel.textContent = isEnDel ? "Cancel" : "Annulla";
+          const dConfirm = document.getElementById("deleteAccountConfirmBtn");
+          if (dConfirm) dConfirm.textContent = isEnDel ? "Delete forever" : "Conferma definitiva";
+        }
       } else {
         if (headerLabel) headerLabel.textContent = "Accedi";
         if (nameEl) nameEl.textContent = "Giocatore Ospite";
@@ -12622,6 +13186,12 @@
           : "Accedi con Google per sincronizzare progressi, amici e colore preferito";
         if (signInBtn) signInBtn.classList.remove("hidden");
         if (signOutBtn) signOutBtn.classList.add("hidden");
+        const delCardOff = document.getElementById("settingsDeleteAccountCard");
+        if (delCardOff) delCardOff.classList.add("hidden");
+        const delConfirmOff = document.getElementById("deleteAccountConfirmWrap");
+        if (delConfirmOff) delConfirmOff.classList.add("hidden");
+        const delStartOff = document.getElementById("deleteAccountStartBtn");
+        if (delStartOff) delStartOff.classList.remove("hidden");
       }
 
       // Blocca invio richieste di amicizia e toggle finché l'utente non ha effettuato l'accesso
@@ -12730,8 +13300,46 @@
       } catch (e) {}
     }
 
-    async function syncProgressToCloud() {
+    // Scheduler di sincronizzazione cloud con cooldown 3.8s, coda dirty e retry automatico
+    // (evita scarti silenziosi del cooldown di firestore.rules e garantisce il salvataggio reale).
+    const CLOUD_SYNC_MIN_GAP_MS = 3800;
+    let cloudSyncInFlight = false;
+    let cloudSyncDirty = false;
+    let cloudSyncLastWriteMs = 0;
+    let cloudSyncTimer = null;
+    let cloudSyncRetryCount = 0;
+
+    _gameBridge.isCloudSyncDirty = () => {
+      const hasPending = typeof _gameBridge.getPendingSyncColors === "function" && _gameBridge.getPendingSyncColors().length > 0;
+      return cloudSyncDirty || cloudSyncInFlight || hasPending;
+    };
+
+    function scheduleCloudSyncFlush(delayMs) {
+      if (cloudSyncTimer) return;
+      const wait = Math.max(150, Math.floor(delayMs));
+      cloudSyncTimer = setTimeout(() => {
+        cloudSyncTimer = null;
+        if (cloudSyncDirty) flushCloudProgressNow(false);
+      }, wait);
+    }
+
+    async function flushCloudProgressNow(forceImmediate = false) {
       if (!firebaseDb || !currentCloudUser || typeof _gameBridge.getGameStatsSnapshot !== "function") return;
+      if (cloudSyncInFlight) {
+        cloudSyncDirty = true;
+        return;
+      }
+      const elapsed = Date.now() - cloudSyncLastWriteMs;
+      if (!forceImmediate && cloudSyncLastWriteMs > 0 && elapsed < CLOUD_SYNC_MIN_GAP_MS) {
+        cloudSyncDirty = true;
+        scheduleCloudSyncFlush(CLOUD_SYNC_MIN_GAP_MS - elapsed + 120);
+        return;
+      }
+      cloudSyncInFlight = true;
+      cloudSyncDirty = false;
+      const sentPendingColors = typeof _gameBridge.getPendingSyncColors === "function"
+        ? _gameBridge.getPendingSyncColors().slice()
+        : [];
       try {
         const snap = _gameBridge.getGameStatsSnapshot();
         const avgAccuracy = snap.rounds > 0 ? Number((snap.totalScore / snap.rounds).toFixed(2)) : 0;
@@ -12761,7 +13369,33 @@
           },
           updatedAt: serverTimestamp()
         }, { merge: true });
-      } catch (e) {}
+        cloudSyncLastWriteMs = Date.now();
+        cloudSyncRetryCount = 0;
+        if (typeof _gameBridge.clearSyncedPendingColors === "function") {
+          _gameBridge.clearSyncedPendingColors(sentPendingColors);
+        }
+      } catch (err) {
+        console.warn("Sincronizzazione cloud non riuscita, riprovo:", err?.code || err?.message || err);
+        cloudSyncDirty = true;
+        cloudSyncRetryCount = Math.min(cloudSyncRetryCount + 1, 5);
+        const backoff = Math.min(30000, 4000 * Math.pow(1.6, cloudSyncRetryCount - 1));
+        scheduleCloudSyncFlush(backoff);
+      } finally {
+        cloudSyncInFlight = false;
+        if (cloudSyncDirty && !cloudSyncTimer) {
+          scheduleCloudSyncFlush(CLOUD_SYNC_MIN_GAP_MS);
+        }
+      }
+    }
+
+    function syncProgressToCloud() {
+      cloudSyncDirty = true;
+      const elapsed = Date.now() - cloudSyncLastWriteMs;
+      if (cloudSyncLastWriteMs === 0 || elapsed >= CLOUD_SYNC_MIN_GAP_MS) {
+        return flushCloudProgressNow(false);
+      }
+      scheduleCloudSyncFlush(CLOUD_SYNC_MIN_GAP_MS - elapsed + 120);
+      return Promise.resolve();
     }
 
     async function pullAndMergeCloudData(user) {
@@ -12769,6 +13403,7 @@
       try {
         const userRef = doc(firebaseDb, "users", user.uid);
         const snapDoc = await getDoc(userRef);
+        let shouldPush = false;
         if (snapDoc.exists()) {
           const data = snapDoc.data();
           if (typeof data.customDisplayName === "string" && data.customDisplayName.trim()) {
@@ -12797,10 +13432,15 @@
           saveLocalProfilePrefs();
           updateFriendRequestsSwitchUI();
           if (typeof _gameBridge.mergeCloudDataIntoGame === "function") {
-            _gameBridge.mergeCloudDataIntoGame(data);
+            const mergeRes = _gameBridge.mergeCloudDataIntoGame(data);
+            shouldPush = Boolean(mergeRes && mergeRes.hasLocalNewer);
           }
+        } else {
+          shouldPush = true;
         }
-        await syncProgressToCloud();
+        if (shouldPush || _gameBridge.isCloudSyncDirty()) {
+          await syncProgressToCloud();
+        }
         updateProfileAccountUI();
         renderLeaderboard();
       } catch (err) {
@@ -13010,7 +13650,12 @@
               ? `background: linear-gradient(165deg, rgba(${r}, ${g}, ${b}, ${rank === 1 ? "0.3" : "0.2"}) 0%, rgba(11, 11, 17, 0.94) 72%); border-color: ${rank === 1 ? "rgba(250, 204, 21, 0.65)" : `rgba(${r}, ${g}, ${b}, 0.55)`};`
               : "";
             return `
-              <button type="button" data-lb-uid="${escapeHtml(entry.uid)}" data-lb-rank="${rank}" style="${cardStyle}" class="lb-player-row lb-podium-card lb-podium-card--${rank}">
+              <div role="button" tabindex="0" data-lb-uid="${escapeHtml(entry.uid)}" data-lb-rank="${rank}" style="${cardStyle}" class="lb-player-row lb-podium-card lb-podium-card--${rank} relative cursor-pointer">
+                ${(!isMe && currentCloudUser) ? `
+                  <button type="button" data-report-uid="${escapeHtml(entry.uid)}" data-report-name="${displayName}" data-report-source="leaderboard" title="Segnala account" aria-label="Segnala ${displayName}" class="report-flag-btn !w-6 !h-6 !rounded-lg absolute top-1.5 right-1.5 z-20">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><line x1="4" y1="22" x2="4" y2="15" /></svg>
+                  </button>
+                ` : ""}
                 <span class="text-sm leading-none drop-shadow">${medal}</span>
                 <div class="relative z-10 rounded-2xl p-[2px]" style="background: linear-gradient(135deg, ${ringColor}, rgba(255,255,255,0.2));">
                   ${entry.photoURL
@@ -13026,7 +13671,7 @@
                   <div class="text-xs font-black text-white leading-tight tabular-nums">${val}</div>
                   <div class="text-[8px] text-zinc-400 uppercase tracking-wider">${sub}</div>
                 </div>
-              </button>
+              </div>
             `;
           }).join("");
         }
@@ -13048,7 +13693,7 @@
             : "";
 
           return `
-            <button type="button" data-lb-uid="${escapeHtml(entry.uid)}" data-lb-rank="${rank}" style="${rowStyle}" class="lb-player-row lb-3d-row w-full text-left flex items-center justify-between gap-2.5 px-3 py-2.5 cursor-pointer hover:brightness-110 ${isMe ? "border-white/40" : ""}">
+            <div role="button" tabindex="0" data-lb-uid="${escapeHtml(entry.uid)}" data-lb-rank="${rank}" style="${rowStyle}" class="lb-player-row lb-3d-row w-full text-left flex items-center justify-between gap-2.5 px-3 py-2.5 cursor-pointer hover:brightness-110 ${isMe ? "border-white/40" : ""}">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="w-7 text-center font-mono-code text-xs font-black text-zinc-400 shrink-0 tabular-nums">#${rank}</span>
                 ${entry.photoURL
@@ -13069,20 +13714,44 @@
                   </div>
                 </div>
               </div>
-              <div class="text-right font-mono-code shrink-0">
-                <div class="text-xs sm:text-sm font-black text-white tabular-nums">${val}</div>
-                <div class="text-[9px] sm:text-[10px] text-zinc-400">${sub}</div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="text-right font-mono-code">
+                  <div class="text-xs sm:text-sm font-black text-white tabular-nums">${val}</div>
+                  <div class="text-[9px] sm:text-[10px] text-zinc-400">${sub}</div>
+                </div>
+                ${(!isMe && currentCloudUser) ? `
+                  <button type="button" data-report-uid="${escapeHtml(entry.uid)}" data-report-name="${displayName}" data-report-source="leaderboard" title="Segnala account" aria-label="Segnala ${displayName}" class="report-flag-btn !w-7 !h-7">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><line x1="4" y1="22" x2="4" y2="15" /></svg>
+                  </button>
+                ` : ""}
               </div>
-            </button>
+            </div>
           `;
         }).join("");
       }
 
       document.querySelectorAll("#phaseLeaderboard .lb-player-row").forEach((rowBtn) => {
-        rowBtn.addEventListener("click", () => {
+        const openRow = (ev) => {
+          if (ev && ev.target && ev.target.closest("[data-report-uid]")) return;
           const entry = entriesMap.get(rowBtn.dataset.lbUid);
           const rankNum = Number(rowBtn.dataset.lbRank) || null;
           if (entry) openPublicPlayerProfile(entry, rankNum);
+        };
+        rowBtn.addEventListener("click", openRow);
+        rowBtn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openRow(e);
+          }
+        });
+      });
+      document.querySelectorAll("#phaseLeaderboard [data-report-uid]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          if (typeof _gameBridge.openReportPlayerModal === "function") {
+            _gameBridge.openReportPlayerModal({ uid: btn.dataset.reportUid, name: btn.dataset.reportName }, btn.dataset.reportSource || "leaderboard");
+          }
         });
       });
     }
@@ -13592,6 +14261,22 @@
         if (filledFooter) filledFooter.classList.add("hidden");
       }
 
+      const reportBtn = document.getElementById("publicPlayerReportBtn");
+      if (reportBtn) {
+        if (!isMe && currentCloudUser && entry.uid) {
+          reportBtn.classList.remove("hidden");
+          reportBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (typeof _gameBridge.openReportPlayerModal === "function") {
+              _gameBridge.openReportPlayerModal({ uid: entry.uid, name: displayName }, "profile");
+            }
+          };
+        } else {
+          reportBtn.classList.add("hidden");
+          reportBtn.onclick = null;
+        }
+      }
+
       setupPublicFriendTradeSection(entry, isMe);
       openFluidModal(modal);
     }
@@ -13846,10 +14531,15 @@
         document.addEventListener("visibilitychange", () => {
           if (document.visibilityState === "visible" && currentCloudUser) {
             pingOnlinePresence(false);
+          } else if (document.visibilityState === "hidden" && currentCloudUser && _gameBridge.isCloudSyncDirty()) {
+            flushCloudProgressNow(false);
           }
         });
         window.addEventListener("pagehide", () => {
-          if (currentCloudUser) pingOnlinePresence(true);
+          if (currentCloudUser) {
+            if (_gameBridge.isCloudSyncDirty()) flushCloudProgressNow(false);
+            pingOnlinePresence(true);
+          }
         });
 
         onAuthStateChanged(firebaseAuth, async (user) => {
@@ -14650,6 +15340,232 @@
         });
       }
 
+      // ===== SEGNALAZIONE ACCOUNT (salvata su /reports, visibile solo in Firebase Console) =====
+      let activeReportTarget = null;
+      function openReportPlayerModal(target, source = "profile") {
+        const modal = document.getElementById("reportPlayerModal");
+        if (!modal || !target || !target.uid) return;
+        const isEn = typeof _gameBridge.getUiLang === "function" && _gameBridge.getUiLang() === "en";
+        if (!currentCloudUser) {
+          showAccountNotice(isEn ? "Sign in with Google to report an account." : "Accedi con Google per segnalare un account.", true);
+          return;
+        }
+        if (target.uid === currentCloudUser.uid) return;
+        activeReportTarget = {
+          uid: String(target.uid),
+          name: String(target.name || (isEn ? "RGB Player" : "Giocatore RGB")).slice(0, 80),
+          source: String(source || "profile").slice(0, 40)
+        };
+        const tNameEl = document.getElementById("reportTargetName");
+        if (tNameEl) tNameEl.textContent = activeReportTarget.name;
+        const titleEl = document.getElementById("reportModalTitle");
+        if (titleEl) titleEl.textContent = isEn ? "Report account" : "Segnala account";
+        const prefEl = document.getElementById("reportModalTargetPrefix");
+        if (prefEl) prefEl.textContent = isEn ? "Player:" : "Utente:";
+        const nLbl = document.getElementById("reportReasonNameLabel");
+        if (nLbl) nLbl.textContent = isEn ? "Offensive or vulgar name" : "Nome volgare o offensivo";
+        const pLbl = document.getElementById("reportReasonPhotoLabel");
+        if (pLbl) pLbl.textContent = isEn ? "Inappropriate profile picture" : "Immagine profilo inappropriata";
+        const bLbl = document.getElementById("reportReasonBothLabel");
+        if (bLbl) bLbl.textContent = isEn ? "Name and picture" : "Nome e immagine";
+        const noteEl = document.getElementById("reportNoteInput");
+        if (noteEl) {
+          noteEl.value = "";
+          noteEl.placeholder = isEn ? "Optional detail (max 200 chars)" : "Dettaglio opzionale (max 200 caratteri)";
+        }
+        const cancelEl = document.getElementById("reportCancelBtn");
+        if (cancelEl) cancelEl.textContent = isEn ? "Cancel" : "Annulla";
+        const submitEl = document.getElementById("reportSubmitBtn");
+        if (submitEl) {
+          submitEl.textContent = isEn ? "Submit report" : "Invia segnalazione";
+          submitEl.disabled = false;
+        }
+        const fbEl = document.getElementById("reportFeedback");
+        if (fbEl) fbEl.classList.add("hidden");
+        const firstRadio = modal.querySelector('input[name="reportReason"][value="offensive_name"]');
+        if (firstRadio) firstRadio.checked = true;
+        modal.style.display = "flex";
+      }
+      _gameBridge.openReportPlayerModal = openReportPlayerModal;
+      function closeReportPlayerModal() {
+        const modal = document.getElementById("reportPlayerModal");
+        if (modal) modal.style.display = "none";
+        activeReportTarget = null;
+      }
+      async function submitPlayerReport() {
+        const isEn = typeof _gameBridge.getUiLang === "function" && _gameBridge.getUiLang() === "en";
+        const fbEl = document.getElementById("reportFeedback");
+        const submitEl = document.getElementById("reportSubmitBtn");
+        const showFb = (msg, isErr = false) => {
+          if (!fbEl) return;
+          fbEl.textContent = msg;
+          fbEl.className = isErr
+            ? "rounded-xl px-3 py-2 font-mono-code text-[10.5px] text-center border bg-rose-500/15 text-rose-200 border-rose-400/40"
+            : "rounded-xl px-3 py-2 font-mono-code text-[10.5px] text-center border bg-emerald-500/15 text-emerald-200 border-emerald-400/40";
+          fbEl.classList.remove("hidden");
+        };
+        if (!firebaseDb || !currentCloudUser || !activeReportTarget) {
+          showFb(isEn ? "Unable to submit report right now." : "Impossibile inviare la segnalazione ora.", true);
+          return;
+        }
+        const reasonInput = document.querySelector('input[name="reportReason"]:checked');
+        const reason = reasonInput ? reasonInput.value : "offensive_name";
+        const noteText = String(document.getElementById("reportNoteInput")?.value || "").trim().slice(0, 200);
+        const reportId = `${currentCloudUser.uid}_${activeReportTarget.uid}_${Date.now()}`;
+        if (submitEl) submitEl.disabled = true;
+        try {
+          await setDoc(doc(firebaseDb, "reports", reportId), {
+            reporterUid: currentCloudUser.uid,
+            targetUid: activeReportTarget.uid,
+            targetName: activeReportTarget.name,
+            reason,
+            note: noteText,
+            source: activeReportTarget.source,
+            status: "open",
+            createdAtMs: Date.now(),
+            createdAt: serverTimestamp()
+          });
+          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("confirm");
+          showFb(isEn ? "Report sent! Thank you for keeping the game safe." : "Segnalazione inviata! Grazie per l'aiuto.");
+          setTimeout(closeReportPlayerModal, 950);
+        } catch (err) {
+          if (submitEl) submitEl.disabled = false;
+          showFb(isEn ? "Could not send report. Try again." : "Errore durante l'invio. Riprova.", true);
+        }
+      }
+      const closeReportBtnEl = document.getElementById("closeReportPlayerModalBtn");
+      if (closeReportBtnEl) closeReportBtnEl.addEventListener("click", closeReportPlayerModal);
+      const reportCancelBtnEl = document.getElementById("reportCancelBtn");
+      if (reportCancelBtnEl) reportCancelBtnEl.addEventListener("click", closeReportPlayerModal);
+      const reportSubmitBtnEl = document.getElementById("reportSubmitBtn");
+      if (reportSubmitBtnEl) reportSubmitBtnEl.addEventListener("click", submitPlayerReport);
+      const reportModalBgEl = document.getElementById("reportPlayerModal");
+      if (reportModalBgEl) {
+        reportModalBgEl.addEventListener("click", (e) => {
+          if (e.target === reportModalBgEl) closeReportPlayerModal();
+        });
+      }
+
+      // ===== ELIMINAZIONE DEFINITIVA ACCOUNT (doppia conferma in Impostazioni) =====
+      const deleteAccStartBtn = document.getElementById("deleteAccountStartBtn");
+      const deleteAccConfirmWrap = document.getElementById("deleteAccountConfirmWrap");
+      const deleteAccCancelBtn = document.getElementById("deleteAccountCancelBtn");
+      const deleteAccConfirmBtn = document.getElementById("deleteAccountConfirmBtn");
+      const deleteAccStatusEl = document.getElementById("deleteAccountStatus");
+      function setDeleteAccountStatus(text, isErr = false) {
+        if (!deleteAccStatusEl) return;
+        deleteAccStatusEl.textContent = text;
+        deleteAccStatusEl.className = isErr
+          ? "font-mono-code text-[10.5px] text-center px-3 py-2 rounded-xl border bg-rose-500/15 border-rose-400/45 text-rose-200"
+          : "font-mono-code text-[10.5px] text-center px-3 py-2 rounded-xl border bg-emerald-500/15 border-emerald-400/45 text-emerald-200";
+        deleteAccStatusEl.classList.remove("hidden");
+      }
+      if (deleteAccStartBtn) {
+        deleteAccStartBtn.addEventListener("click", () => {
+          if (deleteAccStatusEl) deleteAccStatusEl.classList.add("hidden");
+          deleteAccStartBtn.classList.add("hidden");
+          if (deleteAccConfirmWrap) deleteAccConfirmWrap.classList.remove("hidden");
+          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
+        });
+      }
+      if (deleteAccCancelBtn) {
+        deleteAccCancelBtn.addEventListener("click", () => {
+          if (deleteAccConfirmWrap) deleteAccConfirmWrap.classList.add("hidden");
+          if (deleteAccStartBtn) deleteAccStartBtn.classList.remove("hidden");
+          if (deleteAccStatusEl) deleteAccStatusEl.classList.add("hidden");
+        });
+      }
+      async function deleteMyAccountForever() {
+        const isEn = typeof _gameBridge.getUiLang === "function" && _gameBridge.getUiLang() === "en";
+        if (!firebaseAuth || !firebaseDb || !currentCloudUser) {
+          setDeleteAccountStatus(isEn ? "No signed-in account found." : "Nessun account collegato da eliminare.", true);
+          return;
+        }
+        const userToDelete = firebaseAuth.currentUser || currentCloudUser;
+        const myUid = userToDelete.uid;
+        const myKey = activeClaimedUsernameKey;
+        if (deleteAccConfirmBtn) deleteAccConfirmBtn.disabled = true;
+        if (deleteAccCancelBtn) deleteAccCancelBtn.disabled = true;
+        setDeleteAccountStatus(isEn ? "Deleting account data..." : "Eliminazione dati account in corso...");
+
+        try {
+          if (typeof stopDuelsListeners === "function") stopDuelsListeners();
+
+          // 1) Rilascia lo username prenotato
+          if (myKey) {
+            try { await releaseMyUsernameClaim(myUid, myKey); } catch (e) {}
+          }
+
+          // 2) Rimuove richieste di amicizia, scambi, duelli e regali ricevuti
+          const deleteQueryMatches = async (colName, fieldName) => {
+            try {
+              const snap = await getDocs(query(collection(firebaseDb, colName), where(fieldName, "==", myUid)));
+              const jobs = [];
+              snap.forEach((dSnap) => jobs.push(deleteDoc(dSnap.ref).catch(() => {})));
+              await Promise.all(jobs);
+            } catch (e) {}
+          };
+          await Promise.all([
+            deleteQueryMatches("friendRequests", "fromUid"),
+            deleteQueryMatches("friendRequests", "toUid"),
+            deleteQueryMatches("colorTrades", "fromUid"),
+            deleteQueryMatches("colorTrades", "toUid"),
+            deleteQueryMatches("duels", "fromUid"),
+            deleteQueryMatches("duels", "toUid"),
+            deleteQueryMatches("colorGifts", "toUid")
+          ]);
+
+          // 3) Elimina il documento pubblico utente (scompare da Classifica, Amici e Online)
+          await deleteDoc(doc(firebaseDb, "users", myUid));
+
+          // 4) Pulisce cache locali e stato in memoria
+          ["rgb_calib_16m_unlocked_v1", "rgb_online_meta_v1", "rgb_daily_missions_v1", "rgb_calib_player_stats_v1", "rgb_calib_profile_prefs_v1"].forEach((k) => {
+            try { window.localStorage.removeItem(k); } catch (e) {}
+          });
+          cachedLeaderboardDocs = cachedLeaderboardDocs.filter((x) => x.uid !== myUid);
+          allUsersMap.delete(myUid);
+          myFriendsUids.clear();
+          activeClaimedUsernameKey = null;
+
+          // 5) Elimina l'account di autenticazione Google/Firebase collegato
+          let needsRecentLogin = false;
+          try {
+            await deleteUser(userToDelete);
+          } catch (authErr) {
+            if (authErr && authErr.code === "auth/requires-recent-login") {
+              needsRecentLogin = true;
+              try { await signOut(firebaseAuth); } catch (e) {}
+            } else {
+              throw authErr;
+            }
+          }
+
+          if (typeof renderLeaderboard === "function") renderLeaderboard();
+          if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+          if (deleteAccConfirmWrap) deleteAccConfirmWrap.classList.add("hidden");
+          if (deleteAccStartBtn) deleteAccStartBtn.classList.remove("hidden");
+
+          if (needsRecentLogin) {
+            setDeleteAccountStatus(isEn
+              ? "Your profile, leaderboard & friends data were deleted. Sign in once more briefly if you also want to revoke the Google session."
+              : "Profilo, classifica e amici eliminati. Per motivi di sicurezza riaccedi un attimo solo se vuoi rimuovere anche l'accesso Google.");
+          } else {
+            const settingsM = document.getElementById("settingsModal");
+            if (settingsM) settingsM.style.display = "none";
+            showAccountNotice(isEn ? "Account permanently deleted." : "Account eliminato definitivamente.");
+            setTimeout(() => { try { window.location.reload(); } catch (e) {} }, 600);
+          }
+        } catch (err) {
+          setDeleteAccountStatus(isEn ? `Deletion failed: ${err?.message || "try again"}` : `Errore eliminazione: ${err?.message || "riprova"}`, true);
+        } finally {
+          if (deleteAccConfirmBtn) deleteAccConfirmBtn.disabled = false;
+          if (deleteAccCancelBtn) deleteAccCancelBtn.disabled = false;
+        }
+      }
+      if (deleteAccConfirmBtn) {
+        deleteAccConfirmBtn.addEventListener("click", deleteMyAccountForever);
+      }
+
       const toggleAllowReqBtn = document.getElementById("toggleAllowFriendRequestsBtn");
       const refreshFriendsBtn = document.getElementById("refreshFriendsDataBtn");
       const sendFriendReqBtn = document.getElementById("sendFriendRequestBtn");
@@ -14951,17 +15867,31 @@
                       </div>
                     </div>
                   </div>
-                  <span class="friend-chevron-chip" aria-hidden="true">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
-                  </span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-report-uid="${escapeHtml(fr.uid)}" data-report-name="${escapeHtml(fr.name)}" data-report-source="friends" title="Segnala account" aria-label="Segnala ${escapeHtml(fr.name)}" class="report-flag-btn !w-7 !h-7">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><line x1="4" y1="22" x2="4" y2="15" /></svg>
+                    </button>
+                    <span class="friend-chevron-chip" aria-hidden="true">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </span>
+                  </div>
                 </div>
               `;
             }).join("");
 
+            listContainer.querySelectorAll("[data-report-uid]").forEach((btn) => {
+              btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                openReportPlayerModal({ uid: btn.dataset.reportUid, name: btn.dataset.reportName }, btn.dataset.reportSource || "friends");
+              });
+            });
+
             listContainer.querySelectorAll("[data-friend-strip]").forEach((stripEl) => {
               const openProfile = (ev) => {
+                if (ev && ev.target && ev.target.closest("[data-report-uid]")) return;
                 if (ev) {
                   ev.preventDefault();
                   ev.stopPropagation();
@@ -15441,6 +16371,10 @@
       let duelsOutgoingMap = new Map();
       let unsubDuelsIn = null;
       let unsubDuelsOut = null;
+      let duelsInInitialDone = false;
+      let duelsOutInitialDone = false;
+      let duelLobbyPollTimer = null;
+      let duelLobbyPromoteInFlight = false;
       let activeDuelId = null;
       let activeDuelData = null;
       let lastNotifiedDuelIds = new Set();
@@ -15594,17 +16528,30 @@
       function renderOnlineLobbyUI() {
         const gate = document.getElementById("onlineAuthGate");
         const content = document.getElementById("onlineMainContent");
-        const sideShopBtn = document.getElementById("onlineOpenShopBtn");
         const wldEl = document.getElementById("onlineWldSummary");
         const hudPtsEl = document.getElementById("hudOnlinePointsVal");
+        const hudShopPtsEl = document.getElementById("hudShopPointsVal");
         const hudStreakEl = document.getElementById("hudOnlineStreakVal");
         const hudStreakBolt = document.getElementById("hudOnlineStreakBolt");
+
+        // Popola le 3 box 3D fluttuanti del banner Negozio una volta sola
+        const bannerBoxes = document.getElementById("onlineShopBannerBoxes");
+        if (bannerBoxes && !bannerBoxes.dataset.rendered && typeof _gameBridge.getColorBoxArtSvg === "function") {
+          bannerBoxes.dataset.rendered = "1";
+          bannerBoxes.innerHTML = `
+            <span class="online-banner-spark" style="top:10px;left:18px;"></span>
+            <span class="online-banner-spark" style="bottom:8px;right:16px;animation-delay:1.1s;"></span>
+            <div class="online-banner-box online-banner-box--left">${_gameBridge.getColorBoxArtSvg("epic", 46)}</div>
+            <div class="online-banner-box online-banner-box--center">${_gameBridge.getColorBoxArtSvg("mythic", 58)}</div>
+            <div class="online-banner-box online-banner-box--right">${_gameBridge.getColorBoxArtSvg("legendary", 48)}</div>
+          `;
+        }
 
         if (!currentCloudUser) {
           if (gate) gate.classList.remove("hidden");
           if (content) content.classList.add("hidden");
-          if (sideShopBtn) sideShopBtn.classList.add("hidden");
           if (hudPtsEl) hudPtsEl.textContent = "0";
+          if (hudShopPtsEl) hudShopPtsEl.textContent = "0";
           if (hudStreakEl) hudStreakEl.textContent = "0";
           if (hudStreakBolt) hudStreakBolt.setAttribute("class", "w-3.5 h-3.5 text-zinc-500 shrink-0 transition-all");
           renderDuelInviteToast();
@@ -15613,19 +16560,21 @@
 
         if (gate) gate.classList.add("hidden");
         if (content) content.classList.remove("hidden");
-        if (sideShopBtn) sideShopBtn.classList.remove("hidden");
 
         const myUid = currentCloudUser.uid;
         const all = getAllDuelsSorted();
         const incoming = all.filter((d) => d.status === "pending" && d.toUid === myUid);
         const outgoing = all.filter((d) => d.status === "pending" && d.fromUid === myUid);
         const active = all.find((d) => d.status === "active" || d.status === "lobby");
+        const activeLobby = active && active.status === "lobby" ? active : null;
+        const activeMatch = active && active.status === "active" ? active : null;
         const finished = all.filter((d) => d.status === "finished");
 
         const ptsFormatted = typeof _gameBridge.getOnlinePointsValue === "function"
           ? Number(_gameBridge.getOnlinePointsValue() || 0).toLocaleString(isEnUi() ? "en-US" : "it-IT")
           : "0";
         if (hudPtsEl) hudPtsEl.textContent = ptsFormatted;
+        if (hudShopPtsEl) hudShopPtsEl.textContent = ptsFormatted;
 
         const shopDot = document.getElementById("onlineShopBadgeDot");
         if (shopDot && typeof _gameBridge.getShopPendingCount === "function") {
@@ -15647,8 +16596,12 @@
         if (fcEl) {
           fcEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span><span>${onlineFriendsCount}</span>`;
         }
+        const shopTagLbl = document.getElementById("onlineShopBannerTag");
+        if (shopTagLbl) shopTagLbl.textContent = duelTr("Negozio", "Shop");
         const shopBtnLbl = document.getElementById("onlineOpenShopLabel");
-        if (shopBtnLbl) shopBtnLbl.textContent = duelTr("Negozio", "Shop");
+        if (shopBtnLbl) shopBtnLbl.textContent = duelTr("Negozio Color Box", "Color Box Shop");
+        const shopSubLbl = document.getElementById("onlineShopBannerSub");
+        if (shopSubLbl) shopSubLbl.textContent = duelTr("Box giornaliere, Bundle e cassa Ultra", "Daily boxes, Bundle & Ultra crate");
         const recLbl = document.getElementById("onlineStatRecordLabel");
         if (recLbl) recLbl.textContent = duelTr("Bilancio", "Record");
         const onLbl = document.getElementById("onlineStatOnlineLabel");
@@ -15668,21 +16621,19 @@
           _gameBridge.renderOnlineShopUi();
         }
 
-        // Active / lobby resume card (if user backed out mid-match or lobby)
+        // Incoming invites & active match banner (lobby is rendered inline in the middle panel)
         const incSec = document.getElementById("onlineIncomingSection");
         const incList = document.getElementById("onlineIncomingList");
         const incHead = document.getElementById("onlineIncomingHeading");
-        if (incHead) incHead.textContent = active ? duelTr("Lobby / Partita attiva", "Active lobby & match") : duelTr("Inviti ricevuti", "Incoming invites");
+        if (incHead) incHead.textContent = activeMatch ? duelTr("Partita in corso", "Match in progress") : duelTr("Inviti ricevuti", "Incoming invites");
         if (incSec && incList) {
           const rows = [];
-          if (active) {
-            const isFrom = active.fromUid === myUid;
-            const oppUid = isFrom ? active.toUid : active.fromUid;
-            const oppName = isFrom ? active.toName : active.fromName;
-            const oppPhoto = isFrom ? active.toPhoto : active.fromPhoto;
+          if (activeMatch) {
+            const isFrom = activeMatch.fromUid === myUid;
+            const oppUid = isFrom ? activeMatch.toUid : activeMatch.fromUid;
+            const oppName = isFrom ? activeMatch.toName : activeMatch.fromName;
+            const oppPhoto = isFrom ? activeMatch.toPhoto : activeMatch.fromPhoto;
             const oppOnline = typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(allUsersMap.get(oppUid));
-            const isLobby = active.status === "lobby";
-            const readyCount = (active.fromReady ? 1 : 0) + (active.toReady ? 1 : 0);
             rows.push(`
               <div class="duel-invite-row p-3 flex items-center justify-between gap-2.5">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -15694,10 +16645,10 @@
                   </div>
                   <div class="min-w-0">
                     <div class="text-xs font-black text-white truncate">${escapeHtml(oppName || duelTr("Avversario", "Opponent"))}</div>
-                    <div class="font-mono-code text-[10px] text-emerald-300">${isLobby ? duelTr(`In lobby (${readyCount}/2 pronti)`, `In lobby (${readyCount}/2 ready)`) : duelTr("Duello in corso", "Duel in progress")}</div>
+                    <div class="font-mono-code text-[10px] text-emerald-300">${duelTr("Duello in corso", "Duel in progress")}</div>
                   </div>
                 </div>
-                <button type="button" data-resume-duel="${escapeHtml(active.id)}" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[11px] font-black text-zinc-950 cursor-pointer active:scale-95 transition whitespace-nowrap">${duelTr("Rientra", "Join")}</button>
+                <button type="button" data-resume-duel="${escapeHtml(activeMatch.id)}" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[11px] font-black text-zinc-950 cursor-pointer active:scale-95 transition whitespace-nowrap">${duelTr("Rientra", "Join")}</button>
               </div>
             `);
           }
@@ -15769,67 +16720,193 @@
           }
         }
 
-        // Friends list
-        const friendsEl = document.getElementById("onlineFriendsList");
-        if (friendsEl) {
-          const friends = Array.from(myFriendsUids).map((uid) => allUsersMap.get(uid) || {
-            uid,
-            name: duelTr("Giocatore RGB", "RGB Player"),
-            photoURL: null,
-            favoriteColor: null,
-            avgAccuracy: 0
-          }).sort((a, b) => {
-            const ao = (typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(a)) ? 1 : 0;
-            const bo = (typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(b)) ? 1 : 0;
-            return bo - ao;
-          });
-          if (friends.length === 0) {
-            friendsEl.innerHTML = `
-              <div class="py-5 text-center space-y-2">
-                <div class="text-xs text-zinc-400">${duelTr("Non hai ancora amici da sfidare.", "No friends to challenge yet.")}</div>
-                <div class="font-mono-code text-[10px] text-zinc-500">${duelTr("Aggiungi un amico da Gestisci amici qui sopra.", "Add a friend from Manage friends above.")}</div>
+        // Pannello centrale dinamico: LOBBY 1VS1 oppure LISTA AMICI
+        const lobbyPanel = document.getElementById("onlineLobbyInlinePanel");
+        const friendsPanel = document.getElementById("onlineFriendsPanel");
+        if (activeLobby && lobbyPanel && friendsPanel) {
+          friendsPanel.classList.add("hidden");
+          lobbyPanel.classList.remove("hidden");
+          lobbyPanel.classList.add("flex");
+          const isFrom = activeLobby.fromUid === myUid;
+          const myName = isFrom ? (activeLobby.fromName || duelTr("Tu", "You")) : (activeLobby.toName || duelTr("Tu", "You"));
+          const myPhoto = isFrom ? activeLobby.fromPhoto : activeLobby.toPhoto;
+          const myReady = isFrom ? Boolean(activeLobby.fromReady) : Boolean(activeLobby.toReady);
+          const oppUid = isFrom ? activeLobby.toUid : activeLobby.fromUid;
+          const oppName = isFrom ? (activeLobby.toName || duelTr("Avversario", "Opponent")) : (activeLobby.fromName || duelTr("Avversario", "Opponent"));
+          const oppPhoto = isFrom ? activeLobby.toPhoto : activeLobby.fromPhoto;
+          const oppReady = isFrom ? Boolean(activeLobby.toReady) : Boolean(activeLobby.fromReady);
+          const oppOnline = typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(allUsersMap.get(oppUid));
+          const readyCount = (myReady ? 1 : 0) + (oppReady ? 1 : 0);
+
+          lobbyPanel.innerHTML = `
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-purple-300/18">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shadow-[0_0_10px_rgba(192,132,252,0.95)]"></span>
+                <div class="text-sm font-black text-white">${duelTr("Lobby 1vs1", "1v1 Lobby")}</div>
               </div>
-            `;
-          } else {
-            const busyUids = new Set();
-            outgoing.forEach((d) => busyUids.add(d.toUid));
-            incoming.forEach((d) => busyUids.add(d.fromUid));
-            if (active) {
-              busyUids.add(active.fromUid === myUid ? active.toUid : active.fromUid);
-            }
-            friendsEl.innerHTML = friends.map((fr) => {
-              const hasFav = Number.isInteger(fr.favoriteColor) && fr.favoriteColor >= 0 && fr.favoriteColor < 16777216;
-              const r = hasFav ? ((fr.favoriteColor >> 16) & 255) : 56;
-              const g = hasFav ? ((fr.favoriteColor >> 8) & 255) : 189;
-              const b = hasFav ? (fr.favoriteColor & 255) : 248;
-              const isBusy = busyUids.has(fr.uid);
-              const isOnline = typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(fr);
-              return `
-                <div class="duel-friend-row p-2.5 flex items-center justify-between gap-2.5">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="relative shrink-0">
-                      ${fr.photoURL
-                        ? `<img src="${escapeHtml(fr.photoURL)}" alt="" class="w-9 h-9 rounded-xl object-cover block" style="border: 1.5px solid rgb(${r}, ${g}, ${b});" />`
-                        : `<div class="w-9 h-9 rounded-xl bg-black/50 flex items-center justify-center font-mono-code text-[11px] font-black text-white" style="border: 1.5px solid rgb(${r}, ${g}, ${b});">${escapeHtml(String(fr.name || "??").slice(0, 2).toUpperCase())}</div>`}
-                      ${isOnline ? `<span class="presence-dot" title="Online" aria-label="Online"></span>` : ""}
-                    </div>
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-1.5 min-w-0">
-                        <span class="text-xs font-black text-white truncate">${escapeHtml(fr.name || duelTr("Giocatore RGB", "RGB Player"))}</span>
-                        ${isOnline ? `<span class="font-mono-code text-[8.5px] font-black text-emerald-300 shrink-0">Online</span>` : ""}
-                      </div>
-                      <div class="font-mono-code text-[10px] text-zinc-400 tabular-nums">Ø ${Number(fr.avgAccuracy || 0).toFixed(1)}%</div>
-                    </div>
-                  </div>
-                  <button type="button" data-challenge-uid="${escapeHtml(fr.uid)}" ${isBusy ? "disabled" : ""} class="px-3.5 py-2 rounded-xl text-[11px] font-black whitespace-nowrap shrink-0 transition ${isBusy ? "bg-white/10 text-zinc-400 cursor-not-allowed" : "bg-white hover:bg-zinc-200 text-zinc-950 cursor-pointer active:scale-95"}">
-                    ${isBusy ? duelTr("In corso", "Pending") : duelTr("Sfida", "Challenge")}
-                  </button>
+              <span class="font-mono-code text-[10px] font-black px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-300/40 text-purple-100 tabular-nums">${readyCount}/2 ${duelTr("pronti", "ready")}</span>
+            </div>
+            <div class="flex-1 grid grid-cols-2 gap-3 items-center py-2">
+              <div class="flex flex-col items-center gap-2 p-3 rounded-2xl bg-black/35 border ${myReady ? "border-emerald-400/55 shadow-[0_0_18px_rgba(16,185,129,0.2)]" : "border-white/12"} text-center">
+                <div class="relative">
+                  ${myPhoto
+                    ? `<img src="${escapeHtml(myPhoto)}" alt="" class="w-12 h-12 rounded-2xl object-cover border-2 ${myReady ? "border-emerald-400" : "border-purple-300/60"}" />`
+                    : `<div class="w-12 h-12 rounded-2xl bg-purple-500/25 border-2 ${myReady ? "border-emerald-400" : "border-purple-300/60"} flex items-center justify-center font-mono-code text-sm font-black text-white">${escapeHtml(String(myName).slice(0, 2).toUpperCase())}</div>`}
+                  <span class="presence-dot" aria-label="Online"></span>
+                </div>
+                <div class="text-xs font-black text-white truncate max-w-full">${escapeHtml(myName)}</div>
+                <span class="font-mono-code text-[9px] font-black px-2 py-0.5 rounded-full ${myReady ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40" : "bg-white/10 text-zinc-300 border border-white/15"}">${myReady ? duelTr("PRONTO ✓", "READY ✓") : duelTr("In attesa", "Waiting")}</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 p-3 rounded-2xl bg-black/35 border ${oppReady ? "border-emerald-400/55 shadow-[0_0_18px_rgba(16,185,129,0.2)]" : "border-white/12"} text-center">
+                <div class="relative">
+                  ${oppPhoto
+                    ? `<img src="${escapeHtml(oppPhoto)}" alt="" class="w-12 h-12 rounded-2xl object-cover border-2 ${oppReady ? "border-emerald-400" : "border-purple-300/45"}" />`
+                    : `<div class="w-12 h-12 rounded-2xl bg-indigo-500/25 border-2 ${oppReady ? "border-emerald-400" : "border-purple-300/45"} flex items-center justify-center font-mono-code text-sm font-black text-white">${escapeHtml(String(oppName).slice(0, 2).toUpperCase())}</div>`}
+                  ${oppOnline ? `<span class="presence-dot" aria-label="Online"></span>` : ""}
+                </div>
+                <div class="text-xs font-black text-white truncate max-w-full">${escapeHtml(oppName)}</div>
+                <span class="font-mono-code text-[9px] font-black px-2 py-0.5 rounded-full ${oppReady ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40" : "bg-white/10 text-zinc-300 border border-white/15"}">${oppReady ? duelTr("PRONTO ✓", "READY ✓") : duelTr("In attesa", "Waiting")}</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" id="onlineInlineLeaveLobbyBtn" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-[11px] font-bold text-rose-200 cursor-pointer active:scale-95 transition whitespace-nowrap">${duelTr("Esci dalla lobby", "Leave lobby")}</button>
+              <button type="button" id="onlineInlineOpenArenaBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/16 border border-white/18 text-[11px] font-bold text-zinc-100 cursor-pointer active:scale-95 transition whitespace-nowrap">${duelTr("Schermo intero", "Fullscreen")}</button>
+            </div>
+          `;
+          lobbyPanel.querySelector("#onlineInlineLeaveLobbyBtn")?.addEventListener("click", () => cancelDuelInvite(activeLobby.id));
+          lobbyPanel.querySelector("#onlineInlineOpenArenaBtn")?.addEventListener("click", () => enterActiveDuel(activeLobby));
+        } else {
+          if (lobbyPanel) {
+            lobbyPanel.classList.add("hidden");
+            lobbyPanel.classList.remove("flex");
+            lobbyPanel.innerHTML = "";
+          }
+          if (friendsPanel) friendsPanel.classList.remove("hidden");
+
+          // Friends list
+          const friendsEl = document.getElementById("onlineFriendsList");
+          if (friendsEl) {
+            const friends = Array.from(myFriendsUids).map((uid) => allUsersMap.get(uid) || {
+              uid,
+              name: duelTr("Giocatore RGB", "RGB Player"),
+              photoURL: null,
+              favoriteColor: null,
+              avgAccuracy: 0
+            }).sort((a, b) => {
+              const ao = (typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(a)) ? 1 : 0;
+              const bo = (typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(b)) ? 1 : 0;
+              return bo - ao;
+            });
+            if (friends.length === 0) {
+              friendsEl.innerHTML = `
+                <div class="py-5 text-center space-y-2">
+                  <div class="text-xs text-zinc-400">${duelTr("Non hai ancora amici da sfidare.", "No friends to challenge yet.")}</div>
+                  <div class="font-mono-code text-[10px] text-zinc-500">${duelTr("Aggiungi un amico da Gestisci amici qui sopra.", "Add a friend from Manage friends above.")}</div>
                 </div>
               `;
-            }).join("");
-            friendsEl.querySelectorAll("[data-challenge-uid]").forEach((btn) => {
-              btn.addEventListener("click", () => sendDuelInvite(btn.dataset.challengeUid));
-            });
+            } else {
+              const busyUids = new Set();
+              outgoing.forEach((d) => busyUids.add(d.toUid));
+              incoming.forEach((d) => busyUids.add(d.fromUid));
+              if (active) {
+                busyUids.add(active.fromUid === myUid ? active.toUid : active.fromUid);
+              }
+              friendsEl.innerHTML = friends.map((fr) => {
+                const hasFav = Number.isInteger(fr.favoriteColor) && fr.favoriteColor >= 0 && fr.favoriteColor < 16777216;
+                const r = hasFav ? ((fr.favoriteColor >> 16) & 255) : 56;
+                const g = hasFav ? ((fr.favoriteColor >> 8) & 255) : 189;
+                const b = hasFav ? (fr.favoriteColor & 255) : 248;
+                const isBusy = busyUids.has(fr.uid);
+                const isOnline = typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(fr);
+                const safeName = escapeHtml(fr.name || duelTr("Giocatore RGB", "RGB Player"));
+                return `
+                  <div class="duel-friend-row p-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="relative shrink-0">
+                        ${fr.photoURL
+                          ? `<img src="${escapeHtml(fr.photoURL)}" alt="" class="w-9 h-9 rounded-xl object-cover block" style="border: 1.5px solid rgb(${r}, ${g}, ${b});" />`
+                          : `<div class="w-9 h-9 rounded-xl bg-black/50 flex items-center justify-center font-mono-code text-[11px] font-black text-white" style="border: 1.5px solid rgb(${r}, ${g}, ${b});">${escapeHtml(String(fr.name || "??").slice(0, 2).toUpperCase())}</div>`}
+                        ${isOnline ? `<span class="presence-dot" title="Online" aria-label="Online"></span>` : ""}
+                      </div>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                          <span class="text-xs font-black text-white truncate">${safeName}</span>
+                          ${isOnline ? `<span class="font-mono-code text-[8.5px] font-black text-emerald-300 shrink-0">Online</span>` : ""}
+                        </div>
+                        <div class="font-mono-code text-[10px] text-zinc-400 tabular-nums">Ø ${Number(fr.avgAccuracy || 0).toFixed(1)}%</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" data-report-uid="${escapeHtml(fr.uid)}" data-report-name="${safeName}" data-report-source="online_friends" title="Segnala account" aria-label="Segnala ${safeName}" class="report-flag-btn">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><line x1="4" y1="22" x2="4" y2="15" /></svg>
+                      </button>
+                      <button type="button" data-challenge-uid="${escapeHtml(fr.uid)}" ${isBusy ? "disabled" : ""} class="px-3.5 py-2 rounded-xl text-[11px] font-black whitespace-nowrap transition ${isBusy ? "bg-white/10 text-zinc-400 cursor-not-allowed" : "bg-white hover:bg-zinc-200 text-zinc-950 cursor-pointer active:scale-95"}">
+                        ${isBusy ? duelTr("In corso", "Pending") : duelTr("Sfida", "Challenge")}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join("");
+              friendsEl.querySelectorAll("[data-challenge-uid]").forEach((btn) => {
+                btn.addEventListener("click", () => sendDuelInvite(btn.dataset.challengeUid));
+              });
+              friendsEl.querySelectorAll("[data-report-uid]").forEach((btn) => {
+                btn.addEventListener("click", (e) => {
+                  e.stopPropagation();
+                  openReportPlayerModal({ uid: btn.dataset.reportUid, name: btn.dataset.reportName }, btn.dataset.reportSource || "online_friends");
+                });
+              });
+            }
+          }
+        }
+
+        // Pulsante GIOCA VIOLA in basso (bloccato con lucchetto fuori lobby, luminoso in lobby)
+        const playWrap = document.getElementById("onlinePlayLobbyWrap");
+        const playBtn = document.getElementById("onlinePlayLobbyBtn");
+        const lockIcon = document.getElementById("onlinePlayLockIcon");
+        const arrowIcon = document.getElementById("onlinePlayArrowIcon");
+        const playLabel = document.getElementById("onlinePlayBtnLabel");
+        const playSub = document.getElementById("onlinePlayBtnSub");
+        if (playWrap && playBtn) {
+          if (activeLobby) {
+            const isFrom = activeLobby.fromUid === myUid;
+            const myReady = isFrom ? Boolean(activeLobby.fromReady) : Boolean(activeLobby.toReady);
+            const readyCount = (activeLobby.fromReady ? 1 : 0) + (activeLobby.toReady ? 1 : 0);
+            playWrap.classList.add("is-unlocked-wrap");
+            playWrap.classList.toggle("is-ready-wrap", myReady);
+            playBtn.classList.remove("is-locked");
+            playBtn.classList.toggle("is-unlocked", !myReady);
+            playBtn.classList.toggle("is-ready-state", myReady);
+            if (lockIcon) lockIcon.classList.add("hidden");
+            if (arrowIcon) arrowIcon.classList.remove("hidden");
+            if (playLabel) playLabel.textContent = myReady ? duelTr("Pronto ✓", "Ready ✓") : duelTr("Gioca", "Play");
+            if (playSub) {
+              playSub.textContent = myReady
+                ? duelTr(`In attesa dell'avversario (${readyCount}/2)`, `Waiting for opponent (${readyCount}/2)`)
+                : duelTr(`Lobby pronta · Tocca per confermare (${readyCount}/2)`, `Lobby ready · Tap to confirm (${readyCount}/2)`);
+            }
+            playBtn.onclick = () => setDuelLobbyReady(activeLobby.id, !myReady);
+          } else if (activeMatch) {
+            playWrap.classList.add("is-unlocked-wrap", "is-ready-wrap");
+            playBtn.classList.remove("is-locked", "is-unlocked");
+            playBtn.classList.add("is-ready-state");
+            if (lockIcon) lockIcon.classList.add("hidden");
+            if (arrowIcon) arrowIcon.classList.remove("hidden");
+            if (playLabel) playLabel.textContent = duelTr("Rientra", "Rejoin");
+            if (playSub) playSub.textContent = duelTr("Duello 1vs1 in corso", "1v1 duel in progress");
+            playBtn.onclick = () => enterActiveDuel(activeMatch);
+          } else {
+            playWrap.classList.remove("is-unlocked-wrap", "is-ready-wrap");
+            playBtn.classList.add("is-locked");
+            playBtn.classList.remove("is-unlocked", "is-ready-state");
+            if (lockIcon) lockIcon.classList.remove("hidden");
+            if (arrowIcon) arrowIcon.classList.add("hidden");
+            if (playLabel) playLabel.textContent = duelTr("Gioca", "Play");
+            if (playSub) playSub.textContent = duelTr("Entra in una lobby per sbloccare", "Join a lobby to unlock");
+            playBtn.onclick = () => {
+              if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("miss");
+              showOnlineNotice(duelTr("Sfida un amico o accetta un invito per aprire la lobby!", "Challenge a friend or accept an invite to open a lobby!"), true);
+            };
           }
         }
 
@@ -15904,23 +16981,125 @@
             lobbyDuel = { id: duelId, ...data, ...updatePayload };
           });
           if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("confirm");
-          if (lobbyDuel) enterActiveDuel(lobbyDuel);
+          if (lobbyDuel) {
+            duelsIncomingMap.set(lobbyDuel.id, lobbyDuel);
+            enterActiveDuel(lobbyDuel);
+            ensureDuelLobbyPoll(lobbyDuel.id);
+          }
         } catch (err) {
           showOnlineNotice(duelTr("Invito non più disponibile.", "Invite is no longer available."), true);
         }
       }
 
-      async function setDuelLobbyReady(duelId, nextReady) {
-        if (!firebaseDb || !currentCloudUser || !duelId) return;
+      function stopDuelLobbyPoll() {
+        if (duelLobbyPollTimer) {
+          clearInterval(duelLobbyPollTimer);
+          duelLobbyPollTimer = null;
+        }
+      }
+
+      async function promoteLobbyToActiveIfBothReady(duelId) {
+        if (!firebaseDb || !currentCloudUser || !duelId || duelLobbyPromoteInFlight) return;
+        duelLobbyPromoteInFlight = true;
         const ref = doc(firebaseDb, "duels", duelId);
-        const btn = document.getElementById("duelLobbyReadyBtn");
-        if (btn) btn.disabled = true;
         try {
+          let startedDuel = null;
           await runTransaction(firebaseDb, async (tx) => {
             const snap = await tx.get(ref);
             if (!snap.exists()) return;
             const d = snap.data();
-            if (d.status !== "lobby") return;
+            if (d.status !== "lobby" || !d.fromReady || !d.toReady) return;
+            const isFrom = d.fromUid === currentCloudUser.uid;
+            if (!isFrom && d.toUid !== currentCloudUser.uid) return;
+            const { targetR, targetG, targetB } = pickNewDuelTargetRgb();
+            const nowMs = Date.now();
+            const patch = isFrom ? { fromReady: true } : { toReady: true };
+            patch.status = "active";
+            patch.targetR = targetR;
+            patch.targetG = targetG;
+            patch.targetB = targetB;
+            patch.startedAtMs = nowMs;
+            patch.memorizeEndsAtMs = nowMs + DUEL_MEMORIZE_MS;
+            patch.guessEndsAtMs = nowMs + DUEL_MEMORIZE_MS + DUEL_GUESS_MS;
+            patch.startedAt = serverTimestamp();
+            patch.fromSubmitted = false;
+            patch.toSubmitted = false;
+            tx.update(ref, patch);
+            startedDuel = { id: duelId, ...d, ...patch };
+          });
+          if (startedDuel) {
+            if (startedDuel.toUid === currentCloudUser.uid) duelsIncomingMap.set(duelId, startedDuel);
+            else duelsOutgoingMap.set(duelId, startedDuel);
+            stopDuelLobbyPoll();
+            if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("play");
+            enterActiveDuel(startedDuel);
+          }
+        } catch (err) {
+          console.warn("Promozione lobby->active fallita:", err?.code || err?.message);
+        } finally {
+          duelLobbyPromoteInFlight = false;
+        }
+      }
+
+      function ensureDuelLobbyPoll(duelId) {
+        if (!duelId || duelLobbyPollTimer) return;
+        duelLobbyPollTimer = setInterval(async () => {
+          if (!firebaseDb || !currentCloudUser) { stopDuelLobbyPoll(); return; }
+          try {
+            const snap = await getDoc(doc(firebaseDb, "duels", duelId));
+            if (!snap.exists()) {
+              stopDuelLobbyPoll();
+              if (activeDuelId === duelId && activeDuelData?.status === "lobby") {
+                stopDuelTimers();
+                activeDuelId = null;
+                activeDuelData = null;
+                openOnlinePage();
+              }
+              return;
+            }
+            const d = { id: snap.id, ...(snap.data() || {}) };
+            const isIncoming = d.toUid === currentCloudUser.uid;
+            if (isIncoming) duelsIncomingMap.set(d.id, d);
+            else duelsOutgoingMap.set(d.id, d);
+
+            if (d.status === "active") {
+              stopDuelLobbyPoll();
+              if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("play");
+              enterActiveDuel(d);
+            } else if (d.status === "lobby") {
+              if (d.fromReady && d.toReady) {
+                await promoteLobbyToActiveIfBothReady(d.id);
+              } else {
+                if (activeDuelId === d.id) renderActiveDuelArena(d);
+                renderOnlineLobbyUI();
+              }
+            } else {
+              stopDuelLobbyPoll();
+              if (activeDuelId === d.id) renderActiveDuelArena(d);
+              renderOnlineLobbyUI();
+            }
+          } catch (e) {}
+        }, 2500);
+      }
+
+      async function setDuelLobbyReady(duelId, nextReady, attempt = 0) {
+        if (!firebaseDb || !currentCloudUser || !duelId) return;
+        const ref = doc(firebaseDb, "duels", duelId);
+        const btn = document.getElementById("duelLobbyReadyBtn");
+        const inlineBtn = document.getElementById("onlinePlayLobbyBtn");
+        if (btn) btn.disabled = true;
+        if (inlineBtn) inlineBtn.disabled = true;
+        try {
+          let updatedDuel = null;
+          let startedNow = false;
+          await runTransaction(firebaseDb, async (tx) => {
+            const snap = await tx.get(ref);
+            if (!snap.exists()) return;
+            const d = snap.data();
+            if (d.status !== "lobby") {
+              updatedDuel = { id: duelId, ...d };
+              return;
+            }
             const isFrom = d.fromUid === currentCloudUser.uid;
             if (!isFrom && d.toUid !== currentCloudUser.uid) return;
             const patch = isFrom ? { fromReady: Boolean(nextReady) } : { toReady: Boolean(nextReady) };
@@ -15938,14 +17117,34 @@
               patch.startedAt = serverTimestamp();
               patch.fromSubmitted = false;
               patch.toSubmitted = false;
+              startedNow = true;
             }
             tx.update(ref, patch);
+            updatedDuel = { id: duelId, ...d, ...patch };
           });
-          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx(nextReady ? "confirm" : "click");
+          if (updatedDuel) {
+            if (updatedDuel.toUid === currentCloudUser.uid) duelsIncomingMap.set(duelId, updatedDuel);
+            else duelsOutgoingMap.set(duelId, updatedDuel);
+            if (startedNow || updatedDuel.status === "active") {
+              stopDuelLobbyPoll();
+              if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("play");
+              enterActiveDuel(updatedDuel);
+            } else {
+              if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx(nextReady ? "confirm" : "click");
+              if (activeDuelId === duelId) renderActiveDuelArena(updatedDuel);
+              renderOnlineLobbyUI();
+              ensureDuelLobbyPoll(duelId);
+            }
+          }
         } catch (err) {
+          if (attempt < 1 && (err?.code === "aborted" || err?.code === "failed-precondition")) {
+            return setDuelLobbyReady(duelId, nextReady, attempt + 1);
+          }
+          console.warn("Errore setDuelLobbyReady:", err?.code || err?.message);
           showOnlineNotice(duelTr("Errore aggiornamento stato pronto.", "Could not update ready state."), true);
         } finally {
           if (btn) btn.disabled = false;
+          if (inlineBtn) inlineBtn.disabled = false;
         }
       }
 
@@ -16338,45 +17537,78 @@
       }
 
       function handleDuelsSnapshotChange(prevMap, nextSnap, isIncoming) {
+        const wasInitialDone = isIncoming ? duelsInInitialDone : duelsOutInitialDone;
+        if (isIncoming) duelsInInitialDone = true;
+        else duelsOutInitialDone = true;
+
         const nextMap = new Map();
-        const prevEnteredIds = new Set();
-        prevMap.forEach((v, k) => { if (v.status === "active" || v.status === "lobby") prevEnteredIds.add(k); });
+        let foundActiveLobbyId = null;
 
         nextSnap.forEach((docSnap) => {
           const d = { id: docSnap.id, ...(docSnap.data() || {}) };
+          const prevDoc = prevMap.get(docSnap.id) || null;
+          const prevStatus = prevDoc ? prevDoc.status : null;
           nextMap.set(docSnap.id, d);
 
-          // If current lobby/duel was deleted by opponent, handle cleanly
-          // Notify on genuinely new incoming invite
+          if (d.status === "lobby") {
+            foundActiveLobbyId = d.id;
+            // Ripristino automatico se entrambi pronti ma ancora in lobby
+            if (d.fromReady && d.toReady) {
+              promoteLobbyToActiveIfBothReady(d.id);
+            }
+          }
+
+          // Notifica su nuovo invito in arrivo
           if (isIncoming && d.status === "pending" && d.toUid === currentCloudUser?.uid && !lastNotifiedDuelIds.has(d.id)) {
-            const createdMs = Number(d.createdAtMs || (d.createdAt?.toMillis ? d.createdAt.toMillis() : 0));
             lastNotifiedDuelIds.add(d.id);
-            if (createdMs >= duelsListenersStartedAt - 15000 && typeof _gameBridge.playSfx === "function") {
+            if (wasInitialDone && typeof _gameBridge.playSfx === "function") {
               _gameBridge.playSfx("invite");
             }
           }
 
-          // Auto-enter lobby/duel for sender when friend accepts!
-          if (!isIncoming && (d.status === "lobby" || d.status === "active") && !prevEnteredIds.has(d.id) && activeDuelId !== d.id) {
-            const tsMs = Number(d.lobbyStartedAtMs || d.startedAtMs || 0);
-            if (tsMs >= duelsListenersStartedAt - 10000) {
-              if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx(d.status === "active" ? "play" : "confirm");
-              enterActiveDuel(d);
-            }
+          // Transizione live: pending -> lobby (entrambi i giocatori, immune a differenze d'orologio tra telefoni!)
+          if (wasInitialDone && prevStatus === "pending" && d.status === "lobby" && !isIncoming) {
+            if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("confirm");
+            enterActiveDuel(d);
+            ensureDuelLobbyPoll(d.id);
+            return;
           }
 
-          // Live update if currently inside this lobby or duel
+          // Transizione live: lobby -> active (ENTRAMBI mittente e destinatario, anche se erano in Online/Shop!)
+          if (wasInitialDone && prevStatus !== "active" && d.status === "active" && prevStatus === "lobby") {
+            stopDuelLobbyPoll();
+            if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("play");
+            enterActiveDuel(d);
+            return;
+          }
+
+          // Aggiornamento live se si è già dentro questa lobby o sfida
           if (activeDuelId === d.id) {
-            const prevStatus = activeDuelData?.status;
-            if (prevStatus === "lobby" && d.status === "active" && typeof _gameBridge.playSfx === "function") {
-              _gameBridge.playSfx("play");
+            const duelPhaseEl = document.getElementById("phaseDuel");
+            const duelVisible = duelPhaseEl && duelPhaseEl.classList.contains("active");
+            if (d.status === "active" && !duelVisible) {
+              stopDuelLobbyPoll();
+              if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("play");
+              enterActiveDuel(d);
+            } else {
+              renderActiveDuelArena(d);
             }
-            renderActiveDuelArena(d);
           }
         });
 
-        // If our active lobby was canceled/deleted by the opponent, go back to Online
+        // Gestione polling di sicurezza finché esiste una lobby attiva
+        if (foundActiveLobbyId) {
+          ensureDuelLobbyPoll(foundActiveLobbyId);
+        } else {
+          const otherMap = isIncoming ? duelsOutgoingMap : duelsIncomingMap;
+          let otherLobby = false;
+          otherMap.forEach((v) => { if (v.status === "lobby") otherLobby = true; });
+          if (!otherLobby) stopDuelLobbyPoll();
+        }
+
+        // Se la lobby corrente è stata annullata dall'avversario, torna alla schermata Online
         if (activeDuelId && prevMap.has(activeDuelId) && !nextMap.has(activeDuelId) && activeDuelData?.status === "lobby") {
+          stopDuelLobbyPoll();
           stopDuelTimers();
           activeDuelId = null;
           activeDuelData = null;
@@ -16391,8 +17623,11 @@
       }
 
       function stopDuelsListeners() {
+        stopDuelLobbyPoll();
         if (unsubDuelsIn) { try { unsubDuelsIn(); } catch (e) {} unsubDuelsIn = null; }
         if (unsubDuelsOut) { try { unsubDuelsOut(); } catch (e) {} unsubDuelsOut = null; }
+        duelsInInitialDone = false;
+        duelsOutInitialDone = false;
         stopDuelTimers();
         duelsIncomingMap.clear();
         duelsOutgoingMap.clear();
@@ -16408,8 +17643,12 @@
         try {
           const qIn = query(collection(firebaseDb, "duels"), where("toUid", "==", user.uid));
           const qOut = query(collection(firebaseDb, "duels"), where("fromUid", "==", user.uid));
-          unsubDuelsIn = onSnapshot(qIn, (snap) => handleDuelsSnapshotChange(duelsIncomingMap, snap, true), () => {});
-          unsubDuelsOut = onSnapshot(qOut, (snap) => handleDuelsSnapshotChange(duelsOutgoingMap, snap, false), () => {});
+          unsubDuelsIn = onSnapshot(qIn, (snap) => handleDuelsSnapshotChange(duelsIncomingMap, snap, true), (err) => {
+            console.warn("Listener duelli in entrata:", err?.code || err?.message);
+          });
+          unsubDuelsOut = onSnapshot(qOut, (snap) => handleDuelsSnapshotChange(duelsOutgoingMap, snap, false), (err) => {
+            console.warn("Listener duelli in uscita:", err?.code || err?.message);
+          });
         } catch (e) {}
       }
 
@@ -16432,25 +17671,23 @@
         if (!currentCloudUser) return;
         const phaseEl = document.getElementById("phaseOnline");
         if (phaseEl) phaseEl.classList.add("is-shop-open");
-        const hudPill = document.getElementById("unifiedTopHudPill");
-        if (hudPill) hudPill.classList.add("is-shop-theme");
         const mainC = document.getElementById("onlineMainContent");
         const shopV = document.getElementById("onlineShopView");
         if (mainC) mainC.classList.add("hidden");
         if (shopV) { shopV.classList.remove("hidden"); shopV.classList.add("flex"); }
         if (typeof _gameBridge.renderOnlineShopUi === "function") _gameBridge.renderOnlineShopUi();
+        if (typeof _gameBridge.syncUnifiedTopHud === "function") _gameBridge.syncUnifiedTopHud("phaseOnline");
         if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
       }
 
       function closeOnlineShopView() {
         const phaseEl = document.getElementById("phaseOnline");
         if (phaseEl) phaseEl.classList.remove("is-shop-open");
-        const hudPill = document.getElementById("unifiedTopHudPill");
-        if (hudPill) hudPill.classList.remove("is-shop-theme");
         const mainC = document.getElementById("onlineMainContent");
         const shopV = document.getElementById("onlineShopView");
         if (shopV) { shopV.classList.add("hidden"); shopV.classList.remove("flex"); }
         if (mainC && currentCloudUser) mainC.classList.remove("hidden");
+        if (typeof _gameBridge.syncUnifiedTopHud === "function") _gameBridge.syncUnifiedTopHud("phaseOnline");
         renderOnlineLobbyUI();
       }
 
