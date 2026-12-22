@@ -85,6 +85,8 @@
       max-width: none;
       height: 100dvh;
       overflow: hidden;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -4838,6 +4840,48 @@
     }
 
     /* ===== TUTORIAL INTERATTIVO MOBILE ===== */
+    @keyframes tutSpotlightPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 9999px rgba(2, 2, 6, 0.90),
+          0 0 0 2.5px rgba(216, 180, 254, 0.95),
+          0 0 28px rgba(168, 85, 247, 0.68);
+      }
+      50% {
+        box-shadow:
+          0 0 0 9999px rgba(2, 2, 6, 0.90),
+          0 0 0 3.5px rgba(240, 171, 252, 1),
+          0 0 44px rgba(192, 132, 252, 0.9);
+      }
+    }
+    @keyframes tutIconFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.06); }
+    }
+    @keyframes tutIconZap {
+      0%, 100% { transform: rotate(-4deg) scale(1); filter: drop-shadow(0 0 8px rgba(216, 180, 254, 0.7)); }
+      50% { transform: rotate(5deg) scale(1.12); filter: drop-shadow(0 0 18px rgba(232, 121, 249, 0.95)); }
+    }
+    @keyframes tutIconTrophy {
+      0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
+      50% { transform: translateY(-6px) rotate(3deg) scale(1.1); }
+    }
+    @keyframes tutIconSpinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes tutSparklePop {
+      0%, 100% { opacity: 0.2; transform: scale(0.7) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.25) rotate(18deg); }
+    }
+    @keyframes tutCardShimmer {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+    @keyframes tutSwipeHint {
+      0%, 100% { transform: translateY(0); opacity: 0.75; }
+      50% { transform: translateY(7px); opacity: 1; }
+    }
     #tutorialOverlay {
       position: fixed;
       inset: 0;
@@ -4855,9 +4899,9 @@
     #tutorialBackdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 4, 10, 0.72);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(2, 2, 6, 0.91);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.24s ease;
@@ -4873,82 +4917,140 @@
       z-index: 96;
       opacity: 0;
       box-shadow:
-        0 0 0 9999px rgba(4, 4, 10, 0.72),
-        0 0 0 2.5px rgba(192, 132, 252, 0.95),
-        0 0 30px rgba(168, 85, 247, 0.65);
+        0 0 0 9999px rgba(2, 2, 6, 0.90),
+        0 0 0 2.5px rgba(216, 180, 254, 0.95),
+        0 0 32px rgba(168, 85, 247, 0.72);
       transition:
-        top 0.34s var(--ease-fluid),
-        left 0.34s var(--ease-fluid),
-        width 0.34s var(--ease-fluid),
-        height 0.34s var(--ease-fluid),
+        top 0.36s var(--ease-fluid),
+        left 0.36s var(--ease-fluid),
+        width 0.36s var(--ease-fluid),
+        height 0.36s var(--ease-fluid),
         border-radius 0.28s ease,
         opacity 0.22s ease;
     }
     #tutorialSpotlight.is-visible {
       opacity: 1;
+      animation: tutSpotlightPulse 2.4s ease-in-out infinite;
+    }
+    #tutorialSpotlight.is-gold {
+      box-shadow:
+        0 0 0 9999px rgba(2, 2, 6, 0.88),
+        0 0 0 3px rgba(253, 224, 71, 0.98),
+        0 0 42px rgba(250, 204, 21, 0.75) !important;
+      animation: none !important;
     }
     #tutorialCard {
       position: fixed;
       left: 50%;
       z-index: 98;
-      width: min(calc(100% - 28px), 400px);
-      border-radius: 26px;
-      padding: 18px 18px 16px;
+      width: min(calc(100% - 30px), 392px);
+      border-radius: 28px;
+      padding: 20px 19px 18px;
+      overflow: hidden;
       background:
-        radial-gradient(ellipse 110% 80% at 15% 0%, rgba(168, 85, 247, 0.24) 0%, rgba(12, 12, 20, 0.96) 62%),
-        rgba(9, 9, 15, 0.97);
-      border: 1px solid rgba(192, 132, 252, 0.42);
+        radial-gradient(ellipse 120% 85% at 50% -8%, rgba(168, 85, 247, 0.32) 0%, rgba(12, 12, 22, 0.97) 60%),
+        rgba(8, 8, 14, 0.985);
+      border: 1.5px solid rgba(216, 180, 254, 0.48);
       box-shadow:
-        0 24px 64px -10px rgba(0, 0, 0, 0.95),
-        0 0 36px -10px rgba(168, 85, 247, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
+        0 28px 72px -8px rgba(0, 0, 0, 0.98),
+        0 0 44px -10px rgba(168, 85, 247, 0.56),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
       pointer-events: auto;
-      transform: translateX(-50%) translateY(10px) scale(0.97);
       opacity: 0;
-      transition: transform 0.28s var(--ease-spring), opacity 0.22s ease, top 0.3s ease, bottom 0.3s ease;
+      transform: translate(-50%, -50%) scale(0.95);
+      transition: transform 0.3s var(--ease-spring), opacity 0.22s ease, top 0.34s var(--ease-fluid);
+    }
+    #tutorialCard::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.08) 50%, transparent 68%);
+      animation: tutCardShimmer 4.8s ease-in-out infinite;
+      pointer-events: none;
     }
     #tutorialCard.is-visible {
       opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
-    #tutorialCard[data-pos="top"] {
-      top: max(16px, calc(env(safe-area-inset-top) + 12px));
-      bottom: auto;
-    }
-    #tutorialCard[data-pos="bottom"] {
-      top: auto;
-      bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
-    }
-    #tutorialCard[data-pos="above-dock"] {
-      top: auto;
-      bottom: calc(96px + env(safe-area-inset-bottom));
     }
     #tutorialCard[data-pos="center"] {
       top: 50%;
       bottom: auto;
-      transform: translate(-50%, -50%) scale(0.97);
+      transform: translate(-50%, -50%) scale(0.95);
     }
     #tutorialCard[data-pos="center"].is-visible {
       transform: translate(-50%, -50%) scale(1);
     }
+    #tutorialCard[data-pos="upper-center"] {
+      top: 33%;
+      bottom: auto;
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+    #tutorialCard[data-pos="upper-center"].is-visible {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    #tutorialCard[data-pos="lower-center"] {
+      top: 67%;
+      bottom: auto;
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+    #tutorialCard[data-pos="lower-center"].is-visible {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    #tutorialCard[data-pos="top"] {
+      top: max(18px, calc(env(safe-area-inset-top) + 14px));
+      bottom: auto;
+      transform: translateX(-50%) scale(0.95);
+    }
+    #tutorialCard[data-pos="top"].is-visible {
+      transform: translateX(-50%) scale(1);
+    }
+    .tut-icon-stage {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      margin: 2px auto 10px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 25%, rgba(216, 180, 254, 0.34), rgba(88, 28, 135, 0.38));
+      border: 1px solid rgba(216, 180, 254, 0.5);
+      box-shadow: 0 10px 28px -8px rgba(168, 85, 247, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .tut-icon-stage.anim-float svg.tut-main-ico { animation: tutIconFloat 2.4s ease-in-out infinite; }
+    .tut-icon-stage.anim-zap svg.tut-main-ico { animation: tutIconZap 1.4s ease-in-out infinite; }
+    .tut-icon-stage.anim-trophy svg.tut-main-ico { animation: tutIconTrophy 2s ease-in-out infinite; }
+    .tut-icon-stage.anim-spin svg.tut-main-ico { animation: tutIconSpinSlow 8s linear infinite; }
+    .tut-icon-stage.anim-swipe svg.tut-main-ico { animation: tutSwipeHint 1.2s ease-in-out infinite; }
+    .tut-sparkle-dot {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #f5d0fe;
+      box-shadow: 0 0 10px rgba(240, 171, 252, 0.95);
+      animation: tutSparklePop 2.1s ease-in-out infinite;
+    }
+    .tut-sparkle-dot--a { top: -4px; right: -4px; animation-delay: 0s; background: #fde047; box-shadow: 0 0 10px #facc15; }
+    .tut-sparkle-dot--b { bottom: -3px; left: -5px; animation-delay: 0.7s; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+    .tut-sparkle-dot--c { top: 8px; left: -10px; width: 5px; height: 5px; animation-delay: 1.2s; }
     #tutorialMiniBanner {
       position: fixed;
       left: 50%;
       top: max(12px, calc(env(safe-area-inset-top) + 8px));
       transform: translateX(-50%) translateY(-14px);
       z-index: 98;
-      width: min(calc(100% - 24px), 420px);
+      width: min(calc(100% - 24px), 410px);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px 9px 14px;
+      justify-content: center;
+      gap: 9px;
+      padding: 10px 16px;
       border-radius: 999px;
-      background: rgba(10, 10, 18, 0.92);
-      border: 1px solid rgba(192, 132, 252, 0.48);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 20px -6px rgba(168, 85, 247, 0.5);
+      background: rgba(6, 6, 12, 0.94);
+      border: 1.5px solid rgba(216, 180, 254, 0.62);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85), 0 0 24px -4px rgba(168, 85, 247, 0.62);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       opacity: 0;
@@ -4958,7 +5060,6 @@
     #tutorialMiniBanner.is-visible {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-      pointer-events: auto;
     }
   </style>
 </head>
@@ -6514,7 +6615,7 @@
         </div>
 
         <!-- Podio 3D + Elenco scorrevole -->
-        <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll space-y-3 pb-2 px-0.5">
+        <div id="leaderboardScrollArea" class="flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll space-y-3 pb-2 px-0.5">
           <div id="leaderboardPodium" class="lb-podium-grid"></div>
           <div id="leaderboardListContainer" class="space-y-2">
             <div class="py-10 text-center font-mono-code text-xs text-zinc-400">
@@ -7707,29 +7808,44 @@
   </div>
 
   <!-- OVERLAY TUTORIAL INTERATTIVO MOBILE -->
-  <div id="tutorialOverlay" class="hidden" aria-live="polite" role="dialog" aria-modal="false">
+  <div id="tutorialOverlay" class="hidden" aria-live="polite" role="dialog" aria-modal="true">
     <div id="tutorialBackdrop" aria-hidden="true"></div>
     <div id="tutorialSpotlight" aria-hidden="true"></div>
 
     <div id="tutorialMiniBanner">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="w-2 h-2 rounded-full bg-purple-300 shadow-[0_0_8px_rgba(192,132,252,0.95)] shrink-0"></span>
-        <span id="tutorialMiniText" class="text-[11px] font-bold text-white truncate">Memorizza il colore!</span>
-      </div>
-      <button type="button" id="tutorialMiniSkipBtn" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-extrabold text-zinc-200 cursor-pointer shrink-0">Salta</button>
+      <span class="w-2.5 h-2.5 rounded-full bg-purple-300 shadow-[0_0_10px_rgba(192,132,252,0.98)] animate-pulse shrink-0"></span>
+      <span id="tutorialMiniText" class="text-[11.5px] font-extrabold text-white text-center leading-tight">Memorizza il colore prima che scada il tempo!</span>
     </div>
 
-    <div id="tutorialCard" data-pos="bottom">
-      <div class="flex items-center justify-between gap-2 mb-2">
-        <span id="tutorialStepPill" class="font-mono-code text-[9.5px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-300/40 text-purple-200">Tour</span>
+    <div id="tutorialCard" data-pos="center">
+      <div class="relative z-10 flex items-center justify-between gap-2 mb-2.5">
+        <span id="tutorialStepPill" class="font-mono-code text-[9.5px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/24 border border-purple-300/45 text-purple-100">Tour</span>
         <div id="tutorialDots" class="flex items-center gap-1" aria-hidden="true"></div>
       </div>
-      <h3 id="tutorialTitle" class="text-base font-black text-white leading-snug tracking-tight">Benvenuto!</h3>
-      <p id="tutorialDesc" class="mt-1.5 text-xs text-zinc-300 leading-relaxed"></p>
-      <div id="tutorialStatusMsg" class="hidden mt-2.5 font-mono-code text-[10.5px] text-center px-3 py-2 rounded-xl border"></div>
-      <div id="tutorialActions" class="mt-4 flex items-center gap-2">
-        <button type="button" id="tutorialSkipBtn" class="px-3.5 py-2.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/12 text-[11px] font-bold text-zinc-200 cursor-pointer active:scale-95 transition shrink-0">Salta</button>
-        <button type="button" id="tutorialPrimaryBtn" class="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-purple-500 via-fuchsia-500 to-indigo-500 hover:brightness-110 text-white text-xs font-black tracking-wide cursor-pointer active:scale-[0.98] transition shadow-[0_8px_24px_-6px_rgba(168,85,247,0.65)]">Avanti →</button>
+
+      <div id="tutorialIconStage" class="tut-icon-stage anim-float relative z-10" aria-hidden="true">
+        <span class="tut-sparkle-dot tut-sparkle-dot--a"></span>
+        <span class="tut-sparkle-dot tut-sparkle-dot--b"></span>
+        <span class="tut-sparkle-dot tut-sparkle-dot--c"></span>
+        <div id="tutorialIconInner" class="flex items-center justify-center"></div>
+      </div>
+
+      <h3 id="tutorialTitle" class="relative z-10 text-[17px] font-black text-white leading-snug tracking-tight text-center">Benvenuto!</h3>
+      <p id="tutorialDesc" class="relative z-10 mt-1.5 text-[12.5px] text-zinc-200/95 leading-relaxed text-center"></p>
+
+      <div id="tutorialUnlockedChip" class="hidden relative z-10 mt-3 flex items-center justify-center gap-2.5 px-3 py-2 rounded-2xl bg-black/50 border border-white/15">
+        <span id="tutorialUnlockedSwatch" class="w-7 h-7 rounded-xl border border-white/40 shadow-lg shrink-0"></span>
+        <div class="text-left min-w-0 leading-tight">
+          <div id="tutorialUnlockedHex" class="font-mono-code text-xs font-black text-white truncate">#000000</div>
+          <div id="tutorialUnlockedFam" class="font-mono-code text-[10px] font-bold text-purple-200 truncate">Famiglia</div>
+        </div>
+      </div>
+
+      <div id="tutorialStatusMsg" class="hidden relative z-10 mt-2.5 font-mono-code text-[10.5px] text-center px-3 py-2 rounded-xl border"></div>
+
+      <div id="tutorialActions" class="relative z-10 mt-4 flex items-center gap-2">
+        <button type="button" id="tutorialSecondaryBtn" class="hidden px-3.5 py-2.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-[11px] font-bold text-zinc-200 cursor-pointer active:scale-95 transition shrink-0">Finisci senza accesso</button>
+        <button type="button" id="tutorialPrimaryBtn" class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-purple-500 via-fuchsia-500 to-indigo-500 hover:brightness-110 text-white text-xs font-black tracking-wide cursor-pointer active:scale-[0.98] transition shadow-[0_10px_28px_-6px_rgba(168,85,247,0.75)]">Avanti →</button>
       </div>
     </div>
   </div>
@@ -10012,6 +10128,7 @@
       if (activeBucket.length > 0) selectLobbyColor(activeBucket[0], 0);
       requestAnimationFrame(() => { updateFilterTabsUI(); renderVirtualShades(); });
     }
+    _gameBridge.openFamilyShades = openFamilyShades;
 
     function renderVirtualShades() {
       const viewport = document.getElementById("shadesViewport");
@@ -10832,17 +10949,30 @@
 
       if (roundRarityBadge) { roundRarityBadge.textContent = `${tr("Rarità", "Rarity")}: ${targetRarityLoc.shortLabel}`; roundRarityBadge.className = targetRarity.roundClass; }
       let didSyncWithUnlock = false;
+      let tutorialMatchUnlockInfo = null;
       if (accuracy >= 90) {
         const res = unlockOriginalTargetColor(target.r, target.g, target.b, activeGamut);
         didSyncWithUnlock = Boolean(res && res.isNew);
-        const fam = COLOR_FAMILIES.find((f) => f.id === classifyRgb24(res.r8, res.g8, res.b8));
+        const famId = classifyRgb24(res.r8, res.g8, res.b8);
+        const fam = COLOR_FAMILIES.find((f) => f.id === famId);
+        tutorialMatchUnlockInfo = {
+          unlocked: true,
+          accuracy,
+          familyId: fam ? fam.id : null,
+          familyName: fam ? famLoc(fam).name : tr("Collezione", "Collection"),
+          hex: formatHex(res.r8, res.g8, res.b8, "srgb"),
+          cssColor: toCssColor(res.r8, res.g8, res.b8, "srgb")
+        };
         if (unlockedToast && unlockedToastText) {
           unlockedToastText.textContent = res.isNew
             ? `${tr("Sbloccato", "Unlocked")} (${targetRarityLoc.shortLabel}): ${fam ? famLoc(fam).name : tr("Collezione", "Collection")}`
             : `${tr("Già nella tua collezione", "Already in your collection")} (${targetRarityLoc.shortLabel})`;
           unlockedToast.classList.remove("hidden");
         }
-      } else if (unlockedToast) unlockedToast.classList.add("hidden");
+      } else {
+        tutorialMatchUnlockInfo = { unlocked: false, accuracy };
+        if (unlockedToast) unlockedToast.classList.add("hidden");
+      }
       if (!didSyncWithUnlock && typeof _gameBridge.syncGameProgressToCloud === "function") {
         _gameBridge.syncGameProgressToCloud();
       }
@@ -10881,7 +11011,7 @@
       } else {
         playSfx("miss");
       }
-      if (typeof _gameBridge.onTutorialMatchFinished === "function") _gameBridge.onTutorialMatchFinished();
+      if (typeof _gameBridge.onTutorialMatchFinished === "function") _gameBridge.onTutorialMatchFinished(tutorialMatchUnlockInfo);
       setTimeout(() => origCard.classList.add("reveal"), 140);
       setTimeout(() => userCard.classList.add("reveal"), 340);
     }
@@ -18318,6 +18448,20 @@
         });
       });
 
+      // ===== BLOCCO DOPPIO TAP & PINCH ZOOM SU MOBILE =====
+      let _lastTouchEndAt = 0;
+      document.addEventListener("touchend", (e) => {
+        const t = e.target;
+        if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+        const now = Date.now();
+        if (now - _lastTouchEndAt <= 320 && now - _lastTouchEndAt > 0) {
+          if (e.cancelable) e.preventDefault();
+        }
+        _lastTouchEndAt = now;
+      }, { passive: false });
+      document.addEventListener("gesturestart", (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+      document.addEventListener("gesturechange", (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+
       // ===== TUTORIAL INTERATTIVO MOBILE & TOUR COMPLETO =====
       const TUTORIAL_DONE_KEY = "rgb_calib_tutorial_done_v1";
       const TUTORIAL_RESUME_KEY = "rgb_calib_tutorial_resume_tour_v1";
@@ -18325,15 +18469,20 @@
       const tutBackdrop = document.getElementById("tutorialBackdrop");
       const tutSpotlight = document.getElementById("tutorialSpotlight");
       const tutCard = document.getElementById("tutorialCard");
+      const tutIconStage = document.getElementById("tutorialIconStage");
+      const tutIconInner = document.getElementById("tutorialIconInner");
+      const tutUnlockedChip = document.getElementById("tutorialUnlockedChip");
+      const tutUnlockedSwatch = document.getElementById("tutorialUnlockedSwatch");
+      const tutUnlockedHex = document.getElementById("tutorialUnlockedHex");
+      const tutUnlockedFam = document.getElementById("tutorialUnlockedFam");
       const tutMiniBanner = document.getElementById("tutorialMiniBanner");
       const tutMiniText = document.getElementById("tutorialMiniText");
-      const tutMiniSkipBtn = document.getElementById("tutorialMiniSkipBtn");
       const tutStepPill = document.getElementById("tutorialStepPill");
       const tutDots = document.getElementById("tutorialDots");
       const tutTitle = document.getElementById("tutorialTitle");
       const tutDesc = document.getElementById("tutorialDesc");
       const tutStatusMsg = document.getElementById("tutorialStatusMsg");
-      const tutSkipBtn = document.getElementById("tutorialSkipBtn");
+      const tutSecondaryBtn = document.getElementById("tutorialSecondaryBtn");
       const tutPrimaryBtn = document.getElementById("tutorialPrimaryBtn");
       const replayTutBtn = document.getElementById("settingsReplayTutorialBtn");
 
@@ -18344,6 +18493,9 @@
       let tutorialAutoTimer = null;
       let tutorialSpotTimer = null;
       let tutorialResultTimer = null;
+      let tutorialLbScrollRaf = null;
+      let tutorialLbScrollTimer = null;
+      let tutorialUnlockedInfo = null;
 
       const isTutEn = () => typeof _gameBridge.getUiLang === "function" && _gameBridge.getUiLang() === "en";
       const isMobileViewport = () => {
@@ -18363,9 +18515,30 @@
         "tour_settings"
       ];
 
+      const TUT_ICONS = {
+        prism: `<svg class="tut-main-ico w-7 h-7 text-fuchsia-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 19h18L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v16M7.5 11.5h9"/></svg>`,
+        sliders: `<svg class="tut-main-ico w-7 h-7 text-sky-200" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#f43f5e" stroke="#fff"/><circle cx="15" cy="12" r="2" fill="#10b981" stroke="#fff"/><circle cx="11" cy="18" r="2" fill="#38bdf8" stroke="#fff"/></svg>`,
+        target: `<svg class="tut-main-ico w-7 h-7 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
+        retry: `<svg class="tut-main-ico w-7 h-7 text-amber-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5"/><path stroke-linecap="round" stroke-linejoin="round" d="M5.64 18.36A9 9 0 0019 15M18.36 5.64A9 9 0 005 9"/></svg>`,
+        spark: `<svg class="tut-main-ico w-7 h-7 text-amber-200" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>`,
+        cloud: `<svg class="tut-main-ico w-7 h-7 text-sky-200" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 18a4 4 0 01-.8-7.92A5.5 5.5 0 0117 9a3.5 3.5 0 011.5 6.67"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 12v8m0-8l-3 3m3-3l3 3"/></svg>`,
+        palette: `<svg class="tut-main-ico w-7 h-7 text-pink-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 100 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1.1.9-2 2-2h2a4 4 0 004-4c0-4.4-4-7.5-9-7.5z"/><circle cx="7.5" cy="11.5" r="1.2" fill="#f43f5e"/><circle cx="10.5" cy="7.5" r="1.2" fill="#facc15"/><circle cx="15" cy="7.5" r="1.2" fill="#10b981"/></svg>`,
+        box: `<svg class="tut-main-ico w-7 h-7 text-amber-200" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`,
+        bolt: `<svg class="tut-main-ico w-7 h-7 text-purple-200" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 11-12h-6l-1-8z"/></svg>`,
+        gem: `<svg class="tut-main-ico w-7 h-7 text-fuchsia-200" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg>`,
+        trophy: `<svg class="tut-main-ico w-7 h-7 text-amber-300" fill="currentColor" viewBox="0 0 24 24"><path d="M18 3h-2V2a1 1 0 00-1-1H9a1 1 0 00-1 1v1H6a2 2 0 00-2 2v2a4 4 0 003.44 3.96A5.01 5.01 0 0011 14.9V18H8a1 1 0 00-1 1v2h10v-2a1 1 0 00-1-1h-3v-3.1a5.01 5.01 0 003.56-3.94A4 4 0 0020 7V5a2 2 0 00-2-2z"/></svg>`,
+        gear: `<svg class="tut-main-ico w-7 h-7 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>`
+      };
+
+      function stopLbAutoScroll() {
+        if (tutorialLbScrollRaf) { cancelAnimationFrame(tutorialLbScrollRaf); tutorialLbScrollRaf = null; }
+        if (tutorialLbScrollTimer) { clearTimeout(tutorialLbScrollTimer); tutorialLbScrollTimer = null; }
+      }
+
       function clearTutTimers() {
         if (tutorialSpotTimer) { clearTimeout(tutorialSpotTimer); tutorialSpotTimer = null; }
         if (tutorialResultTimer) { clearTimeout(tutorialResultTimer); tutorialResultTimer = null; }
+        stopLbAutoScroll();
       }
 
       function markTutorialDone() {
@@ -18382,8 +18555,8 @@
         }
         tutStatusMsg.textContent = msg;
         tutStatusMsg.className = isError
-          ? "mt-2.5 font-mono-code text-[10.5px] text-center px-3 py-2 rounded-xl border bg-rose-500/15 border-rose-400/40 text-rose-200"
-          : "mt-2.5 font-mono-code text-[10.5px] text-center px-3 py-2 rounded-xl border bg-emerald-500/15 border-emerald-400/40 text-emerald-200";
+          ? "relative z-10 mt-2.5 font-mono-code text-[10.5px] text-center px-3 py-2 rounded-xl border bg-rose-500/15 border-rose-400/40 text-rose-200"
+          : "relative z-10 mt-2.5 font-mono-code text-[10.5px] text-center px-3 py-2 rounded-xl border bg-emerald-500/15 border-emerald-400/40 text-emerald-200";
       }
 
       function renderTutDots(index, total) {
@@ -18392,13 +18565,21 @@
         tutDots.innerHTML = Array.from({ length: total }, (_, i) => {
           const active = i === index;
           const done = i < index;
-          return `<span class="h-1.5 rounded-full transition-all ${active ? "w-4 bg-purple-300" : (done ? "w-1.5 bg-purple-400/60" : "w-1.5 bg-white/20")}"></span>`;
+          return `<span class="h-1.5 rounded-full transition-all ${active ? "w-4 bg-fuchsia-300 shadow-[0_0_8px_rgba(240,171,252,0.9)]" : (done ? "w-1.5 bg-purple-400/75" : "w-1.5 bg-white/20")}"></span>`;
         }).join("");
       }
 
-      function positionSpotlight(targetSelector, pad = 8, radius = 22) {
+      function setTutIcon(iconKey, animClass = "anim-float") {
+        if (tutIconInner) tutIconInner.innerHTML = TUT_ICONS[iconKey] || TUT_ICONS.spark;
+        if (tutIconStage) {
+          tutIconStage.className = `tut-icon-stage ${animClass} relative z-10`;
+        }
+      }
+
+      function positionSpotlight(targetSelector, pad = 8, radius = 22, gold = false) {
         if (!tutSpotlight || !tutBackdrop) return;
         const el = targetSelector ? document.querySelector(targetSelector) : null;
+        tutSpotlight.classList.toggle("is-gold", Boolean(gold));
         if (!el) {
           tutSpotlight.classList.remove("is-visible");
           tutBackdrop.classList.add("is-visible");
@@ -18423,12 +18604,59 @@
         tutSpotlight.classList.add("is-visible");
       }
 
-      function scheduleSpotlight(targetSelector, pad = 8, radius = 22) {
+      function scheduleSpotlight(targetSelector, pad = 8, radius = 22, gold = false) {
         if (tutorialSpotTimer) clearTimeout(tutorialSpotTimer);
-        positionSpotlight(targetSelector, pad, radius);
+        positionSpotlight(targetSelector, pad, radius, gold);
         tutorialSpotTimer = setTimeout(() => {
-          if (tutorialActive) positionSpotlight(targetSelector, pad, radius);
-        }, 260);
+          if (tutorialActive) positionSpotlight(targetSelector, pad, radius, gold);
+        }, 280);
+      }
+
+      function animateLeaderboardScrollShowcase() {
+        stopLbAutoScroll();
+        const scrollEl = document.getElementById("leaderboardScrollArea");
+        if (!scrollEl) return;
+        scrollEl.scrollTop = 0;
+
+        const smoothScrollTo = (toY, durationMs, onDone) => {
+          const fromY = scrollEl.scrollTop;
+          const dist = toY - fromY;
+          const start = performance.now();
+          const easeInOut = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          const tick = (now) => {
+            if (!tutorialActive || tutorialStep !== "tour_leaderboard") {
+              tutorialLbScrollRaf = null;
+              return;
+            }
+            const p = Math.min(1, (now - start) / durationMs);
+            scrollEl.scrollTop = fromY + dist * easeInOut(p);
+            if (p < 1) {
+              tutorialLbScrollRaf = requestAnimationFrame(tick);
+            } else {
+              tutorialLbScrollRaf = null;
+              if (onDone) onDone();
+            }
+          };
+          tutorialLbScrollRaf = requestAnimationFrame(tick);
+        };
+
+        tutorialLbScrollTimer = setTimeout(() => {
+          if (!tutorialActive || tutorialStep !== "tour_leaderboard") return;
+          const maxScroll = Math.max(0, Math.min(460, scrollEl.scrollHeight - scrollEl.clientHeight));
+          if (maxScroll > 36) {
+            positionSpotlight("#leaderboardScrollArea", 6, 22, true);
+            smoothScrollTo(maxScroll, 1150, () => {
+              tutorialLbScrollTimer = setTimeout(() => {
+                if (!tutorialActive || tutorialStep !== "tour_leaderboard") return;
+                smoothScrollTo(0, 950, () => {
+                  scheduleSpotlight("#leaderboardPodium", 10, 26, true);
+                });
+              }, 350);
+            });
+          } else {
+            scheduleSpotlight("#leaderboardPodium", 10, 26, true);
+          }
+        }, 420);
       }
 
       function finishTutorial(persistDone = true) {
@@ -18437,6 +18665,7 @@
         tutorialStep = "";
         tutorialWaitingAuth = false;
         setTutStatus("");
+        if (tutUnlockedChip) tutUnlockedChip.classList.add("hidden");
         if (tutOverlay) {
           tutOverlay.classList.remove("is-open", "is-blocking");
           setTimeout(() => {
@@ -18444,7 +18673,7 @@
           }, 240);
         }
         if (tutBackdrop) tutBackdrop.classList.remove("is-visible");
-        if (tutSpotlight) tutSpotlight.classList.remove("is-visible");
+        if (tutSpotlight) tutSpotlight.classList.remove("is-visible", "is-gold");
         if (tutCard) tutCard.classList.remove("is-visible");
         if (tutMiniBanner) tutMiniBanner.classList.remove("is-visible");
         if (persistDone) markTutorialDone();
@@ -18457,157 +18686,190 @@
             return {
               pill: en ? "Welcome · 1/3" : "Benvenuto · 1/3",
               dotIdx: 0, dotTotal: 3,
+              icon: "prism", anim: "anim-float",
               title: en ? "Guess the RGB Color" : "Indovina il Colore RGB",
               desc: en
-                ? "This is your 3D favorite color card. Unlock shades with ≥90% accuracy and tap the card to flip it!"
-                : "Questa è la tua carta 3D del colore preferito. Sblocca nuovi colori facendo ≥90% di precisione e tocca la carta per girarla!",
-              pos: "above-dock",
+                ? "Welcome to the 16.7 million color challenge! Behind this card sits your favorite color in 3D — every round at ≥90% unlocks new shades you can equip, admire and flip."
+                : "Benvenuto nella sfida da 16,7 milioni di colori! Qui c'è la tua carta 3D del colore preferito: ogni round ≥90% sblocca nuove sfumature da ammirare, girare ed equipaggiare.",
+              pos: "center",
               target: "#homeFavCardStage",
               pad: 10, radius: 28,
-              skipText: en ? "Skip" : "Salta",
+              secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
           case "home_modes":
             return {
               pill: en ? "Modes · 2/3" : "Modalità · 2/3",
               dotIdx: 1, dotTotal: 3,
-              title: en ? "Choose RGB or RYB" : "Scegli RGB o RYB",
+              icon: "sliders", anim: "anim-float",
+              title: en ? "Two Color Worlds: RGB & RYB" : "Due Mondi: RGB e RYB",
               desc: en
-                ? "Play with digital RGB sliders or painter-style RYB (with black/white mixing). Switch anytime from Home."
-                : "Gioca con gli slider digitali RGB oppure in stile pittore RYB (con bianco e nero). Cambia quando vuoi dalla Home.",
-              pos: "above-dock",
+                ? "RGB mixes digital light (Red, Green, Blue). RYB mixes painter pigments (Red, Yellow, Blue + Black/White). Try both anytime right from the Home screen!"
+                : "RGB mescola la luce digitale (Rosso, Verde, Blu). RYB funziona come i colori a tempera (Rosso, Giallo, Blu + Bianco/Nero). Puoi cambiare modalità quando vuoi!",
+              pos: "upper-center",
               target: ".home-mode-pill",
-              pad: 8, radius: 20,
-              skipText: en ? "Skip" : "Salta",
+              pad: 8, radius: 22,
+              secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
           case "home_play":
             return {
-              pill: en ? "First Match · 3/3" : "Prima Partita · 3/3",
+              pill: en ? "First Challenge · 3/3" : "Prima Sfida · 3/3",
               dotIdx: 2, dotTotal: 3,
-              title: en ? "Play your first round!" : "Gioca la tua prima partita!",
+              icon: "target", anim: "anim-zap",
+              title: en ? "Unlock your first color!" : "Sblocca il tuo primo colore!",
               desc: en
-                ? "Memorize the target color, recreate it with the sliders and hit Confirm. Reach 90% to unlock it!"
-                : "Memorizza il colore, ricrealo con gli slider e premi Conferma. Raggiungi il 90% per sbloccarlo!",
-              pos: "top",
+                ? "Memorize the color card, rebuild it with the sliders and press Confirm. You need at least 90% accuracy to unlock it and continue the tour!"
+                : "Memorizza il colore, ricrealo con gli slider e premi Conferma. Devi raggiungere almeno il 90% di precisione per sbloccarlo e continuare il tour!",
+              pos: "center",
               target: "#startBtn",
-              pad: 8, radius: 28,
-              skipText: en ? "Skip" : "Salta",
+              pad: 10, radius: 30,
+              secondaryText: null,
               primaryText: en ? "Play now!" : "Gioca ora!"
+            };
+          case "retry_match":
+            return {
+              pill: en ? "Almost there!" : "Ci sei quasi!",
+              dotIdx: -1, dotTotal: 0,
+              icon: "retry", anim: "anim-zap",
+              title: en ? "Need ≥90% to unlock!" : "Serve almeno il 90%!",
+              desc: en
+                ? `You scored ${tutorialUnlockedInfo?.accuracy ?? 0}% — so close! Pay close attention to the brightness and try another round until you unlock your first color.`
+                : `Hai fatto ${tutorialUnlockedInfo?.accuracy ?? 0}% — manca pochissimo! Osserva bene la tonalità e la luminosità e riprova finché non sblocchi il tuo primo colore.`,
+              pos: "center",
+              target: ".score-ring-wrapper",
+              pad: 12, radius: 999,
+              secondaryText: null,
+              primaryText: en ? "Try again →" : "Riprova →"
             };
           case "post_match":
             return {
-              pill: en ? "Great job!" : "Ottimo!",
+              pill: en ? "Color Unlocked!" : "Colore Sbloccato!",
               dotIdx: -1, dotTotal: 0,
-              title: en ? "First round complete!" : "Prima partita completata!",
+              icon: "spark", anim: "anim-trophy",
+              title: en
+                ? `Boom! ${tutorialUnlockedInfo?.accuracy ?? 90}% Accuracy!`
+                : `Grande! ${tutorialUnlockedInfo?.accuracy ?? 90}% di precisione!`,
               desc: en
                 ? (currentCloudUser
-                  ? "Every match ≥90% unlocks colors in your collection. Ready for the full tour of all features?"
-                  : "Every match ≥90% unlocks colors in your collection. Let's continue!")
+                  ? "You unlocked a real color! Now let's open its family inside your Collection and explore every feature of the game."
+                  : "You unlocked a real color! Now let's move to the next step.")
                 : (currentCloudUser
-                  ? "Ogni partita ≥90% sblocca colori nella tua collezione. Pronto per scoprire tutte le funzioni?"
-                  : "Ogni partita ≥90% sblocca colori nella tua collezione. Continuiamo!"),
-              pos: "top",
+                  ? "Hai sbloccato il tuo colore! Ora apriamo subito la sua famiglia nella Collezione e scopriamo tutte le funzioni del gioco."
+                  : "Hai sbloccato il tuo primo colore! Ora passiamo al passaggio successivo."),
+              pos: "center",
+              showUnlockedChip: Boolean(tutorialUnlockedInfo?.unlocked && tutorialUnlockedInfo?.hex),
               target: ".score-ring-wrapper",
               pad: 12, radius: 999,
-              skipText: en ? "End tour" : "Chiudi",
-              primaryText: en ? "Continue tour →" : "Continua tour →"
+              gold: true,
+              secondaryText: null,
+              primaryText: en ? "Continue →" : "Continua →"
             };
           case "login_gate":
             return {
               pill: en ? "Cloud & Online" : "Cloud & Online",
               dotIdx: -1, dotTotal: 0,
-              title: en ? "Sign in with Google?" : "Vuoi accedere con Google?",
+              icon: "cloud", anim: "anim-float",
+              title: en ? "Save & unlock everything?" : "Vuoi accedere con Google?",
               desc: en
-                ? "Sign in to save your colors & stats in the cloud, unlock Online 1vs1, Friends, Shop & continue the full tour. Without signing in, the tutorial ends here."
-                : "Accedi per salvare colori e statistiche nel cloud, sbloccare Online 1vs1, Amici, Negozio e continuare il tour completo. Senza accesso, il tutorial finisce qui.",
+                ? "Sign in with Google to save your colors in the cloud forever, climb the Global Leaderboard, challenge friends 1vs1, open the Shop and continue the full tour. Without login, the tutorial ends here."
+                : "Accedi con Google per salvare i tuoi colori nel cloud, scalare la Classifica Globale, sfidare amici 1vs1, usare il Negozio e continuare il tour completo. Senza accesso, il tutorial finisce qui.",
               pos: "center",
               target: null,
-              skipText: en ? "Finish without login" : "Finisci senza accesso",
+              secondaryText: en ? "Finish without login" : "Finisci senza accesso",
               primaryText: en ? "Sign in with Google" : "Accedi con Google"
             };
           case "tour_collection":
             return {
               pill: en ? "Tour · 1/6" : "Tour · 1/6",
               dotIdx: 0, dotTotal: 6,
-              title: en ? "16.7M Collection" : "Collezione 16.7M",
+              icon: "palette", anim: "anim-float",
+              title: en
+                ? `Collection · ${tutorialUnlockedInfo?.familyName || "Families"}`
+                : `Collezione · ${tutorialUnlockedInfo?.familyName || "Famiglie"}`,
               desc: en
-                ? "Browse all color families and inspect every shade you unlock with ≥90% accuracy or Color Boxes."
-                : "Esplora tutte le famiglie di colori e guarda ogni sfumatura sbloccata con ≥90% di precisione o dalle Color Box.",
-              pos: "above-dock",
-              target: "#openCollectionBtn",
-              pad: 8, radius: 20,
-              skipText: en ? "Skip" : "Salta",
+                ? "Every color belongs to a family (Reds, Blues, Greens, etc.) across 16.7 million shades and rarity tiers! We just opened the family of the color you unlocked — tap any unlocked color to inspect it or set it as your favorite."
+                : "Ogni colore appartiene a una famiglia (Rossi, Blu, Verdi, ecc.) su 16,7 milioni di sfumature e livelli di rarità! Abbiamo aperto proprio la famiglia del colore che hai sbloccato: toccalo per ammirarlo o impostarlo come preferito.",
+              pos: "lower-center",
+              showUnlockedChip: Boolean(tutorialUnlockedInfo?.unlocked && tutorialUnlockedInfo?.hex),
+              target: "#colShadesHeaderBar",
+              pad: 8, radius: 22,
+              secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
           case "tour_missions":
             return {
               pill: en ? "Tour · 2/6" : "Tour · 2/6",
               dotIdx: 1, dotTotal: 6,
+              icon: "box", anim: "anim-trophy",
               title: en ? "Missions & Color Boxes" : "Missioni & Color Box",
               desc: en
-                ? "Complete daily, weekly and online missions to earn Color Boxes with rare shades inside!"
-                : "Completa missioni giornaliere, settimanali e online per guadagnare Color Box piene di sfumature rare!",
-              pos: "above-dock",
+                ? "Here you earn Color Boxes! Complete Daily, Weekly, Online and Milestone missions to claim Common, Rare, Epic, Legendary and even Ultra boxes filled with exclusive colors."
+                : "Qui vinci le Color Box! Completa le missioni Giornaliere, Settimanali, Online e Traguardi per aprire casse piene di colori rari, epici, leggendari e Ultra.",
+              pos: "center",
               target: "#dockMissionsBtn",
-              pad: 8, radius: 20,
-              skipText: en ? "Skip" : "Salta",
+              pad: 10, radius: 22,
+              secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
           case "tour_online":
             return {
               pill: en ? "Tour · 3/6" : "Tour · 3/6",
               dotIdx: 2, dotTotal: 6,
-              title: en ? "Online 1vs1" : "Online 1vs1",
+              icon: "bolt", anim: "anim-zap",
+              title: en ? "Online 1vs1 Duels" : "Duelli 1vs1 Online",
               desc: en
-                ? "Challenge friends in real-time duels! When a friend joins your lobby, the violet Play button lights up. Win +10, Draw +5, Loss 0 Lightning Points."
-                : "Sfida gli amici in duelli in tempo reale! Quando qualcuno entra in lobby, il tasto viola Gioca si accende. Vittoria +10, Pareggio +5, Sconfitta 0 punti fulmine.",
-              pos: "above-dock",
+                ? "Invite friends from your list for real-time 60-second color duels! When a friend joins your lobby, the violet Play button lights up with lightning. Win = +10 pts, Draw = +5, Loss = 0."
+                : "Invita gli amici per sfide 1vs1 in tempo reale da 60 secondi! Quando qualcuno entra in lobby, il pulsante viola Gioca si accende con fulmini luminosi. Vittoria +10 punti, Pareggio +5, Sconfitta 0.",
+              pos: "upper-center",
               target: "#onlinePlayLobbyBtn",
-              pad: 8, radius: 28,
-              skipText: en ? "Skip" : "Salta",
+              pad: 10, radius: 30,
+              secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
           case "tour_shop":
             return {
               pill: en ? "Tour · 4/6" : "Tour · 4/6",
               dotIdx: 3, dotTotal: 6,
+              icon: "gem", anim: "anim-float",
               title: en ? "Color Box Shop" : "Negozio Color Box",
               desc: en
-                ? "Spend your Lightning Points on daily Color Boxes, bundles and the Ultra box with top rarity drop rates!"
-                : "Spendi i tuoi punti fulmine in Color Box giornaliere, bundle e nella cassa Ultra con le rarità migliori!",
-              pos: "above-dock",
-              target: "#onlineShopView",
-              pad: 6, radius: 24,
-              skipText: en ? "Skip" : "Salta",
+                ? "Turn your Lightning Points into rare shades! Grab daily Color Boxes, special value Bundles or save up for the Ultra box with the highest rare drop rates in the game."
+                : "Trasforma i tuoi punti fulmine in sfumature rare! Acquista Color Box giornaliere, Bundle convenienti oppure risparmia per la cassa Ultra con i drop migliori del gioco.",
+              pos: "center",
+              target: null,
+              secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
           case "tour_leaderboard":
             return {
               pill: en ? "Tour · 5/6" : "Tour · 5/6",
               dotIdx: 4, dotTotal: 6,
-              title: en ? "Global Leaderboard" : "Classifica Globale",
+              icon: "trophy", anim: "anim-trophy",
+              title: en ? "Climb to #1!" : "Scala la Classifica fino al #1!",
               desc: en
-                ? "Compare your rank with players worldwide and tap any player to view their profile, favorite color and stats."
-                : "Confronta la tua posizione nel mondo e tocca un giocatore per vedere profilo, colore preferito e statistiche.",
-              pos: "above-dock",
-              target: "#dockLeaderboardBtn",
-              pad: 8, radius: 20,
-              skipText: en ? "Skip" : "Salta",
+                ? "Check out the top players on the podium! Compete on Unlocked Colors, Precision and Streak — tap any rival to inspect their favorite color & stats. Your spot at the top is waiting!"
+                : "Guarda i campioni sul podio! Sfida il mondo per Colori Sbloccati, Precisione e Streak — tocca qualsiasi giocatore per aprire il suo profilo. Il posto in cima aspetta solo te!",
+              pos: "lower-center",
+              target: "#leaderboardScrollArea",
+              pad: 6, radius: 22,
+              gold: true,
+              secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
           case "tour_settings":
             return {
               pill: en ? "Tour · 6/6" : "Tour · 6/6",
               dotIdx: 5, dotTotal: 6,
+              icon: "gear", anim: "anim-spin",
               title: en ? "Settings & Replay" : "Impostazioni & Replay",
               desc: en
-                ? "Customize theme, language and sound here — and you can replay this tutorial anytime from Settings!"
-                : "Personalizza tema, lingua e suoni qui — e puoi rigiocare questo tutorial quando vuoi dalle Impostazioni!",
-              pos: "above-dock",
+                ? "Personalize language, sound and match your entire theme to your favorite color! Need a refresher? You can replay this complete tour anytime inside Settings."
+                : "Personalizza lingua, suoni e abbina tutto il tema del gioco al tuo colore preferito! E quando vuoi rivederlo, trovi sempre «Rigioca tutorial» dentro le Impostazioni.",
+              pos: "center",
               target: "#homeSettingsBtn",
-              pad: 10, radius: 24,
-              skipText: en ? "Close" : "Chiudi",
+              pad: 10, radius: 26,
+              secondaryText: null,
               primaryText: en ? "Start playing!" : "Inizia a giocare!"
             };
           default:
@@ -18627,14 +18889,13 @@
         if (step === "playing_match") {
           tutOverlay.classList.remove("is-blocking");
           if (tutBackdrop) tutBackdrop.classList.remove("is-visible");
-          if (tutSpotlight) tutSpotlight.classList.remove("is-visible");
+          if (tutSpotlight) tutSpotlight.classList.remove("is-visible", "is-gold");
           if (tutCard) tutCard.classList.remove("is-visible");
           if (tutMiniBanner) {
             const en = isTutEn();
             if (tutMiniText) {
-              tutMiniText.textContent = en ? "Memorize the color before time runs out!" : "Memorizza il colore prima che scada il tempo!";
+              tutMiniText.textContent = en ? "Memorize the color! Reach ≥90% to unlock it" : "Memorizza il colore! Fai ≥90% per sbloccarlo";
             }
-            if (tutMiniSkipBtn) tutMiniSkipBtn.textContent = en ? "Skip" : "Salta";
             tutMiniBanner.classList.add("is-visible");
           }
           return;
@@ -18656,12 +18917,15 @@
           }
         } else if (step === "tour_collection") {
           safeCloseShopIfOpen();
-          const famView = document.getElementById("collectionFamiliesView");
-          const shadesView = document.getElementById("collectionShadesView");
-          if (famView && famView.classList.contains("hidden") && shadesView && !shadesView.classList.contains("hidden")) {
-            document.getElementById("collectionCenterMenuBtn")?.click();
-          }
           document.getElementById("openCollectionBtn")?.click();
+          const famId = tutorialUnlockedInfo?.familyId || "my_all";
+          if (typeof _gameBridge.openFamilyShades === "function") {
+            setTimeout(() => {
+              if (tutorialActive && tutorialStep === "tour_collection") {
+                _gameBridge.openFamilyShades(famId);
+              }
+            }, 90);
+          }
         } else if (step === "tour_missions") {
           safeCloseShopIfOpen();
           document.getElementById("dockMissionsBtn")?.click();
@@ -18676,6 +18940,7 @@
         } else if (step === "tour_leaderboard") {
           safeCloseShopIfOpen();
           if (typeof _gameBridge.openLeaderboardPage === "function") _gameBridge.openLeaderboardPage();
+          animateLeaderboardScrollShowcase();
         }
 
         const cfg = getCurrentStepConfig(step);
@@ -18684,7 +18949,25 @@
         if (tutStepPill) tutStepPill.textContent = cfg.pill;
         if (tutTitle) tutTitle.textContent = cfg.title;
         if (tutDesc) tutDesc.textContent = cfg.desc;
-        if (tutSkipBtn) tutSkipBtn.textContent = cfg.skipText;
+        setTutIcon(cfg.icon, cfg.anim);
+
+        if (tutUnlockedChip && cfg.showUnlockedChip && tutorialUnlockedInfo?.cssColor) {
+          if (tutUnlockedSwatch) tutUnlockedSwatch.style.background = tutorialUnlockedInfo.cssColor;
+          if (tutUnlockedHex) tutUnlockedHex.textContent = tutorialUnlockedInfo.hex || "";
+          if (tutUnlockedFam) tutUnlockedFam.textContent = tutorialUnlockedInfo.familyName || "";
+          tutUnlockedChip.classList.remove("hidden");
+        } else if (tutUnlockedChip) {
+          tutUnlockedChip.classList.add("hidden");
+        }
+
+        if (tutSecondaryBtn) {
+          if (cfg.secondaryText) {
+            tutSecondaryBtn.textContent = cfg.secondaryText;
+            tutSecondaryBtn.classList.remove("hidden");
+          } else {
+            tutSecondaryBtn.classList.add("hidden");
+          }
+        }
         if (tutPrimaryBtn) {
           tutPrimaryBtn.textContent = cfg.primaryText;
           tutPrimaryBtn.disabled = false;
@@ -18693,7 +18976,7 @@
         tutCard.setAttribute("data-pos", cfg.pos);
         tutCard.classList.add("is-visible");
 
-        scheduleSpotlight(cfg.target, cfg.pad ?? 8, cfg.radius ?? 22);
+        scheduleSpotlight(cfg.target, cfg.pad ?? 8, cfg.radius ?? 22, Boolean(cfg.gold));
       }
 
       async function handleTutorialGoogleLogin() {
@@ -18744,7 +19027,7 @@
             tutPrimaryBtn.textContent = en ? "Sign in with Google" : "Accedi con Google";
           }
           if (err && err.code === "auth/popup-closed-by-user") {
-            setTutStatus(en ? "Sign-in cancelled. You can retry or finish here." : "Accesso annullato. Puoi riprovare o finire qui.", true);
+            setTutStatus(en ? "Sign-in cancelled. You can retry or finish without login." : "Accesso annullato. Puoi riprovare o finire senza accesso.", true);
           } else {
             setTutStatus(en ? `Sign-in failed: ${err?.message || "retry"}` : `Accesso non riuscito: ${err?.message || "riprova"}`, true);
           }
@@ -18759,6 +19042,7 @@
         }
         const shopV = document.getElementById("onlineShopView");
         if (shopV && !shopV.classList.contains("hidden")) closeOnlineShopView();
+        tutorialUnlockedInfo = null;
         enterTutorialStep("home_intro");
       }
 
@@ -18772,6 +19056,9 @@
           } else if (tutorialStep === "home_play") {
             enterTutorialStep("playing_match");
             document.getElementById("startBtn")?.click();
+          } else if (tutorialStep === "retry_match") {
+            enterTutorialStep("playing_match");
+            document.getElementById("nextRoundBtn")?.click();
           } else if (tutorialStep === "post_match") {
             if (currentCloudUser) {
               enterTutorialStep("tour_collection");
@@ -18791,18 +19078,15 @@
         });
       }
 
-      if (tutSkipBtn) {
-        tutSkipBtn.addEventListener("click", () => {
+      // Unico caso in cui il tutorial si può terminare prima della fine: rifiutare il login su login_gate
+      if (tutSecondaryBtn) {
+        tutSecondaryBtn.addEventListener("click", () => {
+          if (tutorialStep !== "login_gate") return;
           if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
           finishTutorial(true);
         });
       }
-      if (tutMiniSkipBtn) {
-        tutMiniSkipBtn.addEventListener("click", () => {
-          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
-          finishTutorial(true);
-        });
-      }
+
       if (replayTutBtn) {
         replayTutBtn.addEventListener("click", () => {
           if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
@@ -18810,16 +19094,10 @@
         });
       }
 
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && tutorialActive) {
-          finishTutorial(true);
-        }
-      });
-
       window.addEventListener("resize", () => {
         if (!tutorialActive || tutorialStep === "playing_match") return;
         const cfg = getCurrentStepConfig(tutorialStep);
-        if (cfg) positionSpotlight(cfg.target, cfg.pad ?? 8, cfg.radius ?? 22);
+        if (cfg) positionSpotlight(cfg.target, cfg.pad ?? 8, cfg.radius ?? 22, Boolean(cfg.gold));
       });
 
       _gameBridge.onTutorialPhaseChange = (phaseId) => {
@@ -18827,22 +19105,27 @@
         if (tutorialStep === "playing_match" && tutMiniBanner && tutMiniText) {
           const en = isTutEn();
           if (phaseId === "phaseMemorize") {
-            tutMiniText.textContent = en ? "Memorize the color before time runs out!" : "Memorizza il colore prima che scada il tempo!";
+            tutMiniText.textContent = en ? "Memorize the color! Reach ≥90% to unlock it" : "Memorizza il colore! Fai ≥90% per sbloccarlo";
             tutMiniBanner.classList.add("is-visible");
           } else if (phaseId === "phaseGuess") {
-            tutMiniText.textContent = en ? "Move the sliders to match it, then Confirm!" : "Muovi gli slider per ricrearlo e premi Conferma!";
+            tutMiniText.textContent = en ? "Match the color with sliders → hit ≥90%!" : "Ricrea il colore con gli slider → punta al 90%!";
             tutMiniBanner.classList.add("is-visible");
           }
         }
       };
 
-      _gameBridge.onTutorialMatchFinished = () => {
+      _gameBridge.onTutorialMatchFinished = (info) => {
         if (!tutorialActive || tutorialStep !== "playing_match") return;
+        tutorialUnlockedInfo = info || null;
         if (tutMiniBanner) tutMiniBanner.classList.remove("is-visible");
         clearTutTimers();
         tutorialResultTimer = setTimeout(() => {
           if (tutorialActive && tutorialStep === "playing_match") {
-            enterTutorialStep("post_match");
+            if (info && info.unlocked) {
+              enterTutorialStep("post_match");
+            } else {
+              enterTutorialStep("retry_match");
+            }
           }
         }, 900);
       };
@@ -18877,10 +19160,9 @@
           const curPhase = document.querySelector(".phase.active")?.id;
           if (tutMiniText) {
             tutMiniText.textContent = curPhase === "phaseGuess"
-              ? (en ? "Move the sliders to match it, then Confirm!" : "Muovi gli slider per ricrearlo e premi Conferma!")
-              : (en ? "Memorize the color before time runs out!" : "Memorizza il colore prima che scada il tempo!");
+              ? (en ? "Match the color with sliders → hit ≥90%!" : "Ricrea il colore con gli slider → punta al 90%!")
+              : (en ? "Memorize the color! Reach ≥90% to unlock it" : "Memorizza il colore! Fai ≥90% per sbloccarlo");
           }
-          if (tutMiniSkipBtn) tutMiniSkipBtn.textContent = en ? "Skip" : "Salta";
           return;
         }
         const cfg = getCurrentStepConfig(tutorialStep);
@@ -18888,7 +19170,7 @@
         if (tutStepPill) tutStepPill.textContent = cfg.pill;
         if (tutTitle) tutTitle.textContent = cfg.title;
         if (tutDesc) tutDesc.textContent = cfg.desc;
-        if (tutSkipBtn) tutSkipBtn.textContent = cfg.skipText;
+        if (tutSecondaryBtn && cfg.secondaryText) tutSecondaryBtn.textContent = cfg.secondaryText;
         if (tutPrimaryBtn && !tutPrimaryBtn.disabled) tutPrimaryBtn.textContent = cfg.primaryText;
       };
 
