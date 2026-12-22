@@ -76,10 +76,13 @@
     }
 
     html, body {
-      background: #060609 !important;
+      background:
+        radial-gradient(ellipse 115% 75% at 50% 0%, rgba(28, 28, 42, 0.92) 0%, rgba(12, 12, 18, 0.98) 54%, #060609 100%);
+      background-color: #060609;
       margin: 0 !important;
       padding: 0 !important;
       width: 100%;
+      max-width: none;
       height: 100dvh;
       overflow: hidden;
     }
@@ -88,7 +91,8 @@
       color: var(--text);
       min-height: 100dvh;
       height: 100dvh;
-      width: 100vw;
+      width: 100%;
+      max-width: none;
       display: flex;
       flex-direction: column;
       align-items: stretch;
@@ -105,19 +109,20 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 100%;
+      max-width: none;
       height: 100dvh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      background: radial-gradient(
-        circle at 50% 0%,
-        rgba(26, 26, 34, 0.96) 0%,
-        rgba(12, 12, 16, 0.99) 52%,
-        #060609 100%
-      );
+      background:
+        radial-gradient(
+          ellipse 120% 78% at 50% 0%,
+          rgba(30, 30, 44, 0.92) 0%,
+          rgba(12, 12, 18, 0.98) 55%,
+          #060609 100%
+        );
       border-radius: 0 !important;
       border: none !important;
       box-shadow: none !important;
@@ -130,7 +135,9 @@
         padding: 18px 34px 22px;
       }
       header,
-      .phase {
+      #phaseMemorize,
+      #phaseGuess,
+      #phaseResult {
         width: 100%;
         max-width: 1180px;
         margin-left: auto;
@@ -1494,9 +1501,11 @@
       --lobby-bg-mid: rgba(0, 0, 0, 0);
     }
 
+    body[data-lobby-theme="custom"],
     body[data-lobby-theme="custom"] .liquid-glass {
       background:
-        linear-gradient(180deg, rgba(6, 6, 9, 0.98) 0%, rgba(6, 6, 9, 0.94) 34%, var(--lobby-bg-mid) 68%, var(--lobby-bg-bottom) 100%) !important;
+        radial-gradient(ellipse 125% 85% at 50% 100%, var(--lobby-bg-bottom) 0%, var(--lobby-bg-mid) 44%, rgba(6, 6, 9, 0.94) 84%, #060609 100%),
+        linear-gradient(180deg, rgba(6, 6, 9, 0.98) 0%, rgba(6, 6, 9, 0.92) 32%, var(--lobby-bg-mid) 68%, var(--lobby-bg-bottom) 100%) !important;
       transition: background 0.55s ease;
     }
 
@@ -2438,7 +2447,7 @@
       right: 0 !important;
       bottom: 0 !important;
       left: 0 !important;
-      width: 100vw !important;
+      width: 100% !important;
       max-width: none !important;
       height: 100svh;
       height: 100dvh;
@@ -2450,7 +2459,9 @@
       padding-right: 0 !important;
       padding-bottom: calc(92px + env(safe-area-inset-bottom));
       padding-left: 0 !important;
-      background: radial-gradient(circle at 50% 0%, rgba(14, 52, 68, 0.58) 0%, rgba(7, 10, 16, 0.995) 56%, #050508 100%);
+      background:
+        radial-gradient(ellipse 125% 82% at 50% -4%, rgba(14, 58, 76, 0.56) 0%, rgba(8, 16, 26, 0.72) 48%, rgba(5, 5, 8, 0.995) 85%),
+        #050508;
       z-index: 12;
       transform: none !important;
       filter: none !important;
@@ -2462,50 +2473,79 @@
       padding-bottom: max(12px, env(safe-area-inset-bottom));
     }
     body[data-lobby-theme="custom"] #phaseCollection {
-      background: linear-gradient(180deg, rgba(6, 6, 9, 0.98) 0%, rgba(6, 6, 9, 0.93) 36%, var(--lobby-bg-mid) 70%, var(--lobby-bg-bottom) 100%);
+      background:
+        radial-gradient(ellipse 125% 85% at 50% 100%, var(--lobby-bg-bottom) 0%, var(--lobby-bg-mid) 44%, rgba(6, 6, 9, 0.94) 84%, #060609 100%),
+        linear-gradient(180deg, rgba(6, 6, 9, 0.98) 0%, rgba(6, 6, 9, 0.92) 34%, var(--lobby-bg-mid) 70%, var(--lobby-bg-bottom) 100%);
     }
     .col-ambient-stage {
-      position: absolute;
+      position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       overflow: hidden;
       z-index: 0;
-      border-radius: inherit;
+      border-radius: 0 !important;
     }
     .col-ambient-orb {
       position: absolute;
       border-radius: 999px;
       filter: none !important;
-      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.42) 38%, rgba(0, 0, 0, 0) 72%);
-      mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.42) 38%, rgba(0, 0, 0, 0) 72%);
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.36) 36%, rgba(0, 0, 0, 0) 70%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.36) 36%, rgba(0, 0, 0, 0) 70%);
       opacity: 0.48;
       transition: opacity 0.3s ease;
       pointer-events: none;
       will-change: opacity;
     }
     .col-ambient-orb--main {
-      width: 420px;
-      height: 420px;
+      width: 88vmax;
+      height: 88vmax;
       left: 50%;
       top: 46%;
       transform: translate3d(-50%, -50%, 0);
       background: var(--col-focus-glow);
     }
     .col-ambient-orb--accent {
-      width: 240px;
-      height: 240px;
-      right: -70px;
-      top: 4%;
-      background: var(--lobby-glow-soft, rgba(41, 121, 255, 0.35));
-      opacity: 0.28;
+      width: 72vmax;
+      height: 72vmax;
+      right: -22vmax;
+      top: -20vmax;
+      background: var(--lobby-glow-soft, rgba(41, 121, 255, 0.36));
+      opacity: 0.32;
     }
     .col-ambient-orb--alt {
-      width: 220px;
-      height: 220px;
-      left: -65px;
-      bottom: 6%;
-      background: var(--lobby-glow-alt, rgba(0, 230, 118, 0.3));
-      opacity: 0.26;
+      width: 72vmax;
+      height: 72vmax;
+      left: -22vmax;
+      bottom: -22vmax;
+      background: var(--lobby-glow-alt, rgba(0, 230, 118, 0.32));
+      opacity: 0.28;
+    }
+    .col-ambient-orb--gold {
+      width: 78vmax;
+      height: 78vmax;
+      left: 50%;
+      top: -28vmax;
+      transform: translateX(-50%);
+      background: rgba(250, 204, 21, 0.24);
+      opacity: 0.34;
+    }
+    .col-ambient-orb--cyan {
+      width: 76vmax;
+      height: 76vmax;
+      left: -22vmax;
+      top: -16vmax;
+      background: rgba(56, 189, 248, 0.28);
+      opacity: 0.36;
+    }
+    .col-ambient-orb--violet {
+      width: 74vmax;
+      height: 74vmax;
+      right: -22vmax;
+      top: 12vmax;
+      background: rgba(168, 85, 247, 0.26);
+      opacity: 0.32;
     }
     @keyframes colGlowPulse {
       0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.38; }
@@ -3615,7 +3655,7 @@
       right: 0 !important;
       bottom: 0 !important;
       left: 0 !important;
-      width: 100vw !important;
+      width: 100% !important;
       height: 100svh;
       height: 100dvh;
       max-width: none !important;
@@ -3629,7 +3669,9 @@
       padding-right: max(14px, env(safe-area-inset-right));
       padding-bottom: calc(92px + env(safe-area-inset-bottom));
       padding-left: max(14px, env(safe-area-inset-left));
-      background: radial-gradient(circle at 50% 0%, rgba(72, 52, 14, 0.58) 0%, rgba(9, 8, 12, 0.995) 56%, #050508 100%);
+      background:
+        radial-gradient(ellipse 125% 82% at 50% -4%, rgba(84, 58, 16, 0.56) 0%, rgba(16, 12, 10, 0.72) 48%, rgba(5, 5, 8, 0.995) 85%),
+        #050508;
       z-index: 12;
       overflow: hidden;
     }
@@ -3811,7 +3853,7 @@
       right: 0 !important;
       bottom: 0 !important;
       left: 0 !important;
-      width: 100vw !important;
+      width: 100% !important;
       height: 100svh;
       height: 100dvh;
       max-width: none !important;
@@ -3825,7 +3867,9 @@
       padding-right: max(14px, env(safe-area-inset-right));
       padding-bottom: calc(92px + env(safe-area-inset-bottom));
       padding-left: max(14px, env(safe-area-inset-left));
-      background: radial-gradient(circle at 50% 0%, rgba(12, 54, 42, 0.58) 0%, rgba(7, 10, 12, 0.995) 56%, #050508 100%);
+      background:
+        radial-gradient(ellipse 125% 82% at 50% -4%, rgba(14, 62, 48, 0.56) 0%, rgba(8, 16, 18, 0.72) 48%, rgba(5, 5, 8, 0.995) 85%),
+        #050508;
       z-index: 12;
       overflow: hidden;
     }
@@ -4335,7 +4379,7 @@
     #phaseDuel {
       position: fixed !important;
       inset: 0 !important;
-      width: 100vw !important;
+      width: 100% !important;
       height: 100svh;
       height: 100dvh;
       max-width: none !important;
@@ -4344,63 +4388,62 @@
       border-radius: 0 !important;
       transform: none !important;
       filter: none !important;
-      transition: opacity 0.16s ease-out !important;
+      transition: opacity 0.16s ease-out, background 0.35s ease !important;
       padding-top: max(68px, calc(env(safe-area-inset-top) + 56px));
       padding-right: max(14px, env(safe-area-inset-right));
       padding-bottom: calc(92px + env(safe-area-inset-bottom));
       padding-left: max(14px, env(safe-area-inset-left));
       background:
-        radial-gradient(circle at 50% -4%, rgba(88, 32, 152, 0.52) 0%, rgba(42, 16, 78, 0.24) 36%, rgba(4, 4, 8, 0) 68%),
-        radial-gradient(circle at 12% 82%, rgba(76, 29, 149, 0.22) 0%, rgba(0, 0, 0, 0) 52%),
-        radial-gradient(circle at 90% 72%, rgba(67, 56, 202, 0.16) 0%, rgba(0, 0, 0, 0) 50%),
+        radial-gradient(ellipse 130% 80% at 50% -4%, rgba(92, 34, 164, 0.52) 0%, rgba(42, 16, 78, 0.28) 42%, rgba(4, 4, 8, 0) 78%),
+        radial-gradient(ellipse 90% 70% at 10% 86%, rgba(76, 29, 149, 0.26) 0%, rgba(0, 0, 0, 0) 68%),
+        radial-gradient(ellipse 90% 70% at 92% 72%, rgba(67, 56, 202, 0.22) 0%, rgba(0, 0, 0, 0) 66%),
         #040408;
       z-index: 12;
       overflow: hidden;
-      transition: opacity 0.16s ease-out, background 0.35s ease !important;
     }
     #phaseOnline.is-shop-open {
       background:
-        radial-gradient(circle at 16% 6%, rgba(190, 56, 178, 0.34) 0%, rgba(0, 0, 0, 0) 48%),
-        radial-gradient(circle at 86% 10%, rgba(234, 179, 8, 0.24) 0%, rgba(0, 0, 0, 0) 46%),
-        radial-gradient(circle at 50% 56%, rgba(91, 33, 182, 0.24) 0%, rgba(0, 0, 0, 0) 60%),
+        radial-gradient(ellipse 100% 78% at 12% 4%, rgba(190, 56, 178, 0.36) 0%, rgba(0, 0, 0, 0) 66%),
+        radial-gradient(ellipse 95% 74% at 88% 8%, rgba(234, 179, 8, 0.26) 0%, rgba(0, 0, 0, 0) 64%),
+        radial-gradient(ellipse 110% 80% at 50% 62%, rgba(91, 33, 182, 0.26) 0%, rgba(0, 0, 0, 0) 74%),
         #040407;
     }
     .online-ambient-orb {
-      position: absolute;
+      position: fixed;
       border-radius: 999px;
-      filter: blur(82px);
+      filter: none !important;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.52;
+      opacity: 0.62;
       transition: background 0.55s ease, opacity 0.45s ease, transform 0.6s ease;
     }
     .online-ambient-orb--a {
-      width: 340px;
-      height: 340px;
-      top: -90px;
-      left: -80px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.62) 0%, rgba(107, 33, 168, 0) 72%);
+      width: 78vmax;
+      height: 78vmax;
+      top: -28vmax;
+      left: -22vmax;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.38) 0%, rgba(107, 33, 168, 0.14) 36%, rgba(107, 33, 168, 0) 70%);
     }
     .online-ambient-orb--b {
-      width: 320px;
-      height: 320px;
-      bottom: 40px;
-      right: -95px;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.48) 0%, rgba(55, 48, 163, 0) 72%);
+      width: 76vmax;
+      height: 76vmax;
+      bottom: -26vmax;
+      right: -22vmax;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.34) 0%, rgba(55, 48, 163, 0.12) 38%, rgba(55, 48, 163, 0) 70%);
     }
     #phaseOnline.is-shop-open .online-ambient-orb--a {
-      opacity: 0.64;
-      background: radial-gradient(circle, rgba(217, 70, 239, 0.62) 0%, rgba(126, 34, 206, 0) 72%);
+      opacity: 0.72;
+      background: radial-gradient(circle, rgba(217, 70, 239, 0.42) 0%, rgba(126, 34, 206, 0.14) 36%, rgba(126, 34, 206, 0) 70%);
     }
     #phaseOnline.is-shop-open .online-ambient-orb--b {
-      opacity: 0.56;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.52) 0%, rgba(180, 83, 9, 0) 72%);
+      opacity: 0.66;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.34) 0%, rgba(180, 83, 9, 0.12) 38%, rgba(180, 83, 9, 0) 70%);
     }
     #phaseDuel {
       padding-bottom: max(18px, env(safe-area-inset-bottom));
       z-index: 28;
       background:
-        radial-gradient(circle at 50% 0%, rgba(68, 26, 122, 0.58) 0%, rgba(10, 8, 18, 0.995) 56%, #040407 100%);
+        radial-gradient(ellipse 130% 82% at 50% -4%, rgba(76, 28, 138, 0.58) 0%, rgba(12, 9, 22, 0.92) 56%, #040407 100%);
     }
     .duel-panel {
       border-radius: 22px;
@@ -4792,6 +4835,130 @@
     }
     #duelTimerFill.is-urgent {
       background: linear-gradient(90deg, #f43f5e, #fb923c) !important;
+    }
+
+    /* ===== TUTORIAL INTERATTIVO MOBILE ===== */
+    #tutorialOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+    #tutorialOverlay.is-open {
+      opacity: 1;
+    }
+    #tutorialOverlay.is-blocking {
+      pointer-events: auto;
+    }
+    #tutorialBackdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 4, 10, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    #tutorialBackdrop.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #tutorialSpotlight {
+      position: fixed;
+      border-radius: 24px;
+      pointer-events: none;
+      z-index: 96;
+      opacity: 0;
+      box-shadow:
+        0 0 0 9999px rgba(4, 4, 10, 0.72),
+        0 0 0 2.5px rgba(192, 132, 252, 0.95),
+        0 0 30px rgba(168, 85, 247, 0.65);
+      transition:
+        top 0.34s var(--ease-fluid),
+        left 0.34s var(--ease-fluid),
+        width 0.34s var(--ease-fluid),
+        height 0.34s var(--ease-fluid),
+        border-radius 0.28s ease,
+        opacity 0.22s ease;
+    }
+    #tutorialSpotlight.is-visible {
+      opacity: 1;
+    }
+    #tutorialCard {
+      position: fixed;
+      left: 50%;
+      z-index: 98;
+      width: min(calc(100% - 28px), 400px);
+      border-radius: 26px;
+      padding: 18px 18px 16px;
+      background:
+        radial-gradient(ellipse 110% 80% at 15% 0%, rgba(168, 85, 247, 0.24) 0%, rgba(12, 12, 20, 0.96) 62%),
+        rgba(9, 9, 15, 0.97);
+      border: 1px solid rgba(192, 132, 252, 0.42);
+      box-shadow:
+        0 24px 64px -10px rgba(0, 0, 0, 0.95),
+        0 0 36px -10px rgba(168, 85, 247, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(10px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.28s var(--ease-spring), opacity 0.22s ease, top 0.3s ease, bottom 0.3s ease;
+    }
+    #tutorialCard.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+    #tutorialCard[data-pos="top"] {
+      top: max(16px, calc(env(safe-area-inset-top) + 12px));
+      bottom: auto;
+    }
+    #tutorialCard[data-pos="bottom"] {
+      top: auto;
+      bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+    }
+    #tutorialCard[data-pos="above-dock"] {
+      top: auto;
+      bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+    #tutorialCard[data-pos="center"] {
+      top: 50%;
+      bottom: auto;
+      transform: translate(-50%, -50%) scale(0.97);
+    }
+    #tutorialCard[data-pos="center"].is-visible {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    #tutorialMiniBanner {
+      position: fixed;
+      left: 50%;
+      top: max(12px, calc(env(safe-area-inset-top) + 8px));
+      transform: translateX(-50%) translateY(-14px);
+      z-index: 98;
+      width: min(calc(100% - 24px), 420px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px 9px 14px;
+      border-radius: 999px;
+      background: rgba(10, 10, 18, 0.92);
+      border: 1px solid rgba(192, 132, 252, 0.48);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 20px -6px rgba(168, 85, 247, 0.5);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.26s var(--ease-spring);
+    }
+    #tutorialMiniBanner.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
     }
   </style>
 </head>
@@ -5604,7 +5771,7 @@
       <div class="col-ambient-stage" aria-hidden="true">
         <div class="col-ambient-orb col-ambient-orb--accent" style="opacity: 0.28;"></div>
         <div class="col-ambient-orb col-ambient-orb--alt" style="opacity: 0.22;"></div>
-        <div class="col-ambient-orb" style="width: 220px; height: 220px; left: 50%; top: 14%; transform: translateX(-50%); background: rgba(251, 191, 36, 0.18); opacity: 0.28;"></div>
+        <div class="col-ambient-orb col-ambient-orb--gold" style="opacity: 0.24;"></div>
       </div>
 
       <div class="relative z-20 shrink-0 w-full max-w-xl mx-auto px-3.5 pb-1.5" style="padding-top: max(12px, env(safe-area-inset-top));">
@@ -5749,6 +5916,28 @@
                 <span>OFF</span>
               </button>
             </div>
+          </div>
+
+          <!-- Tutorial guidato: rigioca il tour completo -->
+          <div id="settingsTutorialCard" class="rounded-3xl bg-purple-950/25 border border-purple-400/30 p-4 sm:p-5 space-y-3 shadow-[0_14px_34px_rgba(0,0,0,0.65)]">
+            <div class="space-y-0.5">
+              <div id="settingsTutorialTitle" class="text-sm font-extrabold text-purple-100 flex items-center gap-2">
+                <svg class="w-4 h-4 text-purple-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span id="settingsTutorialTitleText">Tutorial guidato</span>
+              </div>
+              <div id="settingsTutorialDesc" class="font-mono-code text-[11px] text-zinc-400 leading-relaxed">
+                Rivedi il tour completo del gioco, gioca una partita di prova e scopri tutte le funzionalità.
+              </div>
+            </div>
+            <button type="button" id="settingsReplayTutorialBtn" class="w-full py-2.5 rounded-2xl bg-purple-500/20 hover:bg-purple-500/32 border border-purple-300/45 text-xs font-black text-purple-100 cursor-pointer active:scale-[0.98] transition inline-flex items-center justify-center gap-2">
+              <svg class="w-3.5 h-3.5 text-purple-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5.64 18.36A9 9 0 0019 15M18.36 5.64A9 9 0 005 9" />
+              </svg>
+              <span id="settingsReplayTutorialBtnText">Rigioca tutorial</span>
+            </button>
           </div>
 
           <!-- Zona pericolosa: Eliminazione definitiva account -->
@@ -6288,7 +6477,7 @@
     <!-- SCHERMATA DEDICATA A TUTTO SCHERMO CLASSIFICA 3D (con barra superiore e dock condivisi) -->
     <section id="phaseLeaderboard" class="phase flex-col overflow-hidden">
       <div class="col-ambient-stage" aria-hidden="true">
-        <div class="col-ambient-orb" style="width: 260px; height: 260px; left: -60px; top: 8%; background: rgba(250, 204, 21, 0.2); opacity: 0.32;"></div>
+        <div class="col-ambient-orb col-ambient-orb--gold"></div>
         <div class="col-ambient-orb col-ambient-orb--accent" style="opacity: 0.25;"></div>
         <div class="col-ambient-orb col-ambient-orb--alt" style="opacity: 0.24;"></div>
       </div>
@@ -6717,8 +6906,8 @@
     <!-- 2D. SCHERMATA DEDICATA A TUTTO SCHERMO MISSIONI (HUB 3 SLOT RGB + SOTTOVISTA) -->
     <section id="phaseMissions" class="phase flex-col overflow-hidden">
       <div class="col-ambient-stage" aria-hidden="true">
-        <div class="col-ambient-orb" style="width: 280px; height: 280px; left: -70px; top: 8%; background: rgba(56, 189, 248, 0.28); opacity: 0.36;"></div>
-        <div class="col-ambient-orb" style="width: 260px; height: 260px; right: -70px; top: 34%; background: rgba(168, 85, 247, 0.26); opacity: 0.32;"></div>
+        <div class="col-ambient-orb col-ambient-orb--cyan"></div>
+        <div class="col-ambient-orb col-ambient-orb--violet"></div>
         <div class="col-ambient-orb col-ambient-orb--alt" style="opacity: 0.26;"></div>
       </div>
 
@@ -7515,6 +7704,34 @@
         <span id="dockMissionsLabel" class="sector-dock-label">Missioni</span>
       </button>
     </nav>
+  </div>
+
+  <!-- OVERLAY TUTORIAL INTERATTIVO MOBILE -->
+  <div id="tutorialOverlay" class="hidden" aria-live="polite" role="dialog" aria-modal="false">
+    <div id="tutorialBackdrop" aria-hidden="true"></div>
+    <div id="tutorialSpotlight" aria-hidden="true"></div>
+
+    <div id="tutorialMiniBanner">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2 h-2 rounded-full bg-purple-300 shadow-[0_0_8px_rgba(192,132,252,0.95)] shrink-0"></span>
+        <span id="tutorialMiniText" class="text-[11px] font-bold text-white truncate">Memorizza il colore!</span>
+      </div>
+      <button type="button" id="tutorialMiniSkipBtn" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-extrabold text-zinc-200 cursor-pointer shrink-0">Salta</button>
+    </div>
+
+    <div id="tutorialCard" data-pos="bottom">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span id="tutorialStepPill" class="font-mono-code text-[9.5px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-300/40 text-purple-200">Tour</span>
+        <div id="tutorialDots" class="flex items-center gap-1" aria-hidden="true"></div>
+      </div>
+      <h3 id="tutorialTitle" class="text-base font-black text-white leading-snug tracking-tight">Benvenuto!</h3>
+      <p id="tutorialDesc" class="mt-1.5 text-xs text-zinc-300 leading-relaxed"></p>
+      <div id="tutorialStatusMsg" class="hidden mt-2.5 font-mono-code text-[10.5px] text-center px-3 py-2 rounded-xl border"></div>
+      <div id="tutorialActions" class="mt-4 flex items-center gap-2">
+        <button type="button" id="tutorialSkipBtn" class="px-3.5 py-2.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/12 text-[11px] font-bold text-zinc-200 cursor-pointer active:scale-95 transition shrink-0">Salta</button>
+        <button type="button" id="tutorialPrimaryBtn" class="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-purple-500 via-fuchsia-500 to-indigo-500 hover:brightness-110 text-white text-xs font-black tracking-wide cursor-pointer active:scale-[0.98] transition shadow-[0_8px_24px_-6px_rgba(168,85,247,0.65)]">Avanti →</button>
+      </div>
+    </div>
   </div>
 
   <!-- MODULO CLOUD FIREBASE -->
@@ -10418,6 +10635,7 @@
 
       targetEl.classList.add("active");
       requestAnimationFrame(() => targetEl.classList.add("visible"));
+      if (typeof _gameBridge.onTutorialPhaseChange === "function") _gameBridge.onTutorialPhaseChange(phaseId);
     }
     _gameBridge.showPhase = showPhase;
 
@@ -10663,6 +10881,7 @@
       } else {
         playSfx("miss");
       }
+      if (typeof _gameBridge.onTutorialMatchFinished === "function") _gameBridge.onTutorialMatchFinished();
       setTimeout(() => origCard.classList.add("reveal"), 140);
       setTimeout(() => userCard.classList.add("reveal"), 340);
     }
@@ -14750,6 +14969,7 @@
             fetchGlobalLeaderboardData();
             if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
           }
+          if (typeof _gameBridge.onTutorialAuthChanged === "function") _gameBridge.onTutorialAuthChanged(currentCloudUser);
         });
       } catch (err) {
         console.error("Errore init Firebase:", err);
@@ -15001,12 +15221,16 @@
         setText("accountSoundLabel", currentUiLang === "en" ? "Sound" : "Suoni");
         setText("accountSoundDesc", currentUiLang === "en" ? "Click, gameplay & unboxing SFX" : "Effetti clic, partite e unboxing");
         setText("settingsModalFutureNote", currentUiLang === "en" ? "Preferences are saved automatically on this device." : "Le preferenze vengono salvate automaticamente su questo dispositivo.");
+        setText("settingsTutorialTitleText", currentUiLang === "en" ? "Guided tutorial" : "Tutorial guidato");
+        setText("settingsTutorialDesc", currentUiLang === "en" ? "Replay the full tour of the game, play a practice round and explore all features." : "Rivedi il tour completo del gioco, gioca una partita di prova e scopri tutte le funzionalità.");
+        setText("settingsReplayTutorialBtnText", currentUiLang === "en" ? "Replay tutorial" : "Rigioca tutorial");
         updateFriendRequestsSwitchUI();
         applyFavoriteColorTheme();
         refreshModeUiText();
         _gameBridge.getUiLang = () => currentUiLang;
         if (typeof _gameBridge.syncDynamicLangViews === "function") _gameBridge.syncDynamicLangViews();
         if (typeof _gameBridge.syncSoundSettingsUI === "function") _gameBridge.syncSoundSettingsUI();
+        if (typeof _gameBridge.syncTutorialLangUI === "function") _gameBridge.syncTutorialLangUI();
       }
 
       _gameBridge.getUiLang = () => currentUiLang;
@@ -18093,6 +18317,606 @@
           btn.addEventListener("pointercancel", stop);
         });
       });
+
+      // ===== TUTORIAL INTERATTIVO MOBILE & TOUR COMPLETO =====
+      const TUTORIAL_DONE_KEY = "rgb_calib_tutorial_done_v1";
+      const TUTORIAL_RESUME_KEY = "rgb_calib_tutorial_resume_tour_v1";
+      const tutOverlay = document.getElementById("tutorialOverlay");
+      const tutBackdrop = document.getElementById("tutorialBackdrop");
+      const tutSpotlight = document.getElementById("tutorialSpotlight");
+      const tutCard = document.getElementById("tutorialCard");
+      const tutMiniBanner = document.getElementById("tutorialMiniBanner");
+      const tutMiniText = document.getElementById("tutorialMiniText");
+      const tutMiniSkipBtn = document.getElementById("tutorialMiniSkipBtn");
+      const tutStepPill = document.getElementById("tutorialStepPill");
+      const tutDots = document.getElementById("tutorialDots");
+      const tutTitle = document.getElementById("tutorialTitle");
+      const tutDesc = document.getElementById("tutorialDesc");
+      const tutStatusMsg = document.getElementById("tutorialStatusMsg");
+      const tutSkipBtn = document.getElementById("tutorialSkipBtn");
+      const tutPrimaryBtn = document.getElementById("tutorialPrimaryBtn");
+      const replayTutBtn = document.getElementById("settingsReplayTutorialBtn");
+
+      let tutorialActive = false;
+      let tutorialStep = "";
+      let tutorialWaitingAuth = false;
+      let tutorialAuthSettled = false;
+      let tutorialAutoTimer = null;
+      let tutorialSpotTimer = null;
+      let tutorialResultTimer = null;
+
+      const isTutEn = () => typeof _gameBridge.getUiLang === "function" && _gameBridge.getUiLang() === "en";
+      const isMobileViewport = () => {
+        try {
+          return window.innerWidth <= 900 || "ontouchstart" in window || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0);
+        } catch (e) {
+          return false;
+        }
+      };
+
+      const FULL_TOUR_STEPS = [
+        "tour_collection",
+        "tour_missions",
+        "tour_online",
+        "tour_shop",
+        "tour_leaderboard",
+        "tour_settings"
+      ];
+
+      function clearTutTimers() {
+        if (tutorialSpotTimer) { clearTimeout(tutorialSpotTimer); tutorialSpotTimer = null; }
+        if (tutorialResultTimer) { clearTimeout(tutorialResultTimer); tutorialResultTimer = null; }
+      }
+
+      function markTutorialDone() {
+        try { window.localStorage.setItem(TUTORIAL_DONE_KEY, "1"); } catch (e) {}
+        try { window.sessionStorage.removeItem(TUTORIAL_RESUME_KEY); } catch (e) {}
+      }
+
+      function setTutStatus(msg, isError = false) {
+        if (!tutStatusMsg) return;
+        if (!msg) {
+          tutStatusMsg.classList.add("hidden");
+          tutStatusMsg.textContent = "";
+          return;
+        }
+        tutStatusMsg.textContent = msg;
+        tutStatusMsg.className = isError
+          ? "mt-2.5 font-mono-code text-[10.5px] text-center px-3 py-2 rounded-xl border bg-rose-500/15 border-rose-400/40 text-rose-200"
+          : "mt-2.5 font-mono-code text-[10.5px] text-center px-3 py-2 rounded-xl border bg-emerald-500/15 border-emerald-400/40 text-emerald-200";
+      }
+
+      function renderTutDots(index, total) {
+        if (!tutDots) return;
+        if (total <= 0) { tutDots.innerHTML = ""; return; }
+        tutDots.innerHTML = Array.from({ length: total }, (_, i) => {
+          const active = i === index;
+          const done = i < index;
+          return `<span class="h-1.5 rounded-full transition-all ${active ? "w-4 bg-purple-300" : (done ? "w-1.5 bg-purple-400/60" : "w-1.5 bg-white/20")}"></span>`;
+        }).join("");
+      }
+
+      function positionSpotlight(targetSelector, pad = 8, radius = 22) {
+        if (!tutSpotlight || !tutBackdrop) return;
+        const el = targetSelector ? document.querySelector(targetSelector) : null;
+        if (!el) {
+          tutSpotlight.classList.remove("is-visible");
+          tutBackdrop.classList.add("is-visible");
+          return;
+        }
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 6 || rect.height < 6) {
+          tutSpotlight.classList.remove("is-visible");
+          tutBackdrop.classList.add("is-visible");
+          return;
+        }
+        const maxTop = Math.max(4, rect.top - pad);
+        const maxLeft = Math.max(4, rect.left - pad);
+        const maxWidth = Math.min(window.innerWidth - maxLeft - 4, rect.width + pad * 2);
+        const maxHeight = Math.min(window.innerHeight - maxTop - 12, rect.height + pad * 2);
+        tutBackdrop.classList.remove("is-visible");
+        tutSpotlight.style.top = `${maxTop}px`;
+        tutSpotlight.style.left = `${maxLeft}px`;
+        tutSpotlight.style.width = `${maxWidth}px`;
+        tutSpotlight.style.height = `${maxHeight}px`;
+        tutSpotlight.style.borderRadius = `${radius}px`;
+        tutSpotlight.classList.add("is-visible");
+      }
+
+      function scheduleSpotlight(targetSelector, pad = 8, radius = 22) {
+        if (tutorialSpotTimer) clearTimeout(tutorialSpotTimer);
+        positionSpotlight(targetSelector, pad, radius);
+        tutorialSpotTimer = setTimeout(() => {
+          if (tutorialActive) positionSpotlight(targetSelector, pad, radius);
+        }, 260);
+      }
+
+      function finishTutorial(persistDone = true) {
+        clearTutTimers();
+        tutorialActive = false;
+        tutorialStep = "";
+        tutorialWaitingAuth = false;
+        setTutStatus("");
+        if (tutOverlay) {
+          tutOverlay.classList.remove("is-open", "is-blocking");
+          setTimeout(() => {
+            if (!tutorialActive && tutOverlay) tutOverlay.classList.add("hidden");
+          }, 240);
+        }
+        if (tutBackdrop) tutBackdrop.classList.remove("is-visible");
+        if (tutSpotlight) tutSpotlight.classList.remove("is-visible");
+        if (tutCard) tutCard.classList.remove("is-visible");
+        if (tutMiniBanner) tutMiniBanner.classList.remove("is-visible");
+        if (persistDone) markTutorialDone();
+      }
+
+      function getCurrentStepConfig(step) {
+        const en = isTutEn();
+        switch (step) {
+          case "home_intro":
+            return {
+              pill: en ? "Welcome · 1/3" : "Benvenuto · 1/3",
+              dotIdx: 0, dotTotal: 3,
+              title: en ? "Guess the RGB Color" : "Indovina il Colore RGB",
+              desc: en
+                ? "This is your 3D favorite color card. Unlock shades with ≥90% accuracy and tap the card to flip it!"
+                : "Questa è la tua carta 3D del colore preferito. Sblocca nuovi colori facendo ≥90% di precisione e tocca la carta per girarla!",
+              pos: "above-dock",
+              target: "#homeFavCardStage",
+              pad: 10, radius: 28,
+              skipText: en ? "Skip" : "Salta",
+              primaryText: en ? "Next →" : "Avanti →"
+            };
+          case "home_modes":
+            return {
+              pill: en ? "Modes · 2/3" : "Modalità · 2/3",
+              dotIdx: 1, dotTotal: 3,
+              title: en ? "Choose RGB or RYB" : "Scegli RGB o RYB",
+              desc: en
+                ? "Play with digital RGB sliders or painter-style RYB (with black/white mixing). Switch anytime from Home."
+                : "Gioca con gli slider digitali RGB oppure in stile pittore RYB (con bianco e nero). Cambia quando vuoi dalla Home.",
+              pos: "above-dock",
+              target: ".home-mode-pill",
+              pad: 8, radius: 20,
+              skipText: en ? "Skip" : "Salta",
+              primaryText: en ? "Next →" : "Avanti →"
+            };
+          case "home_play":
+            return {
+              pill: en ? "First Match · 3/3" : "Prima Partita · 3/3",
+              dotIdx: 2, dotTotal: 3,
+              title: en ? "Play your first round!" : "Gioca la tua prima partita!",
+              desc: en
+                ? "Memorize the target color, recreate it with the sliders and hit Confirm. Reach 90% to unlock it!"
+                : "Memorizza il colore, ricrealo con gli slider e premi Conferma. Raggiungi il 90% per sbloccarlo!",
+              pos: "top",
+              target: "#startBtn",
+              pad: 8, radius: 28,
+              skipText: en ? "Skip" : "Salta",
+              primaryText: en ? "Play now!" : "Gioca ora!"
+            };
+          case "post_match":
+            return {
+              pill: en ? "Great job!" : "Ottimo!",
+              dotIdx: -1, dotTotal: 0,
+              title: en ? "First round complete!" : "Prima partita completata!",
+              desc: en
+                ? (currentCloudUser
+                  ? "Every match ≥90% unlocks colors in your collection. Ready for the full tour of all features?"
+                  : "Every match ≥90% unlocks colors in your collection. Let's continue!")
+                : (currentCloudUser
+                  ? "Ogni partita ≥90% sblocca colori nella tua collezione. Pronto per scoprire tutte le funzioni?"
+                  : "Ogni partita ≥90% sblocca colori nella tua collezione. Continuiamo!"),
+              pos: "top",
+              target: ".score-ring-wrapper",
+              pad: 12, radius: 999,
+              skipText: en ? "End tour" : "Chiudi",
+              primaryText: en ? "Continue tour →" : "Continua tour →"
+            };
+          case "login_gate":
+            return {
+              pill: en ? "Cloud & Online" : "Cloud & Online",
+              dotIdx: -1, dotTotal: 0,
+              title: en ? "Sign in with Google?" : "Vuoi accedere con Google?",
+              desc: en
+                ? "Sign in to save your colors & stats in the cloud, unlock Online 1vs1, Friends, Shop & continue the full tour. Without signing in, the tutorial ends here."
+                : "Accedi per salvare colori e statistiche nel cloud, sbloccare Online 1vs1, Amici, Negozio e continuare il tour completo. Senza accesso, il tutorial finisce qui.",
+              pos: "center",
+              target: null,
+              skipText: en ? "Finish without login" : "Finisci senza accesso",
+              primaryText: en ? "Sign in with Google" : "Accedi con Google"
+            };
+          case "tour_collection":
+            return {
+              pill: en ? "Tour · 1/6" : "Tour · 1/6",
+              dotIdx: 0, dotTotal: 6,
+              title: en ? "16.7M Collection" : "Collezione 16.7M",
+              desc: en
+                ? "Browse all color families and inspect every shade you unlock with ≥90% accuracy or Color Boxes."
+                : "Esplora tutte le famiglie di colori e guarda ogni sfumatura sbloccata con ≥90% di precisione o dalle Color Box.",
+              pos: "above-dock",
+              target: "#openCollectionBtn",
+              pad: 8, radius: 20,
+              skipText: en ? "Skip" : "Salta",
+              primaryText: en ? "Next →" : "Avanti →"
+            };
+          case "tour_missions":
+            return {
+              pill: en ? "Tour · 2/6" : "Tour · 2/6",
+              dotIdx: 1, dotTotal: 6,
+              title: en ? "Missions & Color Boxes" : "Missioni & Color Box",
+              desc: en
+                ? "Complete daily, weekly and online missions to earn Color Boxes with rare shades inside!"
+                : "Completa missioni giornaliere, settimanali e online per guadagnare Color Box piene di sfumature rare!",
+              pos: "above-dock",
+              target: "#dockMissionsBtn",
+              pad: 8, radius: 20,
+              skipText: en ? "Skip" : "Salta",
+              primaryText: en ? "Next →" : "Avanti →"
+            };
+          case "tour_online":
+            return {
+              pill: en ? "Tour · 3/6" : "Tour · 3/6",
+              dotIdx: 2, dotTotal: 6,
+              title: en ? "Online 1vs1" : "Online 1vs1",
+              desc: en
+                ? "Challenge friends in real-time duels! When a friend joins your lobby, the violet Play button lights up. Win +10, Draw +5, Loss 0 Lightning Points."
+                : "Sfida gli amici in duelli in tempo reale! Quando qualcuno entra in lobby, il tasto viola Gioca si accende. Vittoria +10, Pareggio +5, Sconfitta 0 punti fulmine.",
+              pos: "above-dock",
+              target: "#onlinePlayLobbyBtn",
+              pad: 8, radius: 28,
+              skipText: en ? "Skip" : "Salta",
+              primaryText: en ? "Next →" : "Avanti →"
+            };
+          case "tour_shop":
+            return {
+              pill: en ? "Tour · 4/6" : "Tour · 4/6",
+              dotIdx: 3, dotTotal: 6,
+              title: en ? "Color Box Shop" : "Negozio Color Box",
+              desc: en
+                ? "Spend your Lightning Points on daily Color Boxes, bundles and the Ultra box with top rarity drop rates!"
+                : "Spendi i tuoi punti fulmine in Color Box giornaliere, bundle e nella cassa Ultra con le rarità migliori!",
+              pos: "above-dock",
+              target: "#onlineShopView",
+              pad: 6, radius: 24,
+              skipText: en ? "Skip" : "Salta",
+              primaryText: en ? "Next →" : "Avanti →"
+            };
+          case "tour_leaderboard":
+            return {
+              pill: en ? "Tour · 5/6" : "Tour · 5/6",
+              dotIdx: 4, dotTotal: 6,
+              title: en ? "Global Leaderboard" : "Classifica Globale",
+              desc: en
+                ? "Compare your rank with players worldwide and tap any player to view their profile, favorite color and stats."
+                : "Confronta la tua posizione nel mondo e tocca un giocatore per vedere profilo, colore preferito e statistiche.",
+              pos: "above-dock",
+              target: "#dockLeaderboardBtn",
+              pad: 8, radius: 20,
+              skipText: en ? "Skip" : "Salta",
+              primaryText: en ? "Next →" : "Avanti →"
+            };
+          case "tour_settings":
+            return {
+              pill: en ? "Tour · 6/6" : "Tour · 6/6",
+              dotIdx: 5, dotTotal: 6,
+              title: en ? "Settings & Replay" : "Impostazioni & Replay",
+              desc: en
+                ? "Customize theme, language and sound here — and you can replay this tutorial anytime from Settings!"
+                : "Personalizza tema, lingua e suoni qui — e puoi rigiocare questo tutorial quando vuoi dalle Impostazioni!",
+              pos: "above-dock",
+              target: "#homeSettingsBtn",
+              pad: 10, radius: 24,
+              skipText: en ? "Close" : "Chiudi",
+              primaryText: en ? "Start playing!" : "Inizia a giocare!"
+            };
+          default:
+            return null;
+        }
+      }
+
+      function enterTutorialStep(step) {
+        if (!tutOverlay || !tutCard) return;
+        clearTutTimers();
+        setTutStatus("");
+        tutorialActive = true;
+        tutorialStep = step;
+        tutOverlay.classList.remove("hidden");
+        requestAnimationFrame(() => tutOverlay.classList.add("is-open"));
+
+        if (step === "playing_match") {
+          tutOverlay.classList.remove("is-blocking");
+          if (tutBackdrop) tutBackdrop.classList.remove("is-visible");
+          if (tutSpotlight) tutSpotlight.classList.remove("is-visible");
+          if (tutCard) tutCard.classList.remove("is-visible");
+          if (tutMiniBanner) {
+            const en = isTutEn();
+            if (tutMiniText) {
+              tutMiniText.textContent = en ? "Memorize the color before time runs out!" : "Memorizza il colore prima che scada il tempo!";
+            }
+            if (tutMiniSkipBtn) tutMiniSkipBtn.textContent = en ? "Skip" : "Salta";
+            tutMiniBanner.classList.add("is-visible");
+          }
+          return;
+        }
+
+        if (tutMiniBanner) tutMiniBanner.classList.remove("is-visible");
+        tutOverlay.classList.add("is-blocking");
+
+        const safeCloseShopIfOpen = () => {
+          const shopV = document.getElementById("onlineShopView");
+          if (shopV && !shopV.classList.contains("hidden")) closeOnlineShopView();
+        };
+
+        if (step === "home_intro" || step === "home_modes" || step === "home_play" || step === "tour_settings") {
+          safeCloseShopIfOpen();
+          const curPhase = document.querySelector(".phase.active")?.id;
+          if (curPhase !== "phaseStart") {
+            if (typeof _gameBridge.showPhase === "function") _gameBridge.showPhase("phaseStart");
+          }
+        } else if (step === "tour_collection") {
+          safeCloseShopIfOpen();
+          const famView = document.getElementById("collectionFamiliesView");
+          const shadesView = document.getElementById("collectionShadesView");
+          if (famView && famView.classList.contains("hidden") && shadesView && !shadesView.classList.contains("hidden")) {
+            document.getElementById("collectionCenterMenuBtn")?.click();
+          }
+          document.getElementById("openCollectionBtn")?.click();
+        } else if (step === "tour_missions") {
+          safeCloseShopIfOpen();
+          document.getElementById("dockMissionsBtn")?.click();
+        } else if (step === "tour_online") {
+          safeCloseShopIfOpen();
+          openOnlinePage();
+        } else if (step === "tour_shop") {
+          openOnlinePage();
+          if (currentCloudUser) {
+            openOnlineShopView();
+          }
+        } else if (step === "tour_leaderboard") {
+          safeCloseShopIfOpen();
+          if (typeof _gameBridge.openLeaderboardPage === "function") _gameBridge.openLeaderboardPage();
+        }
+
+        const cfg = getCurrentStepConfig(step);
+        if (!cfg) { finishTutorial(true); return; }
+
+        if (tutStepPill) tutStepPill.textContent = cfg.pill;
+        if (tutTitle) tutTitle.textContent = cfg.title;
+        if (tutDesc) tutDesc.textContent = cfg.desc;
+        if (tutSkipBtn) tutSkipBtn.textContent = cfg.skipText;
+        if (tutPrimaryBtn) {
+          tutPrimaryBtn.textContent = cfg.primaryText;
+          tutPrimaryBtn.disabled = false;
+        }
+        renderTutDots(cfg.dotIdx, cfg.dotTotal);
+        tutCard.setAttribute("data-pos", cfg.pos);
+        tutCard.classList.add("is-visible");
+
+        scheduleSpotlight(cfg.target, cfg.pad ?? 8, cfg.radius ?? 22);
+      }
+
+      async function handleTutorialGoogleLogin() {
+        const en = isTutEn();
+        if (currentCloudUser) {
+          enterTutorialStep("tour_collection");
+          return;
+        }
+        if (!firebaseAuth) {
+          setTutStatus(
+            en
+              ? "Google Sign-In is unavailable on this page. Open the game from your published site to sign in."
+              : "Accesso Google non disponibile da questa pagina. Apri il gioco dal sito pubblicato per accedere.",
+            true
+          );
+          return;
+        }
+        tutorialWaitingAuth = true;
+        if (tutPrimaryBtn) {
+          tutPrimaryBtn.disabled = true;
+          tutPrimaryBtn.textContent = en ? "Signing in..." : "Accesso in corso...";
+        }
+        setTutStatus("");
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        try {
+          await signInWithPopup(firebaseAuth, provider);
+        } catch (err) {
+          if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment")) {
+            try {
+              try { window.sessionStorage.setItem(TUTORIAL_RESUME_KEY, "1"); } catch (e) {}
+              await signInWithRedirect(firebaseAuth, provider);
+              return;
+            } catch (redirErr) {
+              tutorialWaitingAuth = false;
+              try { window.sessionStorage.removeItem(TUTORIAL_RESUME_KEY); } catch (e) {}
+              if (tutPrimaryBtn) {
+                tutPrimaryBtn.disabled = false;
+                tutPrimaryBtn.textContent = en ? "Sign in with Google" : "Accedi con Google";
+              }
+              setTutStatus(en ? `Sign-in failed: ${redirErr.message}` : `Errore accesso: ${redirErr.message}`, true);
+              return;
+            }
+          }
+          tutorialWaitingAuth = false;
+          if (tutPrimaryBtn) {
+            tutPrimaryBtn.disabled = false;
+            tutPrimaryBtn.textContent = en ? "Sign in with Google" : "Accedi con Google";
+          }
+          if (err && err.code === "auth/popup-closed-by-user") {
+            setTutStatus(en ? "Sign-in cancelled. You can retry or finish here." : "Accesso annullato. Puoi riprovare o finire qui.", true);
+          } else {
+            setTutStatus(en ? `Sign-in failed: ${err?.message || "retry"}` : `Accesso non riuscito: ${err?.message || "riprova"}`, true);
+          }
+        }
+      }
+
+      function startTutorialFromBeginning() {
+        const settingsModalNode = document.getElementById("settingsModal");
+        if (settingsModalNode && settingsModalNode.style.display !== "none") {
+          if (typeof _gameBridge.closeFluidModal === "function") _gameBridge.closeFluidModal(settingsModalNode);
+          else settingsModalNode.style.display = "none";
+        }
+        const shopV = document.getElementById("onlineShopView");
+        if (shopV && !shopV.classList.contains("hidden")) closeOnlineShopView();
+        enterTutorialStep("home_intro");
+      }
+
+      if (tutPrimaryBtn) {
+        tutPrimaryBtn.addEventListener("click", () => {
+          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
+          if (tutorialStep === "home_intro") {
+            enterTutorialStep("home_modes");
+          } else if (tutorialStep === "home_modes") {
+            enterTutorialStep("home_play");
+          } else if (tutorialStep === "home_play") {
+            enterTutorialStep("playing_match");
+            document.getElementById("startBtn")?.click();
+          } else if (tutorialStep === "post_match") {
+            if (currentCloudUser) {
+              enterTutorialStep("tour_collection");
+            } else {
+              enterTutorialStep("login_gate");
+            }
+          } else if (tutorialStep === "login_gate") {
+            handleTutorialGoogleLogin();
+          } else {
+            const idx = FULL_TOUR_STEPS.indexOf(tutorialStep);
+            if (idx >= 0 && idx < FULL_TOUR_STEPS.length - 1) {
+              enterTutorialStep(FULL_TOUR_STEPS[idx + 1]);
+            } else {
+              finishTutorial(true);
+            }
+          }
+        });
+      }
+
+      if (tutSkipBtn) {
+        tutSkipBtn.addEventListener("click", () => {
+          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
+          finishTutorial(true);
+        });
+      }
+      if (tutMiniSkipBtn) {
+        tutMiniSkipBtn.addEventListener("click", () => {
+          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
+          finishTutorial(true);
+        });
+      }
+      if (replayTutBtn) {
+        replayTutBtn.addEventListener("click", () => {
+          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
+          startTutorialFromBeginning();
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && tutorialActive) {
+          finishTutorial(true);
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (!tutorialActive || tutorialStep === "playing_match") return;
+        const cfg = getCurrentStepConfig(tutorialStep);
+        if (cfg) positionSpotlight(cfg.target, cfg.pad ?? 8, cfg.radius ?? 22);
+      });
+
+      _gameBridge.onTutorialPhaseChange = (phaseId) => {
+        if (!tutorialActive) return;
+        if (tutorialStep === "playing_match" && tutMiniBanner && tutMiniText) {
+          const en = isTutEn();
+          if (phaseId === "phaseMemorize") {
+            tutMiniText.textContent = en ? "Memorize the color before time runs out!" : "Memorizza il colore prima che scada il tempo!";
+            tutMiniBanner.classList.add("is-visible");
+          } else if (phaseId === "phaseGuess") {
+            tutMiniText.textContent = en ? "Move the sliders to match it, then Confirm!" : "Muovi gli slider per ricrearlo e premi Conferma!";
+            tutMiniBanner.classList.add("is-visible");
+          }
+        }
+      };
+
+      _gameBridge.onTutorialMatchFinished = () => {
+        if (!tutorialActive || tutorialStep !== "playing_match") return;
+        if (tutMiniBanner) tutMiniBanner.classList.remove("is-visible");
+        clearTutTimers();
+        tutorialResultTimer = setTimeout(() => {
+          if (tutorialActive && tutorialStep === "playing_match") {
+            enterTutorialStep("post_match");
+          }
+        }, 900);
+      };
+
+      _gameBridge.onTutorialAuthChanged = (user) => {
+        const shouldResumeRedirect = (() => {
+          try { return window.sessionStorage.getItem(TUTORIAL_RESUME_KEY) === "1"; } catch (e) { return false; }
+        })();
+
+        if (!tutorialAuthSettled) {
+          tutorialAuthSettled = true;
+          if (tutorialAutoTimer) { clearTimeout(tutorialAutoTimer); tutorialAutoTimer = null; }
+          if (user && shouldResumeRedirect) {
+            try { window.sessionStorage.removeItem(TUTORIAL_RESUME_KEY); } catch (e) {}
+            setTimeout(() => enterTutorialStep("tour_collection"), 450);
+            return;
+          }
+          tryAutoStartMobileTutorial();
+        }
+
+        if (user && tutorialActive && (tutorialWaitingAuth || tutorialStep === "login_gate")) {
+          tutorialWaitingAuth = false;
+          try { window.sessionStorage.removeItem(TUTORIAL_RESUME_KEY); } catch (e) {}
+          enterTutorialStep("tour_collection");
+        }
+      };
+
+      _gameBridge.syncTutorialLangUI = () => {
+        if (!tutorialActive) return;
+        if (tutorialStep === "playing_match") {
+          const en = isTutEn();
+          const curPhase = document.querySelector(".phase.active")?.id;
+          if (tutMiniText) {
+            tutMiniText.textContent = curPhase === "phaseGuess"
+              ? (en ? "Move the sliders to match it, then Confirm!" : "Muovi gli slider per ricrearlo e premi Conferma!")
+              : (en ? "Memorize the color before time runs out!" : "Memorizza il colore prima che scada il tempo!");
+          }
+          if (tutMiniSkipBtn) tutMiniSkipBtn.textContent = en ? "Skip" : "Salta";
+          return;
+        }
+        const cfg = getCurrentStepConfig(tutorialStep);
+        if (!cfg) return;
+        if (tutStepPill) tutStepPill.textContent = cfg.pill;
+        if (tutTitle) tutTitle.textContent = cfg.title;
+        if (tutDesc) tutDesc.textContent = cfg.desc;
+        if (tutSkipBtn) tutSkipBtn.textContent = cfg.skipText;
+        if (tutPrimaryBtn && !tutPrimaryBtn.disabled) tutPrimaryBtn.textContent = cfg.primaryText;
+      };
+
+      function tryAutoStartMobileTutorial() {
+        if (tutorialActive) return;
+        let done = false;
+        try { done = window.localStorage.getItem(TUTORIAL_DONE_KEY) === "1"; } catch (e) {}
+        if (done) return;
+        if (!isMobileViewport()) return;
+        const curPhase = document.querySelector(".phase.active")?.id || "phaseStart";
+        if (curPhase !== "phaseStart") return;
+        const settingsOpen = document.getElementById("settingsModal")?.style.display === "flex";
+        const accountOpen = document.getElementById("accountProfileModal")?.style.display === "flex";
+        if (settingsOpen || accountOpen) return;
+        setTimeout(() => {
+          if (!tutorialActive && (document.querySelector(".phase.active")?.id || "phaseStart") === "phaseStart") {
+            enterTutorialStep("home_intro");
+          }
+        }, 380);
+      }
+
+      // Fallback se Firebase impiega troppo o non è raggiungibile
+      tutorialAutoTimer = setTimeout(() => {
+        if (!tutorialAuthSettled) {
+          tutorialAuthSettled = true;
+          tryAutoStartMobileTutorial();
+        }
+      }, 2000);
     });
     })();
   </script>
