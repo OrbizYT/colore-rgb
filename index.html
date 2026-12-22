@@ -4893,12 +4893,26 @@
     #tutorialOverlay.is-open {
       opacity: 1;
     }
-    #tutorialOverlay.is-blocking {
+    .tut-click-shield {
+      position: fixed;
+      z-index: 97;
+      background: transparent;
+      pointer-events: none;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+    }
+    .tut-click-shield.is-active {
       pointer-events: auto;
+    }
+    #tutBlockCenter.is-pass-through {
+      pointer-events: none !important;
     }
     #tutorialBackdrop {
       position: fixed;
       inset: 0;
+      z-index: 95;
       background: rgba(2, 2, 6, 0.91);
       backdrop-filter: blur(7px);
       -webkit-backdrop-filter: blur(7px);
@@ -4932,6 +4946,14 @@
       opacity: 1;
       animation: tutSpotlightPulse 2.4s ease-in-out infinite;
     }
+    #tutorialSpotlight.is-interactive {
+      box-shadow:
+        0 0 0 9999px rgba(2, 2, 6, 0.90),
+        0 0 0 3px rgba(232, 121, 249, 0.98),
+        0 0 42px rgba(192, 132, 252, 0.92),
+        0 0 0 7px rgba(168, 85, 247, 0.26);
+      animation: tutSpotlightPulse 1.55s ease-in-out infinite;
+    }
     #tutorialSpotlight.is-gold {
       box-shadow:
         0 0 0 9999px rgba(2, 2, 6, 0.88),
@@ -4942,11 +4964,15 @@
     #tutorialCard {
       position: fixed;
       left: 50%;
+      top: 50%;
+      bottom: auto;
       z-index: 98;
-      width: min(calc(100% - 30px), 392px);
-      border-radius: 28px;
-      padding: 20px 19px 18px;
-      overflow: hidden;
+      width: min(calc(100% - 26px), 392px);
+      max-height: calc(100dvh - 30px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-radius: 26px;
+      padding: 16px 17px 15px;
       background:
         radial-gradient(ellipse 120% 85% at 50% -8%, rgba(168, 85, 247, 0.32) 0%, rgba(12, 12, 22, 0.97) 60%),
         rgba(8, 8, 14, 0.985);
@@ -4959,8 +4985,8 @@
       -webkit-backdrop-filter: blur(26px) saturate(170%);
       pointer-events: auto;
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.95);
-      transition: transform 0.3s var(--ease-spring), opacity 0.22s ease, top 0.34s var(--ease-fluid);
+      transform: translateX(-50%) scale(0.95);
+      transition: transform 0.28s var(--ease-spring), opacity 0.22s ease, top 0.32s var(--ease-fluid);
     }
     #tutorialCard::before {
       content: "";
@@ -4972,38 +4998,50 @@
     }
     #tutorialCard.is-visible {
       opacity: 1;
-    }
-    #tutorialCard[data-pos="center"] {
-      top: 50%;
-      bottom: auto;
-      transform: translate(-50%, -50%) scale(0.95);
-    }
-    #tutorialCard[data-pos="center"].is-visible {
-      transform: translate(-50%, -50%) scale(1);
-    }
-    #tutorialCard[data-pos="upper-center"] {
-      top: 33%;
-      bottom: auto;
-      transform: translate(-50%, -50%) scale(0.95);
-    }
-    #tutorialCard[data-pos="upper-center"].is-visible {
-      transform: translate(-50%, -50%) scale(1);
-    }
-    #tutorialCard[data-pos="lower-center"] {
-      top: 67%;
-      bottom: auto;
-      transform: translate(-50%, -50%) scale(0.95);
-    }
-    #tutorialCard[data-pos="lower-center"].is-visible {
-      transform: translate(-50%, -50%) scale(1);
-    }
-    #tutorialCard[data-pos="top"] {
-      top: max(18px, calc(env(safe-area-inset-top) + 14px));
-      bottom: auto;
-      transform: translateX(-50%) scale(0.95);
-    }
-    #tutorialCard[data-pos="top"].is-visible {
       transform: translateX(-50%) scale(1);
+    }
+    #tutorialCard.is-compact {
+      padding: 12px 15px 12px;
+      border-radius: 22px;
+    }
+    #tutorialCard.is-compact .tut-icon-stage {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 7px;
+      border-radius: 15px;
+    }
+    #tutorialCard.is-compact #tutorialTitle {
+      font-size: 15.5px;
+    }
+    #tutorialCard.is-compact #tutorialDesc {
+      font-size: 11.5px;
+      line-height: 1.42;
+      margin-top: 4px;
+    }
+    #tutorialCard.is-compact #tutorialActions {
+      margin-top: 10px;
+    }
+    #tutorialTapHint {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(232, 121, 249, 0.68);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(217, 70, 239, 0.16));
+      color: #f5d0fe;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.015em;
+      text-align: center;
+      box-shadow: 0 0 22px -6px rgba(192, 132, 252, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      animation: tutTapHintPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes tutTapHintPulse {
+      0%, 100% { transform: scale(1); border-color: rgba(232, 121, 249, 0.62); }
+      50% { transform: scale(1.02); border-color: rgba(245, 208, 254, 0.98); box-shadow: 0 0 28px -4px rgba(217, 70, 239, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.34); }
     }
     .tut-icon-stage {
       position: relative;
@@ -7811,14 +7849,19 @@
   <div id="tutorialOverlay" class="hidden" aria-live="polite" role="dialog" aria-modal="true">
     <div id="tutorialBackdrop" aria-hidden="true"></div>
     <div id="tutorialSpotlight" aria-hidden="true"></div>
+    <div id="tutBlockTop" class="tut-click-shield" aria-hidden="true"></div>
+    <div id="tutBlockRight" class="tut-click-shield" aria-hidden="true"></div>
+    <div id="tutBlockBottom" class="tut-click-shield" aria-hidden="true"></div>
+    <div id="tutBlockLeft" class="tut-click-shield" aria-hidden="true"></div>
+    <div id="tutBlockCenter" class="tut-click-shield" aria-hidden="true"></div>
 
     <div id="tutorialMiniBanner">
       <span class="w-2.5 h-2.5 rounded-full bg-purple-300 shadow-[0_0_10px_rgba(192,132,252,0.98)] animate-pulse shrink-0"></span>
       <span id="tutorialMiniText" class="text-[11.5px] font-extrabold text-white text-center leading-tight">Memorizza il colore prima che scada il tempo!</span>
     </div>
 
-    <div id="tutorialCard" data-pos="center">
-      <div class="relative z-10 flex items-center justify-between gap-2 mb-2.5">
+    <div id="tutorialCard">
+      <div class="relative z-10 flex items-center justify-between gap-2 mb-2">
         <span id="tutorialStepPill" class="font-mono-code text-[9.5px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/24 border border-purple-300/45 text-purple-100">Tour</span>
         <div id="tutorialDots" class="flex items-center gap-1" aria-hidden="true"></div>
       </div>
@@ -7830,11 +7873,11 @@
         <div id="tutorialIconInner" class="flex items-center justify-center"></div>
       </div>
 
-      <h3 id="tutorialTitle" class="relative z-10 text-[17px] font-black text-white leading-snug tracking-tight text-center">Benvenuto!</h3>
-      <p id="tutorialDesc" class="relative z-10 mt-1.5 text-[12.5px] text-zinc-200/95 leading-relaxed text-center"></p>
+      <h3 id="tutorialTitle" class="relative z-10 text-[16.5px] font-black text-white leading-snug tracking-tight text-center">Benvenuto!</h3>
+      <p id="tutorialDesc" class="relative z-10 mt-1.5 text-[12px] text-zinc-200/95 leading-relaxed text-center"></p>
 
-      <div id="tutorialUnlockedChip" class="hidden relative z-10 mt-3 flex items-center justify-center gap-2.5 px-3 py-2 rounded-2xl bg-black/50 border border-white/15">
-        <span id="tutorialUnlockedSwatch" class="w-7 h-7 rounded-xl border border-white/40 shadow-lg shrink-0"></span>
+      <div id="tutorialUnlockedChip" class="hidden relative z-10 mt-2.5 flex items-center justify-center gap-2.5 px-3 py-1.5 rounded-2xl bg-black/50 border border-white/15">
+        <span id="tutorialUnlockedSwatch" class="w-6 h-6 rounded-lg border border-white/40 shadow-lg shrink-0"></span>
         <div class="text-left min-w-0 leading-tight">
           <div id="tutorialUnlockedHex" class="font-mono-code text-xs font-black text-white truncate">#000000</div>
           <div id="tutorialUnlockedFam" class="font-mono-code text-[10px] font-bold text-purple-200 truncate">Famiglia</div>
@@ -7843,9 +7886,10 @@
 
       <div id="tutorialStatusMsg" class="hidden relative z-10 mt-2.5 font-mono-code text-[10.5px] text-center px-3 py-2 rounded-xl border"></div>
 
-      <div id="tutorialActions" class="relative z-10 mt-4 flex items-center gap-2">
+      <div id="tutorialActions" class="relative z-10 mt-3.5 flex items-center gap-2">
         <button type="button" id="tutorialSecondaryBtn" class="hidden px-3.5 py-2.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-[11px] font-bold text-zinc-200 cursor-pointer active:scale-95 transition shrink-0">Finisci senza accesso</button>
-        <button type="button" id="tutorialPrimaryBtn" class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-purple-500 via-fuchsia-500 to-indigo-500 hover:brightness-110 text-white text-xs font-black tracking-wide cursor-pointer active:scale-[0.98] transition shadow-[0_10px_28px_-6px_rgba(168,85,247,0.75)]">Avanti →</button>
+        <button type="button" id="tutorialPrimaryBtn" class="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-purple-500 via-fuchsia-500 to-indigo-500 hover:brightness-110 text-white text-xs font-black tracking-wide cursor-pointer active:scale-[0.98] transition shadow-[0_10px_28px_-6px_rgba(168,85,247,0.75)]">Avanti →</button>
+        <div id="tutorialTapHint" class="hidden" role="status"></div>
       </div>
     </div>
   </div>
@@ -18468,6 +18512,11 @@
       const tutOverlay = document.getElementById("tutorialOverlay");
       const tutBackdrop = document.getElementById("tutorialBackdrop");
       const tutSpotlight = document.getElementById("tutorialSpotlight");
+      const tutBlockTop = document.getElementById("tutBlockTop");
+      const tutBlockRight = document.getElementById("tutBlockRight");
+      const tutBlockBottom = document.getElementById("tutBlockBottom");
+      const tutBlockLeft = document.getElementById("tutBlockLeft");
+      const tutBlockCenter = document.getElementById("tutBlockCenter");
       const tutCard = document.getElementById("tutorialCard");
       const tutIconStage = document.getElementById("tutorialIconStage");
       const tutIconInner = document.getElementById("tutorialIconInner");
@@ -18484,6 +18533,7 @@
       const tutStatusMsg = document.getElementById("tutorialStatusMsg");
       const tutSecondaryBtn = document.getElementById("tutorialSecondaryBtn");
       const tutPrimaryBtn = document.getElementById("tutorialPrimaryBtn");
+      const tutTapHint = document.getElementById("tutorialTapHint");
       const replayTutBtn = document.getElementById("settingsReplayTutorialBtn");
 
       let tutorialActive = false;
@@ -18496,6 +18546,7 @@
       let tutorialLbScrollRaf = null;
       let tutorialLbScrollTimer = null;
       let tutorialUnlockedInfo = null;
+      let tutorialLbHighlightTarget = "#leaderboardScrollArea";
 
       const isTutEn = () => typeof _gameBridge.getUiLang === "function" && _gameBridge.getUiLang() === "en";
       const isMobileViewport = () => {
@@ -18510,6 +18561,7 @@
         "tour_collection",
         "tour_missions",
         "tour_online",
+        "tour_shop_open",
         "tour_shop",
         "tour_leaderboard",
         "tour_settings"
@@ -18546,6 +18598,46 @@
         try { window.sessionStorage.removeItem(TUTORIAL_RESUME_KEY); } catch (e) {}
       }
 
+      function setShieldRect(el, top, left, width, height, active) {
+        if (!el) return;
+        const w = Math.max(0, Math.round(width));
+        const h = Math.max(0, Math.round(height));
+        el.style.top = `${Math.max(0, Math.round(top))}px`;
+        el.style.left = `${Math.max(0, Math.round(left))}px`;
+        el.style.width = `${w}px`;
+        el.style.height = `${h}px`;
+        el.classList.toggle("is-active", Boolean(active && w > 0 && h > 0));
+      }
+
+      function clearClickShields() {
+        [tutBlockTop, tutBlockRight, tutBlockBottom, tutBlockLeft, tutBlockCenter].forEach((el) => {
+          if (!el) return;
+          el.classList.remove("is-active", "is-pass-through");
+          el.style.width = "0px";
+          el.style.height = "0px";
+        });
+      }
+
+      function updateClickShields(spotRect, allowTargetTap) {
+        if (!spotRect) {
+          clearClickShields();
+          return;
+        }
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const top = Math.max(0, spotRect.top);
+        const left = Math.max(0, spotRect.left);
+        const right = Math.min(vw, spotRect.left + spotRect.width);
+        const bottom = Math.min(vh, spotRect.top + spotRect.height);
+
+        setShieldRect(tutBlockTop, 0, 0, vw, top, true);
+        setShieldRect(tutBlockBottom, bottom, 0, vw, vh - bottom, true);
+        setShieldRect(tutBlockLeft, top, 0, left, bottom - top, true);
+        setShieldRect(tutBlockRight, top, right, vw - right, bottom - top, true);
+        setShieldRect(tutBlockCenter, top, left, right - left, bottom - top, !allowTargetTap);
+        if (tutBlockCenter) tutBlockCenter.classList.toggle("is-pass-through", Boolean(allowTargetTap));
+      }
+
       function setTutStatus(msg, isError = false) {
         if (!tutStatusMsg) return;
         if (!msg) {
@@ -18576,25 +18668,111 @@
         }
       }
 
-      function positionSpotlight(targetSelector, pad = 8, radius = 22, gold = false) {
-        if (!tutSpotlight || !tutBackdrop) return;
-        const el = targetSelector ? document.querySelector(targetSelector) : null;
-        tutSpotlight.classList.toggle("is-gold", Boolean(gold));
-        if (!el) {
-          tutSpotlight.classList.remove("is-visible");
-          tutBackdrop.classList.add("is-visible");
+      function updateTapHintLabel(cfg, placedSide) {
+        if (!tutTapHint || !cfg || !cfg.mustTapTarget) return;
+        const arrow = placedSide === "below" ? "↑" : "↓";
+        tutTapHint.textContent = `${arrow} ${cfg.tapHintLabel || ""}`.trim();
+      }
+
+      function positionTutorialCardSmart(spotRect, cfg) {
+        if (!tutCard) return;
+        const vh = window.innerHeight;
+        const safeTop = vh < 700 ? 12 : 18;
+        const safeBottom = vh < 700 ? 14 : 20;
+        const gap = 14;
+        const preferSide = (cfg && cfg.preferSide) || "auto";
+        const anchorBottom = Boolean(cfg && cfg.anchorBottom);
+
+        tutCard.classList.remove("is-compact");
+        if (!spotRect) {
+          const cardH = tutCard.offsetHeight || 240;
+          let targetTop = Math.round((vh - cardH) / 2);
+          if (anchorBottom) {
+            targetTop = vh - safeBottom - cardH;
+          }
+          const clamped = Math.max(safeTop, Math.min(vh - safeBottom - cardH, targetTop));
+          tutCard.style.top = `${Math.round(clamped)}px`;
+          updateTapHintLabel(cfg, "below");
           return;
+        }
+
+        let cardH = tutCard.offsetHeight || 240;
+        const spaceAbove = Math.max(0, spotRect.top - safeTop - gap);
+        const spaceBelow = Math.max(0, (vh - safeBottom) - (spotRect.top + spotRect.height) - gap);
+
+        // Passa alla modalità compatta solo se lo spazio verticale su entrambi i lati è stretto
+        if (Math.max(spaceAbove, spaceBelow) < cardH) {
+          tutCard.classList.add("is-compact");
+          cardH = tutCard.offsetHeight || 180;
+        }
+
+        let placedSide = "below";
+        if (preferSide === "below") {
+          placedSide = (spaceBelow >= cardH || spaceBelow >= spaceAbove) ? "below" : "above";
+        } else if (preferSide === "above") {
+          placedSide = (spaceAbove >= cardH || spaceAbove >= spaceBelow) ? "above" : "below";
+        } else {
+          placedSide = spaceBelow >= spaceAbove ? "below" : "above";
+        }
+
+        let targetTop;
+        if (placedSide === "below") {
+          const minTop = spotRect.top + spotRect.height + gap;
+          const maxTop = vh - safeBottom - cardH;
+          if (anchorBottom) {
+            targetTop = Math.max(minTop, maxTop);
+          } else {
+            targetTop = Math.min(maxTop, minTop + Math.max(0, Math.min(28, (maxTop - minTop) * 0.28)));
+          }
+          // Non coprire mai lo spotlight: consenti sforamento minimo solo se lo schermo è minuscolo
+          if (targetTop < minTop && maxTop < minTop) {
+            targetTop = maxTop;
+          }
+        } else {
+          const maxTop = spotRect.top - gap - cardH;
+          const minTop = safeTop;
+          targetTop = Math.max(minTop, maxTop - Math.max(0, Math.min(24, (maxTop - minTop) * 0.12)));
+          if (targetTop > maxTop && maxTop < minTop) {
+            targetTop = minTop;
+          }
+        }
+
+        const finalTop = Math.max(safeTop, Math.min(vh - safeBottom - Math.min(cardH, vh - safeTop - safeBottom), Math.round(targetTop)));
+        tutCard.style.top = `${finalTop}px`;
+        updateTapHintLabel(cfg, placedSide);
+      }
+
+      function positionSpotlight(targetSelector, cfg) {
+        if (!tutSpotlight || !tutBackdrop) return null;
+        const pad = cfg && typeof cfg.pad === "number" ? cfg.pad : 8;
+        const radius = cfg && typeof cfg.radius === "number" ? cfg.radius : 22;
+        const gold = Boolean(cfg && cfg.gold);
+        const allowTargetTap = Boolean(cfg && cfg.allowTargetTap);
+        const el = targetSelector ? document.querySelector(targetSelector) : null;
+        tutSpotlight.classList.toggle("is-gold", gold);
+        tutSpotlight.classList.toggle("is-interactive", allowTargetTap && !gold);
+
+        if (!el) {
+          tutSpotlight.classList.remove("is-visible", "is-interactive");
+          tutBackdrop.classList.add("is-visible");
+          clearClickShields();
+          positionTutorialCardSmart(null, cfg);
+          return null;
         }
         const rect = el.getBoundingClientRect();
         if (rect.width < 6 || rect.height < 6) {
-          tutSpotlight.classList.remove("is-visible");
+          tutSpotlight.classList.remove("is-visible", "is-interactive");
           tutBackdrop.classList.add("is-visible");
-          return;
+          clearClickShields();
+          positionTutorialCardSmart(null, cfg);
+          return null;
         }
         const maxTop = Math.max(4, rect.top - pad);
         const maxLeft = Math.max(4, rect.left - pad);
         const maxWidth = Math.min(window.innerWidth - maxLeft - 4, rect.width + pad * 2);
-        const maxHeight = Math.min(window.innerHeight - maxTop - 12, rect.height + pad * 2);
+        const maxHeight = Math.min(window.innerHeight - maxTop - 8, rect.height + pad * 2);
+        const spotRect = { top: maxTop, left: maxLeft, width: maxWidth, height: maxHeight };
+
         tutBackdrop.classList.remove("is-visible");
         tutSpotlight.style.top = `${maxTop}px`;
         tutSpotlight.style.left = `${maxLeft}px`;
@@ -18602,18 +18780,26 @@
         tutSpotlight.style.height = `${maxHeight}px`;
         tutSpotlight.style.borderRadius = `${radius}px`;
         tutSpotlight.classList.add("is-visible");
+
+        updateClickShields(spotRect, allowTargetTap);
+        positionTutorialCardSmart(spotRect, cfg);
+        return spotRect;
       }
 
-      function scheduleSpotlight(targetSelector, pad = 8, radius = 22, gold = false) {
+      function scheduleSpotlight(targetSelector, cfg) {
         if (tutorialSpotTimer) clearTimeout(tutorialSpotTimer);
-        positionSpotlight(targetSelector, pad, radius, gold);
+        positionSpotlight(targetSelector, cfg);
+        requestAnimationFrame(() => {
+          if (tutorialActive) positionSpotlight(targetSelector, cfg);
+        });
         tutorialSpotTimer = setTimeout(() => {
-          if (tutorialActive) positionSpotlight(targetSelector, pad, radius, gold);
-        }, 280);
+          if (tutorialActive) positionSpotlight(targetSelector, cfg);
+        }, 300);
       }
 
       function animateLeaderboardScrollShowcase() {
         stopLbAutoScroll();
+        tutorialLbHighlightTarget = "#leaderboardScrollArea";
         const scrollEl = document.getElementById("leaderboardScrollArea");
         if (!scrollEl) return;
         scrollEl.scrollTop = 0;
@@ -18642,39 +18828,46 @@
 
         tutorialLbScrollTimer = setTimeout(() => {
           if (!tutorialActive || tutorialStep !== "tour_leaderboard") return;
+          const lbCfg = getCurrentStepConfig("tour_leaderboard");
           const maxScroll = Math.max(0, Math.min(460, scrollEl.scrollHeight - scrollEl.clientHeight));
           if (maxScroll > 36) {
-            positionSpotlight("#leaderboardScrollArea", 6, 22, true);
+            tutorialLbHighlightTarget = "#leaderboardScrollArea";
+            positionSpotlight("#leaderboardScrollArea", { ...lbCfg, pad: 6, radius: 22, gold: true, anchorBottom: true });
             smoothScrollTo(maxScroll, 1150, () => {
               tutorialLbScrollTimer = setTimeout(() => {
                 if (!tutorialActive || tutorialStep !== "tour_leaderboard") return;
                 smoothScrollTo(0, 950, () => {
-                  scheduleSpotlight("#leaderboardPodium", 10, 26, true);
+                  tutorialLbHighlightTarget = "#leaderboardPodium";
+                  scheduleSpotlight("#leaderboardPodium", { ...lbCfg, pad: 10, radius: 26, gold: true, anchorBottom: true });
                 });
               }, 350);
             });
           } else {
-            scheduleSpotlight("#leaderboardPodium", 10, 26, true);
+            tutorialLbHighlightTarget = "#leaderboardPodium";
+            scheduleSpotlight("#leaderboardPodium", { ...lbCfg, pad: 10, radius: 26, gold: true, anchorBottom: true });
           }
         }, 420);
       }
 
       function finishTutorial(persistDone = true) {
         clearTutTimers();
+        clearClickShields();
         tutorialActive = false;
         tutorialStep = "";
         tutorialWaitingAuth = false;
         setTutStatus("");
         if (tutUnlockedChip) tutUnlockedChip.classList.add("hidden");
+        if (tutTapHint) tutTapHint.classList.add("hidden");
+        if (tutPrimaryBtn) tutPrimaryBtn.classList.remove("hidden");
         if (tutOverlay) {
-          tutOverlay.classList.remove("is-open", "is-blocking");
+          tutOverlay.classList.remove("is-open");
           setTimeout(() => {
             if (!tutorialActive && tutOverlay) tutOverlay.classList.add("hidden");
           }, 240);
         }
         if (tutBackdrop) tutBackdrop.classList.remove("is-visible");
-        if (tutSpotlight) tutSpotlight.classList.remove("is-visible", "is-gold");
-        if (tutCard) tutCard.classList.remove("is-visible");
+        if (tutSpotlight) tutSpotlight.classList.remove("is-visible", "is-gold", "is-interactive");
+        if (tutCard) tutCard.classList.remove("is-visible", "is-compact");
         if (tutMiniBanner) tutMiniBanner.classList.remove("is-visible");
         if (persistDone) markTutorialDone();
       }
@@ -18689,9 +18882,12 @@
               icon: "prism", anim: "anim-float",
               title: en ? "Guess the RGB Color" : "Indovina il Colore RGB",
               desc: en
-                ? "Welcome to the 16.7 million color challenge! Behind this card sits your favorite color in 3D — every round at ≥90% unlocks new shades you can equip, admire and flip."
-                : "Benvenuto nella sfida da 16,7 milioni di colori! Qui c'è la tua carta 3D del colore preferito: ogni round ≥90% sblocca nuove sfumature da ammirare, girare ed equipaggiare.",
-              pos: "center",
+                ? "Your 3D favorite color card sits right above — tap it to flip it! Every round at ≥90% unlocks new shades to collect and equip."
+                : "Ecco la tua carta 3D del colore preferito: toccala pure per girarla! Ogni round ≥90% sblocca nuove sfumature da collezionare ed equipaggiare.",
+              preferSide: "below",
+              anchorBottom: true,
+              allowTargetTap: true,
+              mustTapTarget: false,
               target: "#homeFavCardStage",
               pad: 10, radius: 28,
               secondaryText: null,
@@ -18704,9 +18900,12 @@
               icon: "sliders", anim: "anim-float",
               title: en ? "Two Color Worlds: RGB & RYB" : "Due Mondi: RGB e RYB",
               desc: en
-                ? "RGB mixes digital light (Red, Green, Blue). RYB mixes painter pigments (Red, Yellow, Blue + Black/White). Try both anytime right from the Home screen!"
-                : "RGB mescola la luce digitale (Rosso, Verde, Blu). RYB funziona come i colori a tempera (Rosso, Giallo, Blu + Bianco/Nero). Puoi cambiare modalità quando vuoi!",
-              pos: "upper-center",
+                ? "RGB mixes digital light (Red, Green, Blue). RYB mixes painter pigments (Red, Yellow, Blue + Black/White). Try tapping the switch!"
+                : "RGB mescola la luce digitale (Rosso, Verde, Blu). RYB funziona come le tempere (Rosso, Giallo, Blu + Bianco/Nero). Prova pure a cambiarlo!",
+              preferSide: "above",
+              anchorBottom: false,
+              allowTargetTap: true,
+              mustTapTarget: false,
               target: ".home-mode-pill",
               pad: 8, radius: 22,
               secondaryText: null,
@@ -18717,15 +18916,19 @@
               pill: en ? "First Challenge · 3/3" : "Prima Sfida · 3/3",
               dotIdx: 2, dotTotal: 3,
               icon: "target", anim: "anim-zap",
-              title: en ? "Unlock your first color!" : "Sblocca il tuo primo colore!",
+              title: en ? "Tap Play to start!" : "Tocca Gioca per iniziare!",
               desc: en
-                ? "Memorize the color card, rebuild it with the sliders and press Confirm. You need at least 90% accuracy to unlock it and continue the tour!"
+                ? "Memorize the color card, rebuild it with the sliders and hit Confirm. Reach at least 90% accuracy to unlock it and continue the tour!"
                 : "Memorizza il colore, ricrealo con gli slider e premi Conferma. Devi raggiungere almeno il 90% di precisione per sbloccarlo e continuare il tour!",
-              pos: "center",
+              preferSide: "above",
+              anchorBottom: false,
+              allowTargetTap: true,
+              mustTapTarget: true,
+              tapHintLabel: en ? "Tap the glowing «Play» button" : "Tocca il tasto «Gioca»",
               target: "#startBtn",
               pad: 10, radius: 30,
               secondaryText: null,
-              primaryText: en ? "Play now!" : "Gioca ora!"
+              primaryText: null
             };
           case "retry_match":
             return {
@@ -18734,13 +18937,17 @@
               icon: "retry", anim: "anim-zap",
               title: en ? "Need ≥90% to unlock!" : "Serve almeno il 90%!",
               desc: en
-                ? `You scored ${tutorialUnlockedInfo?.accuracy ?? 0}% — so close! Pay close attention to the brightness and try another round until you unlock your first color.`
-                : `Hai fatto ${tutorialUnlockedInfo?.accuracy ?? 0}% — manca pochissimo! Osserva bene la tonalità e la luminosità e riprova finché non sblocchi il tuo primo colore.`,
-              pos: "center",
-              target: ".score-ring-wrapper",
-              pad: 12, radius: 999,
+                ? `You scored ${tutorialUnlockedInfo?.accuracy ?? 0}% — so close! Tap the New Round button directly and try again until you unlock your first color.`
+                : `Hai fatto ${tutorialUnlockedInfo?.accuracy ?? 0}% — manca pochissimo! Tocca direttamente il pulsante qui sotto per riprovare finché non sblocchi il tuo primo colore.`,
+              preferSide: "above",
+              anchorBottom: false,
+              allowTargetTap: true,
+              mustTapTarget: true,
+              tapHintLabel: en ? "Tap «New Round» to retry" : "Tocca «Nuovo Round» per riprovare",
+              target: "#nextRoundBtn",
+              pad: 10, radius: 22,
               secondaryText: null,
-              primaryText: en ? "Try again →" : "Riprova →"
+              primaryText: null
             };
           case "post_match":
             return {
@@ -18757,7 +18964,10 @@
                 : (currentCloudUser
                   ? "Hai sbloccato il tuo colore! Ora apriamo subito la sua famiglia nella Collezione e scopriamo tutte le funzioni del gioco."
                   : "Hai sbloccato il tuo primo colore! Ora passiamo al passaggio successivo."),
-              pos: "center",
+              preferSide: "below",
+              anchorBottom: true,
+              allowTargetTap: false,
+              mustTapTarget: false,
               showUnlockedChip: Boolean(tutorialUnlockedInfo?.unlocked && tutorialUnlockedInfo?.hex),
               target: ".score-ring-wrapper",
               pad: 12, radius: 999,
@@ -18774,23 +18984,29 @@
               desc: en
                 ? "Sign in with Google to save your colors in the cloud forever, climb the Global Leaderboard, challenge friends 1vs1, open the Shop and continue the full tour. Without login, the tutorial ends here."
                 : "Accedi con Google per salvare i tuoi colori nel cloud, scalare la Classifica Globale, sfidare amici 1vs1, usare il Negozio e continuare il tour completo. Senza accesso, il tutorial finisce qui.",
-              pos: "center",
+              preferSide: "center",
+              anchorBottom: false,
+              allowTargetTap: false,
+              mustTapTarget: false,
               target: null,
               secondaryText: en ? "Finish without login" : "Finisci senza accesso",
               primaryText: en ? "Sign in with Google" : "Accedi con Google"
             };
           case "tour_collection":
             return {
-              pill: en ? "Tour · 1/6" : "Tour · 1/6",
-              dotIdx: 0, dotTotal: 6,
+              pill: en ? "Tour · 1/7" : "Tour · 1/7",
+              dotIdx: 0, dotTotal: 7,
               icon: "palette", anim: "anim-float",
               title: en
                 ? `Collection · ${tutorialUnlockedInfo?.familyName || "Families"}`
                 : `Collezione · ${tutorialUnlockedInfo?.familyName || "Famiglie"}`,
               desc: en
-                ? "Every color belongs to a family (Reds, Blues, Greens, etc.) across 16.7 million shades and rarity tiers! We just opened the family of the color you unlocked — tap any unlocked color to inspect it or set it as your favorite."
-                : "Ogni colore appartiene a una famiglia (Rossi, Blu, Verdi, ecc.) su 16,7 milioni di sfumature e livelli di rarità! Abbiamo aperto proprio la famiglia del colore che hai sbloccato: toccalo per ammirarlo o impostarlo come preferito.",
-              pos: "lower-center",
+                ? "Every color belongs to a family (Reds, Blues, Greens, etc.) across 16.7 million shades and rarity tiers! We opened the family of your unlocked color right above."
+                : "Ogni colore appartiene a una famiglia (Rossi, Blu, Verdi, ecc.) su 16,7 milioni di sfumature e rarità! Qui sopra abbiamo aperto la famiglia del colore che hai sbloccato.",
+              preferSide: "below",
+              anchorBottom: true,
+              allowTargetTap: false,
+              mustTapTarget: false,
               showUnlockedChip: Boolean(tutorialUnlockedInfo?.unlocked && tutorialUnlockedInfo?.hex),
               target: "#colShadesHeaderBar",
               pad: 8, radius: 22,
@@ -18799,14 +19015,17 @@
             };
           case "tour_missions":
             return {
-              pill: en ? "Tour · 2/6" : "Tour · 2/6",
-              dotIdx: 1, dotTotal: 6,
+              pill: en ? "Tour · 2/7" : "Tour · 2/7",
+              dotIdx: 1, dotTotal: 7,
               icon: "box", anim: "anim-trophy",
               title: en ? "Missions & Color Boxes" : "Missioni & Color Box",
               desc: en
-                ? "Here you earn Color Boxes! Complete Daily, Weekly, Online and Milestone missions to claim Common, Rare, Epic, Legendary and even Ultra boxes filled with exclusive colors."
+                ? "Here you earn Color Boxes! Complete Daily, Weekly, Online and Milestone missions to claim Common, Rare, Epic, Legendary and even Ultra boxes."
                 : "Qui vinci le Color Box! Completa le missioni Giornaliere, Settimanali, Online e Traguardi per aprire casse piene di colori rari, epici, leggendari e Ultra.",
-              pos: "center",
+              preferSide: "above",
+              anchorBottom: false,
+              allowTargetTap: false,
+              mustTapTarget: false,
               target: "#dockMissionsBtn",
               pad: 10, radius: 22,
               secondaryText: null,
@@ -18814,59 +19033,90 @@
             };
           case "tour_online":
             return {
-              pill: en ? "Tour · 3/6" : "Tour · 3/6",
-              dotIdx: 2, dotTotal: 6,
+              pill: en ? "Tour · 3/7" : "Tour · 3/7",
+              dotIdx: 2, dotTotal: 7,
               icon: "bolt", anim: "anim-zap",
               title: en ? "Online 1vs1 Duels" : "Duelli 1vs1 Online",
               desc: en
-                ? "Invite friends from your list for real-time 60-second color duels! When a friend joins your lobby, the violet Play button lights up with lightning. Win = +10 pts, Draw = +5, Loss = 0."
+                ? "Invite friends for real-time 60-second duels! When a friend joins your lobby, the violet Play button lights up with lightning. Win = +10 pts, Draw = +5, Loss = 0."
                 : "Invita gli amici per sfide 1vs1 in tempo reale da 60 secondi! Quando qualcuno entra in lobby, il pulsante viola Gioca si accende con fulmini luminosi. Vittoria +10 punti, Pareggio +5, Sconfitta 0.",
-              pos: "upper-center",
+              preferSide: "above",
+              anchorBottom: false,
+              allowTargetTap: false,
+              mustTapTarget: false,
               target: "#onlinePlayLobbyBtn",
               pad: 10, radius: 30,
               secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
+          case "tour_shop_open":
+            return {
+              pill: en ? "Tour · 4/7" : "Tour · 4/7",
+              dotIdx: 3, dotTotal: 7,
+              icon: "gem", anim: "anim-zap",
+              title: en ? "Open the Shop!" : "Apri il Negozio!",
+              desc: en
+                ? "Your Lightning Points unlock exclusive Color Boxes and Bundles inside the Shop. Tap the Shop banner right here to step inside!"
+                : "I tuoi punti fulmine aprono Color Box e Bundle esclusivi nel Negozio. Tocca direttamente il banner Negozio per entrare!",
+              preferSide: "below",
+              anchorBottom: true,
+              allowTargetTap: true,
+              mustTapTarget: true,
+              tapHintLabel: en ? "Tap the Shop banner" : "Tocca il banner Negozio",
+              target: "#onlineOpenShopBtn",
+              pad: 8, radius: 24,
+              secondaryText: null,
+              primaryText: null
+            };
           case "tour_shop":
             return {
-              pill: en ? "Tour · 4/6" : "Tour · 4/6",
-              dotIdx: 3, dotTotal: 6,
+              pill: en ? "Tour · 5/7" : "Tour · 5/7",
+              dotIdx: 4, dotTotal: 7,
               icon: "gem", anim: "anim-float",
               title: en ? "Color Box Shop" : "Negozio Color Box",
               desc: en
-                ? "Turn your Lightning Points into rare shades! Grab daily Color Boxes, special value Bundles or save up for the Ultra box with the highest rare drop rates in the game."
+                ? "Turn your Lightning Points into rare shades! Grab daily Color Boxes, value Bundles or save up for the Ultra box with the best drop rates in the game."
                 : "Trasforma i tuoi punti fulmine in sfumature rare! Acquista Color Box giornaliere, Bundle convenienti oppure risparmia per la cassa Ultra con i drop migliori del gioco.",
-              pos: "center",
+              preferSide: "below",
+              anchorBottom: true,
+              allowTargetTap: false,
+              mustTapTarget: false,
               target: null,
               secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
           case "tour_leaderboard":
             return {
-              pill: en ? "Tour · 5/6" : "Tour · 5/6",
-              dotIdx: 4, dotTotal: 6,
+              pill: en ? "Tour · 6/7" : "Tour · 6/7",
+              dotIdx: 5, dotTotal: 7,
               icon: "trophy", anim: "anim-trophy",
               title: en ? "Climb to #1!" : "Scala la Classifica fino al #1!",
               desc: en
-                ? "Check out the top players on the podium! Compete on Unlocked Colors, Precision and Streak — tap any rival to inspect their favorite color & stats. Your spot at the top is waiting!"
+                ? "Check out the top players on the podium! Compete on Unlocked Colors, Precision and Streak — tap any rival to inspect their favorite color & stats."
                 : "Guarda i campioni sul podio! Sfida il mondo per Colori Sbloccati, Precisione e Streak — tocca qualsiasi giocatore per aprire il suo profilo. Il posto in cima aspetta solo te!",
-              pos: "lower-center",
-              target: "#leaderboardScrollArea",
-              pad: 6, radius: 22,
+              preferSide: "below",
+              anchorBottom: true,
+              allowTargetTap: false,
+              mustTapTarget: false,
+              target: tutorialLbHighlightTarget,
+              pad: 8, radius: 24,
               gold: true,
               secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
           case "tour_settings":
             return {
-              pill: en ? "Tour · 6/6" : "Tour · 6/6",
-              dotIdx: 5, dotTotal: 6,
+              pill: en ? "Tour · 7/7" : "Tour · 7/7",
+              dotIdx: 6, dotTotal: 7,
               icon: "gear", anim: "anim-spin",
               title: en ? "Settings & Replay" : "Impostazioni & Replay",
               desc: en
-                ? "Personalize language, sound and match your entire theme to your favorite color! Need a refresher? You can replay this complete tour anytime inside Settings."
+                ? "Personalize language, sound and match your entire theme to your favorite color! You can also replay this complete tour anytime inside Settings."
                 : "Personalizza lingua, suoni e abbina tutto il tema del gioco al tuo colore preferito! E quando vuoi rivederlo, trovi sempre «Rigioca tutorial» dentro le Impostazioni.",
-              pos: "center",
+              preferSide: "auto",
+              anchorBottom: true,
+              allowTargetTap: false,
+              mustTapTarget: false,
               target: "#homeSettingsBtn",
               pad: 10, radius: 26,
               secondaryText: null,
@@ -18887,9 +19137,9 @@
         requestAnimationFrame(() => tutOverlay.classList.add("is-open"));
 
         if (step === "playing_match") {
-          tutOverlay.classList.remove("is-blocking");
+          clearClickShields();
           if (tutBackdrop) tutBackdrop.classList.remove("is-visible");
-          if (tutSpotlight) tutSpotlight.classList.remove("is-visible", "is-gold");
+          if (tutSpotlight) tutSpotlight.classList.remove("is-visible", "is-gold", "is-interactive");
           if (tutCard) tutCard.classList.remove("is-visible");
           if (tutMiniBanner) {
             const en = isTutEn();
@@ -18901,8 +19151,12 @@
           return;
         }
 
+        if (step === "tour_shop_open" && !currentCloudUser) {
+          enterTutorialStep("tour_leaderboard");
+          return;
+        }
+
         if (tutMiniBanner) tutMiniBanner.classList.remove("is-visible");
-        tutOverlay.classList.add("is-blocking");
 
         const safeCloseShopIfOpen = () => {
           const shopV = document.getElementById("onlineShopView");
@@ -18929,16 +19183,18 @@
         } else if (step === "tour_missions") {
           safeCloseShopIfOpen();
           document.getElementById("dockMissionsBtn")?.click();
-        } else if (step === "tour_online") {
+        } else if (step === "tour_online" || step === "tour_shop_open") {
           safeCloseShopIfOpen();
           openOnlinePage();
         } else if (step === "tour_shop") {
-          openOnlinePage();
-          if (currentCloudUser) {
+          const shopV = document.getElementById("onlineShopView");
+          if (currentCloudUser && shopV && shopV.classList.contains("hidden")) {
+            openOnlinePage();
             openOnlineShopView();
           }
         } else if (step === "tour_leaderboard") {
           safeCloseShopIfOpen();
+          tutorialLbHighlightTarget = "#leaderboardScrollArea";
           if (typeof _gameBridge.openLeaderboardPage === "function") _gameBridge.openLeaderboardPage();
           animateLeaderboardScrollShowcase();
         }
@@ -18968,15 +19224,24 @@
             tutSecondaryBtn.classList.add("hidden");
           }
         }
-        if (tutPrimaryBtn) {
-          tutPrimaryBtn.textContent = cfg.primaryText;
-          tutPrimaryBtn.disabled = false;
+        if (cfg.mustTapTarget) {
+          if (tutPrimaryBtn) tutPrimaryBtn.classList.add("hidden");
+          if (tutTapHint) {
+            tutTapHint.classList.remove("hidden");
+            updateTapHintLabel(cfg, cfg.preferSide === "below" ? "below" : "above");
+          }
+        } else {
+          if (tutTapHint) tutTapHint.classList.add("hidden");
+          if (tutPrimaryBtn) {
+            tutPrimaryBtn.classList.remove("hidden");
+            tutPrimaryBtn.textContent = cfg.primaryText || (isTutEn() ? "Next →" : "Avanti →");
+            tutPrimaryBtn.disabled = false;
+          }
         }
         renderTutDots(cfg.dotIdx, cfg.dotTotal);
-        tutCard.setAttribute("data-pos", cfg.pos);
         tutCard.classList.add("is-visible");
 
-        scheduleSpotlight(cfg.target, cfg.pad ?? 8, cfg.radius ?? 22, Boolean(cfg.gold));
+        scheduleSpotlight(cfg.target, cfg);
       }
 
       async function handleTutorialGoogleLogin() {
@@ -19046,6 +19311,32 @@
         enterTutorialStep("home_intro");
       }
 
+      // Interazione diretta sui pulsanti reali durante il tutorial (lo spotlight apre un varco cliccabile nativo)
+      const tutRealStartBtn = document.getElementById("startBtn");
+      if (tutRealStartBtn) {
+        tutRealStartBtn.addEventListener("click", () => {
+          if (tutorialActive && tutorialStep === "home_play") {
+            enterTutorialStep("playing_match");
+          }
+        });
+      }
+      const tutRealNextRoundBtn = document.getElementById("nextRoundBtn");
+      if (tutRealNextRoundBtn) {
+        tutRealNextRoundBtn.addEventListener("click", () => {
+          if (tutorialActive && tutorialStep === "retry_match") {
+            enterTutorialStep("playing_match");
+          }
+        });
+      }
+      const tutRealOpenShopBtn = document.getElementById("onlineOpenShopBtn");
+      if (tutRealOpenShopBtn) {
+        tutRealOpenShopBtn.addEventListener("click", () => {
+          if (tutorialActive && tutorialStep === "tour_shop_open") {
+            enterTutorialStep("tour_shop");
+          }
+        });
+      }
+
       if (tutPrimaryBtn) {
         tutPrimaryBtn.addEventListener("click", () => {
           if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
@@ -19053,12 +19344,6 @@
             enterTutorialStep("home_modes");
           } else if (tutorialStep === "home_modes") {
             enterTutorialStep("home_play");
-          } else if (tutorialStep === "home_play") {
-            enterTutorialStep("playing_match");
-            document.getElementById("startBtn")?.click();
-          } else if (tutorialStep === "retry_match") {
-            enterTutorialStep("playing_match");
-            document.getElementById("nextRoundBtn")?.click();
           } else if (tutorialStep === "post_match") {
             if (currentCloudUser) {
               enterTutorialStep("tour_collection");
@@ -19097,7 +19382,7 @@
       window.addEventListener("resize", () => {
         if (!tutorialActive || tutorialStep === "playing_match") return;
         const cfg = getCurrentStepConfig(tutorialStep);
-        if (cfg) positionSpotlight(cfg.target, cfg.pad ?? 8, cfg.radius ?? 22, Boolean(cfg.gold));
+        if (cfg) positionSpotlight(cfg.target, cfg);
       });
 
       _gameBridge.onTutorialPhaseChange = (phaseId) => {
@@ -19171,7 +19456,11 @@
         if (tutTitle) tutTitle.textContent = cfg.title;
         if (tutDesc) tutDesc.textContent = cfg.desc;
         if (tutSecondaryBtn && cfg.secondaryText) tutSecondaryBtn.textContent = cfg.secondaryText;
-        if (tutPrimaryBtn && !tutPrimaryBtn.disabled) tutPrimaryBtn.textContent = cfg.primaryText;
+        if (cfg.mustTapTarget) {
+          positionSpotlight(cfg.target, cfg);
+        } else if (tutPrimaryBtn && !tutPrimaryBtn.disabled && cfg.primaryText) {
+          tutPrimaryBtn.textContent = cfg.primaryText;
+        }
       };
 
       function tryAutoStartMobileTutorial() {
