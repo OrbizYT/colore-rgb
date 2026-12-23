@@ -841,6 +841,7 @@
       border-radius: 999px;
       outline: none;
       cursor: pointer;
+      touch-action: pan-x;
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
     }
@@ -4983,10 +4984,11 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.28);
       backdrop-filter: blur(26px) saturate(170%);
       -webkit-backdrop-filter: blur(26px) saturate(170%);
-      pointer-events: auto;
+      pointer-events: none;
+      visibility: hidden;
       opacity: 0;
       transform: translateX(-50%) scale(0.95);
-      transition: transform 0.28s var(--ease-spring), opacity 0.22s ease, top 0.32s var(--ease-fluid);
+      transition: transform 0.28s var(--ease-spring), opacity 0.22s ease, top 0.32s var(--ease-fluid), visibility 0s linear 0.22s;
     }
     #tutorialCard::before {
       content: "";
@@ -4998,7 +5000,10 @@
     }
     #tutorialCard.is-visible {
       opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
       transform: translateX(-50%) scale(1);
+      transition: transform 0.28s var(--ease-spring), opacity 0.22s ease, top 0.32s var(--ease-fluid), visibility 0s linear 0s;
     }
     #tutorialCard.is-compact {
       padding: 12px 15px 12px;
@@ -13862,7 +13867,9 @@
     // Scheduler di sincronizzazione cloud con cooldown 3.8s, coda dirty e retry automatico
     // (evita scarti silenziosi del cooldown di firestore.rules e garantisce il salvataggio reale).
     const CLOUD_SYNC_MIN_GAP_MS = 3800;
+    const CLOUD_MAX_COLORS_PER_WRITE = 25;
     let cloudSyncInFlight = false;
+    let cloudSyncInFlightPromise = null;
     let cloudSyncDirty = false;
     let cloudSyncLastWriteMs = 0;
     let cloudSyncTimer = null;
@@ -13872,6 +13879,94 @@
       const hasPending = typeof _gameBridge.getPendingSyncColors === "function" && _gameBridge.getPendingSyncColors().length > 0;
       return cloudSyncDirty || cloudSyncInFlight || hasPending;
     };
+
+    function sanitizeColorIntsList(rawList) {
+      const out = [];
+      const seen = new Set();
+      if (!Array.isArray(rawList)) return out;
+      for (let i = 0; i < rawList.length; i++) {
+        const c = rawList[i];
+        if (Number.isInteger(c) && c >= 0 && c < 16777216 && !seen.has(c)) {
+          seen.add(c);
+          out.push(c);
+        }
+      }
+      return out;
+    }
+
+    function sanitizeStatsForFirestore(rawSnap) {
+      const rounds = Math.max(0, Math.floor(Number(rawSnap.rounds) || 0));
+      let totalScore = Math.max(0, Number(rawSnap.totalScore) || 0);
+      totalScore = Math.round(totalScore * 100) / 100;
+      const maxTotal = Math.round(rounds * 100 * 100) / 100;
+      if (totalScore > maxTotal) totalScore = maxTotal;
+      const avgAccuracy = rounds > 0 ? Math.min(100, Math.max(0, Number((totalScore / rounds).toFixed(2)))) : 0;
+      const bestStreak = Math.min(rounds, Math.max(0, Math.floor(Number(rawSnap.bestStreak) || 0)));
+      const perfectCount = Math.min(rounds, Math.max(0, Math.floor(Number(rawSnap.perfectCount) || 0)));
+      const rawBest = rawSnap.bestScore;
+      const bestScore = rounds === 0
+        ? null
+        : (rawBest === null || rawBest === undefined || !Number.isFinite(Number(rawBest))
+          ? null
+          : Math.min(100, Math.max(0, Math.round(Number(rawBest) * 10) / 10)));
+      return { rounds, totalScore, avgAccuracy, bestScore, bestStreak, perfectCount };
+    }
+
+    function sanitizeOnlineStatsForFirestore(rawOnline) {
+      const o = (rawOnline && typeof rawOnline === "object") ? rawOnline : {};
+      const totalMatches = Math.max(0, Math.floor(Number(o.totalMatches) || 0));
+      const totalWins = Math.min(totalMatches, Math.max(0, Math.floor(Number(o.totalWins) || 0)));
+      const bestWinStreak = Math.min(totalWins, Math.max(0, Math.floor(Number(o.bestWinStreak) || 0)));
+      const currentWinStreak = Math.min(totalWins, Math.max(0, Math.floor(Number(o.currentWinStreak) || 0)));
+      return { totalMatches, totalWins, currentWinStreak, bestWinStreak };
+    }
+
+    function upsertMyEntryInLeaderboardCache(payload) {
+      if (!currentCloudUser || !payload) return;
+      const uid = currentCloudUser.uid;
+      const unlockedArr = Array.isArray(payload.unlockedColors) ? payload.unlockedColors : [];
+      const unlockedTotal = Number.isFinite(payload.unlockedCount) ? payload.unlockedCount : unlockedArr.length;
+      const st = payload.stats || {};
+      const roundsVal = Number(st.rounds || 0);
+      const avgVal = Number.isFinite(st.avgAccuracy)
+        ? st.avgAccuracy
+        : (roundsVal > 0 ? (Number(st.totalScore || 0) / roundsVal) : 0);
+      const nextEntry = {
+        uid,
+        customDisplayName: (typeof payload.customDisplayName === "string" && payload.customDisplayName.trim())
+          ? payload.customDisplayName.trim()
+          : "Giocatore RGB",
+        photoURL: payload.photoURL || null,
+        favoriteColor: Number.isInteger(payload.favoriteColor) ? payload.favoriteColor : null,
+        unlockedColors: unlockedArr,
+        unlockedCount: unlockedTotal,
+        avgAccuracy: avgVal,
+        rounds: roundsVal,
+        bestStreak: Number(st.bestStreak || 0),
+        bestScore: st.bestScore ?? null,
+        perfectCount: Number(st.perfectCount || 0)
+      };
+      const existingIdx = cachedLeaderboardDocs.findIndex((e) => e.uid === uid);
+      if (existingIdx >= 0) {
+        const prev = cachedLeaderboardDocs[existingIdx];
+        cachedLeaderboardDocs[existingIdx] = {
+          ...prev,
+          customDisplayName: nextEntry.customDisplayName,
+          photoURL: nextEntry.photoURL,
+          favoriteColor: nextEntry.favoriteColor,
+          unlockedColors: payload.unlockedColors ? nextEntry.unlockedColors : prev.unlockedColors,
+          unlockedCount: payload.unlockedColors ? nextEntry.unlockedCount : prev.unlockedCount,
+          avgAccuracy: payload.stats ? nextEntry.avgAccuracy : prev.avgAccuracy,
+          rounds: payload.stats ? nextEntry.rounds : prev.rounds,
+          bestStreak: payload.stats ? nextEntry.bestStreak : prev.bestStreak,
+          bestScore: payload.stats ? nextEntry.bestScore : prev.bestScore,
+          perfectCount: payload.stats ? nextEntry.perfectCount : prev.perfectCount
+        };
+      } else if (payload.unlockedColors && payload.stats) {
+        cachedLeaderboardDocs.push(nextEntry);
+      }
+      renderLeaderboard();
+    }
 
     function scheduleCloudSyncFlush(delayMs) {
       if (cloudSyncTimer) return;
@@ -13884,9 +13979,9 @@
 
     async function flushCloudProgressNow(forceImmediate = false) {
       if (!firebaseDb || !currentCloudUser || typeof _gameBridge.getGameStatsSnapshot !== "function") return;
-      if (cloudSyncInFlight) {
+      if (cloudSyncInFlight && cloudSyncInFlightPromise) {
         cloudSyncDirty = true;
-        return;
+        return cloudSyncInFlightPromise;
       }
       const elapsed = Date.now() - cloudSyncLastWriteMs;
       if (!forceImmediate && cloudSyncLastWriteMs > 0 && elapsed < CLOUD_SYNC_MIN_GAP_MS) {
@@ -13899,52 +13994,176 @@
       const sentPendingColors = typeof _gameBridge.getPendingSyncColors === "function"
         ? _gameBridge.getPendingSyncColors().slice()
         : [];
-      try {
-        const snap = _gameBridge.getGameStatsSnapshot();
-        const avgAccuracy = snap.rounds > 0 ? Number((snap.totalScore / snap.rounds).toFixed(2)) : 0;
-        const publicName = customDisplayName || currentCloudUser.displayName || "Giocatore RGB";
-        const publicPhoto = customPhotoDataUrl || currentCloudUser.photoURL || null;
+      const runFlush = (async () => {
+        let basePayload = null;
         const userRef = doc(firebaseDb, "users", currentCloudUser.uid);
-        await setDoc(userRef, {
-          uid: currentCloudUser.uid,
-          customDisplayName: publicName,
-          photoURL: publicPhoto,
-          customPhotoDataUrl: customPhotoDataUrl || null,
-          favoriteColor: Number.isInteger(favoriteColorInt) ? favoriteColorInt : null,
-          allowFriendRequests: Boolean(allowFriendRequests),
-          unlockedColors: snap.unlockedColors,
-          unlockedCount: snap.unlockedCount,
-          onlinePoints: Math.max(0, Number(snap.onlinePoints) || 0),
-          onlineStats: snap.onlineStats || { totalWins: 0, totalMatches: 0, currentWinStreak: 0, bestWinStreak: 0 },
-          missions: snap.missions || null,
-          lastSeenAtMs: Date.now(),
-          stats: {
-            rounds: snap.rounds,
-            totalScore: snap.totalScore,
-            avgAccuracy,
-            bestScore: snap.bestScore,
-            bestStreak: snap.bestStreak,
-            perfectCount: snap.perfectCount || 0
-          },
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-        cloudSyncLastWriteMs = Date.now();
-        cloudSyncRetryCount = 0;
-        if (typeof _gameBridge.clearSyncedPendingColors === "function") {
-          _gameBridge.clearSyncedPendingColors(sentPendingColors);
+        try {
+          const snap = _gameBridge.getGameStatsSnapshot();
+          const cleanUnlocked = sanitizeColorIntsList(snap.unlockedColors);
+          const cleanStats = sanitizeStatsForFirestore(snap);
+          const cleanOnlineStats = sanitizeOnlineStatsForFirestore(snap.onlineStats);
+          const publicName = String(customDisplayName || currentCloudUser.displayName || "Giocatore RGB").trim().slice(0, 60) || "Giocatore RGB";
+          const publicPhoto = customPhotoDataUrl || currentCloudUser.photoURL || null;
+          basePayload = {
+            uid: currentCloudUser.uid,
+            customDisplayName: publicName,
+            photoURL: publicPhoto,
+            customPhotoDataUrl: customPhotoDataUrl || null,
+            favoriteColor: Number.isInteger(favoriteColorInt) ? favoriteColorInt : null,
+            allowFriendRequests: Boolean(allowFriendRequests),
+            unlockedColors: cleanUnlocked,
+            unlockedCount: cleanUnlocked.length,
+            onlinePoints: Math.max(0, Math.floor(Number(snap.onlinePoints) || 0)),
+            onlineStats: cleanOnlineStats,
+            lastSeenAtMs: Date.now(),
+            stats: cleanStats,
+            updatedAt: serverTimestamp()
+          };
+          if (snap.missions && typeof snap.missions === "object" && !Array.isArray(snap.missions)) {
+            basePayload.missions = snap.missions;
+          }
+          await setDoc(userRef, basePayload, { merge: true });
+          cloudSyncLastWriteMs = Date.now();
+          cloudSyncRetryCount = 0;
+          if (typeof _gameBridge.clearSyncedPendingColors === "function") {
+            _gameBridge.clearSyncedPendingColors(sentPendingColors);
+          }
+          upsertMyEntryInLeaderboardCache(basePayload);
+        } catch (err) {
+          const errCode = err?.code || "";
+          console.warn("Sincronizzazione cloud non riuscita, riprovo:", errCode || err?.message || err);
+          // Se Firestore rifiuta il payload per limiti di incremento (es. +25 colori / +10 round / +5 duelli / +250 punti),
+          // esegue un salvataggio a blocchi valido così il profilo in classifica si allinea sempre senza bloccarsi.
+          if (errCode === "permission-denied" && basePayload) {
+            try {
+              const serverSnap = await getDoc(userRef);
+              if (serverSnap.exists()) {
+                const sv = serverSnap.data() || {};
+                const svColors = sanitizeColorIntsList(sv.unlockedColors);
+                const svColorsSet = new Set(svColors);
+                const missingColors = basePayload.unlockedColors.filter((c) => !svColorsSet.has(c));
+                const svStats = (sv.stats && typeof sv.stats === "object") ? sv.stats : {};
+                const svRounds = Math.max(0, Math.floor(Number(svStats.rounds) || 0));
+                const svTotal = Math.max(0, Number(svStats.totalScore) || 0);
+                const svPerfect = Math.max(0, Math.floor(Number(svStats.perfectCount) || 0));
+                const svBestStreak = Math.max(0, Math.floor(Number(svStats.bestStreak) || 0));
+                const svBestScore = svStats.bestScore == null ? null : Number(svStats.bestScore);
+                const svPts = Math.max(0, Number(sv.onlinePoints) || 0);
+                const svOnline = sanitizeOnlineStatsForFirestore(sv.onlineStats);
+
+                const chunkPayload = {
+                  uid: currentCloudUser.uid,
+                  customDisplayName: basePayload.customDisplayName,
+                  photoURL: basePayload.photoURL,
+                  customPhotoDataUrl: basePayload.customPhotoDataUrl,
+                  favoriteColor: basePayload.favoriteColor,
+                  allowFriendRequests: basePayload.allowFriendRequests,
+                  lastSeenAtMs: Date.now(),
+                  updatedAt: serverTimestamp()
+                };
+                if (basePayload.missions) chunkPayload.missions = basePayload.missions;
+
+                let hasMoreChunks = false;
+                let wroteChunkColors = false;
+                if (missingColors.length > CLOUD_MAX_COLORS_PER_WRITE) {
+                  const batch = missingColors.slice(0, CLOUD_MAX_COLORS_PER_WRITE);
+                  const mergedBatch = svColors.concat(batch);
+                  chunkPayload.unlockedColors = mergedBatch;
+                  chunkPayload.unlockedCount = mergedBatch.length;
+                  hasMoreChunks = true;
+                  wroteChunkColors = true;
+                } else if (missingColors.length > 0 || basePayload.unlockedColors.length !== svColors.length) {
+                  chunkPayload.unlockedColors = basePayload.unlockedColors;
+                  chunkPayload.unlockedCount = basePayload.unlockedColors.length;
+                  wroteChunkColors = true;
+                }
+
+                const dRounds = basePayload.stats.rounds - svRounds;
+                const statsOk = dRounds >= 0 && dRounds <= 10
+                  && basePayload.stats.totalScore >= svTotal
+                  && basePayload.stats.totalScore <= svTotal + dRounds * 100 + 0.01
+                  && basePayload.stats.perfectCount >= svPerfect
+                  && basePayload.stats.perfectCount <= svPerfect + dRounds
+                  && basePayload.stats.bestStreak >= svBestStreak
+                  && basePayload.stats.bestStreak <= svBestStreak + dRounds
+                  && (svBestScore === null || (basePayload.stats.bestScore !== null
+                      && basePayload.stats.bestScore >= svBestScore
+                      && (basePayload.stats.bestScore === svBestScore || dRounds >= 1)));
+                if (statsOk) {
+                  chunkPayload.stats = basePayload.stats;
+                } else {
+                  console.warn("Stats delta fuori limite rules:", { svRounds, nextRounds: basePayload.stats.rounds, svTotal, nextTotal: basePayload.stats.totalScore, svBestScore, nextBestScore: basePayload.stats.bestScore });
+                }
+
+                if (basePayload.onlinePoints >= 0 && basePayload.onlinePoints <= svPts + 250) {
+                  chunkPayload.onlinePoints = basePayload.onlinePoints;
+                } else {
+                  chunkPayload.onlinePoints = Math.min(basePayload.onlinePoints, svPts + 250);
+                  hasMoreChunks = true;
+                }
+
+                const dMatches = basePayload.onlineStats.totalMatches - svOnline.totalMatches;
+                const dWins = basePayload.onlineStats.totalWins - svOnline.totalWins;
+                if (dMatches >= 0 && dMatches <= 5 && dWins >= 0 && dWins <= dMatches
+                    && basePayload.onlineStats.bestWinStreak >= svOnline.bestWinStreak
+                    && basePayload.onlineStats.bestWinStreak <= svOnline.bestWinStreak + dWins) {
+                  chunkPayload.onlineStats = basePayload.onlineStats;
+                }
+
+                if (wroteChunkColors || chunkPayload.stats || chunkPayload.onlineStats) {
+                  await setDoc(userRef, chunkPayload, { merge: true });
+                  cloudSyncLastWriteMs = Date.now();
+                  cloudSyncRetryCount = 0;
+                  if (wroteChunkColors && typeof _gameBridge.clearSyncedPendingColors === "function") {
+                    const syncedChunkSet = new Set(chunkPayload.unlockedColors);
+                    _gameBridge.clearSyncedPendingColors(sentPendingColors.filter((c) => syncedChunkSet.has(c)));
+                  }
+                  upsertMyEntryInLeaderboardCache(chunkPayload);
+                  if (hasMoreChunks) {
+                    cloudSyncDirty = true;
+                    scheduleCloudSyncFlush(CLOUD_SYNC_MIN_GAP_MS + 150);
+                  }
+                  return;
+                }
+              }
+            } catch (chunkErr) {
+              console.warn("Fallback salvataggio a blocchi non riuscito:", chunkErr?.code || chunkErr?.message || chunkErr);
+            }
+          }
+          cloudSyncDirty = true;
+          cloudSyncRetryCount = Math.min(cloudSyncRetryCount + 1, 5);
+          const backoff = Math.min(30000, 4000 * Math.pow(1.6, cloudSyncRetryCount - 1));
+          scheduleCloudSyncFlush(backoff);
+        } finally {
+          cloudSyncInFlight = false;
+          cloudSyncInFlightPromise = null;
+          if (cloudSyncDirty && !cloudSyncTimer) {
+            scheduleCloudSyncFlush(CLOUD_SYNC_MIN_GAP_MS);
+          }
         }
-      } catch (err) {
-        console.warn("Sincronizzazione cloud non riuscita, riprovo:", err?.code || err?.message || err);
-        cloudSyncDirty = true;
-        cloudSyncRetryCount = Math.min(cloudSyncRetryCount + 1, 5);
-        const backoff = Math.min(30000, 4000 * Math.pow(1.6, cloudSyncRetryCount - 1));
-        scheduleCloudSyncFlush(backoff);
-      } finally {
-        cloudSyncInFlight = false;
-        if (cloudSyncDirty && !cloudSyncTimer) {
-          scheduleCloudSyncFlush(CLOUD_SYNC_MIN_GAP_MS);
+      })();
+      cloudSyncInFlightPromise = runFlush;
+      return runFlush;
+    }
+
+    async function ensureCloudSyncedBeforeLeaderboard() {
+      if (!firebaseDb || !currentCloudUser) return;
+      try {
+        if (cloudSyncInFlight && cloudSyncInFlightPromise) {
+          await cloudSyncInFlightPromise;
         }
-      }
+        if (cloudSyncDirty || (typeof _gameBridge.getPendingSyncColors === "function" && _gameBridge.getPendingSyncColors().length > 0)) {
+          const elapsed = Date.now() - cloudSyncLastWriteMs;
+          if (cloudSyncLastWriteMs > 0 && elapsed < 2200) {
+            await new Promise((res) => setTimeout(res, 2250 - elapsed));
+          }
+          if (cloudSyncTimer) {
+            clearTimeout(cloudSyncTimer);
+            cloudSyncTimer = null;
+          }
+          await flushCloudProgressNow(true);
+        }
+      } catch (e) {}
     }
 
     function syncProgressToCloud() {
@@ -15521,6 +15740,11 @@
         });
       }
 
+      const refreshLeaderboardWithSync = async () => {
+        await ensureCloudSyncedBeforeLeaderboard();
+        await fetchGlobalLeaderboardData();
+      };
+
       const openLeaderboardPage = (forceTab = null) => {
         if (typeof _gameBridge.closeRarityLegendModalIfOpen === "function") {
           _gameBridge.closeRarityLegendModalIfOpen();
@@ -15532,7 +15756,7 @@
         if (typeof _gameBridge.showPhase === "function") {
           _gameBridge.showPhase("phaseLeaderboard");
         }
-        fetchGlobalLeaderboardData();
+        refreshLeaderboardWithSync();
       };
       _gameBridge.openLeaderboardPage = openLeaderboardPage;
 
@@ -15545,7 +15769,7 @@
       }
       const hudLbRefreshBtnEl = document.getElementById("hudLbRefreshBtn");
       if (hudLbRefreshBtnEl) {
-        hudLbRefreshBtnEl.addEventListener("click", () => fetchGlobalLeaderboardData());
+        hudLbRefreshBtnEl.addEventListener("click", () => refreshLeaderboardWithSync());
       }
       if (closeLeaderboardBtn && leaderboardModal) {
         closeLeaderboardBtn.addEventListener("click", () => {
@@ -15553,7 +15777,7 @@
         });
       }
       if (refreshLbBtn) {
-        refreshLbBtn.addEventListener("click", () => fetchGlobalLeaderboardData());
+        refreshLbBtn.addEventListener("click", () => refreshLeaderboardWithSync());
       }
       if (closePublicPlayerBtn && publicPlayerModal) {
         closePublicPlayerBtn.addEventListener("click", () => {
@@ -18867,7 +19091,10 @@
         }
         if (tutBackdrop) tutBackdrop.classList.remove("is-visible");
         if (tutSpotlight) tutSpotlight.classList.remove("is-visible", "is-gold", "is-interactive");
-        if (tutCard) tutCard.classList.remove("is-visible", "is-compact");
+        if (tutCard) {
+          tutCard.classList.remove("is-visible", "is-compact");
+          tutCard.style.top = "-200vh";
+        }
         if (tutMiniBanner) tutMiniBanner.classList.remove("is-visible");
         if (persistDone) markTutorialDone();
       }
@@ -19140,7 +19367,10 @@
           clearClickShields();
           if (tutBackdrop) tutBackdrop.classList.remove("is-visible");
           if (tutSpotlight) tutSpotlight.classList.remove("is-visible", "is-gold", "is-interactive");
-          if (tutCard) tutCard.classList.remove("is-visible");
+          if (tutCard) {
+            tutCard.classList.remove("is-visible");
+            tutCard.style.top = "-200vh";
+          }
           if (tutMiniBanner) {
             const en = isTutEn();
             if (tutMiniText) {
