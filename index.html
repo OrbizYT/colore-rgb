@@ -9106,16 +9106,28 @@
     }
 
     const PENDING_SYNC_COLORS_KEY = "rgb_pending_sync_colors_v1";
+    const PENDING_REMOVED_COLORS_KEY = "rgb_pending_removed_colors_v1";
     const FALLBACK_LOCAL_STATS_KEY = "rgb_calib_player_stats_v1";
     let pendingSyncColorsSet = new Set();
+    let pendingRemovedColorsSet = new Set();
 
     function loadPendingSyncColors() {
       try {
         const raw = window.localStorage.getItem(PENDING_SYNC_COLORS_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          pendingSyncColorsSet = new Set(parsed.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            pendingSyncColorsSet = new Set(parsed.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
+          }
+        }
+      } catch (e) {}
+      try {
+        const rawRem = window.localStorage.getItem(PENDING_REMOVED_COLORS_KEY);
+        if (rawRem) {
+          const parsedRem = JSON.parse(rawRem);
+          if (Array.isArray(parsedRem)) {
+            pendingRemovedColorsSet = new Set(parsedRem.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
+          }
         }
       } catch (e) {}
     }
@@ -9131,11 +9143,31 @@
       } catch (e) {}
     }
 
+    function persistPendingRemovedColors() {
+      try {
+        if (pendingRemovedColorsSet.size === 0) {
+          window.localStorage.removeItem(PENDING_REMOVED_COLORS_KEY);
+        } else {
+          window.localStorage.setItem(PENDING_REMOVED_COLORS_KEY, JSON.stringify(Array.from(pendingRemovedColorsSet)));
+        }
+      } catch (e) {}
+    }
+
     function markColorPendingSync(colorInt) {
       if (!Number.isInteger(colorInt) || colorInt < 0 || colorInt >= 16777216) return;
+      if (pendingRemovedColorsSet.delete(colorInt)) persistPendingRemovedColors();
       if (!pendingSyncColorsSet.has(colorInt)) {
         pendingSyncColorsSet.add(colorInt);
         persistPendingSyncColors();
+      }
+    }
+
+    function markColorPendingRemoval(colorInt) {
+      if (!Number.isInteger(colorInt) || colorInt < 0 || colorInt >= 16777216) return;
+      if (pendingSyncColorsSet.delete(colorInt)) persistPendingSyncColors();
+      if (!pendingRemovedColorsSet.has(colorInt)) {
+        pendingRemovedColorsSet.add(colorInt);
+        persistPendingRemovedColors();
       }
     }
 
@@ -9147,6 +9179,15 @@
         if (pendingSyncColorsSet.delete(c)) changed = true;
       }
       if (changed) persistPendingSyncColors();
+    };
+    _gameBridge.getPendingRemovedColors = () => Array.from(pendingRemovedColorsSet);
+    _gameBridge.clearSyncedRemovedColors = (removedList) => {
+      if (!Array.isArray(removedList) || removedList.length === 0) return;
+      let changed = false;
+      for (const c of removedList) {
+        if (pendingRemovedColorsSet.delete(c)) changed = true;
+      }
+      if (changed) persistPendingRemovedColors();
     };
 
     function writeUnlockedColorsLocalOnly() {
@@ -9160,14 +9201,14 @@
       if (Number.isInteger(receivedColorInt) && receivedColorInt >= 0 && receivedColorInt < 16777216) {
         const wasAlreadyUnlocked = unlockedSet.has(receivedColorInt);
         unlockedSet.add(receivedColorInt);
-        if (source !== "gift") markColorPendingSync(receivedColorInt);
+        markColorPendingSync(receivedColorInt);
         if (!wasAlreadyUnlocked) {
           enqueueNewlyUnlockedShowcase(receivedColorInt, source);
         }
       }
       if (Number.isInteger(givenColorInt) && givenColorInt >= 0 && givenColorInt < 16777216) {
         unlockedSet.delete(givenColorInt);
-        if (pendingSyncColorsSet.delete(givenColorInt)) persistPendingSyncColors();
+        markColorPendingRemoval(givenColorInt);
         pendingShowcaseQueue = pendingShowcaseQueue.filter((item) => item.colorInt !== givenColorInt);
         persistShowcaseQueue();
       }
@@ -9544,24 +9585,34 @@
       return bestCnt > 0 ? { name: bestFam.name, count: bestCnt, accent: bestFam.dotColor } : null;
     };
 
-    _gameBridge.mergeCloudDataIntoGame = (cloudData) => {
+    _gameBridge.mergeCloudDataIntoGame = (cloudData, opts = {}) => {
       if (!cloudData || typeof cloudData !== "object") return { hasLocalNewer: false };
       let changed = false;
       let hasLocalNewer = false;
+      const allowShrink = Boolean(opts && opts.allowShrink);
       const cloudColorsSet = new Set();
       if (Array.isArray(cloudData.unlockedColors)) {
-        const isCurrentCloudOwner = Boolean(
-          _gameBridge.currentFirebaseUser &&
-          cloudData.uid &&
-          _gameBridge.currentFirebaseUser.uid === cloudData.uid
-        );
         const nextUnlocked = new Set();
         for (const c of cloudData.unlockedColors) {
           if (Number.isInteger(c) && c >= 0 && c < 16777216) {
-            nextUnlocked.add(c);
             cloudColorsSet.add(c);
+            if (!pendingRemovedColorsSet.has(c)) {
+              nextUnlocked.add(c);
+            } else {
+              hasLocalNewer = true;
+            }
           }
         }
+        // Rimuovi dalla coda di rimozione i colori già assenti sul server
+        let removedChanged = false;
+        for (const rCol of Array.from(pendingRemovedColorsSet)) {
+          if (!cloudColorsSet.has(rCol)) {
+            pendingRemovedColorsSet.delete(rCol);
+            removedChanged = true;
+          }
+        }
+        if (removedChanged) persistPendingRemovedColors();
+
         // Rimuovi dalla coda pending solo i colori già confermati sul server
         let pendingChanged = false;
         for (const pCol of Array.from(pendingSyncColorsSet)) {
@@ -9575,11 +9626,11 @@
         }
         if (pendingChanged) persistPendingSyncColors();
 
-        // Se l'account non coincide o c'è un salvataggio locale in attesa, fai sempre unione (mai cancellare progressi locali!)
-        const isSyncDirty = typeof _gameBridge.isCloudSyncDirty === "function" && _gameBridge.isCloudSyncDirty();
-        if (!isCurrentCloudOwner || isSyncDirty) {
+        // Unione sicura: non cancellare MAI colori locali a causa di uno snapshot cloud più vecchio
+        // (l'unico shrink consentito arriva da scambio confermato con allowShrink: true o rimozioni esplicite).
+        if (!allowShrink) {
           for (const localColor of unlockedSet) {
-            if (!nextUnlocked.has(localColor)) {
+            if (!pendingRemovedColorsSet.has(localColor) && !nextUnlocked.has(localColor)) {
               nextUnlocked.add(localColor);
               hasLocalNewer = true;
             }
@@ -9715,8 +9766,9 @@
         saveOnlineMeta();
         updatePlayerStatsUI();
         if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+        refreshOpenCollectionViews();
       }
-      return { hasLocalNewer: hasLocalNewer || pendingSyncColorsSet.size > 0 };
+      return { changed, hasLocalNewer: hasLocalNewer || pendingSyncColorsSet.size > 0 || pendingRemovedColorsSet.size > 0 };
     };
 
     function renderNewlyUnlockedShowcaseCard() {
@@ -14335,12 +14387,44 @@
       const sentPendingColors = typeof _gameBridge.getPendingSyncColors === "function"
         ? _gameBridge.getPendingSyncColors().slice()
         : [];
+      const sentRemovedColors = typeof _gameBridge.getPendingRemovedColors === "function"
+        ? _gameBridge.getPendingRemovedColors().slice()
+        : [];
       const runFlush = (async () => {
         let basePayload = null;
+        let preWriteHasMoreChunks = false;
         const userRef = doc(firebaseDb, "users", currentCloudUser.uid);
         try {
+          // MERGE-BEFORE-WRITE: leggi sempre lo stato reale sul server prima di scrivere,
+          // così un dispositivo rimasto indietro (es. PC 380) NON potrà mai sovrascrivere colori più nuovi (es. telefono 385).
+          let serverDataBefore = null;
+          try {
+            const preSnap = await getDoc(userRef);
+            if (preSnap.exists()) {
+              serverDataBefore = preSnap.data() || {};
+              if (typeof _gameBridge.mergeCloudDataIntoGame === "function") {
+                _gameBridge.mergeCloudDataIntoGame(serverDataBefore);
+              }
+            }
+          } catch (preReadErr) {
+            console.warn("Lettura pre-sync non riuscita, procedo con snapshot locale:", preReadErr?.code || preReadErr?.message || preReadErr);
+          }
+
           const snap = _gameBridge.getGameStatsSnapshot();
-          const cleanUnlocked = sanitizeColorIntsList(snap.unlockedColors);
+          const removedSetNow = new Set(typeof _gameBridge.getPendingRemovedColors === "function" ? _gameBridge.getPendingRemovedColors() : sentRemovedColors);
+          const svColorsPre = serverDataBefore ? sanitizeColorIntsList(serverDataBefore.unlockedColors) : [];
+          const svColorsPreSet = new Set(svColorsPre);
+          const mergedSet = new Set();
+          svColorsPre.forEach((c) => { if (!removedSetNow.has(c)) mergedSet.add(c); });
+          sanitizeColorIntsList(snap.unlockedColors).forEach((c) => { if (!removedSetNow.has(c)) mergedSet.add(c); });
+          const fullMergedColors = Array.from(mergedSet);
+          const missingFromServer = fullMergedColors.filter((c) => !svColorsPreSet.has(c));
+          let colorsToWrite = fullMergedColors;
+          if (serverDataBefore && missingFromServer.length > CLOUD_MAX_COLORS_PER_WRITE) {
+            colorsToWrite = svColorsPre.filter((c) => !removedSetNow.has(c)).concat(missingFromServer.slice(0, CLOUD_MAX_COLORS_PER_WRITE));
+            preWriteHasMoreChunks = true;
+          }
+
           const cleanStats = sanitizeStatsForFirestore(snap);
           const cleanOnlineStats = sanitizeOnlineStatsForFirestore(snap.onlineStats);
           const publicName = String(customDisplayName || currentCloudUser.displayName || "Giocatore RGB").trim().slice(0, 60) || "Giocatore RGB";
@@ -14352,8 +14436,8 @@
             customPhotoDataUrl: customPhotoDataUrl || null,
             favoriteColor: Number.isInteger(favoriteColorInt) ? favoriteColorInt : null,
             allowFriendRequests: Boolean(allowFriendRequests),
-            unlockedColors: cleanUnlocked,
-            unlockedCount: cleanUnlocked.length,
+            unlockedColors: colorsToWrite,
+            unlockedCount: colorsToWrite.length,
             onlinePoints: Math.max(0, Math.floor(Number(snap.onlinePoints) || 0)),
             onlineStats: cleanOnlineStats,
             lastSeenAtMs: Date.now(),
@@ -14369,9 +14453,18 @@
           lastCloudSyncError = null;
           updateLeaderboardSyncAlertUI();
           if (typeof _gameBridge.clearSyncedPendingColors === "function") {
-            _gameBridge.clearSyncedPendingColors(sentPendingColors);
+            const writtenSet = new Set(colorsToWrite);
+            _gameBridge.clearSyncedPendingColors(sentPendingColors.filter((c) => writtenSet.has(c)));
+          }
+          if (typeof _gameBridge.clearSyncedRemovedColors === "function") {
+            const writtenSet = new Set(colorsToWrite);
+            _gameBridge.clearSyncedRemovedColors(sentRemovedColors.filter((c) => !writtenSet.has(c)));
           }
           upsertMyEntryInLeaderboardCache(basePayload);
+          if (preWriteHasMoreChunks) {
+            cloudSyncDirty = true;
+            scheduleCloudSyncFlush(CLOUD_SYNC_MIN_GAP_MS + 150);
+          }
         } catch (err) {
           const errCode = err?.code || "";
           console.warn("Sincronizzazione cloud non riuscita, riprovo:", errCode || err?.message || err);
@@ -14591,8 +14684,8 @@
         const hasPending = typeof _gameBridge.getPendingSyncColors === "function" && _gameBridge.getPendingSyncColors().length > 0;
         if (cloudSyncDirty || hasPending || countMismatch || Boolean(lastCloudSyncError)) {
           const elapsed = Date.now() - cloudSyncLastWriteMs;
-          if (cloudSyncLastWriteMs > 0 && elapsed < 2200) {
-            await new Promise((res) => setTimeout(res, 2250 - elapsed));
+          if (cloudSyncLastWriteMs > 0 && elapsed < 2600) {
+            await new Promise((res) => setTimeout(res, 2650 - elapsed));
           }
           if (cloudSyncTimer) {
             clearTimeout(cloudSyncTimer);
@@ -15587,6 +15680,8 @@
         getRedirectResult(firebaseAuth).catch(() => {});
 
         let unsubColorGifts = null;
+        let unsubUserProfile = null;
+        let lastFocusPullMs = 0;
         const processingGiftIds = new Set();
 
         function parseSingleGiftColor(raw) {
@@ -15729,6 +15824,57 @@
           } catch (e) {}
         }
 
+        function stopUserProfileListener() {
+          if (typeof unsubUserProfile === "function") {
+            try { unsubUserProfile(); } catch (e) {}
+            unsubUserProfile = null;
+          }
+        }
+
+        function startUserProfileListener(user) {
+          stopUserProfileListener();
+          if (!firebaseDb || !user || !onSnapshot) return;
+          try {
+            unsubUserProfile = onSnapshot(doc(firebaseDb, "users", user.uid), (snap) => {
+              if (!snap.exists() || snap.metadata?.hasPendingWrites) return;
+              const data = snap.data() || {};
+              let profileChanged = false;
+              if (Number.isInteger(data.favoriteColor) && data.favoriteColor >= 0 && data.favoriteColor < 16777216 && data.favoriteColor !== favoriteColorInt) {
+                favoriteColorInt = data.favoriteColor;
+                profileChanged = true;
+              }
+              if (typeof data.customDisplayName === "string" && data.customDisplayName.trim()) {
+                const nextName = data.customDisplayName.trim().slice(0, 24);
+                if (nextName !== customDisplayName) {
+                  customDisplayName = nextName;
+                  profileChanged = true;
+                }
+              }
+              if (typeof data.customPhotoDataUrl === "string" && data.customPhotoDataUrl.startsWith("data:image/") && data.customPhotoDataUrl !== customPhotoDataUrl) {
+                customPhotoDataUrl = data.customPhotoDataUrl;
+                profileChanged = true;
+              }
+              if (typeof data.allowFriendRequests === "boolean" && data.allowFriendRequests !== allowFriendRequests) {
+                allowFriendRequests = data.allowFriendRequests;
+                profileChanged = true;
+              }
+              let gameChanged = false;
+              if (typeof _gameBridge.mergeCloudDataIntoGame === "function") {
+                const mergeRes = _gameBridge.mergeCloudDataIntoGame(data);
+                gameChanged = Boolean(mergeRes && mergeRes.changed);
+                if (mergeRes && mergeRes.hasLocalNewer && !cloudSyncInFlight) {
+                  syncProgressToCloud();
+                }
+              }
+              if (profileChanged || gameChanged) {
+                if (profileChanged) saveLocalProfilePrefs();
+                upsertMyEntryInLeaderboardCache({ ...data, uid: user.uid });
+                updateProfileAccountUI();
+              }
+            }, () => {});
+          } catch (e) {}
+        }
+
         let presenceTimer = null;
         let lastPresencePingMs = 0;
 
@@ -15771,6 +15917,11 @@
         document.addEventListener("visibilitychange", () => {
           if (document.visibilityState === "visible" && currentCloudUser) {
             pingOnlinePresence(false);
+            const nowVis = Date.now();
+            if (nowVis - lastFocusPullMs > 4000) {
+              lastFocusPullMs = nowVis;
+              pullAndMergeCloudData(currentCloudUser);
+            }
           } else if (document.visibilityState === "hidden" && currentCloudUser && _gameBridge.isCloudSyncDirty()) {
             flushCloudProgressNow(false);
           }
@@ -15789,11 +15940,13 @@
           if (user) {
             if (typeof _gameBridge.startDuelsListeners === "function") _gameBridge.startDuelsListeners(user);
             await pullAndMergeCloudData(user);
+            startUserProfileListener(user);
             startPresenceHeartbeat();
             startColorGiftsListener(user);
             fetchGlobalLeaderboardData();
             if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
           } else {
+            stopUserProfileListener();
             stopPresenceHeartbeat();
             stopColorGiftsListener();
             if (typeof _gameBridge.stopDuelsListeners === "function") _gameBridge.stopDuelsListeners();
@@ -17551,7 +17704,7 @@
 
           const updatedMyDoc = await getDoc(doc(firebaseDb, "users", currentCloudUser.uid));
           if (updatedMyDoc.exists() && typeof _gameBridge.mergeCloudDataIntoGame === "function") {
-            _gameBridge.mergeCloudDataIntoGame(updatedMyDoc.data());
+            _gameBridge.mergeCloudDataIntoGame(updatedMyDoc.data(), { allowShrink: true });
           }
           await syncProgressToCloud();
 
