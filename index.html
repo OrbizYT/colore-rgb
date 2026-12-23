@@ -6657,6 +6657,11 @@
           </button>
         </div>
 
+        <div id="leaderboardSyncAlert" class="hidden shrink-0 px-3 py-2 rounded-xl border border-rose-400/45 bg-rose-500/15 font-mono-code text-[10px] text-rose-100 flex items-center justify-between gap-2">
+          <span id="leaderboardSyncAlertText" class="truncate">Impossibile aggiornare la classifica cloud.</span>
+          <button type="button" id="leaderboardSyncRetryBtn" class="px-2.5 py-1 rounded-full bg-rose-400/25 hover:bg-rose-400/35 border border-rose-300/45 text-[9.5px] font-black text-white shrink-0 cursor-pointer">Riprova</button>
+        </div>
+
         <!-- Podio 3D + Elenco scorrevole -->
         <div id="leaderboardScrollArea" class="flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll space-y-3 pb-2 px-0.5">
           <div id="leaderboardPodium" class="lb-podium-grid"></div>
@@ -13896,9 +13901,8 @@
 
     function sanitizeStatsForFirestore(rawSnap) {
       const rounds = Math.max(0, Math.floor(Number(rawSnap.rounds) || 0));
+      const maxTotal = rounds * 100;
       let totalScore = Math.max(0, Number(rawSnap.totalScore) || 0);
-      totalScore = Math.round(totalScore * 100) / 100;
-      const maxTotal = Math.round(rounds * 100 * 100) / 100;
       if (totalScore > maxTotal) totalScore = maxTotal;
       const avgAccuracy = rounds > 0 ? Math.min(100, Math.max(0, Number((totalScore / rounds).toFixed(2)))) : 0;
       const bestStreak = Math.min(rounds, Math.max(0, Math.floor(Number(rawSnap.bestStreak) || 0)));
@@ -13908,8 +13912,28 @@
         ? null
         : (rawBest === null || rawBest === undefined || !Number.isFinite(Number(rawBest))
           ? null
-          : Math.min(100, Math.max(0, Math.round(Number(rawBest) * 10) / 10)));
+          : Math.min(100, Math.max(0, Number(rawBest))));
       return { rounds, totalScore, avgAccuracy, bestScore, bestStreak, perfectCount };
+    }
+
+    let lastCloudSyncError = null;
+    function updateLeaderboardSyncAlertUI() {
+      const box = document.getElementById("leaderboardSyncAlert");
+      const txt = document.getElementById("leaderboardSyncAlertText");
+      if (!box || !txt) return;
+      if (!lastCloudSyncError || !currentCloudUser) {
+        box.classList.add("hidden");
+        return;
+      }
+      const isEnAlert = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
+      const codePart = lastCloudSyncError.code ? ` (${lastCloudSyncError.code})` : "";
+      const diffPart = (Number.isFinite(lastCloudSyncError.localCount) && Number.isFinite(lastCloudSyncError.serverCount))
+        ? ` ${lastCloudSyncError.serverCount}→${lastCloudSyncError.localCount}`
+        : "";
+      txt.textContent = isEnAlert
+        ? `Cloud sync blocked${diffPart}${codePart}. Tap Retry.`
+        : `Sync classifica bloccata${diffPart}${codePart}.`;
+      box.classList.remove("hidden");
     }
 
     function sanitizeOnlineStatsForFirestore(rawOnline) {
@@ -14025,6 +14049,8 @@
           await setDoc(userRef, basePayload, { merge: true });
           cloudSyncLastWriteMs = Date.now();
           cloudSyncRetryCount = 0;
+          lastCloudSyncError = null;
+          updateLeaderboardSyncAlertUI();
           if (typeof _gameBridge.clearSyncedPendingColors === "function") {
             _gameBridge.clearSyncedPendingColors(sentPendingColors);
           }
@@ -14032,14 +14058,16 @@
         } catch (err) {
           const errCode = err?.code || "";
           console.warn("Sincronizzazione cloud non riuscita, riprovo:", errCode || err?.message || err);
-          // Se Firestore rifiuta il payload per limiti di incremento (es. +25 colori / +10 round / +5 duelli / +250 punti),
-          // esegue un salvataggio a blocchi valido così il profilo in classifica si allinea sempre senza bloccarsi.
+          let trackedServerCount = null;
+          // Se Firestore rifiuta il payload per limiti di incremento (es. +25 colori / +10 round / +5 duelli / +250 punti)
+          // o per un campo secondario, esegue prima un salvataggio a blocchi e poi uno minimo solo colori.
           if (errCode === "permission-denied" && basePayload) {
             try {
               const serverSnap = await getDoc(userRef);
               if (serverSnap.exists()) {
                 const sv = serverSnap.data() || {};
                 const svColors = sanitizeColorIntsList(sv.unlockedColors);
+                trackedServerCount = svColors.length;
                 const svColorsSet = new Set(svColors);
                 const missingColors = basePayload.unlockedColors.filter((c) => !svColorsSet.has(c));
                 const svStats = (sv.stats && typeof sv.stats === "object") ? sv.stats : {};
@@ -14110,25 +14138,62 @@
                   chunkPayload.onlineStats = basePayload.onlineStats;
                 }
 
-                if (wroteChunkColors || chunkPayload.stats || chunkPayload.onlineStats) {
-                  await setDoc(userRef, chunkPayload, { merge: true });
+                const attemptFallbackWrite = async (payloadToSend) => {
+                  await setDoc(userRef, payloadToSend, { merge: true });
                   cloudSyncLastWriteMs = Date.now();
                   cloudSyncRetryCount = 0;
-                  if (wroteChunkColors && typeof _gameBridge.clearSyncedPendingColors === "function") {
-                    const syncedChunkSet = new Set(chunkPayload.unlockedColors);
+                  lastCloudSyncError = null;
+                  updateLeaderboardSyncAlertUI();
+                  if (Array.isArray(payloadToSend.unlockedColors) && typeof _gameBridge.clearSyncedPendingColors === "function") {
+                    const syncedChunkSet = new Set(payloadToSend.unlockedColors);
                     _gameBridge.clearSyncedPendingColors(sentPendingColors.filter((c) => syncedChunkSet.has(c)));
                   }
-                  upsertMyEntryInLeaderboardCache(chunkPayload);
+                  upsertMyEntryInLeaderboardCache(payloadToSend);
                   if (hasMoreChunks) {
                     cloudSyncDirty = true;
                     scheduleCloudSyncFlush(CLOUD_SYNC_MIN_GAP_MS + 150);
                   }
-                  return;
+                };
+
+                if (wroteChunkColors || chunkPayload.stats || chunkPayload.onlineStats) {
+                  try {
+                    await attemptFallbackWrite(chunkPayload);
+                    return;
+                  } catch (chunkWriteErr) {
+                    console.warn("Salvataggio a blocchi fallito, provo solo colori:", chunkWriteErr?.code || chunkWriteErr?.message || chunkWriteErr);
+                    if (wroteChunkColors) {
+                      const minimalColorsPayload = {
+                        unlockedColors: chunkPayload.unlockedColors,
+                        unlockedCount: chunkPayload.unlockedCount,
+                        updatedAt: serverTimestamp()
+                      };
+                      await attemptFallbackWrite(minimalColorsPayload);
+                      return;
+                    }
+                    throw chunkWriteErr;
+                  }
                 }
               }
             } catch (chunkErr) {
               console.warn("Fallback salvataggio a blocchi non riuscito:", chunkErr?.code || chunkErr?.message || chunkErr);
+              lastCloudSyncError = {
+                code: chunkErr?.code || errCode || "sync-error",
+                message: chunkErr?.message || err?.message || "",
+                serverCount: trackedServerCount,
+                localCount: basePayload ? basePayload.unlockedCount : null,
+                at: Date.now()
+              };
+              updateLeaderboardSyncAlertUI();
             }
+          } else {
+            lastCloudSyncError = {
+              code: errCode || "sync-error",
+              message: err?.message || "",
+              serverCount: trackedServerCount,
+              localCount: basePayload ? basePayload.unlockedCount : null,
+              at: Date.now()
+            };
+            updateLeaderboardSyncAlertUI();
           }
           cloudSyncDirty = true;
           cloudSyncRetryCount = Math.min(cloudSyncRetryCount + 1, 5);
@@ -14152,7 +14217,11 @@
         if (cloudSyncInFlight && cloudSyncInFlightPromise) {
           await cloudSyncInFlightPromise;
         }
-        if (cloudSyncDirty || (typeof _gameBridge.getPendingSyncColors === "function" && _gameBridge.getPendingSyncColors().length > 0)) {
+        const snap = typeof _gameBridge.getGameStatsSnapshot === "function" ? _gameBridge.getGameStatsSnapshot() : null;
+        const myLbEntry = cachedLeaderboardDocs.find((e) => e.uid === currentCloudUser.uid);
+        const countMismatch = Boolean(snap && myLbEntry && Number(snap.unlockedCount) !== Number(myLbEntry.unlockedCount));
+        const hasPending = typeof _gameBridge.getPendingSyncColors === "function" && _gameBridge.getPendingSyncColors().length > 0;
+        if (cloudSyncDirty || hasPending || countMismatch || Boolean(lastCloudSyncError)) {
           const elapsed = Date.now() - cloudSyncLastWriteMs;
           if (cloudSyncLastWriteMs > 0 && elapsed < 2200) {
             await new Promise((res) => setTimeout(res, 2250 - elapsed));
@@ -14319,6 +14388,7 @@
       const hudPlayersEl = document.getElementById("hudLbPlayersCount");
       const hudMyRankEl = document.getElementById("hudLbMyRankVal");
       if (!container) return;
+      updateLeaderboardSyncAlertUI();
 
       document.querySelectorAll(".lb-tab-btn").forEach((btn) => {
         const isAct = btn.dataset.lbTab === activeLeaderboardTab;
@@ -15778,6 +15848,10 @@
       }
       if (refreshLbBtn) {
         refreshLbBtn.addEventListener("click", () => refreshLeaderboardWithSync());
+      }
+      const lbSyncRetryBtn = document.getElementById("leaderboardSyncRetryBtn");
+      if (lbSyncRetryBtn) {
+        lbSyncRetryBtn.addEventListener("click", () => refreshLeaderboardWithSync());
       }
       if (closePublicPlayerBtn && publicPlayerModal) {
         closePublicPlayerBtn.addEventListener("click", () => {
