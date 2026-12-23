@@ -3639,7 +3639,29 @@
       padding-top: max(68px, calc(env(safe-area-inset-top) + 56px)) !important;
     }
     #phaseCollection.is-inside-family {
-      padding-top: max(14px, env(safe-area-inset-top)) !important;
+      padding-top: max(18px, calc(env(safe-area-inset-top) + 6px)) !important;
+    }
+    #colShadesHeaderBar {
+      min-height: 44px;
+    }
+    #collectionCenterMenuBtn {
+      position: relative;
+      z-index: 35;
+      min-height: 44px;
+      min-width: 96px;
+      padding: 10px 16px 10px 12px;
+      overflow: visible;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #collectionCenterMenuBtn::after {
+      content: "";
+      position: absolute;
+      inset: -10px -8px;
+      border-radius: 999px;
+      background: transparent;
+      pointer-events: auto;
     }
     #phaseMemorize,
     #phaseGuess,
@@ -5696,14 +5718,14 @@
       </div>
 
       <!-- Header minimale pulito (diventa barra back quando apri una famiglia) -->
-      <div class="relative z-10 shrink-0 pb-1.5 sm:pb-2 px-3.5 sm:px-6 max-w-5xl w-full mx-auto">
+      <div class="relative z-30 shrink-0 pb-1.5 sm:pb-2 px-3.5 sm:px-6 max-w-5xl w-full mx-auto">
         <!-- Spazio compatibilità: ora il carosello usa #unifiedTopHudPill -->
         <div id="colCarouselHeader" class="hidden" aria-hidden="true"></div>
 
         <!-- Barra back + Famiglia in alto (visibile solo dentro una famiglia) -->
-        <div id="colShadesHeaderBar" class="hidden items-center justify-between gap-2 pt-0.5">
-          <button type="button" id="collectionCenterMenuBtn" class="glass-pill px-3 py-1.5 rounded-full text-xs font-extrabold tracking-wide text-white hover:border-white/40 active:scale-95 transition cursor-pointer inline-flex items-center gap-1 shadow-[0_8px_24px_rgba(0,0,0,0.65)] shrink-0">
-            <svg id="collectionCenterBtnIcon" class="w-3.5 h-3.5 text-zinc-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <div id="colShadesHeaderBar" class="hidden items-center justify-between gap-2">
+          <button type="button" id="collectionCenterMenuBtn" class="glass-pill rounded-full text-[13px] font-extrabold tracking-wide text-white hover:border-white/40 active:scale-95 transition cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.65)] shrink-0">
+            <svg id="collectionCenterBtnIcon" class="w-4 h-4 text-zinc-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
             <span id="collectionCenterBtnLabel">Famiglie</span>
@@ -5789,6 +5811,25 @@
               Prossimo colore ›
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- Stato non autenticato Collezione -->
+      <div id="collectionAuthGate" class="hidden relative z-10 flex-1 min-h-0 flex flex-col justify-center max-w-xl w-full mx-auto px-3.5 sm:px-6 py-2">
+        <div class="flex flex-col items-center justify-center text-center p-8 duel-panel my-auto">
+          <div class="w-16 h-16 rounded-2xl bg-sky-500/20 border border-sky-300/45 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(56,189,248,0.38)]">
+            <svg class="w-8 h-8 text-sky-200" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="8" r="1.4" fill="currentColor" stroke="none" />
+              <circle cx="15.8" cy="11.2" r="1.4" fill="currentColor" stroke="none" />
+              <circle cx="14.2" cy="15.4" r="1.4" fill="currentColor" stroke="none" />
+              <circle cx="9.6" cy="15.4" r="1.4" fill="currentColor" stroke="none" />
+              <circle cx="8.2" cy="11.2" r="1.4" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <h2 id="collectionGateTitle" class="text-xl font-black text-white">Collezione Colori</h2>
+          <p id="collectionGateDesc" class="text-xs text-zinc-400 mt-1.5 max-w-xs leading-relaxed">Accedi con Google per sbloccare, consultare ed equipaggiare i tuoi colori RGB salvati nel cloud.</p>
+          <button type="button" id="collectionSignInBtn" class="mt-5 px-6 py-3 rounded-2xl bg-white text-zinc-950 font-black text-xs hover:bg-zinc-200 active:scale-95 transition cursor-pointer whitespace-nowrap">Accedi con Google</button>
         </div>
       </div>
 
@@ -7202,6 +7243,18 @@
       </div>
 
       <div class="relative z-10 flex-1 min-h-0 flex flex-col max-w-xl w-full mx-auto">
+        <!-- Stato non autenticato Missioni -->
+        <div id="missionsAuthGate" class="hidden flex-1 flex flex-col items-center justify-center text-center p-8 duel-panel my-auto">
+          <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-300/45 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(251,191,36,0.35)]">
+            <svg class="w-8 h-8 text-amber-200" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <h2 id="missionsGateTitle" class="text-xl font-black text-white">Missioni e Traguardi</h2>
+          <p id="missionsGateDesc" class="text-xs text-zinc-400 mt-1.5 max-w-xs leading-relaxed">Accedi con Google per completare missioni, salvare i progressi e aprire le tue Color Box.</p>
+          <button type="button" id="missionsSignInBtn" class="mt-5 px-6 py-3 rounded-2xl bg-white text-zinc-950 font-black text-xs hover:bg-zinc-200 active:scale-95 transition cursor-pointer whitespace-nowrap">Accedi con Google</button>
+        </div>
+
         <!-- VISTA 1: Hub con 4 slot luminosi RGB -->
         <div id="missionsHubView" class="flex-1 min-h-0 flex flex-col justify-center gap-2.5 py-1.5 overflow-y-auto overscroll-contain vault-scroll">
           <!-- Slot 1: Giornaliere -->
@@ -8624,6 +8677,10 @@
       "Modalità 1vs1 Online": "1v1 Online Mode",
       "Duello 1vs1 Online": "1v1 Online Duel",
       "Accedi con Google per sfidare i tuoi amici in duelli RGB da 60 secondi in tempo reale.": "Sign in with Google to challenge friends in real-time 60-second RGB duels.",
+      "Collezione Colori": "Color Collection",
+      "Accedi con Google per sbloccare, consultare ed equipaggiare i tuoi colori RGB salvati nel cloud.": "Sign in with Google to unlock, browse, and equip your cloud-saved RGB colors.",
+      "Missioni e Traguardi": "Missions & Milestones",
+      "Accedi con Google per completare missioni, salvare i progressi e aprire le tue Color Box.": "Sign in with Google to complete missions, save progress, and open your Color Boxes.",
       "5s per memorizzare · 60s per ricreare il colore · il più vicino vince": "5s to memorize · 60s to match the color · closest wins",
       "Inviti ricevuti": "Incoming invites",
       "In attesa di risposta": "Waiting for response",
@@ -10293,6 +10350,10 @@
     }
 
     function openFamilyShades(familyId) {
+      if (!_gameBridge.currentFirebaseUser) {
+        if (typeof _gameBridge.syncCollectionAuthGate === "function") _gameBridge.syncCollectionAuthGate();
+        return;
+      }
       activeFamilyId = familyId;
       const isMyAll = familyId === "my_all";
       const isEn = typeof _gameBridge.getUiLang === "function" && _gameBridge.getUiLang() === "en";
@@ -10978,7 +11039,13 @@
       }
       const shadesView = document.getElementById("collectionShadesView");
       const famView = document.getElementById("collectionFamiliesView");
-      const isInsideFamily = Boolean(phaseId === "phaseCollection" && shadesView && !shadesView.classList.contains("hidden") && famView && famView.classList.contains("hidden"));
+      if (phaseId === "phaseCollection" && typeof _gameBridge.syncCollectionAuthGate === "function") {
+        _gameBridge.syncCollectionAuthGate();
+      } else if (phaseId === "phaseMissions" && typeof _gameBridge.syncMissionsAuthGate === "function") {
+        _gameBridge.syncMissionsAuthGate();
+      }
+      const isSignedInCol = Boolean(_gameBridge.currentFirebaseUser);
+      const isInsideFamily = Boolean(isSignedInCol && phaseId === "phaseCollection" && shadesView && !shadesView.classList.contains("hidden") && famView && famView.classList.contains("hidden"));
       syncUnifiedTopHud(phaseId, isInsideFamily);
       syncSharedSectorDock(phaseId, isInsideFamily, false);
       if (phaseId === "phaseCollection") {
@@ -11025,7 +11092,7 @@
         labelEl.textContent = isInsideFamily ? (isEn ? "Families" : "Famiglie") : (isEn ? "Home" : "Menù");
       }
       if (iconEl) {
-        iconEl.setAttribute("class", "w-3.5 h-3.5 text-zinc-200");
+        iconEl.setAttribute("class", "w-4 h-4 text-zinc-200 shrink-0");
         iconEl.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />`;
       }
       if (btnEl) {
@@ -11810,7 +11877,46 @@
       return `<svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>`;
     }
 
+    function syncMissionsAuthGate() {
+      const signedIn = Boolean(_gameBridge.currentFirebaseUser);
+      const gate = document.getElementById("missionsAuthGate");
+      const hubView = document.getElementById("missionsHubView");
+      const catView = document.getElementById("missionsCategoryView");
+      if (!signedIn) {
+        activeMissionCategory = null;
+        if (gate) gate.classList.remove("hidden");
+        if (hubView) hubView.classList.add("hidden");
+        if (catView) { catView.classList.add("hidden"); catView.classList.remove("flex"); }
+        return false;
+      }
+      if (gate) gate.classList.add("hidden");
+      return true;
+    }
+    _gameBridge.syncMissionsAuthGate = syncMissionsAuthGate;
+
+    function syncCollectionAuthGate() {
+      const signedIn = Boolean(_gameBridge.currentFirebaseUser);
+      const gate = document.getElementById("collectionAuthGate");
+      const famView = document.getElementById("collectionFamiliesView");
+      const shadesView = document.getElementById("collectionShadesView");
+      if (!signedIn) {
+        if (gate) gate.classList.remove("hidden");
+        if (famView) famView.classList.add("hidden");
+        if (shadesView) {
+          shadesView.classList.add("hidden");
+          shadesView.classList.remove("flex", "fluid-subview-enter");
+        }
+        return false;
+      }
+      if (gate) gate.classList.add("hidden");
+      const shadesVisible = shadesView && !shadesView.classList.contains("hidden");
+      if (!shadesVisible && famView) famView.classList.remove("hidden");
+      return true;
+    }
+    _gameBridge.syncCollectionAuthGate = syncCollectionAuthGate;
+
     function openMissionCategory(cat) {
+      if (!syncMissionsAuthGate()) return;
       activeMissionCategory = (cat && MISSIONS_META[cat]) ? cat : null;
       renderDailyMissionsUI();
     }
@@ -11824,6 +11930,8 @@
       const catSub = document.getElementById("missionsCatSub");
 
       updateMissionsBadgesUI();
+
+      if (!syncMissionsAuthGate()) return;
 
       if (!activeMissionCategory) {
         if (catView) { catView.classList.add("hidden"); catView.classList.remove("flex"); }
@@ -12829,6 +12937,11 @@
         if (closedRarity) syncCollectionCenterButton();
         return;
       }
+      if (!_gameBridge.currentFirebaseUser) {
+        syncCollectionAuthGate();
+        showPhase("phaseCollection");
+        return;
+      }
       const famView = document.getElementById("collectionFamiliesView");
       const shadesView = document.getElementById("collectionShadesView");
       if (famView) famView.classList.remove("hidden");
@@ -12836,6 +12949,7 @@
         shadesView.classList.add("hidden");
         shadesView.classList.remove("flex", "fluid-subview-enter");
       }
+      syncCollectionAuthGate();
       const langNow = (typeof _gameBridge.getUiLang === "function") ? _gameBridge.getUiLang() : "it";
       const cacheKey = `${unlockedSet.size}|${langNow}`;
       if (lastFamiliesCacheKey !== cacheKey || !document.getElementById("familiesGrid")?.children.length) {
@@ -12850,6 +12964,20 @@
         openNewlyUnlockedShowcaseIfNeeded();
       });
     });
+    _gameBridge.renderDailyMissionsUI = renderDailyMissionsUI;
+    _gameBridge.onCollectionSignedIn = () => {
+      syncCollectionAuthGate();
+      renderFamiliesGrid();
+      const langNow = (typeof _gameBridge.getUiLang === "function") ? _gameBridge.getUiLang() : "it";
+      lastFamiliesCacheKey = `${unlockedSet.size}|${langNow}`;
+      syncCollectionCenterButton();
+      requestAnimationFrame(() => {
+        scrollFamilyCarouselTo(activeCarouselFamilyIndex, false);
+        updateCollectionCarouselTransforms();
+        loadShowcaseQueue();
+        openNewlyUnlockedShowcaseIfNeeded();
+      });
+    };
 
     const openAllMyColorsBtn = document.getElementById("openAllMyColorsBtn");
     if (openAllMyColorsBtn) {
@@ -15671,6 +15799,19 @@
             if (typeof _gameBridge.stopDuelsListeners === "function") _gameBridge.stopDuelsListeners();
             fetchGlobalLeaderboardData();
             if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+          }
+          if (typeof _gameBridge.syncCollectionAuthGate === "function") {
+            _gameBridge.syncCollectionAuthGate();
+            if (typeof _gameBridge.syncCollectionCenterButton === "function") _gameBridge.syncCollectionCenterButton();
+            if (user && document.getElementById("phaseCollection")?.classList.contains("active") && typeof _gameBridge.onCollectionSignedIn === "function") {
+              _gameBridge.onCollectionSignedIn();
+            }
+          }
+          if (typeof _gameBridge.syncMissionsAuthGate === "function") {
+            _gameBridge.syncMissionsAuthGate();
+            if (user && document.getElementById("phaseMissions")?.classList.contains("active") && typeof _gameBridge.renderDailyMissionsUI === "function") {
+              _gameBridge.renderDailyMissionsUI();
+            }
           }
           if (typeof _gameBridge.onTutorialAuthChanged === "function") _gameBridge.onTutorialAuthChanged(currentCloudUser);
         });
@@ -18931,6 +19072,10 @@
       }
       const onlineSignInBtnEl = document.getElementById("onlineSignInBtn");
       if (onlineSignInBtnEl) onlineSignInBtnEl.addEventListener("click", () => document.getElementById("googleSignInBtn")?.click());
+      const collectionSignInBtnEl = document.getElementById("collectionSignInBtn");
+      if (collectionSignInBtnEl) collectionSignInBtnEl.addEventListener("click", () => document.getElementById("googleSignInBtn")?.click());
+      const missionsSignInBtnEl = document.getElementById("missionsSignInBtn");
+      if (missionsSignInBtnEl) missionsSignInBtnEl.addEventListener("click", () => document.getElementById("googleSignInBtn")?.click());
       const onlineOpenFriendsBtnEl = document.getElementById("onlineOpenFriendsDrawerBtn");
       if (onlineOpenFriendsBtnEl) {
         onlineOpenFriendsBtnEl.addEventListener("click", () => {
