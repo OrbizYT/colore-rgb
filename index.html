@@ -4949,10 +4949,10 @@
       position: fixed;
       inset: 0;
       z-index: 95;
-      background: rgba(2, 2, 8, 0.88);
+      background: rgba(2, 2, 10, 0.62);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.24s ease;
     }
     #tutorialBackdrop.is-visible {
       opacity: 1;
@@ -8005,7 +8005,7 @@
           <rect id="tutorialMaskHole" x="0" y="0" width="0" height="0" rx="22" ry="22" fill="#000000" />
         </mask>
       </defs>
-      <rect x="0" y="0" width="100%" height="100%" fill="rgba(2, 2, 8, 0.86)" mask="url(#tutorialCutoutMask)" />
+      <rect x="0" y="0" width="100%" height="100%" fill="rgba(2, 2, 10, 0.62)" mask="url(#tutorialCutoutMask)" />
     </svg>
     <div id="tutorialBackdrop" aria-hidden="true"></div>
     <div id="tutorialSpotlight" aria-hidden="true"></div>
@@ -10347,9 +10347,18 @@
       const activeBucket = getActiveBucket();
       if (activeBucket.length > 0) selectLobbyColor(activeBucket[0], 0);
       requestAnimationFrame(() => { updateFilterTabsUI(); renderVirtualShades(); });
+      if (typeof _gameBridge.onTutorialFamilyOpened === "function") {
+        _gameBridge.onTutorialFamilyOpened(familyId);
+      }
     }
     _gameBridge.openFamilyShades = openFamilyShades;
     _gameBridge.syncCollectionCenterButton = syncCollectionCenterButton;
+    _gameBridge.scrollFamilyCarouselTo = scrollFamilyCarouselTo;
+    _gameBridge.getFamilyCarouselIndex = (famId) => {
+      const list = getCarouselCardsList();
+      const idx = list.findIndex((f) => f && f.id === famId);
+      return idx >= 0 ? idx : 0;
+    };
     _gameBridge.getTutorialFallbackFamilyId = () => {
       for (const fam of COLOR_FAMILIES) {
         const bucket = familyBuckets[fam.id];
@@ -19085,6 +19094,9 @@
       let tutorialUnlockedInfo = null;
       let tutorialLbHighlightTarget = "#leaderboardPodium";
       let tutorialCardWasHidden = true;
+      let tutorialCurrentSpotRect = null;
+      let tutorialActiveTargetFamId = "my_all";
+      let tutorialCarouselTimer = null;
 
       _gameBridge.isTutorialActive = () => Boolean(tutorialActive);
 
@@ -19098,13 +19110,28 @@
       };
 
       const FULL_TOUR_STEPS = [
-        "tour_collection",
-        "tour_missions",
-        "tour_online",
-        "tour_shop_open",
-        "tour_shop",
-        "tour_leaderboard",
-        "tour_settings"
+        "dock_intro",
+        "dock_go_collection",
+        "col_open_family",
+        "col_filters",
+        "col_grid_preview",
+        "col_equip_card",
+        "col_back_to_families",
+        "dock_go_missions",
+        "missions_hub",
+        "dock_go_online",
+        "online_friends",
+        "online_play_btn",
+        "online_open_shop",
+        "shop_bundle",
+        "shop_boxes",
+        "dock_go_leaderboard",
+        "lb_tabs",
+        "lb_podium_scroll",
+        "dock_go_home",
+        "home_hud_bar",
+        "home_account",
+        "home_settings"
       ];
 
       const getViewportMetrics = () => {
@@ -19138,6 +19165,7 @@
         tutorialSpotToken++;
         if (tutorialSpotRaf) { cancelAnimationFrame(tutorialSpotRaf); tutorialSpotRaf = null; }
         if (tutorialResultTimer) { clearTimeout(tutorialResultTimer); tutorialResultTimer = null; }
+        if (tutorialCarouselTimer) { clearTimeout(tutorialCarouselTimer); tutorialCarouselTimer = null; }
         stopLbAutoScroll();
       }
 
@@ -19240,11 +19268,15 @@
           if (tutProgressFill) tutProgressFill.style.width = "100%";
           return;
         }
-        tutDots.innerHTML = Array.from({ length: total }, (_, i) => {
-          const active = i === index;
-          const done = i < index;
-          return `<span class="h-1.5 rounded-full transition-all ${active ? "w-3.5 bg-fuchsia-300 shadow-[0_0_8px_rgba(240,171,252,0.9)]" : (done ? "w-1.5 bg-purple-400/75" : "w-1.5 bg-white/20")}"></span>`;
-        }).join("");
+        if (total > 8) {
+          tutDots.innerHTML = "";
+        } else {
+          tutDots.innerHTML = Array.from({ length: total }, (_, i) => {
+            const active = i === index;
+            const done = i < index;
+            return `<span class="h-1.5 rounded-full transition-all ${active ? "w-3.5 bg-fuchsia-300 shadow-[0_0_8px_rgba(240,171,252,0.9)]" : (done ? "w-1.5 bg-purple-400/75" : "w-1.5 bg-white/20")}"></span>`;
+          }).join("");
+        }
         if (tutProgressFill) {
           tutProgressFill.style.width = `${Math.max(8, Math.round(((index + 1) / total) * 100))}%`;
         }
@@ -19406,20 +19438,50 @@
         }
       }
 
-      function positionSpotlight(targetSpec, cfg) {
-        if (!tutSpotlight || !tutBackdrop) return null;
+      function applySpotVisuals(spotRect, radius, gold, allowTargetTap) {
+        if (!spotRect) return;
+        tutBackdrop.classList.remove("is-visible");
+        setMaskHole(spotRect, radius);
+        tutSpotlight.style.top = `${Math.round(spotRect.top)}px`;
+        tutSpotlight.style.left = `${Math.round(spotRect.left)}px`;
+        tutSpotlight.style.width = `${Math.round(spotRect.width)}px`;
+        tutSpotlight.style.height = `${Math.round(spotRect.height)}px`;
+        tutSpotlight.style.borderRadius = `${Math.round(radius)}px`;
+        tutSpotlight.classList.toggle("is-gold", Boolean(gold));
+        tutSpotlight.classList.toggle("is-interactive", Boolean(allowTargetTap && !gold));
+        tutSpotlight.classList.add("is-visible");
+        updateClickShields(spotRect, allowTargetTap);
+      }
+
+      function computeTargetSpotRect(targetSpec, cfg) {
         const { vw, vh } = getViewportMetrics();
         const pad = cfg && typeof cfg.pad === "number" ? cfg.pad : 8;
+        const rawRect = resolveUnionRect(targetSpec);
+        if (!rawRect) return null;
+
+        const maxTop = Math.max(6, Math.round(rawRect.top - pad));
+        const maxLeft = Math.max(6, Math.round(rawRect.left - pad));
+        const maxWidth = Math.min(vw - maxLeft - 6, Math.round(rawRect.width + pad * 2));
+        let maxHeight = Math.min(vh - maxTop - 8, Math.round(rawRect.height + pad * 2));
+
+        if (cfg && typeof cfg.reserveBottomPx === "number" && cfg.reserveBottomPx > 0) {
+          const maxBottomAllowed = Math.max(maxTop + 110, vh - cfg.reserveBottomPx);
+          maxHeight = Math.min(maxHeight, maxBottomAllowed - maxTop);
+        }
+        return { top: maxTop, left: maxLeft, width: maxWidth, height: maxHeight };
+      }
+
+      function positionSpotlight(targetSpec, cfg) {
+        if (!tutSpotlight || !tutBackdrop) return null;
         const radius = cfg && typeof cfg.radius === "number" ? cfg.radius : 20;
         const gold = Boolean(cfg && cfg.gold);
         const allowTargetTap = Boolean(cfg && cfg.allowTargetTap);
-        const rawRect = resolveUnionRect(targetSpec);
+        const spotRect = computeTargetSpotRect(targetSpec, cfg);
 
-        tutSpotlight.classList.toggle("is-gold", gold);
-        tutSpotlight.classList.toggle("is-interactive", allowTargetTap && !gold);
         if (tutCard) tutCard.classList.toggle("is-gold-card", gold);
 
-        if (!rawRect) {
+        if (!spotRect) {
+          tutorialCurrentSpotRect = null;
           setMaskHole(null, radius);
           tutSpotlight.classList.remove("is-visible", "is-interactive");
           tutBackdrop.classList.add("is-visible");
@@ -19428,45 +19490,79 @@
           return null;
         }
 
-        const maxTop = Math.max(6, Math.round(rawRect.top - pad));
-        const maxLeft = Math.max(6, Math.round(rawRect.left - pad));
-        const maxWidth = Math.min(vw - maxLeft - 6, Math.round(rawRect.width + pad * 2));
-        let maxHeight = Math.min(vh - maxTop - 8, Math.round(rawRect.height + pad * 2));
-
-        // Per aree molto alte (lista missioni, collezione, negozio), riserva sempre spazio pulito alla card sotto
-        if (cfg && typeof cfg.reserveBottomPx === "number" && cfg.reserveBottomPx > 0) {
-          const maxBottomAllowed = Math.max(maxTop + 120, vh - cfg.reserveBottomPx);
-          maxHeight = Math.min(maxHeight, maxBottomAllowed - maxTop);
-        }
-
-        const spotRect = { top: maxTop, left: maxLeft, width: maxWidth, height: maxHeight };
-
-        tutBackdrop.classList.remove("is-visible");
-        setMaskHole(spotRect, radius);
-        tutSpotlight.style.top = `${maxTop}px`;
-        tutSpotlight.style.left = `${maxLeft}px`;
-        tutSpotlight.style.width = `${maxWidth}px`;
-        tutSpotlight.style.height = `${maxHeight}px`;
-        tutSpotlight.style.borderRadius = `${radius}px`;
-        tutSpotlight.classList.add("is-visible");
-
-        updateClickShields(spotRect, allowTargetTap);
+        tutorialCurrentSpotRect = { ...spotRect, radius };
+        applySpotVisuals(spotRect, radius, gold, allowTargetTap);
         positionTutorialCardSmart(spotRect, cfg);
         return spotRect;
       }
 
-      function scheduleSpotlight(targetSpec, cfg, maxWaitMs = 680) {
+      function scheduleSpotlight(targetSpec, cfg, maxWaitMs = 780) {
         if (tutorialSpotRaf) { cancelAnimationFrame(tutorialSpotRaf); tutorialSpotRaf = null; }
         const myToken = ++tutorialSpotToken;
+        const radius = cfg && typeof cfg.radius === "number" ? cfg.radius : 20;
+        const gold = Boolean(cfg && cfg.gold);
+        const allowTargetTap = Boolean(cfg && cfg.allowTargetTap);
+        const fromRect = tutorialCurrentSpotRect ? { ...tutorialCurrentSpotRect } : null;
         const startAt = performance.now();
+        let glideStartAt = null;
+        let glideDuration = 360;
 
-        const run = () => {
+        if (tutCard) tutCard.classList.toggle("is-gold-card", gold);
+
+        const run = (now) => {
           if (!tutorialActive || myToken !== tutorialSpotToken) return;
-          const rect = positionSpotlight(targetSpec, cfg);
-          const elapsed = performance.now() - startAt;
-          if ((!rect && targetSpec && elapsed < maxWaitMs) || elapsed < 260) {
+          const targetRect = computeTargetSpotRect(targetSpec, cfg);
+          const elapsed = now - startAt;
+
+          if (!targetRect) {
+            if (targetSpec && elapsed < maxWaitMs) {
+              tutorialSpotRaf = requestAnimationFrame(run);
+              return;
+            }
+            tutorialCurrentSpotRect = null;
+            setMaskHole(null, radius);
+            tutSpotlight.classList.remove("is-visible", "is-interactive");
+            tutBackdrop.classList.add("is-visible");
+            clearClickShields();
+            positionTutorialCardSmart(null, cfg);
+            tutorialSpotRaf = null;
+            return;
+          }
+
+          if (!fromRect || tutorialCardWasHidden) {
+            tutorialCurrentSpotRect = { ...targetRect, radius };
+            applySpotVisuals(targetRect, radius, gold, allowTargetTap);
+            positionTutorialCardSmart(targetRect, cfg);
+            if (elapsed < 280) {
+              tutorialSpotRaf = requestAnimationFrame(run);
+            } else {
+              tutorialSpotRaf = null;
+            }
+            return;
+          }
+
+          if (glideStartAt === null) {
+            glideStartAt = now;
+            positionTutorialCardSmart(targetRect, cfg);
+          }
+          const t = Math.min(1, (now - glideStartAt) / glideDuration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          const cur = {
+            top: fromRect.top + (targetRect.top - fromRect.top) * ease,
+            left: fromRect.left + (targetRect.left - fromRect.left) * ease,
+            width: fromRect.width + (targetRect.width - fromRect.width) * ease,
+            height: fromRect.height + (targetRect.height - fromRect.height) * ease
+          };
+          const curR = (fromRect.radius ?? radius) + (radius - (fromRect.radius ?? radius)) * ease;
+          tutorialCurrentSpotRect = { ...cur, radius: curR };
+          applySpotVisuals(cur, curR, gold, allowTargetTap);
+
+          if (t < 1 || elapsed < 380) {
             tutorialSpotRaf = requestAnimationFrame(run);
           } else {
+            tutorialCurrentSpotRect = { ...targetRect, radius };
+            applySpotVisuals(targetRect, radius, gold, allowTargetTap);
+            positionTutorialCardSmart(targetRect, cfg);
             tutorialSpotRaf = null;
           }
         };
@@ -19486,7 +19582,7 @@
           const start = performance.now();
           const easeInOut = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
           const tick = (now) => {
-            if (!tutorialActive || tutorialStep !== "tour_leaderboard") {
+            if (!tutorialActive || tutorialStep !== "lb_podium_scroll") {
               tutorialLbScrollRaf = null;
               return;
             }
@@ -19503,28 +19599,28 @@
         };
 
         tutorialLbScrollTimer = setTimeout(() => {
-          if (!tutorialActive || tutorialStep !== "tour_leaderboard") return;
-          const lbCfg = getCurrentStepConfig("tour_leaderboard");
+          if (!tutorialActive || tutorialStep !== "lb_podium_scroll") return;
+          const lbCfg = getCurrentStepConfig("lb_podium_scroll");
           const maxScroll = Math.max(0, Math.min(420, scrollEl.scrollHeight - scrollEl.clientHeight));
           if (maxScroll > 40) {
             tutorialLbHighlightTarget = "#leaderboardScrollArea";
-            scheduleSpotlight("#leaderboardScrollArea", { ...lbCfg, pad: 6, radius: 22, gold: true, reserveBottomPx: 218 });
+            scheduleSpotlight("#leaderboardScrollArea", { ...lbCfg, pad: 6, radius: 22, gold: true, reserveBottomPx: 214 });
             smoothScrollTo(maxScroll, 1050, () => {
               tutorialLbScrollTimer = setTimeout(() => {
-                if (!tutorialActive || tutorialStep !== "tour_leaderboard") return;
+                if (!tutorialActive || tutorialStep !== "lb_podium_scroll") return;
                 smoothScrollTo(0, 880, () => {
                   const podiumEl = document.getElementById("leaderboardPodium");
                   tutorialLbHighlightTarget = (podiumEl && podiumEl.children.length > 0) ? "#leaderboardPodium" : "#leaderboardScrollArea";
-                  scheduleSpotlight(tutorialLbHighlightTarget, { ...lbCfg, pad: 8, radius: 24, gold: true, reserveBottomPx: 210 });
+                  scheduleSpotlight(tutorialLbHighlightTarget, { ...lbCfg, pad: 8, radius: 24, gold: true, reserveBottomPx: 208 });
                 });
               }, 300);
             });
           } else {
             const podiumEl = document.getElementById("leaderboardPodium");
             tutorialLbHighlightTarget = (podiumEl && podiumEl.children.length > 0) ? "#leaderboardPodium" : "#leaderboardScrollArea";
-            scheduleSpotlight(tutorialLbHighlightTarget, { ...lbCfg, pad: 8, radius: 24, gold: true, reserveBottomPx: 210 });
+            scheduleSpotlight(tutorialLbHighlightTarget, { ...lbCfg, pad: 8, radius: 24, gold: true, reserveBottomPx: 208 });
           }
-        }, 420);
+        }, 380);
       }
 
       function finishTutorial(persistDone = true) {
@@ -19534,6 +19630,7 @@
         tutorialStep = "";
         tutorialWaitingAuth = false;
         tutorialCardWasHidden = true;
+        tutorialCurrentSpotRect = null;
         setTutStatus("");
         setMaskHole(null, 22);
         if (tutUnlockedChip) tutUnlockedChip.classList.add("hidden");
@@ -19557,8 +19654,44 @@
         if (persistDone) markTutorialDone();
       }
 
+      function resolveTutorialTargetFamily() {
+        let famId = tutorialUnlockedInfo?.familyId || null;
+        let famName = tutorialUnlockedInfo?.familyName || null;
+        if (!famId && typeof _gameBridge.getTutorialFallbackFamilyId === "function") {
+          const fb = _gameBridge.getTutorialFallbackFamilyId();
+          if (fb && fb.familyId) {
+            famId = fb.familyId;
+            if (fb.familyName) famName = fb.familyName;
+          }
+        }
+        if (!famId) famId = "my_all";
+        tutorialActiveTargetFamId = famId;
+        if (tutorialUnlockedInfo) {
+          if (!tutorialUnlockedInfo.familyId) tutorialUnlockedInfo.familyId = famId;
+          if (!tutorialUnlockedInfo.familyName && famName) tutorialUnlockedInfo.familyName = famName;
+        }
+        return { famId, famName };
+      }
+
+      function scrollOnlineToElement(selector, topOffset = 10) {
+        const scroller = document.querySelector("#phaseOnline > div");
+        const el = document.querySelector(selector);
+        if (!scroller || !el) return;
+        const scRect = scroller.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        const targetScroll = Math.max(0, scroller.scrollTop + (elRect.top - scRect.top) - topOffset);
+        scroller.scrollTo({ top: targetScroll, behavior: "smooth" });
+      }
+
       function getCurrentStepConfig(step) {
         const en = isTutEn();
+        const tourIdx = FULL_TOUR_STEPS.indexOf(step);
+        const stepBadge = (label) => (tourIdx >= 0 ? `${tourIdx + 1}/${FULL_TOUR_STEPS.length} · ${label}` : label);
+        const baseTour = {
+          dotIdx: tourIdx,
+          dotTotal: FULL_TOUR_STEPS.length
+        };
+
         switch (step) {
           case "home_intro":
             return {
@@ -19567,8 +19700,8 @@
               icon: "prism", anim: "anim-float",
               title: en ? "Your 3D Color Card" : "La tua Carta Colore 3D",
               desc: en
-                ? "Tap the card above to flip it! Pick any unlocked shade from your Collection to equip it and customize the entire app."
-                : "Tocca la carta qui sopra per girarla! Ogni colore che sblocchi può essere equipaggiato per personalizzare tutto il gioco.",
+                ? "Tap the card above to flip it! Every color you unlock in the game can be equipped here to theme the whole app."
+                : "Tocca la carta qui sopra per girarla! Ogni colore che sblocchi può essere equipaggiato qui per personalizzare tutto il gioco.",
               chips: en ? ["↻ Tap to flip", "≥90% = Unlock"] : ["↻ Tocca per girare", "≥90% = Sblocco"],
               preferSide: "below",
               anchorBottom: true,
@@ -19605,14 +19738,14 @@
               icon: "target", anim: "anim-zap",
               title: en ? "Tap Play to begin!" : "Tocca Gioca per iniziare!",
               desc: en
-                ? "You get 5s to memorize a target color, then rebuild it with the sliders. Hit at least 90% accuracy to unlock it and continue!"
-                : "Hai 5 secondi per memorizzare il colore, poi ricrealo con gli slider. Fai almeno il 90% per sbloccarlo e proseguire nel tour!",
+                ? "You get 5s to memorize a target color, then rebuild it with the sliders. Reach at least 90% to unlock it and start the full tour!"
+                : "Hai 5 secondi per memorizzare il colore, poi ricrealo con gli slider. Fai almeno il 90% per sbloccarlo e avviare il tour completo!",
               chips: en ? ["5s Memorize", "Sliders & −/+", "≥90% Unlock"] : ["5s Memorizza", "Slider e −/+", "≥90% Sblocco"],
               preferSide: "above",
               anchorBottom: false,
               allowTargetTap: true,
               mustTapTarget: true,
-              tapHintLabel: en ? "Tap the «Play» button below" : "Tocca il tasto «Gioca» qui sotto",
+              tapHintLabel: en ? "Tap «Play» below" : "Tocca «Gioca» qui sotto",
               target: "#startBtn",
               pad: 8, radius: 28,
               secondaryText: null,
@@ -19627,14 +19760,14 @@
                 ? `${tutorialUnlockedInfo?.accuracy ?? 0}% — need 90%+!`
                 : `${tutorialUnlockedInfo?.accuracy ?? 0}% — serve almeno 90%!`,
               desc: en
-                ? "Almost! Use the − / + buttons next to each slider for tiny tweaks, then hit Confirm. Tap New Round right below to retry!"
-                : "Manca pochissimo! Usa i pulsanti − / + accanto ad ogni slider per essere più preciso. Tocca qui sotto per riprovare subito!",
+                ? "Almost! Use the − / + buttons next to each slider for tiny tweaks, then hit Confirm. Tap Continue right below to retry!"
+                : "Manca pochissimo! Usa i pulsanti − / + accanto ad ogni slider per rifinire il colore. Tocca «Continua» qui sotto per riprovare!",
               chips: en ? ["Tip: use − / +", "Goal: ≥90%"] : ["Consiglio: usa − / +", "Obiettivo: ≥90%"],
               preferSide: "above",
               anchorBottom: false,
               allowTargetTap: true,
               mustTapTarget: true,
-              tapHintLabel: en ? "Tap «New Round» to retry" : "Tocca «Continua» per riprovare",
+              tapHintLabel: en ? "Tap «Continue» below" : "Tocca «Continua» qui sotto",
               target: "#nextRoundBtn",
               pad: 8, radius: 22,
               secondaryText: null,
@@ -19650,12 +19783,12 @@
                 : `Grande! ${tutorialUnlockedInfo?.accuracy ?? 90}% di precisione!`,
               desc: en
                 ? (currentCloudUser
-                  ? "You unlocked a real color! Next, we'll open its family inside your Collection and guide you through every feature."
-                  : "You unlocked your first color! Let's save your progress and unlock the rest of the game.")
+                  ? "You unlocked a real color! Now we'll go back to Home and walk through every single page using the bottom navigation bar."
+                  : "You unlocked your first color! Sign in next to save it in the cloud and take the full tour of every page.")
                 : (currentCloudUser
-                  ? "Hai sbloccato il tuo colore! Adesso apriamo subito la sua famiglia in Collezione e vediamo ogni funzione del gioco."
-                  : "Hai sbloccato il tuo primo colore! Ora passiamo al salvataggio cloud e al tour completo."),
-              chips: en ? ["Saved in Collection", "New shade ready"] : ["Salvato in Collezione", "Pronto da equipaggiare"],
+                  ? "Hai sbloccato il tuo colore! Adesso torniamo in Home e visitiamo ogni singola pagina usando la barra di navigazione in basso."
+                  : "Hai sbloccato il tuo primo colore! Ora passiamo all'accesso cloud per salvarlo e fare il tour completo di ogni pagina."),
+              chips: en ? ["Saved in Collection", "Ready to equip"] : ["Salvato in Collezione", "Pronto da equipaggiare"],
               preferSide: "below",
               anchorBottom: true,
               allowTargetTap: false,
@@ -19674,9 +19807,9 @@
               icon: "cloud", anim: "anim-float",
               title: en ? "Sign in with Google?" : "Vuoi accedere con Google?",
               desc: en
-                ? "Save your colors in the cloud forever and unlock the full tour (Collection, Missions, 1vs1 Duels, Shop & Leaderboard). Without login, the tutorial ends here."
-                : "Salva i colori nel cloud e continua il tour completo (Collezione, Missioni, Duelli 1vs1, Negozio e Classifica). Senza accesso, il tutorial termina qui.",
-              chips: en ? ["☁ Cloud Save", "🏆 Leaderboard", "⚡ 1vs1 Duels", "🛍 Shop"] : ["☁ Cloud", "🏆 Classifica", "⚡ 1vs1", "🛍 Negozio"],
+                ? "Save your colors in the cloud forever and unlock the full interactive tour (Collection, Missions, 1vs1 Duels, Shop & Leaderboard). Without login, the tutorial ends here."
+                : "Salva i colori nel cloud e continua il tour completo di ogni pagina (Collezione, Missioni, Duelli 1vs1, Negozio e Classifica). Senza accesso, il tutorial termina qui.",
+              chips: en ? ["☁ Cloud", "🏆 Leaderboard", "⚡ 1vs1", "🛍 Shop"] : ["☁ Cloud", "🏆 Classifica", "⚡ 1vs1", "🛍 Negozio"],
               preferSide: "center",
               anchorBottom: false,
               allowTargetTap: false,
@@ -19685,44 +19818,187 @@
               secondaryText: en ? "Finish without login" : "Finisci senza accesso",
               primaryText: en ? "Sign in with Google" : "Accedi con Google"
             };
-          case "tour_collection":
+
+          // ===== TOUR COMPLETO GUIDATO DALLA BARRA IN BASSO =====
+          case "dock_intro":
             return {
-              pill: en ? "Tour · 1/7 · Collection" : "Tour · 1/7 · Collezione",
-              dotIdx: 0, dotTotal: 7,
-              icon: "palette", anim: "anim-float",
-              title: en
-                ? (tutorialUnlockedInfo?.familyName || "Color Families")
-                : (tutorialUnlockedInfo?.familyName || "Famiglie di Colori"),
+              ...baseTour,
+              pill: stepBadge(en ? "Bottom Bar" : "Barra in Basso"),
+              icon: "spark", anim: "anim-float",
+              title: en ? "Your Navigation Bar" : "Ecco come ti muovi nel gioco",
               desc: en
-                ? "Right above is the exact family of the color you unlocked! Use Unlocked/Locked and Rarity filters, then tap any shade to preview or equip it."
-                : "Qui sopra abbiamo aperto proprio la famiglia del colore che hai sbloccato! Filtra per Sbloccati o Rarità e tocca una sfumatura per vederla o equipaggiarla.",
-              chips: en ? ["16.7M Shades", "7 Rarities", "Filters"] : ["16,7M Sfumature", "7 Rarità", "Filtri"],
+                ? "Use this bottom bar to jump between all 5 pages anytime: Leaderboard, Online 1vs1, Home, Collection and Missions!"
+                : "Da questa barra in basso entri subito in tutte le 5 sezioni del gioco: Classifica, Online 1vs1, Home, Collezione e Missioni!",
+              chips: en ? ["Leaderboard", "Online", "Home", "Collection", "Missions"] : ["Classifica", "Online", "Home", "Collezione", "Missioni"],
+              preferSide: "above",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: false,
+              mustTapTarget: false,
+              target: "#sharedSectorDock",
+              pad: 6, radius: 26,
+              secondaryText: null,
+              primaryText: en ? "Show me →" : "Iniziamo →"
+            };
+          case "dock_go_collection":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Collection" : "Collezione"),
+              icon: "palette", anim: "anim-zap",
+              title: en ? "Open your Collection!" : "Apri la Collezione!",
+              desc: en
+                ? "Every shade you unlock is stored inside Collection. Tap the glowing «Collection» icon in the bottom bar!"
+                : "Tutti i colori che sblocchi finiscono qui! Tocca direttamente l'icona «Collezione» illuminata nella barra in basso.",
+              preferSide: "above",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: true,
+              mustTapTarget: true,
+              tapHintLabel: en ? "Tap «Collection» below" : "Tocca «Collezione» nella barra",
+              target: "#openCollectionBtn",
+              pad: 6, radius: 22,
+              secondaryText: null,
+              primaryText: null
+            };
+          case "col_open_family": {
+            const famLabel = tutorialUnlockedInfo?.familyName || (en ? "your family" : "la tua famiglia");
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Families" : "Famiglie"),
+              icon: "palette", anim: "anim-float",
+              title: en ? `Open «${famLabel}»!` : `Apri «${famLabel}»!`,
+              desc: en
+                ? "Swipe left or right to browse all color families! We scrolled right to the family of the color you unlocked — tap this card to open it!"
+                : "Scorrendo a destra o sinistra trovi tutte le famiglie di colori! Siamo arrivati proprio alla famiglia del colore che hai sbloccato: tocca la carta per aprirla!",
               preferSide: "below",
               anchorBottom: true,
               compact: true,
-              reserveBottomPx: 235,
+              reserveBottomPx: 205,
+              allowTargetTap: true,
+              mustTapTarget: true,
+              showUnlockedChip: Boolean(tutorialUnlockedInfo?.unlocked && tutorialUnlockedInfo?.hex),
+              tapHintLabel: en ? `Tap the «${famLabel}» card above` : `Tocca la carta «${famLabel}» qui sopra`,
+              target: `#familiesGrid button[data-family-id="${tutorialActiveTargetFamId}"]`,
+              pad: 8, radius: 28,
+              secondaryText: null,
+              primaryText: null
+            };
+          }
+          case "col_filters":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Filters" : "Filtri"),
+              icon: "sliders", anim: "anim-float",
+              title: en ? "Status & Rarity Filters" : "Filtri Sbloccati & Rarità",
+              desc: en
+                ? "Switch between Unlocked and Locked shades, or open the Rarity dropdown to filter Common, Rare, Epic, Legendary, Mythic and Unique colors."
+                : "Alterna tra Sbloccati e Bloccati, oppure apri il menu Rarità per filtrare Comuni, Rari, Epici, Leggendari, Mitici e Unici.",
+              chips: en ? ["Unlocked / Locked", "7 Rarities"] : ["Sbloccati / Bloccati", "7 Rarità"],
+              preferSide: "below",
+              anchorBottom: false,
+              compact: true,
               allowTargetTap: false,
               mustTapTarget: false,
-              showUnlockedChip: Boolean(tutorialUnlockedInfo?.unlocked && tutorialUnlockedInfo?.hex),
-              target: ["#colShadesHeaderBar", "#shadesFilterTabsBar", "#shadesViewport"],
-              pad: 6, radius: 22,
+              target: ["#shadesFilterTabsBar", "#rarityDropdownBtn"],
+              pad: 7, radius: 18,
               secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
-          case "tour_missions":
+          case "col_grid_preview":
             return {
-              pill: en ? "Tour · 2/7 · Missions" : "Tour · 2/7 · Missioni",
-              dotIdx: 1, dotTotal: 7,
-              icon: "box", anim: "anim-trophy",
-              title: en ? "Missions & Color Boxes" : "Missioni & Color Box",
+              ...baseTour,
+              pill: stepBadge(en ? "Shades Grid" : "Sfumature"),
+              icon: "palette", anim: "anim-float",
+              title: en ? "All Shades in This Family" : "Griglia delle Sfumature",
               desc: en
-                ? "These 4 glowing hubs reward you with free Color Boxes! Tap any hub later to complete Daily, Online, Weekly and Milestone goals."
-                : "Qui trovi 4 categorie di sfide che regalano Color Box gratuite! Completando gli obiettivi apri casse Comuni, Rare, Epiche, Leggendarie e Ultra.",
-              chips: en ? ["Daily", "Online 1vs1", "Weekly", "Milestones"] : ["Giornaliere", "Online", "Settimanali", "Traguardi"],
+                ? "Every square is a unique real color out of 16.7 million! Tap any unlocked shade to preview it, and use the right rail to scroll fast."
+                : "Ogni quadrato è uno dei 16,7 milioni di colori unici! Tocca una sfumatura sbloccata per selezionarla o usa la barra laterale per scorrere velocemente.",
+              chips: en ? ["16.7M Colors", "Fast Scroll Rail"] : ["16,7M Colori", "Scorrimento Rapido"],
               preferSide: "below",
               anchorBottom: true,
               compact: true,
-              reserveBottomPx: 222,
+              reserveBottomPx: 205,
+              allowTargetTap: false,
+              mustTapTarget: false,
+              target: "#shadesViewport",
+              pad: 6, radius: 20,
+              secondaryText: null,
+              primaryText: en ? "Next →" : "Avanti →"
+            };
+          case "col_equip_card":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Equip" : "Dettagli & Tema"),
+              icon: "spark", anim: "anim-trophy",
+              title: en ? "3D Swatch & Equip" : "Carta 3D & Equipaggia",
+              desc: en
+                ? "Tap this 3D swatch card to open full RGB/HSL details, equip the shade as your favorite Home color, or offer it in trades with friends!"
+                : "Tocca questa carta 3D per aprire i dettagli RGB/HSL, equipaggiare il colore nella tua Home (cambia anche il tema!) o proporlo negli scambi.",
+              chips: en ? ["Equip on Home", "RGB & HSL", "Trade"] : ["Equipaggia", "RGB & HSL", "Scambi"],
+              preferSide: "above",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: false,
+              mustTapTarget: false,
+              target: "#familyLobbyPane",
+              pad: 6, radius: 20,
+              secondaryText: null,
+              primaryText: en ? "Next →" : "Avanti →"
+            };
+          case "col_back_to_families":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Go Back" : "Torna indietro"),
+              icon: "palette", anim: "anim-zap",
+              title: en ? "Return to Families" : "Torna alle Famiglie",
+              desc: en
+                ? "Tap «Families» right up top to exit this family and bring back the bottom navigation bar!"
+                : "Tocca «Famiglie» qui in alto per uscire da questa sezione e far riapparire la barra di navigazione in basso!",
+              preferSide: "below",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: true,
+              mustTapTarget: true,
+              tapHintLabel: en ? "Tap «Families» above" : "Tocca «Famiglie» qui sopra",
+              target: "#collectionCenterMenuBtn",
+              pad: 6, radius: 22,
+              secondaryText: null,
+              primaryText: null
+            };
+          case "dock_go_missions":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Missions" : "Missioni"),
+              icon: "box", anim: "anim-zap",
+              title: en ? "Open Missions!" : "Vai alle Missioni!",
+              desc: en
+                ? "Time to earn free Color Boxes! Tap «Missions» right in the bottom bar."
+                : "Ora vediamo dove vinci le Color Box gratis! Tocca «Missioni» nella barra in basso.",
+              preferSide: "above",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: true,
+              mustTapTarget: true,
+              tapHintLabel: en ? "Tap «Missions» below" : "Tocca «Missioni» nella barra",
+              target: "#dockMissionsBtn",
+              pad: 6, radius: 22,
+              secondaryText: null,
+              primaryText: null
+            };
+          case "missions_hub":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Missions" : "Missioni"),
+              icon: "box", anim: "anim-trophy",
+              title: en ? "4 Hubs, Free Color Boxes" : "4 Categorie di Sfide",
+              desc: en
+                ? "Daily, Online 1vs1, Weekly and Milestone challenges each award free Color Boxes — from Common all the way up to Legendary & Ultra!"
+                : "Giornaliere, Giornaliere Online, Settimanali e Traguardi: completa gli obiettivi per aprire gratis casse Comuni, Rare, Epiche, Leggendarie e Ultra!",
+              chips: en ? ["Daily", "Online", "Weekly", "Milestones"] : ["Giornaliere", "Online", "Settimanali", "Traguardi"],
+              preferSide: "below",
+              anchorBottom: true,
+              compact: true,
+              reserveBottomPx: 215,
               allowTargetTap: false,
               mustTapTarget: false,
               target: "#missionsHubView",
@@ -19730,24 +20006,44 @@
               secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
-          case "tour_online":
+          case "dock_go_online":
             return {
-              pill: en ? "Tour · 3/7 · Online 1vs1" : "Tour · 3/7 · Online 1vs1",
-              dotIdx: 2, dotTotal: 7,
+              ...baseTour,
+              pill: stepBadge(en ? "Online 1vs1" : "Online 1vs1"),
               icon: "bolt", anim: "anim-zap",
-              title: en ? "Challenge Friends 1vs1" : "Sfida gli Amici 1vs1",
+              title: en ? "Open Online 1vs1!" : "Apri la pagina Online!",
+              desc: en
+                ? "Ready for real-time duels? Tap «Online» in the bottom bar!"
+                : "Vuoi sfidare gli amici dal vivo? Tocca «Online» nella barra in basso!",
+              preferSide: "above",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: true,
+              mustTapTarget: true,
+              tapHintLabel: en ? "Tap «Online» below" : "Tocca «Online» nella barra",
+              target: "#dockOnlineBtn",
+              pad: 6, radius: 22,
+              secondaryText: null,
+              primaryText: null
+            };
+          case "online_friends":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Friends & Invites" : "Amici & Inviti"),
+              icon: "bolt", anim: "anim-float",
+              title: en ? "Challenge Friends 1vs1" : "Sfida gli Amici in tempo reale",
               desc: en
                 ? (currentCloudUser
-                  ? "Here you add friends and send real-time 60s duel invites! When a friend joins your lobby, the violet Play button unlocks with lightning."
-                  : "Sign in to add friends and battle in real-time 60-second duels!")
+                  ? "Check your Win/Loss/Draw record, see who's online, tap «Manage friends» to add rivals and send 60-second duel invites!"
+                  : "Sign in with Google to add friends and battle in real-time 60-second duels!")
                 : (currentCloudUser
-                  ? "Da qui gestisci gli amici e mandi inviti per sfide da 60 secondi! Quando un amico entra in lobby, il pulsante viola Gioca si accende con i fulmini."
-                  : "Accedi per aggiungere amici e sfidarli in duelli in tempo reale da 60 secondi!"),
-              chips: en ? ["60s Duel", "Win +10 ⚡", "Draw +5", "Loss 0"] : ["Duello 60s", "Vittoria +10 ⚡", "Pareggio +5", "Sconfitta 0"],
+                  ? "Qui controlli il bilancio V/S/P, vedi chi è online, tocchi «Gestisci amici» per aggiungerne di nuovi e invii sfide da 60 secondi!"
+                  : "Accedi con Google per aggiungere amici e sfidarli in duelli 1vs1 da 60 secondi!"),
+              chips: en ? ["W/L/D Record", "Add Friends", "60s Duels"] : ["Bilancio V/S/P", "Gestisci Amici", "Duelli 60s"],
               preferSide: "below",
               anchorBottom: true,
               compact: true,
-              reserveBottomPx: 222,
+              reserveBottomPx: 215,
               allowTargetTap: false,
               mustTapTarget: false,
               target: currentCloudUser ? ["#onlineStatsStrip", "#onlineFriendsPanel"] : "#onlineAuthGate",
@@ -19755,18 +20051,38 @@
               secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
-          case "tour_shop_open":
+          case "online_play_btn":
             return {
-              pill: en ? "Tour · 4/7 · Shop" : "Tour · 4/7 · Negozio",
-              dotIdx: 3, dotTotal: 7,
-              icon: "gem", anim: "anim-zap",
-              title: en ? "Open the Color Box Shop" : "Apri il Negozio!",
+              ...baseTour,
+              pill: stepBadge(en ? "Duel Start" : "Avvio Duello"),
+              icon: "bolt", anim: "anim-zap",
+              title: en ? "The Lightning Play Button" : "Il Pulsante Gioca Viola",
               desc: en
-                ? "Spend your Lightning Points earned in 1vs1 duels on exclusive Color Boxes and daily Bundles. Tap the glowing Shop banner above!"
-                : "I punti fulmine vinti nell'Online aprono Color Box e Bundle esclusivi! Tocca direttamente il banner Negozio illuminato qui sopra.",
-              chips: en ? ["⚡ Lightning Pts", "Exclusive Boxes"] : ["⚡ Punti Fulmine", "Box Esclusive"],
+                ? "When a friend joins your lobby, this violet button lights up with lightning! Win = +10 pts, Draw = +5, Loss = 0 — spend points in the Shop."
+                : "Quando un amico entra in lobby, questo pulsante viola si accende con i fulmini! Vittoria +10 punti, Pareggio +5, Sconfitta 0.",
+              chips: en ? ["Win +10 ⚡", "Draw +5", "Loss 0"] : ["Vittoria +10 ⚡", "Pareggio +5", "Sconfitta 0"],
+              preferSide: "above",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: false,
+              mustTapTarget: false,
+              target: "#onlinePlayLobbyBtn",
+              pad: 8, radius: 28,
+              secondaryText: null,
+              primaryText: en ? "Next →" : "Avanti →"
+            };
+          case "online_open_shop":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Shop" : "Negozio"),
+              icon: "gem", anim: "anim-zap",
+              title: en ? "Enter the Color Box Shop!" : "Entra nel Negozio!",
+              desc: en
+                ? "Use your Lightning Points right here to buy exclusive Color Boxes and daily Bundles. Tap the glowing Shop banner above!"
+                : "Spendi i punti fulmine vinti nell'Online per aprire Color Box e Bundle esclusivi! Tocca il banner «Negozio Color Box» qui sopra.",
               preferSide: "below",
               anchorBottom: false,
+              compact: true,
               allowTargetTap: true,
               mustTapTarget: true,
               tapHintLabel: en ? "Tap the Shop banner above" : "Tocca il banner «Negozio Color Box»",
@@ -19775,41 +20091,104 @@
               secondaryText: null,
               primaryText: null
             };
-          case "tour_shop":
+          case "shop_bundle":
             return {
-              pill: en ? "Tour · 5/7 · Shop" : "Tour · 5/7 · Negozio",
-              dotIdx: 4, dotTotal: 7,
-              icon: "gem", anim: "anim-float",
-              title: en ? "Daily Boxes & Bundles" : "Bundle & Box Giornaliere",
+              ...baseTour,
+              pill: stepBadge(en ? "Daily Bundle" : "Bundle Giornaliero"),
+              icon: "gem", anim: "anim-trophy",
+              title: en ? "Best-Value Daily Bundle" : "Il Bundle del Giorno",
               desc: en
-                ? "Look right above: grab the Daily Bundle for extra value, open single rarity boxes (up to 3/day), or save up for the Ultra box!"
-                : "Ecco il vero Negozio: approfitta del Bundle giornaliero, apri box singole per rarità (max 3 al giorno) o risparmia per la cassa Ultra!",
-              chips: en ? ["Daily Reset", "Max 3 / day", "Ultra Box"] : ["Reset 00:00", "Max 3 / giorno", "Cassa Ultra"],
+                ? "This featured offer packs multiple Color Boxes together at a discount and refreshes every single day at midnight!"
+                : "Questa offerta in evidenza riunisce più Color Box a prezzo scontato e si rinnova ogni giorno a mezzanotte!",
+              chips: en ? ["Multi-Box", "Daily Reset 00:00"] : ["Più Casse", "Reset 00:00"],
               preferSide: "below",
               anchorBottom: true,
               compact: true,
-              reserveBottomPx: 222,
+              reserveBottomPx: 215,
               allowTargetTap: false,
               mustTapTarget: false,
-              target: ["#shopBundleContainer", "#shopBoxesGrid"],
+              target: "#shopBundleContainer",
               pad: 6, radius: 22,
               secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
-          case "tour_leaderboard":
+          case "shop_boxes":
             return {
-              pill: en ? "Tour · 6/7 · Leaderboard" : "Tour · 6/7 · Classifica",
-              dotIdx: 5, dotTotal: 7,
-              icon: "trophy", anim: "anim-trophy",
-              title: en ? "Climb to #1!" : "Scala la Classifica al #1!",
+              ...baseTour,
+              pill: stepBadge(en ? "Daily Boxes" : "Box Giornaliere"),
+              icon: "box", anim: "anim-float",
+              title: en ? "Single Rarity Color Boxes" : "Box per Rarità & Cassa Ultra",
               desc: en
-                ? "Top players sit right on the podium! Compete on Unlocked Colors, Precision and Streak — tap any player card to inspect their profile and trade."
-                : "Guarda i campioni sul podio! Sfida tutti per Colori Sbloccati, Precisione e Streak — tocca qualsiasi giocatore per aprire il profilo e proporre scambi.",
-              chips: en ? ["Colors", "Precision", "Streak", "Tap = Profile"] : ["Colori", "Precisione", "Streak", "Tocca = Profilo"],
+                ? "Pick any rarity box (up to 3 per day each) or save up your Lightning Points for the Ultra box with the highest drop odds!"
+                : "Scegli una cassa singola per rarità (max 3 al giorno ciascuna) oppure risparmia i punti fulmine per la cassa Ultra!",
+              chips: en ? ["Max 3 / day", "Ultra Box"] : ["Max 3 / giorno", "Cassa Ultra"],
               preferSide: "below",
               anchorBottom: true,
               compact: true,
-              reserveBottomPx: 218,
+              reserveBottomPx: 215,
+              allowTargetTap: false,
+              mustTapTarget: false,
+              target: "#shopBoxesGrid",
+              pad: 6, radius: 22,
+              secondaryText: null,
+              primaryText: en ? "Next →" : "Avanti →"
+            };
+          case "dock_go_leaderboard":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Leaderboard" : "Classifica"),
+              icon: "trophy", anim: "anim-zap",
+              title: en ? "Open the Leaderboard!" : "Apri la Classifica!",
+              desc: en
+                ? "See who's leading the world! Tap the golden «Leaderboard» trophy in the bottom bar."
+                : "Scopri chi è in cima al mondo! Tocca la coppa «Classifica» nella barra in basso.",
+              preferSide: "above",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: true,
+              mustTapTarget: true,
+              tapHintLabel: en ? "Tap «Leaderboard» below" : "Tocca «Classifica» nella barra",
+              target: "#dockLeaderboardBtn",
+              pad: 6, radius: 22,
+              gold: true,
+              secondaryText: null,
+              primaryText: null
+            };
+          case "lb_tabs":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Categories" : "Categorie"),
+              icon: "trophy", anim: "anim-float",
+              title: en ? "3 Global Rankings" : "3 Classifiche Globali",
+              desc: en
+                ? "Switch tabs to compete on Total Unlocked Colors, Average Precision, or your Best ≥90% Streak!"
+                : "Cambia scheda per sfidare tutti su Colori Sbloccati, Precisione media oppure Streak consecutiva ≥90%!",
+              chips: en ? ["Colors", "Precision", "Streak"] : ["Colori", "Precisione", "Streak"],
+              preferSide: "below",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: false,
+              mustTapTarget: false,
+              target: ".lb-seg-track",
+              pad: 6, radius: 20,
+              gold: true,
+              secondaryText: null,
+              primaryText: en ? "See Podium →" : "Vedi Podio →"
+            };
+          case "lb_podium_scroll":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Podium #1" : "Podio #1"),
+              icon: "trophy", anim: "anim-trophy",
+              title: en ? "Climb to the #1 Spot!" : "Scala fino al #1!",
+              desc: en
+                ? "Here are the top champions! Tap any player card to inspect their favorite color, stats, add them as a friend or propose a trade."
+                : "Ecco i campioni in vetta! Tocca qualsiasi giocatore per vedere il suo colore preferito, le statistiche, aggiungerlo agli amici o proporre scambi.",
+              chips: en ? ["Tap = Profile", "Add Friend", "Trades"] : ["Tocca = Profilo", "Amici", "Scambi"],
+              preferSide: "below",
+              anchorBottom: true,
+              compact: true,
+              reserveBottomPx: 208,
               allowTargetTap: false,
               mustTapTarget: false,
               target: tutorialLbHighlightTarget,
@@ -19818,18 +20197,79 @@
               secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
-          case "tour_settings":
+          case "dock_go_home":
             return {
-              pill: en ? "Tour · 7/7 · Settings" : "Tour · 7/7 · Impostazioni",
-              dotIdx: 6, dotTotal: 7,
-              icon: "gear", anim: "anim-spin",
-              title: en ? "Settings & Replay" : "Impostazioni & Replay",
+              ...baseTour,
+              pill: stepBadge(en ? "Home" : "Home"),
+              icon: "prism", anim: "anim-zap",
+              title: en ? "Head back Home!" : "Torna in Home!",
               desc: en
-                ? "Customize language, audio and match the app theme to your favorite color! Need a refresher? Replay this full tour anytime inside Settings."
-                : "Cambia lingua, suoni e adatta tutto il tema al tuo colore preferito! E quando vuoi rivederlo, dentro troverai sempre «Rigioca tutorial».",
-              chips: en ? ["IT / EN", "Sound", "Theme", "↻ Replay Tour"] : ["IT / EN", "Audio", "Tema", "↻ Rigioca tutorial"],
+                ? "Last stop! Tap «Home» in the bottom bar so we can show you your status bar, profile and settings."
+                : "Ultima tappa! Tocca «Home» nella barra in basso per scoprire barra di stato, profilo e impostazioni.",
+              preferSide: "above",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: true,
+              mustTapTarget: true,
+              tapHintLabel: en ? "Tap «Home» below" : "Tocca «Home» nella barra",
+              target: "#dockHomeBtn",
+              pad: 6, radius: 22,
+              secondaryText: null,
+              primaryText: null
+            };
+          case "home_hud_bar":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Status Bar" : "Barra di Stato"),
+              icon: "spark", anim: "anim-float",
+              title: en ? "Your Live Stats Bar" : "Le tue Statistiche Live",
+              desc: en
+                ? "Always at the top: your average accuracy (Ø), active streak (🔥), and global rank (#). Tap any stat for quick details!"
+                : "Sempre in alto: la media precisione (Ø), la streak attiva (🔥) e la tua posizione mondiale (#). Tocca ogni voce per i dettagli!",
+              chips: en ? ["Ø Average", "🔥 Streak", "# Rank"] : ["Ø Media", "🔥 Streak", "# Posizione"],
+              preferSide: "below",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: false,
+              mustTapTarget: false,
+              target: "#unifiedTopHudPill",
+              pad: 6, radius: 26,
+              secondaryText: null,
+              primaryText: en ? "Next →" : "Avanti →"
+            };
+          case "home_account":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Profile" : "Account & Amici"),
+              icon: "cloud", anim: "anim-float",
+              title: en ? "Your Profile & Trades" : "Profilo, Amici & Scambi",
+              desc: en
+                ? "Tap here anytime to view your player card, manage friends, accept or send color trades and sync your cloud account."
+                : "Tocca qui per aprire il tuo profilo pubblico, gestire gli amici, accettare scambi di colori e controllare il salvataggio cloud.",
+              chips: en ? ["Profile", "Friends", "Trades"] : ["Profilo", "Amici", "Scambi"],
               preferSide: "auto",
               anchorBottom: true,
+              compact: true,
+              allowTargetTap: false,
+              mustTapTarget: false,
+              target: "#homeAccountBtn",
+              pad: 8, radius: 24,
+              secondaryText: null,
+              primaryText: en ? "Next →" : "Avanti →"
+            };
+          case "home_settings":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Settings" : "Impostazioni"),
+              icon: "gear", anim: "anim-spin",
+              title: en ? "Settings & Replay Tour" : "Impostazioni & Replay",
+              desc: en
+                ? "Change language (IT/EN), toggle sound, adapt the app theme to your favorite color, and replay this full tutorial anytime you want!"
+                : "Cambia lingua (IT/EN), audio, adatta tutto il tema al tuo colore preferito e trovi sempre «Rigioca tutorial» per rivedere questa guida!",
+              chips: en ? ["IT / EN", "Sound", "Theme", "↻ Replay"] : ["IT / EN", "Audio", "Tema", "↻ Rigioca"],
+              preferSide: "auto",
+              anchorBottom: true,
+              compact: true,
               allowTargetTap: false,
               mustTapTarget: false,
               target: "#homeSettingsBtn",
@@ -19854,6 +20294,7 @@
         if (step === "playing_match") {
           clearClickShields();
           setMaskHole(null, 22);
+          tutorialCurrentSpotRect = null;
           tutorialCardWasHidden = true;
           if (tutBackdrop) tutBackdrop.classList.remove("is-visible");
           if (tutSpotlight) tutSpotlight.classList.remove("is-visible", "is-gold", "is-interactive");
@@ -19864,11 +20305,9 @@
           if (tutCardArrow) tutCardArrow.className = "";
           if (tutMiniBanner) {
             const en = isTutEn();
-            if (tutMiniText) {
-              tutMiniText.textContent = en ? "Memorize the color! (5s)" : "Memorizza bene il colore!";
-            }
+            if (tutMiniText) tutMiniText.textContent = en ? "Memorize the target color!" : "Memorizza bene il colore!";
             if (tutMiniGoal) {
-              tutMiniGoal.textContent = "≥90%";
+              tutMiniGoal.textContent = "5s";
               tutMiniGoal.classList.remove("hidden");
             }
             tutMiniBanner.classList.add("is-visible");
@@ -19876,12 +20315,9 @@
           return;
         }
 
-        if (step === "tour_shop_open" && !currentCloudUser) {
-          enterTutorialStep("tour_leaderboard");
-          return;
-        }
-        if (step === "tour_shop" && !currentCloudUser) {
-          enterTutorialStep("tour_leaderboard");
+        // Protezione se non loggato: salta le schermate che richiedono il negozio cloud
+        if (!currentCloudUser && (step === "online_play_btn" || step === "online_open_shop" || step === "shop_bundle" || step === "shop_boxes")) {
+          enterTutorialStep("dock_go_leaderboard");
           return;
         }
 
@@ -19892,55 +20328,99 @@
           if (shopV && !shopV.classList.contains("hidden")) closeOnlineShopView();
         };
 
-        if (step === "home_intro" || step === "home_modes" || step === "home_play" || step === "tour_settings") {
+        // Preparazione vista per ogni step
+        if (step === "home_intro" || step === "home_modes" || step === "home_play" || step === "dock_intro" || step === "dock_go_collection" || step === "home_hud_bar" || step === "home_account" || step === "home_settings") {
           safeCloseShopIfOpen();
           if (typeof _gameBridge.dismissNewlyUnlockedShowcase === "function") _gameBridge.dismissNewlyUnlockedShowcase();
           const curPhase = document.querySelector(".phase.active")?.id;
           if (curPhase !== "phaseStart" && typeof _gameBridge.showPhase === "function") {
             _gameBridge.showPhase("phaseStart");
           }
-        } else if (step === "tour_collection") {
+        } else if (step === "col_open_family") {
           safeCloseShopIfOpen();
           if (typeof _gameBridge.dismissNewlyUnlockedShowcase === "function") _gameBridge.dismissNewlyUnlockedShowcase();
-          document.getElementById("openCollectionBtn")?.click();
-          let famId = tutorialUnlockedInfo?.familyId || null;
-          if (!famId && typeof _gameBridge.getTutorialFallbackFamilyId === "function") {
-            const fb = _gameBridge.getTutorialFallbackFamilyId();
-            if (fb && fb.familyId) {
-              famId = fb.familyId;
-              if (!tutorialUnlockedInfo) tutorialUnlockedInfo = {};
-              if (fb.familyName) tutorialUnlockedInfo.familyName = fb.familyName;
+          const { famId } = resolveTutorialTargetFamily();
+          const curPhase = document.querySelector(".phase.active")?.id;
+          if (curPhase !== "phaseCollection") {
+            document.getElementById("openCollectionBtn")?.click();
+          }
+          const famIdx = (typeof _gameBridge.getFamilyCarouselIndex === "function")
+            ? _gameBridge.getFamilyCarouselIndex(famId)
+            : 0;
+          // Anima il carosello partendo da sinistra fino alla famiglia del colore sbloccato!
+          if (typeof _gameBridge.scrollFamilyCarouselTo === "function") {
+            if (famIdx > 0) {
+              _gameBridge.scrollFamilyCarouselTo(0, false);
+              tutorialCarouselTimer = setTimeout(() => {
+                if (!tutorialActive || tutorialStep !== "col_open_family") return;
+                _gameBridge.scrollFamilyCarouselTo(famIdx, true);
+                tutorialCarouselTimer = setTimeout(() => {
+                  if (!tutorialActive || tutorialStep !== "col_open_family") return;
+                  const c2 = getCurrentStepConfig("col_open_family");
+                  if (c2) scheduleSpotlight(c2.target, c2);
+                }, 460);
+              }, 160);
+            } else {
+              _gameBridge.scrollFamilyCarouselTo(0, false);
             }
           }
-          if (!famId) famId = "my_all";
-          if (typeof _gameBridge.openFamilyShades === "function") {
-            _gameBridge.openFamilyShades(famId);
-            if (typeof _gameBridge.syncCollectionCenterButton === "function") {
-              _gameBridge.syncCollectionCenterButton();
+        } else if (step === "col_filters" || step === "col_grid_preview" || step === "col_equip_card" || step === "col_back_to_families") {
+          const shadesView = document.getElementById("collectionShadesView");
+          if (shadesView && shadesView.classList.contains("hidden")) {
+            const { famId } = resolveTutorialTargetFamily();
+            if (typeof _gameBridge.openFamilyShades === "function") {
+              _gameBridge.openFamilyShades(famId);
+              if (typeof _gameBridge.syncCollectionCenterButton === "function") _gameBridge.syncCollectionCenterButton();
             }
           }
-        } else if (step === "tour_missions") {
+        } else if (step === "missions_hub") {
           safeCloseShopIfOpen();
-          document.getElementById("dockMissionsBtn")?.click();
+          if (document.querySelector(".phase.active")?.id !== "phaseMissions") {
+            document.getElementById("dockMissionsBtn")?.click();
+          }
           const hubEl = document.getElementById("missionsHubView");
           if (hubEl) hubEl.scrollTop = 0;
-        } else if (step === "tour_online" || step === "tour_shop_open") {
+        } else if (step === "online_friends" || step === "online_play_btn" || step === "online_open_shop") {
           safeCloseShopIfOpen();
-          openOnlinePage();
-          const onlineScroller = document.querySelector("#phaseOnline > div");
-          if (onlineScroller) onlineScroller.scrollTop = 0;
-        } else if (step === "tour_shop") {
+          if (document.querySelector(".phase.active")?.id !== "phaseOnline") openOnlinePage();
+          if (step === "online_open_shop") {
+            const sc = document.querySelector("#phaseOnline > div");
+            if (sc) sc.scrollTo({ top: 0, behavior: "smooth" });
+          } else if (step === "online_friends") {
+            scrollOnlineToElement("#onlineStatsStrip", 8);
+          }
+        } else if (step === "shop_bundle") {
           const shopV = document.getElementById("onlineShopView");
           if (currentCloudUser && shopV && shopV.classList.contains("hidden")) {
             openOnlinePage();
             openOnlineShopView();
           }
-          const onlineScroller = document.querySelector("#phaseOnline > div");
-          if (onlineScroller) onlineScroller.scrollTop = 0;
-        } else if (step === "tour_leaderboard") {
+          const bundleEl = document.getElementById("shopBundleContainer");
+          if (!bundleEl || bundleEl.children.length === 0) {
+            enterTutorialStep("shop_boxes");
+            return;
+          }
+          scrollOnlineToElement("#shopBundleContainer", 8);
+        } else if (step === "shop_boxes") {
+          const shopV = document.getElementById("onlineShopView");
+          if (currentCloudUser && shopV && shopV.classList.contains("hidden")) {
+            openOnlinePage();
+            openOnlineShopView();
+          }
+          scrollOnlineToElement("#shopBoxesGrid", 10);
+        } else if (step === "lb_tabs") {
+          safeCloseShopIfOpen();
+          if (document.querySelector(".phase.active")?.id !== "phaseLeaderboard" && typeof _gameBridge.openLeaderboardPage === "function") {
+            _gameBridge.openLeaderboardPage();
+          }
+          const sc = document.getElementById("leaderboardScrollArea");
+          if (sc) sc.scrollTop = 0;
+        } else if (step === "lb_podium_scroll") {
           safeCloseShopIfOpen();
           tutorialLbHighlightTarget = "#leaderboardScrollArea";
-          if (typeof _gameBridge.openLeaderboardPage === "function") _gameBridge.openLeaderboardPage();
+          if (document.querySelector(".phase.active")?.id !== "phaseLeaderboard" && typeof _gameBridge.openLeaderboardPage === "function") {
+            _gameBridge.openLeaderboardPage();
+          }
           animateLeaderboardScrollShowcase();
         }
 
@@ -19988,13 +20468,18 @@
         renderTutDots(cfg.dotIdx, cfg.dotTotal);
         tutCard.classList.add("is-visible");
 
-        scheduleSpotlight(cfg.target, cfg);
+        // Attendi lo scorrimento del carosello quando apre col_open_family con indice > 0
+        if (step === "col_open_family" && tutorialCarouselTimer) {
+          scheduleSpotlight("#familiesGrid", { ...cfg, allowTargetTap: false, mustTapTarget: false, tapHintLabel: "" });
+        } else {
+          scheduleSpotlight(cfg.target, cfg);
+        }
       }
 
       async function handleTutorialGoogleLogin() {
         const en = isTutEn();
         if (currentCloudUser) {
-          enterTutorialStep("tour_collection");
+          enterTutorialStep("dock_intro");
           return;
         }
         if (!firebaseAuth) {
@@ -20049,35 +20534,46 @@
       function startTutorialFromBeginning() {
         closeAllAuxModalsForTutorial();
         tutorialUnlockedInfo = null;
+        tutorialActiveTargetFamId = "my_all";
         tutorialCardWasHidden = true;
+        tutorialCurrentSpotRect = null;
         enterTutorialStep("home_intro");
       }
 
-      // Interazione diretta sui pulsanti reali durante il tutorial
-      const tutRealStartBtn = document.getElementById("startBtn");
-      if (tutRealStartBtn) {
-        tutRealStartBtn.addEventListener("click", () => {
-          if (tutorialActive && tutorialStep === "home_play") {
-            enterTutorialStep("playing_match");
+      // ===== ASCOLTATORI INTERAZIONE REALE (BOTTONI, DOCK, FAMIGLIA, NEGOZIO) =====
+      const bindTutRealTap = (id, expectedStep, nextStep, extraFn) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("click", () => {
+          if (tutorialActive && tutorialStep === expectedStep) {
+            if (typeof extraFn === "function") extraFn();
+            setTimeout(() => {
+              if (tutorialActive && tutorialStep === expectedStep) enterTutorialStep(nextStep);
+            }, 60);
           }
         });
-      }
-      const tutRealNextRoundBtn = document.getElementById("nextRoundBtn");
-      if (tutRealNextRoundBtn) {
-        tutRealNextRoundBtn.addEventListener("click", () => {
-          if (tutorialActive && tutorialStep === "retry_match") {
-            enterTutorialStep("playing_match");
-          }
-        });
-      }
-      const tutRealOpenShopBtn = document.getElementById("onlineOpenShopBtn");
-      if (tutRealOpenShopBtn) {
-        tutRealOpenShopBtn.addEventListener("click", () => {
-          if (tutorialActive && tutorialStep === "tour_shop_open") {
-            enterTutorialStep("tour_shop");
-          }
-        });
-      }
+      };
+
+      bindTutRealTap("startBtn", "home_play", "playing_match");
+      bindTutRealTap("nextRoundBtn", "retry_match", "playing_match");
+      bindTutRealTap("openCollectionBtn", "dock_go_collection", "col_open_family");
+      bindTutRealTap("collectionCenterMenuBtn", "col_back_to_families", "dock_go_missions");
+      bindTutRealTap("dockMissionsBtn", "dock_go_missions", "missions_hub");
+      bindTutRealTap("dockOnlineBtn", "dock_go_online", "online_friends");
+      bindTutRealTap("onlineOpenShopBtn", "online_open_shop", "shop_bundle");
+      bindTutRealTap("dockLeaderboardBtn", "dock_go_leaderboard", "lb_tabs", () => {
+        const shopV = document.getElementById("onlineShopView");
+        if (shopV && !shopV.classList.contains("hidden")) closeOnlineShopView();
+      });
+      bindTutRealTap("dockHomeBtn", "dock_go_home", "home_hud_bar");
+
+      _gameBridge.onTutorialFamilyOpened = () => {
+        if (tutorialActive && tutorialStep === "col_open_family") {
+          setTimeout(() => {
+            if (tutorialActive && tutorialStep === "col_open_family") enterTutorialStep("col_filters");
+          }, 80);
+        }
+      };
 
       if (tutPrimaryBtn) {
         tutPrimaryBtn.addEventListener("click", () => {
@@ -20088,7 +20584,7 @@
             enterTutorialStep("home_play");
           } else if (tutorialStep === "post_match") {
             if (currentCloudUser) {
-              enterTutorialStep("tour_collection");
+              enterTutorialStep("dock_intro");
             } else {
               enterTutorialStep("login_gate");
             }
@@ -20173,7 +20669,7 @@
           if (tutorialAutoTimer) { clearTimeout(tutorialAutoTimer); tutorialAutoTimer = null; }
           if (user && shouldResumeRedirect) {
             try { window.sessionStorage.removeItem(TUTORIAL_RESUME_KEY); } catch (e) {}
-            setTimeout(() => enterTutorialStep("tour_collection"), 450);
+            setTimeout(() => enterTutorialStep("dock_intro"), 450);
             return;
           }
           tryAutoStartMobileTutorial();
@@ -20182,7 +20678,7 @@
         if (user && tutorialActive && (tutorialWaitingAuth || tutorialStep === "login_gate")) {
           tutorialWaitingAuth = false;
           try { window.sessionStorage.removeItem(TUTORIAL_RESUME_KEY); } catch (e) {}
-          enterTutorialStep("tour_collection");
+          enterTutorialStep("dock_intro");
         }
       };
 
