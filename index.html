@@ -4131,138 +4131,216 @@
     }
     .invite-roadmap-wrap {
       position: relative;
-      padding: 16px 6px 6px;
+      padding: 6px 0 2px;
+    }
+    .invite-roadmap-rail {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0 18px;
     }
     .invite-progress-track {
-      position: relative;
-      height: 12px;
+      position: absolute;
+      left: 16px;
+      right: 17px;
+      top: 21px;
+      transform: translateY(-50%);
+      height: 8px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.12);
       overflow: hidden;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+      z-index: 0;
+      pointer-events: none;
     }
     .invite-progress-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #facc15 0%, #38bdf8 34%, #818cf8 66%, #e879f9 100%);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.72), 0 0 10px rgba(250, 204, 21, 0.45);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.72), 0 0 8px rgba(250, 204, 21, 0.45);
       transition: width 0.55s var(--ease-fluid);
     }
     .invite-roadmap-nodes {
-      position: absolute;
-      inset: 16px 6px auto 6px;
-      height: 12px;
-      pointer-events: none;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
     @keyframes roadmapNextPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(125, 211, 252, 0.65); }
       50% { box-shadow: 0 0 0 5px rgba(125, 211, 252, 0); }
     }
+    @keyframes roadmapGoldPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.65); }
+      50% { box-shadow: 0 0 0 5px rgba(250, 204, 21, 0); }
+    }
+    @keyframes roadmapDetailIn {
+      from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
     .invite-roadmap-node {
-      position: absolute;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 16px;
-      height: 16px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 7.5px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.62);
-      background: #0d101b;
-      border: 1.5px solid rgba(255, 255, 255, 0.24);
-      transition: transform 0.3s var(--ease-spring), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
-    }
-    .invite-roadmap-node.is-end {
-      transform: translate(-100%, -50%);
-    }
-    .invite-roadmap-node.is-first {
+      position: relative;
       width: 24px;
       height: 24px;
-      font-size: 8.5px;
-      border-color: rgba(253, 224, 71, 0.65);
-      color: #fef08a;
-      background: linear-gradient(145deg, rgba(120, 72, 8, 0.92), rgba(20, 14, 8, 0.96));
+      padding: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, rgba(16, 26, 44, 0.96), rgba(9, 12, 22, 0.98));
+      border: 1.5px solid rgba(56, 189, 248, 0.34);
+      cursor: pointer;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.24s var(--ease-spring), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+    .invite-roadmap-node:hover {
+      transform: scale(1.1);
+      border-color: rgba(186, 230, 253, 0.85);
+    }
+    .invite-roadmap-node:active {
+      transform: scale(0.94);
+    }
+    .invite-roadmap-node.is-first {
+      width: 32px;
+      height: 32px;
+      border-color: rgba(253, 224, 71, 0.72);
+      background: linear-gradient(145deg, rgba(96, 58, 8, 0.95), rgba(20, 14, 8, 0.98));
     }
     .invite-roadmap-node.is-ultra {
-      width: 26px;
-      height: 26px;
-      font-size: 8.5px;
-      border-color: rgba(232, 121, 249, 0.72);
-      color: #f5d0fe;
-      background: linear-gradient(145deg, rgba(112, 26, 117, 0.9), rgba(14, 10, 26, 0.96));
+      width: 34px;
+      height: 34px;
+      border-color: rgba(232, 121, 249, 0.78);
+      background: linear-gradient(145deg, rgba(96, 24, 110, 0.95), rgba(14, 10, 26, 0.98));
     }
     .invite-roadmap-node.is-next {
-      border-color: rgba(125, 211, 252, 0.92);
-      color: #ffffff;
+      border-color: rgba(125, 211, 252, 0.95);
       animation: roadmapNextPulse 2s ease-in-out infinite;
     }
     .invite-roadmap-node.is-first.is-next {
       border-color: rgba(254, 240, 138, 0.98);
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
+      animation: roadmapGoldPulse 2s ease-in-out infinite;
     }
     .invite-roadmap-node.is-done {
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      border-color: #e0f2fe;
-      color: #09090d;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
-      transform: translate(-50%, -50%) scale(1.06);
+      border-color: #7dd3fc;
+      background: linear-gradient(145deg, rgba(14, 116, 178, 0.62), rgba(16, 24, 48, 0.96));
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
     }
     .invite-roadmap-node.is-first.is-done {
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      border-color: #fef9c3;
-      color: #1c1003;
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.82);
+      border-color: #fef08a;
+      background: linear-gradient(145deg, rgba(217, 119, 6, 0.68), rgba(40, 24, 6, 0.96));
+      box-shadow: 0 0 15px rgba(250, 204, 21, 0.78);
     }
     .invite-roadmap-node.is-ultra.is-done {
-      transform: translate(-100%, -50%) scale(1.08);
-      background: linear-gradient(135deg, #e879f9, #38bdf8, #fde047);
       border-color: #ffffff;
-      color: #09090d;
-      box-shadow: 0 0 18px rgba(232, 121, 249, 0.9), 0 0 10px rgba(250, 204, 21, 0.65);
+      background: linear-gradient(145deg, rgba(192, 38, 211, 0.65), rgba(14, 116, 178, 0.6), rgba(217, 119, 6, 0.45));
+      box-shadow: 0 0 18px rgba(232, 121, 249, 0.85), 0 0 10px rgba(250, 204, 21, 0.55);
     }
-    .invite-roadmap-node.is-end.is-next:not(.is-done) {
-      transform: translate(-100%, -50%);
+    .invite-roadmap-node.is-selected {
+      transform: scale(1.16);
+      z-index: 5;
+      border-color: #ffffff !important;
+      box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.3), 0 0 18px rgba(125, 211, 252, 0.75);
     }
-    .invite-roadmap-legend {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-top: 13px;
+    .invite-roadmap-node.is-first.is-selected {
+      box-shadow: 0 0 0 2.5px rgba(254, 240, 138, 0.45), 0 0 18px rgba(250, 204, 21, 0.82);
+    }
+    .invite-roadmap-node.is-ultra.is-selected {
+      box-shadow: 0 0 0 2.5px rgba(245, 208, 254, 0.5), 0 0 20px rgba(232, 121, 249, 0.9);
+    }
+    .invite-node-step {
+      position: absolute;
+      top: calc(100% + 9px);
+      left: 50%;
+      transform: translateX(-50%);
       font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 9px;
-      font-weight: 800;
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(161, 161, 170, 0.75);
+      pointer-events: none;
     }
-    .invite-roadmap-chip {
+    .invite-roadmap-node.is-done .invite-node-step,
+    .invite-roadmap-node.is-selected .invite-node-step {
+      color: #ffffff;
+    }
+    .invite-roadmap-node.is-first .invite-node-step {
+      top: calc(100% + 5px);
+      color: rgba(254, 240, 138, 0.88);
+    }
+    .invite-roadmap-node.is-ultra .invite-node-step {
+      top: calc(100% + 4px);
+      color: rgba(245, 208, 254, 0.9);
+    }
+    .invite-node-mult {
+      position: absolute;
+      bottom: -3px;
+      right: -4px;
+      padding: 0 3px;
+      min-width: 14px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      border: 1px solid #1c1003;
+      color: #1c1003;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 7px;
+      font-weight: 900;
+      line-height: 1;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 7px;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .invite-node-check {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 11px;
+      height: 11px;
       border-radius: 999px;
+      background: #34d399;
+      border: 1px solid #052e16;
+      color: #052e16;
+      font-size: 7px;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .invite-roadmap-detail {
+      border-radius: 16px;
+      padding: 10px 12px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.04);
-      white-space: nowrap;
+      animation: roadmapDetailIn 0.22s ease;
     }
-    .invite-roadmap-chip--gold {
-      border-color: rgba(253, 224, 71, 0.45);
-      background: rgba(250, 204, 21, 0.12);
-      color: #fef08a;
+    .invite-roadmap-detail--gold {
+      border-color: rgba(253, 224, 71, 0.55);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.18) 0%, rgba(16, 12, 10, 0.9) 100%);
     }
-    .invite-roadmap-chip--sky {
-      border-color: rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.1);
-      color: #bae6fd;
+    .invite-roadmap-detail--sky {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16) 0%, rgba(10, 14, 24, 0.92) 100%);
     }
-    .invite-roadmap-chip--ultra {
-      border-color: rgba(232, 121, 249, 0.48);
-      background: rgba(232, 121, 249, 0.12);
-      color: #f5d0fe;
+    .invite-roadmap-detail--ultra {
+      border-color: rgba(232, 121, 249, 0.55);
+      background: linear-gradient(135deg, rgba(232, 121, 249, 0.18) 0%, rgba(56, 189, 248, 0.12) 55%, rgba(12, 10, 24, 0.94) 100%);
+    }
+    .invite-roadmap-hint {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: rgba(161, 161, 170, 0.85);
+      text-align: center;
+      padding: 2px 0;
     }
     .invite-milestone-card {
       position: relative;
@@ -4479,7 +4557,8 @@
     }
     #phaseOnline.is-tab-friends .online-play-fixed-dock,
     #phaseOnline.is-tab-invite .online-play-fixed-dock,
-    #phaseOnline.is-shop-open .online-play-fixed-dock {
+    #phaseOnline.is-shop-open .online-play-fixed-dock,
+    #phaseOnline.is-tab-invite #onlineOpenShopBtn {
       display: none;
     }
     #phaseOnline .friends-hub-card {
@@ -8372,49 +8451,13 @@
                 <span id="inviteProgressCountPill" class="px-2.5 py-1 rounded-full font-mono-code text-[10.5px] font-black bg-white/10 border border-white/20 text-white tabular-nums shrink-0">0 / 10</span>
               </div>
               <div class="invite-roadmap-wrap">
-                <div class="invite-progress-track">
-                  <div id="inviteProgressBarFill" class="invite-progress-fill" style="width: 0%;"></div>
-                </div>
-                <div id="inviteRoadmapNodes" class="invite-roadmap-nodes" aria-hidden="true"></div>
-                <div class="invite-roadmap-legend">
-                  <span class="invite-roadmap-chip invite-roadmap-chip--gold">
-                    <span id="inviteRoadmapFirstArt" class="inline-flex items-center shrink-0" aria-hidden="true"></span>
-                    <span id="inviteRoadmapFirstLabel">1°: 2× Legg.</span>
-                  </span>
-                  <span id="inviteRoadmapMidLabel" class="invite-roadmap-chip invite-roadmap-chip--sky">2°–9°: +1 Rara</span>
-                  <span class="invite-roadmap-chip invite-roadmap-chip--ultra">
-                    <span id="inviteRoadmapUltraArt" class="inline-flex items-center shrink-0" aria-hidden="true"></span>
-                    <span id="inviteRoadmapUltraLabel">10°: Ultra</span>
-                  </span>
-                </div>
-              </div>
-              <div id="inviteMilestoneFirstCard" class="invite-milestone-card invite-milestone-card--gold">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span id="inviteMilestoneFirstArt" class="flex items-center -space-x-2 shrink-0" aria-hidden="true"></span>
-                  <div class="min-w-0">
-                    <div id="inviteMilestoneFirstTitle" class="text-xs font-black text-white leading-tight">1° Amico · 2× Box Leggendarie</div>
-                    <div id="inviteMilestoneFirstDesc" class="font-mono-code text-[9.5px] text-amber-100/85 leading-snug">Bonus speciale al posto della Box Rara</div>
+                <div class="invite-roadmap-rail">
+                  <div class="invite-progress-track">
+                    <div id="inviteProgressBarFill" class="invite-progress-fill" style="width: 0%;"></div>
                   </div>
+                  <div id="inviteRoadmapNodes" class="invite-roadmap-nodes" role="group" aria-label="Soglie premi inviti"></div>
                 </div>
-                <span id="inviteFirstStatusBadge" class="font-mono-code text-[9.5px] font-black px-2 py-0.5 rounded-full bg-amber-400/22 text-amber-100 border border-amber-300/50 tabular-nums shrink-0 whitespace-nowrap">0/1</span>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div class="invite-milestone-card invite-milestone-card--rare">
-                  <div class="flex items-center justify-between gap-1.5">
-                    <span id="inviteMilestoneRareArt" class="shrink-0" aria-hidden="true"></span>
-                    <span id="inviteRareCountBadge" class="font-mono-code text-[9.5px] font-black px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/40 tabular-nums">0×</span>
-                  </div>
-                  <div id="inviteMilestoneRareTitle" class="text-xs font-black text-white leading-tight">1× Box Rara</div>
-                  <div id="inviteMilestoneRareDesc" class="font-mono-code text-[9.5px] text-sky-200/85 leading-snug">Per ogni amico dal 2° in poi</div>
-                </div>
-                <div id="inviteMilestoneUltraCard" class="invite-milestone-card invite-milestone-card--ultra">
-                  <div class="flex items-center justify-between gap-1.5">
-                    <span id="inviteMilestoneUltraArt" class="shrink-0" aria-hidden="true"></span>
-                    <span id="inviteUltraStatusBadge" class="font-mono-code text-[9.5px] font-black px-2 py-0.5 rounded-full bg-fuchsia-400/20 text-fuchsia-100 border border-fuchsia-300/45 tabular-nums">0/10</span>
-                  </div>
-                  <div id="inviteMilestoneUltraTitle" class="text-xs font-black text-white leading-tight">1× Box Ultra</div>
-                  <div id="inviteMilestoneUltraDesc" class="font-mono-code text-[9.5px] text-fuchsia-100/85 leading-snug">Bonus speciale a 10 amici iscritti</div>
-                </div>
+                <div id="inviteRoadmapDetail" class="invite-roadmap-hint">Tocca una box sulla barra per vedere cosa ricevi</div>
               </div>
               <div class="invite-friend-bonus-card">
                 <div class="min-w-0 space-y-0.5">
@@ -15979,6 +16022,7 @@
     let referralRewardCheckInFlight = false;
     let activeReferralError = null;
     let activeOnlineTab = "duels";
+    let selectedInviteRoadmapStep = null;
 
     function isValidReferrerUid(uid) {
       return typeof uid === "string" && /^[A-Za-z0-9_-]{6,64}$/.test(uid.trim());
@@ -16369,6 +16413,75 @@
       }
     }
 
+    function renderInviteRoadmapDetail(total, isEn) {
+      const detailEl = document.getElementById("inviteRoadmapDetail");
+      if (!detailEl) return;
+      const step = selectedInviteRoadmapStep;
+      if (!step || step < 1 || step > REFERRAL_ULTRA_TARGET) {
+        detailEl.className = "invite-roadmap-hint";
+        detailEl.textContent = isEn
+          ? "Tap any box on the bar to see its reward"
+          : "Tocca una box sulla barra per vedere cosa ricevi";
+        return;
+      }
+
+      const isFirst = step === 1;
+      const isUltra = step === REFERRAL_ULTRA_TARGET;
+      const isDone = total >= step;
+      const isNext = total === step - 1;
+      const missing = Math.max(0, step - total);
+
+      const boxSvg = (type, size) => typeof _gameBridge.getColorBoxArtSvg === "function"
+        ? _gameBridge.getColorBoxArtSvg(type, size)
+        : "🎁";
+
+      const artHtml = isFirst
+        ? `<span class="flex items-center -space-x-2 shrink-0">${boxSvg("legendary", 28)}${boxSvg("legendary", 30)}</span>`
+        : (isUltra
+          ? `<span class="flex items-center -space-x-2 shrink-0">${boxSvg("rare", 26)}${boxSvg("unique", 32)}</span>`
+          : `<span class="shrink-0">${boxSvg("rare", 30)}</span>`);
+
+      const themeCls = isFirst ? "invite-roadmap-detail--gold" : (isUltra ? "invite-roadmap-detail--ultra" : "invite-roadmap-detail--sky");
+      const badgeCls = isDone
+        ? "bg-emerald-400/20 text-emerald-200 border-emerald-300/50"
+        : (isNext
+          ? (isFirst ? "bg-amber-400/25 text-amber-100 border-amber-300/55" : "bg-sky-400/25 text-sky-100 border-sky-300/55")
+          : "bg-white/10 text-zinc-200 border-white/20");
+      const statusTxt = isDone
+        ? (isEn ? "Unlocked ✓" : "Sbloccato ✓")
+        : (isNext
+          ? (isEn ? "Next!" : "Prossimo!")
+          : (isEn ? `${missing} left` : `-${missing} ${missing === 1 ? "amico" : "amici"}`));
+
+      const titleTxt = isFirst
+        ? (isEn ? "1st Friend · 2× Legendary" : "1° Amico · 2× Leggendarie")
+        : (isUltra
+          ? (isEn ? "10th Friend · Ultra + Rare" : "10° Amico · Box Ultra + Rara")
+          : (isEn ? `Friend #${step} · 1× Rare Box` : `${step}° Amico · 1× Box Rara`));
+
+      const descTxt = isFirst
+        ? (isEn ? "Special bonus instead of the Rare Box" : "Bonus speciale al posto della Box Rara")
+        : (isUltra
+          ? (isEn ? "1 Rare Box + the exclusive Ultra Box milestone!" : "1 Box Rara + la rarissima Box Ultra di traguardo!")
+          : (isEn ? "Awarded as soon as they sign up via your link" : "Ricevuta appena si iscrive dal tuo link"));
+
+      const subCls = isFirst ? "text-amber-100/85" : (isUltra ? "text-fuchsia-100/85" : "text-sky-100/85");
+
+      detailEl.className = `invite-roadmap-detail ${themeCls}`;
+      detailEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${artHtml}
+            <div class="min-w-0">
+              <div class="text-xs font-black text-white leading-tight">${titleTxt}</div>
+              <div class="font-mono-code text-[9.5px] ${subCls} leading-snug mt-0.5">${descTxt}</div>
+            </div>
+          </div>
+          <span class="font-mono-code text-[9px] font-black px-2 py-0.5 rounded-full border ${badgeCls} tabular-nums shrink-0 whitespace-nowrap">${statusTxt}</span>
+        </div>
+      `;
+    }
+
     function renderInviteHubUI() {
       const isEn = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
       const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
@@ -16379,31 +16492,6 @@
         if (heroArt && !heroArt.dataset.rendered) {
           heroArt.dataset.rendered = "1";
           heroArt.innerHTML = `<span class="-rotate-6 drop-shadow-[0_6px_16px_rgba(250,204,21,0.5)]">${_gameBridge.getColorBoxArtSvg("legendary", 42)}</span><span class="rotate-6 drop-shadow-[0_6px_20px_rgba(232,121,249,0.55)]">${_gameBridge.getColorBoxArtSvg("unique", 52)}</span>`;
-        }
-        const firstArt = document.getElementById("inviteMilestoneFirstArt");
-        if (firstArt && !firstArt.dataset.rendered) {
-          firstArt.dataset.rendered = "1";
-          firstArt.innerHTML = `<span class="-rotate-6 drop-shadow-[0_0_10px_rgba(250,204,21,0.45)]">${_gameBridge.getColorBoxArtSvg("legendary", 32)}</span><span class="rotate-6 drop-shadow-[0_0_10px_rgba(250,204,21,0.45)]">${_gameBridge.getColorBoxArtSvg("legendary", 34)}</span>`;
-        }
-        const roadFirstArt = document.getElementById("inviteRoadmapFirstArt");
-        if (roadFirstArt && !roadFirstArt.dataset.rendered) {
-          roadFirstArt.dataset.rendered = "1";
-          roadFirstArt.innerHTML = _gameBridge.getColorBoxArtSvg("legendary", 13);
-        }
-        const roadUltraArt = document.getElementById("inviteRoadmapUltraArt");
-        if (roadUltraArt && !roadUltraArt.dataset.rendered) {
-          roadUltraArt.dataset.rendered = "1";
-          roadUltraArt.innerHTML = _gameBridge.getColorBoxArtSvg("unique", 13);
-        }
-        const rareArt = document.getElementById("inviteMilestoneRareArt");
-        if (rareArt && !rareArt.dataset.rendered) {
-          rareArt.dataset.rendered = "1";
-          rareArt.innerHTML = _gameBridge.getColorBoxArtSvg("rare", 32);
-        }
-        const ultraArt = document.getElementById("inviteMilestoneUltraArt");
-        if (ultraArt && !ultraArt.dataset.rendered) {
-          ultraArt.dataset.rendered = "1";
-          ultraArt.innerHTML = _gameBridge.getColorBoxArtSvg("unique", 32);
         }
         const promoStage = document.getElementById("onlinePromoBoxesStage");
         if (promoStage && !promoStage.dataset.rendered) {
@@ -16447,15 +16535,6 @@
       setTxt("copyInviteLinkBtn", isEn ? "Copy" : "Copia");
       setTxt("shareInviteLinkLabel", isEn ? "Share link" : "Condividi link");
       setTxt("inviteProgressHeading", isEn ? "Invite Reward Roadmap" : "Percorso Premi Inviti");
-      setTxt("inviteRoadmapFirstLabel", isEn ? "1st: 2× Leg." : "1°: 2× Legg.");
-      setTxt("inviteRoadmapMidLabel", isEn ? "2nd–9th: +1 Rare" : "2°–9°: +1 Rara");
-      setTxt("inviteRoadmapUltraLabel", isEn ? "10th: Ultra" : "10°: Ultra");
-      setTxt("inviteMilestoneFirstTitle", isEn ? "1st Friend · 2× Legendary Boxes" : "1° Amico · 2× Box Leggendarie");
-      setTxt("inviteMilestoneFirstDesc", isEn ? "Special bonus instead of the Rare Box" : "Bonus speciale al posto della Box Rara");
-      setTxt("inviteMilestoneRareTitle", isEn ? "1× Rare Box" : "1× Box Rara");
-      setTxt("inviteMilestoneRareDesc", isEn ? "For each friend from 2nd onward" : "Per ogni amico dal 2° in poi");
-      setTxt("inviteMilestoneUltraTitle", isEn ? "1× Ultra Box" : "1× Box Ultra");
-      setTxt("inviteMilestoneUltraDesc", isEn ? "Special bonus at 10 friends" : "Bonus speciale a 10 amici iscritti");
       setTxt("inviteFriendBonusPill", isEn ? "Welcome gift" : "Regalo di benvenuto");
       setTxt("inviteFriendBonusTitle", isEn ? "Your friend gets 2× Legendary Boxes!" : "Il tuo amico riceve 2× Box Leggendarie!");
       setTxt("inviteFriendBonusDesc", isEn ? "Free as soon as they create an account via your link" : "Gratis appena crea un account dal tuo link");
@@ -16472,8 +16551,8 @@
       const firstFriendUid = ordered.length > 0 ? ordered[0].invitedUid : null;
       const total = ordered.length;
       const clamped = Math.min(total, REFERRAL_ULTRA_TARGET);
-      const pct = Math.min(100, Math.round((clamped / REFERRAL_ULTRA_TARGET) * 100));
-      const rareEarned = Math.max(0, total - 1);
+      const promoPct = Math.min(100, Math.round((clamped / REFERRAL_ULTRA_TARGET) * 100));
+      const railPct = clamped <= 1 ? 0 : Math.min(100, Math.round(((clamped - 1) / (REFERRAL_ULTRA_TARGET - 1)) * 100));
 
       setTxt("inviteProgressSub", isEn
         ? (total >= REFERRAL_ULTRA_TARGET
@@ -16484,39 +16563,60 @@
           : `${total} / ${REFERRAL_ULTRA_TARGET} amici iscritti (${total === 0 ? "prossimo: 2× Legg." : `-${REFERRAL_ULTRA_TARGET - total} alla Ultra`})`));
       setTxt("inviteProgressCountPill", `${clamped} / ${REFERRAL_ULTRA_TARGET}`);
       const barFill = document.getElementById("inviteProgressBarFill");
-      if (barFill) barFill.style.width = `${pct}%`;
+      if (barFill) barFill.style.width = `${railPct}%`;
       const promoFill = document.getElementById("onlinePromoProgressFill");
-      if (promoFill) promoFill.style.width = `${pct}%`;
+      if (promoFill) promoFill.style.width = `${promoPct}%`;
       setTxt("onlinePromoProgressLabel", `${clamped}/${REFERRAL_ULTRA_TARGET}`);
 
-      // Render dynamic 1..10 milestone roadmap nodes along the track
+      // Render dynamic 1..10 clickable milestone box-icon nodes along the track
       const nodesEl = document.getElementById("inviteRoadmapNodes");
       if (nodesEl) {
+        if (!nodesEl.dataset.bound) {
+          nodesEl.dataset.bound = "1";
+          nodesEl.addEventListener("click", (ev) => {
+            const btn = ev.target.closest("[data-roadmap-step]");
+            if (!btn) return;
+            const clickedStep = Number(btn.dataset.roadmapStep);
+            if (!Number.isFinite(clickedStep)) return;
+            selectedInviteRoadmapStep = (selectedInviteRoadmapStep === clickedStep) ? null : clickedStep;
+            if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
+            renderInviteHubUI();
+          });
+        }
+        const getArt = (type, size) => typeof _gameBridge.getColorBoxArtSvg === "function"
+          ? _gameBridge.getColorBoxArtSvg(type, size)
+          : "🎁";
         let nodesHtml = "";
         for (let i = 1; i <= REFERRAL_ULTRA_TARGET; i++) {
           const isFirst = i === 1;
           const isUltra = i === REFERRAL_ULTRA_TARGET;
           const isDone = total >= i;
           const isNext = total === i - 1;
+          const isSelected = selectedInviteRoadmapStep === i;
           const cls = [
             "invite-roadmap-node",
             isFirst ? "is-first" : "",
-            isUltra ? "is-ultra is-end" : "",
+            isUltra ? "is-ultra" : "",
             isDone ? "is-done" : "",
-            isNext ? "is-next" : ""
+            isNext ? "is-next" : "",
+            isSelected ? "is-selected" : ""
           ].filter(Boolean).join(" ");
-          const leftPct = Math.round((i / REFERRAL_ULTRA_TARGET) * 100);
-          const content = isDone ? "✓" : (isFirst ? "2L" : (isUltra ? "★" : String(i)));
-          nodesHtml += `<span class="${cls}" style="left:${leftPct}%;">${content}</span>`;
+          const boxIcon = isFirst
+            ? getArt("legendary", 20)
+            : (isUltra ? getArt("unique", 22) : getArt("rare", 15));
+          const multBadge = isFirst ? `<span class="invite-node-mult">×2</span>` : "";
+          const checkBadge = isDone ? `<span class="invite-node-check">✓</span>` : "";
+          const ariaLabel = isFirst
+            ? (isEn ? "1st friend: 2 Legendary Boxes" : "1° amico: 2 Box Leggendarie")
+            : (isUltra
+              ? (isEn ? "10th friend: 1 Ultra Box + 1 Rare Box" : "10° amico: 1 Box Ultra + 1 Box Rara")
+              : (isEn ? `Friend #${i}: 1 Rare Box` : `${i}° amico: 1 Box Rara`));
+          nodesHtml += `<button type="button" class="${cls}" data-roadmap-step="${i}" aria-label="${ariaLabel}" aria-pressed="${isSelected ? "true" : "false"}">${boxIcon}${multBadge}${checkBadge}<span class="invite-node-step">${i}</span></button>`;
         }
         nodesEl.innerHTML = nodesHtml;
       }
 
-      setTxt("inviteFirstStatusBadge", total >= 1 ? (isEn ? "Unlocked ✓" : "Sbloccate ✓") : "0/1");
-      document.getElementById("inviteMilestoneFirstCard")?.classList.toggle("is-unlocked", total >= 1);
-      setTxt("inviteRareCountBadge", `${rareEarned}×`);
-      setTxt("inviteUltraStatusBadge", total >= REFERRAL_ULTRA_TARGET ? (isEn ? "Unlocked ✓" : "Sbloccata ✓") : `${clamped}/${REFERRAL_ULTRA_TARGET}`);
-      document.getElementById("inviteMilestoneUltraCard")?.classList.toggle("is-unlocked", total >= REFERRAL_ULTRA_TARGET);
+      renderInviteRoadmapDetail(total, isEn);
       setTxt("inviteListCount", String(total));
 
       const noticeEl = document.getElementById("inviteNoticeBanner");
