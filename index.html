@@ -10894,6 +10894,13 @@
         }
         if (nextUnlocked.size !== unlockedSet.size || Array.from(nextUnlocked).some((v) => !unlockedSet.has(v))) {
           unlockedSet = nextUnlocked;
+          if (allowShrink && Array.isArray(pendingShowcaseQueue) && pendingShowcaseQueue.length > 0) {
+            const nextQ = pendingShowcaseQueue.filter((item) => nextUnlocked.has(item.colorInt));
+            if (nextQ.length !== pendingShowcaseQueue.length) {
+              pendingShowcaseQueue = nextQ;
+              persistShowcaseQueue();
+            }
+          }
           changed = true;
           filteredBucketCache.list = null;
           updateCollectionCounters();
@@ -15932,6 +15939,25 @@
       }, wait);
     }
 
+    let activeAcceptingTradeId = "";
+
+    function getLastProcessedTradeId(uid) {
+      if (!uid) return "";
+      try { return window.localStorage.getItem(`rgb_last_trade_id_${uid}`) || ""; } catch (e) { return ""; }
+    }
+
+    function setLastProcessedTradeId(uid, tradeId) {
+      if (!uid || typeof tradeId !== "string" || !tradeId.trim()) return;
+      try { window.localStorage.setItem(`rgb_last_trade_id_${uid}`, tradeId.trim()); } catch (e) {}
+    }
+
+    function isNewServerTradeSnapshot(uid, data) {
+      const serverTradeId = data && typeof data.lastTradeId === "string" ? data.lastTradeId.trim() : "";
+      if (!uid || !serverTradeId) return false;
+      return serverTradeId !== getLastProcessedTradeId(uid)
+        || (Boolean(activeAcceptingTradeId) && serverTradeId === activeAcceptingTradeId);
+    }
+
     async function flushCloudProgressNow(forceImmediate = false) {
       if (!firebaseDb || !currentCloudUser || typeof _gameBridge.getGameStatsSnapshot !== "function") return;
       if (cloudSyncInFlight && cloudSyncInFlightPromise) {
@@ -15960,12 +15986,17 @@
           // MERGE-BEFORE-WRITE: leggi sempre lo stato reale sul server prima di scrivere,
           // così un dispositivo rimasto indietro (es. PC 380) NON potrà mai sovrascrivere colori più nuovi (es. telefono 385).
           let serverDataBefore = null;
+          let serverHasNewTrade = false;
           try {
             const preSnap = await getDoc(userRef);
             if (preSnap.exists()) {
               serverDataBefore = preSnap.data() || {};
+              serverHasNewTrade = isNewServerTradeSnapshot(currentCloudUser.uid, serverDataBefore);
               if (typeof _gameBridge.mergeCloudDataIntoGame === "function") {
-                _gameBridge.mergeCloudDataIntoGame(serverDataBefore);
+                _gameBridge.mergeCloudDataIntoGame(serverDataBefore, { allowShrink: serverHasNewTrade });
+              }
+              if (serverHasNewTrade) {
+                setLastProcessedTradeId(currentCloudUser.uid, serverDataBefore.lastTradeId);
               }
             }
           } catch (preReadErr) {
@@ -15977,8 +16008,14 @@
           const svColorsPre = serverDataBefore ? sanitizeColorIntsList(serverDataBefore.unlockedColors) : [];
           const svColorsPreSet = new Set(svColorsPre);
           const mergedSet = new Set();
-          svColorsPre.forEach((c) => { if (!removedSetNow.has(c)) mergedSet.add(c); });
-          sanitizeColorIntsList(snap.unlockedColors).forEach((c) => { if (!removedSetNow.has(c)) mergedSet.add(c); });
+          if (serverHasNewTrade) {
+            // Se il server ha uno scambio più recente, NON re-inserire vecchi colori locali appena ceduti:
+            // snap.unlockedColors è già stato riallineato allo stato post-scambio (+ eventuali pendingSync locali).
+            sanitizeColorIntsList(snap.unlockedColors).forEach((c) => { if (!removedSetNow.has(c)) mergedSet.add(c); });
+          } else {
+            svColorsPre.forEach((c) => { if (!removedSetNow.has(c)) mergedSet.add(c); });
+            sanitizeColorIntsList(snap.unlockedColors).forEach((c) => { if (!removedSetNow.has(c)) mergedSet.add(c); });
+          }
           const fullMergedColors = Array.from(mergedSet);
           const missingFromServer = fullMergedColors.filter((c) => !svColorsPreSet.has(c));
           let colorsToWrite = fullMergedColors;
@@ -17326,8 +17363,10 @@
           saveLocalProfilePrefs();
           updateFriendRequestsSwitchUI();
           if (typeof _gameBridge.mergeCloudDataIntoGame === "function") {
-            const mergeRes = _gameBridge.mergeCloudDataIntoGame(data);
-            shouldPush = Boolean(mergeRes && mergeRes.hasLocalNewer);
+            const isNewTrade = isNewServerTradeSnapshot(user.uid, data);
+            const mergeRes = _gameBridge.mergeCloudDataIntoGame(data, { allowShrink: isNewTrade });
+            if (isNewTrade) setLastProcessedTradeId(user.uid, data.lastTradeId);
+            shouldPush = Boolean(!isNewTrade && mergeRes && mergeRes.hasLocalNewer);
           }
         } else {
           shouldPush = true;
@@ -19242,9 +19281,11 @@
               }
               let gameChanged = false;
               if (typeof _gameBridge.mergeCloudDataIntoGame === "function") {
-                const mergeRes = _gameBridge.mergeCloudDataIntoGame(data);
+                const isNewTrade = isNewServerTradeSnapshot(user.uid, data);
+                const mergeRes = _gameBridge.mergeCloudDataIntoGame(data, { allowShrink: isNewTrade });
+                if (isNewTrade) setLastProcessedTradeId(user.uid, data.lastTradeId);
                 gameChanged = Boolean(mergeRes && mergeRes.changed);
-                if (mergeRes && mergeRes.hasLocalNewer && !cloudSyncInFlight) {
+                if (!isNewTrade && mergeRes && mergeRes.hasLocalNewer && !cloudSyncInFlight) {
                   syncProgressToCloud();
                 }
               }
@@ -20636,11 +20677,14 @@
             if (typeof _gameBridge.applyTradeColorsToLocalCollection === "function") {
               _gameBridge.applyTradeColorsToLocalCollection(receivedColorInt, givenColorInt, "trade");
             }
+            setLastProcessedTradeId(myUid, newlyAcceptedSentTrade.id);
 
             if (typeof _gameBridge.mergeCloudDataIntoGame === "function") {
               const myCloudDoc = await getDoc(doc(firebaseDb, "users", myUid));
               if (myCloudDoc.exists()) {
-                _gameBridge.mergeCloudDataIntoGame(myCloudDoc.data());
+                const myData = myCloudDoc.data() || {};
+                _gameBridge.mergeCloudDataIntoGame(myData, { allowShrink: true });
+                if (myData.lastTradeId) setLastProcessedTradeId(myUid, myData.lastTradeId);
               }
             }
 
@@ -20655,12 +20699,14 @@
             showFriendsNotice(`Scambio completato! Hai ricevuto ${hexFromColorInt(receivedColorInt)} e ceduto ${hexFromColorInt(givenColorInt)}.`);
           }
 
-          // Elimina automaticamente da Firestore tutti gli scambi già completati / rifiutati
-          if (completedTradesToDelete.length > 0 && typeof deleteDoc === "function") {
+          // Elimina da Firestore solo gli scambi rifiutati oppure quelli accettati GIÀ elaborati dal mittente:
+          // così il destinatario non cancella la ricevuta prima che il mittente rimuova il colore ceduto!
+          const deletableTrades = completedTradesToDelete.filter(
+            (t) => t.id && (t.status === "rejected" || (t.status === "accepted" && t.fromUid === myUid))
+          );
+          if (deletableTrades.length > 0 && typeof deleteDoc === "function") {
             Promise.allSettled(
-              completedTradesToDelete
-                .filter((t) => t.id)
-                .map((t) => deleteDoc(doc(firebaseDb, "colorTrades", t.id)))
+              deletableTrades.map((t) => deleteDoc(doc(firebaseDb, "colorTrades", t.id)))
             ).catch(() => {});
           }
 
@@ -21080,6 +21126,16 @@
         const tradeRef = doc(firebaseDb, "colorTrades", tradeId);
         let completedPayload = null;
 
+        // Evita race condition con eventuali sincronizzazioni cloud in coda o in corso
+        if (cloudSyncTimer) {
+          clearTimeout(cloudSyncTimer);
+          cloudSyncTimer = null;
+        }
+        if (cloudSyncInFlight && cloudSyncInFlightPromise) {
+          try { await cloudSyncInFlightPromise; } catch (e) {}
+        }
+        activeAcceptingTradeId = tradeId;
+
         try {
           await runTransaction(firebaseDb, async (tx) => {
             const trSnap = await tx.get(tradeRef);
@@ -21099,6 +21155,9 @@
 
             if (!myColors.has(tr.wantColorInt)) {
               throw new Error("MISSING_WANT_COLOR");
+            }
+            if (!otherColors.has(tr.offerColorInt)) {
+              throw new Error("MISSING_OFFER_COLOR");
             }
 
             myColors.delete(tr.wantColorInt);
@@ -21131,6 +21190,7 @@
             };
           });
 
+          setLastProcessedTradeId(currentCloudUser.uid, tradeId);
           if (completedPayload && typeof _gameBridge.applyTradeColorsToLocalCollection === "function") {
             _gameBridge.applyTradeColorsToLocalCollection(
               completedPayload.receivedColorInt,
@@ -21145,10 +21205,8 @@
           }
           await syncProgressToCloud();
 
-          // Elimina subito lo scambio completato da Firestore (i colori sono già salvati su entrambi i profili)
-          if (typeof deleteDoc === "function") {
-            try { await deleteDoc(tradeRef); } catch (e) {}
-          }
+          // Non eliminare subito il documento: lo eliminerà il mittente dopo aver rimosso localmente
+          // il colore ceduto e visualizzato la notifica "Scambio completato!".
           allTradesList = allTradesList.filter((t) => t.id !== tradeId && t.status === "pending");
 
           const senderUser = allUsersMap.get(completedPayload.fromUid);
@@ -21162,6 +21220,8 @@
           await loadFriendsAndTradesData();
         } catch (err) {
           showFriendsNotice("Impossibile completare lo scambio: verifica che entrambi abbiate ancora i colori selezionati.", true);
+        } finally {
+          if (activeAcceptingTradeId === tradeId) activeAcceptingTradeId = "";
         }
       }
 
