@@ -4042,6 +4042,325 @@
       color: #09090d;
       box-shadow: 0 12px 28px -8px rgba(250, 204, 21, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
+
+    /* ===== REDESIGN HUB ONLINE: SFIDE · AMICI · INVITA ===== */
+    .online-hub-seg {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 18px;
+      background: rgba(12, 10, 22, 0.72);
+      border: 1px solid rgba(192, 132, 252, 0.24);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 22px -12px rgba(0, 0, 0, 0.75);
+      flex-shrink: 0;
+    }
+    .online-hub-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 6px;
+      border-radius: 14px;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: rgba(228, 228, 231, 0.72);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.14s ease, box-shadow 0.22s ease;
+    }
+    .online-hub-tab:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .online-hub-tab:active {
+      transform: scale(0.96);
+    }
+    .online-hub-tab.is-active {
+      color: #ffffff;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.34) 0%, rgba(79, 70, 229, 0.32) 100%);
+      border-color: rgba(216, 180, 254, 0.48);
+      box-shadow: 0 6px 18px -6px rgba(168, 85, 247, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .online-hub-tab[data-online-tab="invite"].is-active {
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.32) 0%, rgba(168, 85, 247, 0.34) 100%);
+      border-color: rgba(125, 211, 252, 0.55);
+      box-shadow: 0 6px 18px -6px rgba(56, 189, 248, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .online-tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .online-tab-badge.hidden {
+      display: none;
+    }
+    .invite-hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      background:
+        radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 12% 92%, rgba(232, 121, 249, 0.2) 0%, transparent 52%),
+        linear-gradient(155deg, rgba(18, 22, 38, 0.94) 0%, rgba(10, 10, 18, 0.96) 100%);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .invite-link-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 6px 6px 12px;
+      border-radius: 16px;
+      background: rgba(4, 6, 12, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .invite-progress-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .invite-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #818cf8 48%, #e879f9 78%, #facc15 100%);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+      transition: width 0.55s var(--ease-fluid);
+    }
+    .invite-milestone-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.035);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+    .invite-milestone-card--rare {
+      border-color: rgba(56, 189, 248, 0.36);
+      background: linear-gradient(160deg, rgba(14, 165, 233, 0.14) 0%, rgba(10, 12, 22, 0.72) 100%);
+    }
+    .invite-milestone-card--ultra {
+      border-color: rgba(232, 121, 249, 0.44);
+      background: linear-gradient(160deg, rgba(232, 121, 249, 0.15) 0%, rgba(56, 189, 248, 0.1) 52%, rgba(12, 10, 22, 0.78) 100%);
+    }
+    .invite-milestone-card.is-unlocked {
+      box-shadow: 0 0 22px -6px rgba(232, 121, 249, 0.55);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+    .invite-friend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.038);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .referral-home-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 8px;
+      padding: 9px 12px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(250, 204, 21, 0.24) 0%, transparent 52%),
+        linear-gradient(135deg, rgba(14, 165, 233, 0.2) 0%, rgba(168, 85, 247, 0.22) 55%, rgba(245, 158, 11, 0.22) 100%);
+      border: 1px solid rgba(253, 224, 71, 0.48);
+      box-shadow: 0 12px 28px -12px rgba(250, 204, 21, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+    .referral-home-pill.hidden {
+      display: none;
+    }
+    .referral-home-pill:active {
+      transform: scale(0.985);
+    }
+
+    /* ===== PROMO BANNER ACCATTIVANTE INVITA AMICI DENTRO ONLINE ===== */
+    @keyframes promoShimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      55%, 100% { transform: translateX(260%) skewX(-20deg); }
+    }
+    @keyframes promoBoxFloat {
+      0%, 100% { transform: translateY(0px) rotate(var(--pb-rot, 0deg)); }
+      50% { transform: translateY(-5px) rotate(calc(var(--pb-rot, 0deg) + 3deg)); }
+    }
+    .online-invite-promo {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      border-radius: 22px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      border: 1px solid rgba(125, 211, 252, 0.48);
+      background:
+        radial-gradient(circle at 88% 22%, rgba(250, 204, 21, 0.3) 0%, transparent 46%),
+        radial-gradient(circle at 72% 88%, rgba(232, 121, 249, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 8% 15%, rgba(56, 189, 248, 0.26) 0%, transparent 52%),
+        linear-gradient(135deg, rgba(14, 23, 46, 0.96) 0%, rgba(27, 15, 48, 0.96) 54%, rgba(36, 22, 14, 0.94) 100%);
+      box-shadow:
+        0 18px 36px -16px rgba(0, 0, 0, 0.85),
+        0 0 28px -12px rgba(56, 189, 248, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.24s var(--ease-spring), border-color 0.22s ease, box-shadow 0.26s ease;
+    }
+    .online-invite-promo::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 34%;
+      height: 140%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      animation: promoShimmerSweep 5.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .online-invite-promo:hover {
+      transform: translateY(-1px) scale(1.006);
+      border-color: rgba(253, 224, 71, 0.68);
+      box-shadow:
+        0 20px 42px -16px rgba(0, 0, 0, 0.9),
+        0 0 34px -10px rgba(250, 204, 21, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .online-invite-promo:active {
+      transform: scale(0.978);
+    }
+    .online-invite-promo.hidden {
+      display: none;
+    }
+    .online-promo-boxes-stage {
+      position: relative;
+      width: 96px;
+      height: 76px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .online-promo-box {
+      position: absolute;
+      animation: promoBoxFloat 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+    }
+    .online-promo-box--rare {
+      left: 0;
+      bottom: 6px;
+      --pb-rot: -11deg;
+      animation-delay: 0.2s;
+      z-index: 1;
+    }
+    .online-promo-box--leg {
+      right: 0;
+      bottom: 5px;
+      --pb-rot: 10deg;
+      animation-delay: 0.65s;
+      z-index: 2;
+      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.52)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+    }
+    .online-promo-box--ultra {
+      left: 50%;
+      top: 0;
+      margin-left: -27px;
+      --pb-rot: 0deg;
+      animation-delay: 0s;
+      z-index: 3;
+      filter: drop-shadow(0 0 14px rgba(232, 121, 249, 0.58)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7));
+    }
+    .online-promo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .online-promo-chip--you {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      color: #e0f2fe;
+    }
+    .online-promo-chip--friend {
+      background: rgba(250, 204, 21, 0.18);
+      border: 1px solid rgba(253, 224, 71, 0.52);
+      color: #fef08a;
+    }
+    .online-promo-spark {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: #fef08a;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.95);
+      pointer-events: none;
+    }
+    .invite-friend-bonus-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 12px 13px;
+      border: 1px solid rgba(253, 224, 71, 0.48);
+      background:
+        radial-gradient(circle at 88% 30%, rgba(250, 204, 21, 0.24) 0%, transparent 55%),
+        linear-gradient(140deg, rgba(48, 32, 10, 0.72) 0%, rgba(16, 14, 24, 0.92) 100%);
+      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #phaseOnline.is-tab-friends .online-play-fixed-dock,
+    #phaseOnline.is-tab-invite .online-play-fixed-dock,
+    #phaseOnline.is-shop-open .online-play-fixed-dock {
+      display: none;
+    }
+    #phaseOnline .friends-hub-card {
+      margin-top: 0;
+    }
+    #phaseOnline #onlineScrollArea {
+      padding-bottom: 118px;
+    }
+    #phaseOnline.is-tab-friends #onlineScrollArea,
+    #phaseOnline.is-tab-invite #onlineScrollArea {
+      padding-bottom: 98px;
+    }
     @media (max-height: 700px) {
       .daily-home-card {
         padding: 7px 10px;
@@ -5964,8 +6283,17 @@
           </div>
         </div>
 
-        <!-- ZONA INFERIORE: COLORE DEL GIORNO + PULSANTE GIOCA -->
+        <!-- ZONA INFERIORE: INVITO AMICO + COLORE DEL GIORNO + PULSANTE GIOCA -->
         <div class="home-stagger-3 shrink-0">
+          <!-- Banner compatto visibile solo se si apre un link di invito (?ref=...) senza account -->
+          <button type="button" id="referralHomeWelcomeBanner" class="referral-home-pill hidden" aria-label="Sei stato invitato da un amico">
+            <span id="referralHomeWelcomeArt" class="flex items-center -space-x-2 shrink-0" aria-hidden="true">🎁</span>
+            <div class="min-w-0 flex-1">
+              <div id="referralHomeWelcomeTitle" class="text-[12px] font-black text-white leading-tight truncate">Invito attivo: +2 Leggendarie!</div>
+              <div id="referralHomeWelcomeSub" class="font-mono-code text-[9.5px] font-bold text-amber-200/95 truncate">Crea un account con Google per riscattarle</div>
+            </div>
+            <span id="referralHomeWelcomeCta" class="px-2.5 py-1 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 text-zinc-950 font-mono-code text-[9.5px] font-black shrink-0 shadow-[0_4px_12px_-4px_rgba(250,204,21,0.7)]">Accedi</span>
+          </button>
           <!-- Card compatta Colore del Giorno -->
           <button type="button" id="dailyColorHomeCard" class="daily-home-card" aria-label="Colore del Giorno">
             <span id="dailyHomeSwatch" class="daily-swatch-chip daily-swatch-chip--mystery" aria-hidden="true">?</span>
@@ -6908,182 +7236,22 @@
             </div>
           </div>
 
-          <!-- SCHEDA AMICI & SCAMBI (SOCIAL HUB RIDISEGNATO) -->
-          <div id="friendsSoftCard" class="friends-hub-card w-full p-4 space-y-3.5 transition-all duration-500">
-            <!-- Header compatto con toggle richieste integrato -->
-            <div class="flex items-center justify-between gap-2.5">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-9 h-9 rounded-2xl bg-white/[0.08] border border-white/15 flex items-center justify-center text-white shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11a4 4 0 10-8 0 4 4 0 008 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 20c1.4-3.2 4.6-5 9-5s7.6 1.8 9 5" />
-                  </svg>
-                </span>
-                <div class="min-w-0">
-                  <h3 class="text-sm sm:text-base font-black tracking-tight text-white leading-tight flex items-center gap-1.5">
-                    <span id="friendsSectionTitle" class="truncate">Amici &amp; Scambi</span>
-                    <span id="friendsIncomingBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-rose-400 text-zinc-950 font-mono-code text-[9px] font-black items-center justify-center leading-none">0</span>
-                  </h3>
-                  <p id="friendsSectionSubtitle" class="font-mono-code text-[10px] text-zinc-400 mt-0.5 truncate">Collezioni e scambi con i tuoi amici</p>
-                </div>
-              </div>
-
-              <button type="button" id="refreshFriendsDataBtn" title="Aggiorna" aria-label="Aggiorna amici e scambi" class="glass-pill w-9 h-9 rounded-full flex items-center justify-center text-sm text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
-                ↻
-              </button>
-            </div>
-
-            <!-- Barra pill switch richieste -->
-            <div class="flex items-center justify-between gap-3 rounded-full bg-black/40 border border-white/10 pl-3.5 pr-2 py-1.5">
-              <div class="flex items-center gap-2 min-w-0">
-                <span id="allowFriendRequestsDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 transition-colors"></span>
-                <span id="allowFriendRequestsLabel" class="font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-200 truncate">Richieste ON</span>
-              </div>
-              <button type="button" id="toggleAllowFriendRequestsBtn" role="switch" aria-checked="true" title="Permetti o blocca le richieste di amicizia" class="friend-toggle-switch is-enabled shrink-0">
-                <span class="friend-toggle-thumb"></span>
-              </button>
-            </div>
-
-            <div id="friendsNoticeBox" class="hidden rounded-2xl px-3.5 py-2.5 font-mono-code text-[11px] border"></div>
-
-            <!-- Banner blocco amicizie se non connesso -->
-            <div id="friendsAuthLockBanner" class="acc-auth-lock-banner rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-8 h-8 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-sm shrink-0">
-                  <svg class="w-4 h-4 text-zinc-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <rect x="4" y="11" width="16" height="10" rx="2" />
-                    <path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4" />
-                  </svg>
-                </span>
-                <div class="min-w-0">
-                  <div id="friendsAuthLockTitle" class="text-xs font-extrabold text-white leading-tight">Accesso richiesto</div>
-                  <div id="friendsAuthLockText" class="font-mono-code text-[10px] text-zinc-300/85 leading-snug mt-0.5">Accedi con Google per inviare richieste di amicizia</div>
-                </div>
-              </div>
-              <button type="button" id="friendsAuthLockSignInBtn" class="smooth-action-btn px-3.5 py-2 rounded-full bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold text-[11px] cursor-pointer shrink-0">
-                Accedi
-              </button>
-            </div>
-
-            <!-- Barra ricerca + invio compatta inline -->
-            <div class="friends-search-bar">
-              <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <circle cx="11" cy="11" r="7" />
-                <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
-              </svg>
-              <input type="text" id="friendSearchInput" disabled aria-disabled="true" placeholder="Nome o ID giocatore..." class="flex-1 min-w-0 bg-transparent text-zinc-100 placeholder-zinc-400/75 font-mono-code text-xs py-2 focus:outline-none" />
-              <button type="button" id="sendFriendRequestBtn" disabled aria-disabled="true" class="friends-send-pill-btn">
-                <span>+</span>
-                <span>Aggiungi</span>
-              </button>
-            </div>
-
-            <!-- Segmented Pill Tab Bar -->
-            <div class="friends-tab-track">
-              <button type="button" data-friends-tab="list" class="friends-tab-btn friends-tab-pill is-active">
-                <span>Amici</span>
-                <span id="friendsTabCount" class="friends-tab-count">0</span>
-              </button>
-              <button type="button" data-friends-tab="requests" class="friends-tab-btn friends-tab-pill">
-                <span>Richieste</span>
-                <span id="requestsTabCount" class="friends-tab-count">0</span>
-              </button>
-              <button type="button" data-friends-tab="trades" class="friends-tab-btn friends-tab-pill">
-                <span>Scambi</span>
-                <span id="tradesTabCount" class="friends-tab-count">0</span>
-              </button>
-            </div>
-
-            <div id="friendsPanelList" class="space-y-2">
-              <div id="friendsListContainer" class="space-y-2">
-                <div class="friends-empty-state">
-                  <span class="text-base opacity-60">👥</span>
-                  <div class="font-mono-code text-[11px] text-zinc-400">Accedi con Google per gestire amici e scambi.</div>
-                </div>
+          <!-- Collegamento rapido alla nuova scheda Amici & Inviti dentro Online -->
+          <button type="button" id="accountFriendsShortcutBtn" class="w-full rounded-2xl p-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-purple-500/14 via-indigo-500/10 to-sky-500/14 border border-purple-300/28 hover:border-purple-200/50 active:scale-[0.985] transition cursor-pointer text-left">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-9 h-9 rounded-2xl bg-purple-500/22 border border-purple-300/40 flex items-center justify-center text-white shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11a4 4 0 10-8 0 4 4 0 008 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 20c1.4-3.2 4.6-5 9-5s7.6 1.8 9 5" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <div id="accountFriendsShortcutTitle" class="text-xs sm:text-sm font-black text-white leading-tight truncate">Amici, Scambi &amp; Inviti</div>
+                <div id="accountFriendsShortcutSub" class="font-mono-code text-[10px] text-purple-200/80 mt-0.5 truncate">Ora si trovano nella sezione Online ›</div>
               </div>
             </div>
-
-            <div id="friendsPanelRequests" class="hidden space-y-4 pt-1">
-              <div class="space-y-2">
-                <div class="flex items-center gap-2 px-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-                  <div class="font-mono-code text-[10px] uppercase tracking-widest text-amber-200/90 font-bold">Ricevute</div>
-                </div>
-                <div id="incomingRequestsContainer" class="space-y-2">
-                  <div class="friends-empty-state">
-                    <div class="font-mono-code text-[11px] text-zinc-500">Nessuna richiesta ricevuta.</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-white/10 space-y-2">
-                <div class="flex items-center gap-2 px-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
-                  <div class="font-mono-code text-[10px] uppercase tracking-widest text-zinc-300/80 font-bold">Inviate</div>
-                </div>
-                <div id="outgoingRequestsContainer" class="space-y-2">
-                  <div class="friends-empty-state">
-                    <div class="font-mono-code text-[11px] text-zinc-500">Nessuna richiesta in attesa.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div id="friendsPanelTrades" class="hidden space-y-3.5 pt-1">
-              <div id="tradeObtainedBanner" data-active-trade-id="" class="hidden rounded-2xl bg-gradient-to-r from-emerald-500/20 via-white/[0.08] to-sky-500/20 border border-emerald-300/45 p-3.5 flex items-center justify-between gap-3 shadow-lg">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
-                    <span id="tradeObtainedPulseRing" class="trade-obtained-pulse absolute inset-0 rounded-2xl border-2 border-emerald-300/80 pointer-events-none"></span>
-                    <div id="tradeObtainedSwatchBox" class="trade-obtained-swatch relative w-12 h-12 rounded-2xl border border-white/60 shadow-[0_0_20px_rgba(255,255,255,0.35)]"></div>
-                  </div>
-                  <div class="min-w-0">
-                    <div class="font-mono-code text-[9px] uppercase tracking-widest text-emerald-200 font-extrabold">Colore Ottenuto!</div>
-                    <div id="tradeObtainedTitle" class="text-xs font-extrabold text-white truncate mt-0.5">#000000</div>
-                    <div id="tradeObtainedSubtitle" class="font-mono-code text-[10px] text-zinc-300 truncate">Aggiunto alla tua Collezione</div>
-                  </div>
-                </div>
-                <button type="button" id="dismissTradeObtainedBtn" class="glass-pill px-3 py-1 rounded-full font-mono-code text-[10px] font-bold text-zinc-100 hover:text-white cursor-pointer shrink-0">
-                  OK
-                </button>
-              </div>
-
-              <div id="tradesMainActiveView" class="space-y-3">
-                <div class="flex items-center justify-between gap-2 px-1">
-                  <div class="flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-                    <div class="font-mono-code text-[10px] uppercase tracking-widest text-emerald-200/90 font-bold">
-                      Proposte Ricevute
-                    </div>
-                  </div>
-                  <button type="button" id="openSentTradesPageBtn" class="glass-pill px-3 py-1 rounded-full font-mono-code text-[10px] font-bold text-sky-200 hover:text-white border border-sky-300/30 cursor-pointer inline-flex items-center gap-1 shrink-0">
-                    <span>Inviate (<span id="sentTradesCountBadge">0</span>)</span>
-                    <span>›</span>
-                  </button>
-                </div>
-                <div id="incomingTradesContainer" class="space-y-2.5">
-                  <div class="friends-empty-state">
-                    <div class="font-mono-code text-[11px] text-zinc-500">Nessuna proposta di scambio ricevuta.</div>
-                  </div>
-                </div>
-              </div>
-
-              <div id="tradesSentArchiveView" class="hidden space-y-3">
-                <div class="flex items-center justify-between gap-2 px-1">
-                  <button type="button" id="backToTradesMainBtn" class="glass-pill px-3 py-1 rounded-full font-mono-code text-[10px] font-bold text-zinc-200 hover:text-white cursor-pointer inline-flex items-center gap-1">
-                    <span>‹ Ricevute</span>
-                  </button>
-                  <span class="font-mono-code text-[10px] uppercase tracking-widest text-zinc-300 font-bold">
-                    Proposte Inviate
-                  </span>
-                </div>
-                <div id="outgoingTradesContainer" class="space-y-2.5">
-                  <div class="friends-empty-state">
-                    <div class="font-mono-code text-[11px] text-zinc-500">Nessuna proposta inviata.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+            <span class="px-3 py-1.5 rounded-full bg-white/12 border border-white/20 font-mono-code text-[10px] font-black text-white shrink-0">Apri ›</span>
+          </button>
 
         </div>
       </div>
@@ -7725,7 +7893,7 @@
       <div class="online-ambient-orb online-ambient-orb--a" aria-hidden="true"></div>
       <div class="online-ambient-orb online-ambient-orb--b" aria-hidden="true"></div>
 
-      <div class="relative z-10 flex-1 min-h-0 flex flex-col max-w-xl w-full mx-auto gap-3 overflow-y-auto overscroll-contain vault-scroll pb-[118px] px-0.5">
+      <div id="onlineScrollArea" class="relative z-10 flex-1 min-h-0 flex flex-col max-w-xl w-full mx-auto gap-3 overflow-y-auto overscroll-contain vault-scroll pb-[118px] px-0.5">
         <!-- Stato non autenticato -->
         <div id="onlineAuthGate" class="hidden flex-1 flex flex-col items-center justify-center text-center p-8 duel-panel my-auto">
           <div class="w-16 h-16 rounded-2xl bg-purple-500/20 border border-purple-300/45 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(168,85,247,0.4)]">
@@ -7733,12 +7901,12 @@
               <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
             </svg>
           </div>
-          <h2 id="onlineGateTitle" class="text-xl font-black text-white">Modalità 1vs1 Online</h2>
-          <p id="onlineGateDesc" class="text-xs text-zinc-400 mt-1.5 max-w-xs leading-relaxed">Accedi con Google per sfidare i tuoi amici in duelli RGB da 60 secondi in tempo reale.</p>
+          <h2 id="onlineGateTitle" class="text-xl font-black text-white">Hub Online</h2>
+          <p id="onlineGateDesc" class="text-xs text-zinc-400 mt-1.5 max-w-xs leading-relaxed">Accedi con Google per sfidare amici in 1vs1, scambiare colori e invitare nuovi amici per vincere casse Rare e Ultra.</p>
           <button type="button" id="onlineSignInBtn" class="mt-5 px-6 py-3 rounded-2xl bg-white text-zinc-950 font-black text-xs hover:bg-zinc-200 active:scale-95 transition cursor-pointer whitespace-nowrap">Accedi con Google</button>
         </div>
 
-        <!-- Contenuto principale loggato: Banner Negozio 3D in alto · Amici/Lobby al centro · Gioca viola fisso posizione Home -->
+        <!-- Contenuto principale loggato: Banner Negozio · Tabs (Sfide / Amici / Invita) -->
         <div id="onlineMainContent" class="flex-1 flex flex-col gap-3">
           <!-- Banner NEGOZIO ONLINE in alto con 3 Color Box 3D fluttuanti -->
           <button type="button" id="onlineOpenShopBtn" class="online-shop-banner" aria-label="Apri Negozio Online">
@@ -7754,52 +7922,371 @@
             <div id="onlineShopBannerBoxes" class="online-banner-boxes" aria-hidden="true"></div>
           </button>
 
-          <!-- Striscia compatta Bilancio & Amici Online (nascosta quando sei in lobby) -->
-          <div id="onlineStatsStrip" class="flex items-center justify-between gap-2 px-0.5">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.045] border border-purple-300/20">
-              <span id="onlineStatRecordLabel" class="font-mono-code text-[9px] font-bold uppercase tracking-wider text-purple-200/75">Bilancio</span>
-              <span id="onlineWldSummary" class="font-mono-code text-xs font-black text-white tabular-nums whitespace-nowrap">0V · 0S · 0P</span>
-            </div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/12 border border-emerald-400/28">
-              <span id="onlineFriendsCountSummary" class="font-mono-code text-xs font-black text-emerald-300 tabular-nums flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span>
-                <span>0</span>
-              </span>
-              <span id="onlineStatOnlineLabel" class="font-mono-code text-[9px] font-bold uppercase tracking-wider text-emerald-200/80">Online</span>
-            </div>
+          <!-- Segmented 3-Tab Switcher dell'Hub Online -->
+          <div class="online-hub-seg" role="tablist" aria-label="Sezioni Online">
+            <button type="button" role="tab" aria-selected="true" data-online-tab="duels" class="online-hub-tab is-active">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" /></svg>
+              <span id="onlineTabDuelsLabel">Sfide</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-online-tab="friends" class="online-hub-tab">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 10-8 0 4 4 0 008 0z" /><path d="M3 20c1.4-3.2 4.6-5 9-5s7.6 1.8 9 5" /></svg>
+              <span id="onlineTabFriendsLabel">Amici</span>
+              <span id="onlineTabFriendsBadge" class="online-tab-badge hidden bg-rose-400 text-zinc-950">0</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-online-tab="invite" class="online-hub-tab">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8" /><path d="M2 7h20v5H2z" /><path d="M12 22V7" /><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z" /><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z" /></svg>
+              <span id="onlineTabInviteLabel">Invita</span>
+              <span id="onlineTabInviteBadge" class="online-tab-badge hidden bg-sky-300 text-zinc-950">0</span>
+            </button>
           </div>
 
-          <!-- Feedback inline -->
-          <div id="onlineNoticeBanner" class="hidden px-4 py-2.5 rounded-2xl border border-purple-400/40 bg-purple-500/12 font-mono-code text-[11px] font-bold text-purple-100 text-center"></div>
-
-          <!-- Inviti in arrivo / Partita in corso -->
-          <div id="onlineIncomingSection" class="hidden flex-col gap-2">
-            <div id="onlineIncomingHeading" class="text-[11px] font-black text-purple-300 uppercase tracking-wider px-1">Inviti ricevuti</div>
-            <div id="onlineIncomingList" class="flex flex-col gap-2"></div>
-          </div>
-
-          <!-- Inviti inviati in attesa -->
-          <div id="onlineOutgoingSection" class="hidden flex-col gap-2">
-            <div id="onlineOutgoingHeading" class="text-[11px] font-bold text-zinc-400 uppercase tracking-wider px-1">In attesa di risposta</div>
-            <div id="onlineOutgoingList" class="flex flex-col gap-2"></div>
-          </div>
-
-          <!-- Lobby 1vs1 attiva (sostituisce del tutto la scheda delle persone online) -->
-          <div id="onlineLobbyInlinePanel" class="hidden flex-col gap-3 online-lobby-inline-card p-4 sm:p-5"></div>
-
-          <!-- Lista amici da sfidare (visibile solo quando NON sei in lobby) -->
-          <div id="onlineFriendsPanel" class="duel-panel min-h-[210px] p-4 sm:p-5 flex flex-col gap-3 border-purple-400/25">
-            <div class="flex items-center justify-between gap-2 pb-1 border-b border-white/[0.06]">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.92)]"></span>
-                <div id="onlineFriendsHeading" class="text-sm font-black text-white">Sfida un amico</div>
+          <!-- PANNELLO 1: SFIDE 1VS1 -->
+          <div id="onlinePanelDuels" class="flex flex-col gap-3">
+            <!-- Striscia compatta Bilancio & Amici Online (nascosta quando sei in lobby) -->
+            <div id="onlineStatsStrip" class="flex items-center justify-between gap-2 px-0.5">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.045] border border-purple-300/20">
+                <span id="onlineStatRecordLabel" class="font-mono-code text-[9px] font-bold uppercase tracking-wider text-purple-200/75">Bilancio</span>
+                <span id="onlineWldSummary" class="font-mono-code text-xs font-black text-white tabular-nums whitespace-nowrap">0V · 0S · 0P</span>
               </div>
-              <button type="button" id="onlineOpenFriendsDrawerBtn" class="px-3 py-1.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-300/30 text-[11px] font-bold text-purple-100 hover:text-white cursor-pointer whitespace-nowrap transition">Gestisci amici</button>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/12 border border-emerald-400/28">
+                <span id="onlineFriendsCountSummary" class="font-mono-code text-xs font-black text-emerald-300 tabular-nums flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span>
+                  <span>0</span>
+                </span>
+                <span id="onlineStatOnlineLabel" class="font-mono-code text-[9px] font-bold uppercase tracking-wider text-emerald-200/80">Online</span>
+              </div>
             </div>
-            <div id="onlineFriendsList" class="flex flex-col gap-2.5"></div>
+
+            <!-- Card Promo ACCATTIVANTE Invita Amici in evidenza subito in alto -->
+            <button type="button" id="onlineQuickInviteBannerBtn" class="online-invite-promo" aria-label="Invita amici e vinci casse gratis">
+              <span class="online-promo-spark" style="top:11px;right:96px;" aria-hidden="true"></span>
+              <span class="online-promo-spark" style="bottom:10px;right:12px;width:4px;height:4px;background:#7dd3fc;box-shadow:0 0 10px rgba(56,189,248,0.95);" aria-hidden="true"></span>
+              <div class="relative z-10 min-w-0 flex-1 space-y-1.5">
+                <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-gradient-to-r from-sky-400/25 via-fuchsia-400/22 to-amber-300/25 border border-amber-200/50 font-mono-code text-[8.5px] font-black uppercase tracking-wider text-amber-100">
+                  <span>★</span>
+                  <span id="onlinePromoBadgeText">Regalo per entrambi</span>
+                </div>
+                <div id="onlineQuickInviteTitle" class="text-[15.5px] sm:text-[17px] font-black text-white leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">Invita amici, casse gratis!</div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="online-promo-chip online-promo-chip--you">
+                    <span id="onlinePromoChipYouArt" class="inline-flex items-center -space-x-1" aria-hidden="true"></span>
+                    <span id="onlinePromoChipYouLabel">Tu: 1 Rara + Ultra</span>
+                  </span>
+                  <span class="online-promo-chip online-promo-chip--friend">
+                    <span id="onlinePromoChipFriendArt" class="inline-flex items-center -space-x-1" aria-hidden="true"></span>
+                    <span id="onlinePromoChipFriendLabel">Amico: 2 Legg.</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-2 pt-0.5">
+                  <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden max-w-[140px]">
+                    <div id="onlinePromoProgressFill" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: linear-gradient(90deg, #38bdf8, #e879f9, #facc15);"></div>
+                  </div>
+                  <span id="onlinePromoProgressLabel" class="font-mono-code text-[9px] font-black text-sky-200/95 tabular-nums whitespace-nowrap">0/10</span>
+                  <span id="onlinePromoCtaPill" class="px-2.5 py-1 rounded-full bg-gradient-to-r from-sky-300 via-fuchsia-300 to-amber-300 text-zinc-950 font-mono-code text-[9.5px] font-black shadow-[0_4px_14px_-4px_rgba(250,204,21,0.55)] whitespace-nowrap shrink-0">Invita ›</span>
+                </div>
+              </div>
+              <div id="onlinePromoBoxesStage" class="online-promo-boxes-stage" aria-hidden="true"></div>
+            </button>
+
+            <!-- Feedback inline -->
+            <div id="onlineNoticeBanner" class="hidden px-4 py-2.5 rounded-2xl border border-purple-400/40 bg-purple-500/12 font-mono-code text-[11px] font-bold text-purple-100 text-center"></div>
+
+            <!-- Inviti in arrivo / Partita in corso -->
+            <div id="onlineIncomingSection" class="hidden flex-col gap-2">
+              <div id="onlineIncomingHeading" class="text-[11px] font-black text-purple-300 uppercase tracking-wider px-1">Inviti ricevuti</div>
+              <div id="onlineIncomingList" class="flex flex-col gap-2"></div>
+            </div>
+
+            <!-- Inviti inviati in attesa -->
+            <div id="onlineOutgoingSection" class="hidden flex-col gap-2">
+              <div id="onlineOutgoingHeading" class="text-[11px] font-bold text-zinc-400 uppercase tracking-wider px-1">In attesa di risposta</div>
+              <div id="onlineOutgoingList" class="flex flex-col gap-2"></div>
+            </div>
+
+            <!-- Lobby 1vs1 attiva (sostituisce del tutto la scheda delle persone online) -->
+            <div id="onlineLobbyInlinePanel" class="hidden flex-col gap-3 online-lobby-inline-card p-4 sm:p-5"></div>
+
+            <!-- Lista amici da sfidare (visibile solo quando NON sei in lobby) -->
+            <div id="onlineFriendsPanel" class="duel-panel min-h-[200px] p-4 sm:p-5 flex flex-col gap-3 border-purple-400/25">
+              <div class="flex items-center justify-between gap-2 pb-1 border-b border-white/[0.06]">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.92)]"></span>
+                  <div id="onlineFriendsHeading" class="text-sm font-black text-white">Sfida un amico</div>
+                </div>
+                <button type="button" id="onlineOpenFriendsDrawerBtn" class="px-3 py-1.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-300/30 text-[11px] font-bold text-purple-100 hover:text-white cursor-pointer whitespace-nowrap transition">Gestisci amici</button>
+              </div>
+              <div id="onlineFriendsList" class="flex flex-col gap-2.5"></div>
+            </div>
           </div>
 
-          <!-- Pulsante GIOCA VIOLA ancorato nella STESSA IDENTICA posizione della Home -->
+          <!-- PANNELLO 2: AMICI & SCAMBI (spostato qui da Account) -->
+          <div id="onlinePanelFriends" class="hidden flex-col gap-3">
+            <div id="friendsSoftCard" class="friends-hub-card w-full p-4 space-y-3.5 transition-all duration-500">
+              <!-- Header compatto con toggle richieste integrato -->
+              <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-9 h-9 rounded-2xl bg-white/[0.08] border border-white/15 flex items-center justify-center text-white shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M16 11a4 4 0 10-8 0 4 4 0 008 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 20c1.4-3.2 4.6-5 9-5s7.6 1.8 9 5" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm sm:text-base font-black tracking-tight text-white leading-tight flex items-center gap-1.5">
+                      <span id="friendsSectionTitle" class="truncate">Amici &amp; Scambi</span>
+                      <span id="friendsIncomingBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-rose-400 text-zinc-950 font-mono-code text-[9px] font-black items-center justify-center leading-none">0</span>
+                    </h3>
+                    <p id="friendsSectionSubtitle" class="font-mono-code text-[10px] text-zinc-400 mt-0.5 truncate">Collezioni e scambi con i tuoi amici</p>
+                  </div>
+                </div>
+
+                <button type="button" id="refreshFriendsDataBtn" title="Aggiorna" aria-label="Aggiorna amici e scambi" class="glass-pill w-9 h-9 rounded-full flex items-center justify-center text-sm text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
+                  ↻
+                </button>
+              </div>
+
+              <!-- Barra pill switch richieste -->
+              <div class="flex items-center justify-between gap-3 rounded-full bg-black/40 border border-white/10 pl-3.5 pr-2 py-1.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span id="allowFriendRequestsDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 transition-colors"></span>
+                  <span id="allowFriendRequestsLabel" class="font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-200 truncate">Richieste ON</span>
+                </div>
+                <button type="button" id="toggleAllowFriendRequestsBtn" role="switch" aria-checked="true" title="Permetti o blocca le richieste di amicizia" class="friend-toggle-switch is-enabled shrink-0">
+                  <span class="friend-toggle-thumb"></span>
+                </button>
+              </div>
+
+              <div id="friendsNoticeBox" class="hidden rounded-2xl px-3.5 py-2.5 font-mono-code text-[11px] border"></div>
+
+              <!-- Banner blocco amicizie se non connesso -->
+              <div id="friendsAuthLockBanner" class="acc-auth-lock-banner rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-8 h-8 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-sm shrink-0">
+                    <svg class="w-4 h-4 text-zinc-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="4" y="11" width="16" height="10" rx="2" />
+                      <path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <div id="friendsAuthLockTitle" class="text-xs font-extrabold text-white leading-tight">Accesso richiesto</div>
+                    <div id="friendsAuthLockText" class="font-mono-code text-[10px] text-zinc-300/85 leading-snug mt-0.5">Accedi con Google per inviare richieste di amicizia</div>
+                  </div>
+                </div>
+                <button type="button" id="friendsAuthLockSignInBtn" class="smooth-action-btn px-3.5 py-2 rounded-full bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold text-[11px] cursor-pointer shrink-0">
+                  Accedi
+                </button>
+              </div>
+
+              <!-- Barra ricerca + invio compatta inline -->
+              <div class="friends-search-bar">
+                <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7" />
+                  <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+                </svg>
+                <input type="text" id="friendSearchInput" disabled aria-disabled="true" placeholder="Nome o ID giocatore..." class="flex-1 min-w-0 bg-transparent text-zinc-100 placeholder-zinc-400/75 font-mono-code text-xs py-2 focus:outline-none" />
+                <button type="button" id="sendFriendRequestBtn" disabled aria-disabled="true" class="friends-send-pill-btn">
+                  <span>+</span>
+                  <span>Aggiungi</span>
+                </button>
+              </div>
+
+              <!-- Segmented Pill Tab Bar -->
+              <div class="friends-tab-track">
+                <button type="button" data-friends-tab="list" class="friends-tab-btn friends-tab-pill is-active">
+                  <span>Amici</span>
+                  <span id="friendsTabCount" class="friends-tab-count">0</span>
+                </button>
+                <button type="button" data-friends-tab="requests" class="friends-tab-btn friends-tab-pill">
+                  <span>Richieste</span>
+                  <span id="requestsTabCount" class="friends-tab-count">0</span>
+                </button>
+                <button type="button" data-friends-tab="trades" class="friends-tab-btn friends-tab-pill">
+                  <span>Scambi</span>
+                  <span id="tradesTabCount" class="friends-tab-count">0</span>
+                </button>
+              </div>
+
+              <div id="friendsPanelList" class="space-y-2">
+                <div id="friendsListContainer" class="space-y-2">
+                  <div class="friends-empty-state">
+                    <span class="text-base opacity-60">👥</span>
+                    <div class="font-mono-code text-[11px] text-zinc-400">Accedi con Google per gestire amici e scambi.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="friendsPanelRequests" class="hidden space-y-4 pt-1">
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2 px-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                    <div class="font-mono-code text-[10px] uppercase tracking-widest text-amber-200/90 font-bold">Ricevute</div>
+                  </div>
+                  <div id="incomingRequestsContainer" class="space-y-2">
+                    <div class="friends-empty-state">
+                      <div class="font-mono-code text-[11px] text-zinc-500">Nessuna richiesta ricevuta.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-white/10 space-y-2">
+                  <div class="flex items-center gap-2 px-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
+                    <div class="font-mono-code text-[10px] uppercase tracking-widest text-zinc-300/80 font-bold">Inviate</div>
+                  </div>
+                  <div id="outgoingRequestsContainer" class="space-y-2">
+                    <div class="friends-empty-state">
+                      <div class="font-mono-code text-[11px] text-zinc-500">Nessuna richiesta in attesa.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="friendsPanelTrades" class="hidden space-y-3.5 pt-1">
+                <div id="tradeObtainedBanner" data-active-trade-id="" class="hidden rounded-2xl bg-gradient-to-r from-emerald-500/20 via-white/[0.08] to-sky-500/20 border border-emerald-300/45 p-3.5 flex items-center justify-between gap-3 shadow-lg">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+                      <span id="tradeObtainedPulseRing" class="trade-obtained-pulse absolute inset-0 rounded-2xl border-2 border-emerald-300/80 pointer-events-none"></span>
+                      <div id="tradeObtainedSwatchBox" class="trade-obtained-swatch relative w-12 h-12 rounded-2xl border border-white/60 shadow-[0_0_20px_rgba(255,255,255,0.35)]"></div>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="font-mono-code text-[9px] uppercase tracking-widest text-emerald-200 font-extrabold">Colore Ottenuto!</div>
+                      <div id="tradeObtainedTitle" class="text-xs font-extrabold text-white truncate mt-0.5">#000000</div>
+                      <div id="tradeObtainedSubtitle" class="font-mono-code text-[10px] text-zinc-300 truncate">Aggiunto alla tua Collezione</div>
+                    </div>
+                  </div>
+                  <button type="button" id="dismissTradeObtainedBtn" class="glass-pill px-3 py-1 rounded-full font-mono-code text-[10px] font-bold text-zinc-100 hover:text-white cursor-pointer shrink-0">
+                    OK
+                  </button>
+                </div>
+
+                <div id="tradesMainActiveView" class="space-y-3">
+                  <div class="flex items-center justify-between gap-2 px-1">
+                    <div class="flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+                      <div class="font-mono-code text-[10px] uppercase tracking-widest text-emerald-200/90 font-bold">
+                        Proposte Ricevute
+                      </div>
+                    </div>
+                    <button type="button" id="openSentTradesPageBtn" class="glass-pill px-3 py-1 rounded-full font-mono-code text-[10px] font-bold text-sky-200 hover:text-white border border-sky-300/30 cursor-pointer inline-flex items-center gap-1 shrink-0">
+                      <span>Inviate (<span id="sentTradesCountBadge">0</span>)</span>
+                      <span>›</span>
+                    </button>
+                  </div>
+                  <div id="incomingTradesContainer" class="space-y-2.5">
+                    <div class="friends-empty-state">
+                      <div class="font-mono-code text-[11px] text-zinc-500">Nessuna proposta di scambio ricevuta.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="tradesSentArchiveView" class="hidden space-y-3">
+                  <div class="flex items-center justify-between gap-2 px-1">
+                    <button type="button" id="backToTradesMainBtn" class="glass-pill px-3 py-1 rounded-full font-mono-code text-[10px] font-bold text-zinc-200 hover:text-white cursor-pointer inline-flex items-center gap-1">
+                      <span>‹ Ricevute</span>
+                    </button>
+                    <span class="font-mono-code text-[10px] uppercase tracking-widest text-zinc-300 font-bold">
+                      Proposte Inviate
+                    </span>
+                  </div>
+                  <div id="outgoingTradesContainer" class="space-y-2.5">
+                    <div class="friends-empty-state">
+                      <div class="font-mono-code text-[11px] text-zinc-500">Nessuna proposta inviata.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANNELLO 3: INVITA AMICI & PREMI REFERRAL -->
+          <div id="onlinePanelInvite" class="hidden flex-col gap-3">
+            <!-- Hero Card Invita -->
+            <div class="invite-hero-card p-4 sm:p-5 space-y-3.5">
+              <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0 flex-1 space-y-1">
+                  <span id="inviteHeroBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-400/18 border border-sky-300/45 font-mono-code text-[9px] font-black uppercase tracking-wider text-sky-200">Programma Inviti</span>
+                  <h3 id="inviteHeroTitle" class="text-lg sm:text-xl font-black text-white leading-tight">Invita amici, vinci casse</h3>
+                  <p id="inviteHeroDesc" class="font-mono-code text-[10px] text-zinc-300/90 leading-relaxed">Condividi il tuo link: ogni amico che crea un account ti regala 1 Box Rara. A 10 amici sblocchi 1 Box Ultra!</p>
+                </div>
+                <div id="inviteHeroBoxesArt" class="flex items-center -space-x-2 shrink-0" aria-hidden="true"></div>
+              </div>
+
+              <!-- Link personale + Copia & Condividi -->
+              <div class="space-y-2">
+                <div class="invite-link-row">
+                  <input id="inviteLinkInput" type="text" readonly value="" aria-label="Il tuo link di invito" class="flex-1 min-w-0 bg-transparent font-mono-code text-[10.5px] font-bold text-sky-100 focus:outline-none truncate select-all" />
+                  <button type="button" id="copyInviteLinkBtn" class="px-3 py-2 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-mono-code text-[10.5px] font-black cursor-pointer active:scale-95 transition shrink-0 whitespace-nowrap">Copia</button>
+                </div>
+                <div class="grid grid-cols-[1fr_auto] gap-2">
+                  <button type="button" id="shareInviteLinkBtn" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 text-zinc-950 font-black text-xs cursor-pointer active:scale-[0.98] transition shadow-[0_8px_22px_-8px_rgba(56,189,248,0.6)] inline-flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8" /><path d="M16 6l-4-4-4 4" /><path d="M12 2v13" /></svg>
+                    <span id="shareInviteLinkLabel">Condividi link</span>
+                  </button>
+                  <button type="button" id="refreshInvitesBtn" title="Aggiorna inviti" aria-label="Aggiorna lista inviti" class="glass-pill w-10 h-10 rounded-xl flex items-center justify-center text-sm text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">↻</button>
+                </div>
+                <div id="inviteCopyFeedback" class="hidden font-mono-code text-[10px] font-bold text-emerald-300 text-center"></div>
+              </div>
+            </div>
+
+            <!-- Banner premi pronti / verifica regole -->
+            <div id="inviteNoticeBanner" class="hidden px-4 py-2.5 rounded-2xl border border-sky-400/40 bg-sky-500/12 font-mono-code text-[11px] font-bold text-sky-100 text-center"></div>
+
+            <!-- Progresso verso la Box Ultra (10 amici) -->
+            <div class="duel-panel p-4 space-y-3 border-sky-300/22">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div id="inviteProgressHeading" class="text-xs font-black text-white">Obiettivo Box Ultra</div>
+                  <div id="inviteProgressSub" class="font-mono-code text-[10px] text-zinc-400 mt-0.5 tabular-nums">0 / 10 amici iscritti tramite il tuo link</div>
+                </div>
+                <span id="inviteProgressCountPill" class="px-2.5 py-1 rounded-full font-mono-code text-[10.5px] font-black bg-white/10 border border-white/20 text-white tabular-nums shrink-0">0 / 10</span>
+              </div>
+              <div class="invite-progress-track">
+                <div id="inviteProgressBarFill" class="invite-progress-fill" style="width: 0%;"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+                <div class="invite-milestone-card invite-milestone-card--rare">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span id="inviteMilestoneRareArt" class="shrink-0" aria-hidden="true"></span>
+                    <span id="inviteRareCountBadge" class="font-mono-code text-[9.5px] font-black px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/40 tabular-nums">0×</span>
+                  </div>
+                  <div id="inviteMilestoneRareTitle" class="text-xs font-black text-white leading-tight">1× Box Rara</div>
+                  <div id="inviteMilestoneRareDesc" class="font-mono-code text-[9.5px] text-sky-200/85 leading-snug">Per ogni amico che crea un account</div>
+                </div>
+                <div id="inviteMilestoneUltraCard" class="invite-milestone-card invite-milestone-card--ultra">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span id="inviteMilestoneUltraArt" class="shrink-0" aria-hidden="true"></span>
+                    <span id="inviteUltraStatusBadge" class="font-mono-code text-[9.5px] font-black px-2 py-0.5 rounded-full bg-fuchsia-400/20 text-fuchsia-100 border border-fuchsia-300/45 tabular-nums">0/10</span>
+                  </div>
+                  <div id="inviteMilestoneUltraTitle" class="text-xs font-black text-white leading-tight">1× Box Ultra</div>
+                  <div id="inviteMilestoneUltraDesc" class="font-mono-code text-[9.5px] text-fuchsia-100/85 leading-snug">Bonus speciale a 10 amici iscritti</div>
+                </div>
+              </div>
+              <div class="invite-friend-bonus-card">
+                <div class="min-w-0 space-y-0.5">
+                  <span id="inviteFriendBonusPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/45 font-mono-code text-[8.5px] font-black uppercase tracking-wider text-amber-200">Regalo di benvenuto</span>
+                  <div id="inviteFriendBonusTitle" class="text-xs font-black text-white leading-tight">Il tuo amico riceve 2× Box Leggendarie!</div>
+                  <div id="inviteFriendBonusDesc" class="font-mono-code text-[9.5px] text-amber-100/85 leading-snug">Gratis appena crea un account dal tuo link</div>
+                </div>
+                <div id="inviteFriendBonusArt" class="flex items-center -space-x-2 shrink-0" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Lista amici invitati -->
+            <div class="duel-panel p-4 space-y-2.5 border-white/12">
+              <div class="flex items-center justify-between gap-2 pb-1 border-b border-white/[0.06]">
+                <div id="inviteListHeading" class="text-xs font-black text-white">Amici invitati</div>
+                <span id="inviteListCount" class="font-mono-code text-[10px] font-bold text-zinc-400 tabular-nums">0</span>
+              </div>
+              <div id="inviteReferralsList" class="flex flex-col gap-2">
+                <div class="friends-empty-state">
+                  <span class="text-base opacity-70">🎁</span>
+                  <div class="font-mono-code text-[11px] text-zinc-400">Nessun amico ancora iscritto dal tuo link.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pulsante GIOCA VIOLA ancorato nella STESSA IDENTICA posizione della Home (visibile solo su tab Sfide) -->
           <div class="online-play-fixed-dock">
             <div id="onlinePlayLobbyWrap" class="online-play-band-wrap">
               <div class="online-play-aura" aria-hidden="true"></div>
@@ -8214,6 +8701,23 @@
         <div class="relative z-10 grid grid-cols-2 gap-2.5 pt-1">
           <button type="button" id="dailyRewardClaimLaterBtn" class="py-3 px-3 rounded-2xl glass-btn-secondary font-extrabold text-xs cursor-pointer active:scale-95 transition">Più tardi</button>
           <button type="button" id="dailyRewardClaimOpenBtn" class="py-3 px-3 rounded-2xl font-black text-xs text-zinc-950 bg-gradient-to-b from-amber-300 to-amber-500 border border-amber-200/80 shadow-[0_10px_24px_-6px_rgba(250,204,21,0.55)] cursor-pointer active:scale-95 transition">Apri Box →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE PREMI INVITA AMICI (1 SOLA VOLTA CROSS-DEVICE: RARE + ULTRA) -->
+    <div id="referralRewardClaimModal" style="display: none;" class="fixed inset-0 z-[73] bg-[#04040a]/[0.92] backdrop-blur-2xl flex-col items-center justify-center p-5 overflow-hidden select-none">
+      <div class="relative w-full max-w-sm rounded-[28px] border border-sky-300/45 bg-gradient-to-b from-[#13182a] to-[#0b0b12] shadow-[0_28px_80px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.22)] p-5 text-center space-y-4 overflow-hidden">
+        <div class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-sky-400/22 blur-3xl"></div>
+        <div class="relative z-10 space-y-1">
+          <span id="referralRewardClaimBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono-code text-[10px] font-black uppercase tracking-widest bg-sky-400/20 text-sky-200 border border-sky-300/50">🎁 Premio Invito</span>
+          <h3 id="referralRewardClaimTitle" class="text-xl font-black text-white tracking-tight mt-1">Hai invitato un amico!</h3>
+          <p id="referralRewardClaimSubtitle" class="font-mono-code text-[11px] text-zinc-300">Ecco la tua ricompensa esclusiva.</p>
+        </div>
+        <div id="referralRewardClaimBoxesList" class="relative z-10 flex flex-wrap items-center justify-center gap-3 py-2"></div>
+        <div class="relative z-10 grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" id="referralRewardClaimLaterBtn" class="py-3 px-3 rounded-2xl glass-btn-secondary font-extrabold text-xs cursor-pointer active:scale-95 transition">Più tardi</button>
+          <button type="button" id="referralRewardClaimOpenBtn" class="py-3 px-3 rounded-2xl font-black text-xs text-zinc-950 bg-gradient-to-r from-sky-300 via-indigo-300 to-fuchsia-300 border border-white/60 shadow-[0_10px_24px_-6px_rgba(56,189,248,0.55)] cursor-pointer active:scale-95 transition">Apri Box →</button>
         </div>
       </div>
     </div>
@@ -15310,13 +15814,532 @@
       return Promise.resolve();
     }
 
+    // ===== SISTEMA INVITA AMICI (REFERRAL: 1 BOX RARA / AMICO + 1 BOX ULTRA A 10 AMICI) =====
+    const PENDING_REF_KEY = "rgb_pending_referrer_uid_v1";
+    const REFERRAL_CLAIMED_KEY = "rgb_referral_claimed_v1";
+    const REFERRAL_ULTRA_TARGET = 10;
+    let unsubReferrals = null;
+    let myReferralsList = [];
+    let myReferralClaimsSet = new Set();
+    let referralRewardCheckInFlight = false;
+    let activeReferralError = null;
+    let activeOnlineTab = "duels";
+
+    function isValidReferrerUid(uid) {
+      return typeof uid === "string" && /^[A-Za-z0-9_-]{6,64}$/.test(uid.trim());
+    }
+
+    function captureReferralFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const rawRef = (params.get("ref") || "").trim();
+        if (isValidReferrerUid(rawRef)) {
+          window.localStorage.setItem(PENDING_REF_KEY, rawRef);
+          params.delete("ref");
+          const nextSearch = params.toString();
+          const cleanUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}${window.location.hash || ""}`;
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+      } catch (e) {}
+    }
+    captureReferralFromUrl();
+
+    function getPendingReferrerUid() {
+      try {
+        const val = (window.localStorage.getItem(PENDING_REF_KEY) || "").trim();
+        return isValidReferrerUid(val) ? val : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearPendingReferrerUid() {
+      try { window.localStorage.removeItem(PENDING_REF_KEY); } catch (e) {}
+      syncReferralHomeWelcomeBanner();
+    }
+
+    function syncReferralHomeWelcomeBanner() {
+      const banner = document.getElementById("referralHomeWelcomeBanner");
+      if (!banner) return;
+      const hasRef = Boolean(getPendingReferrerUid());
+      banner.classList.toggle("hidden", Boolean(currentCloudUser) || !hasRef);
+      const isEn = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
+      const artEl = document.getElementById("referralHomeWelcomeArt");
+      if (artEl && !artEl.dataset.rendered && typeof _gameBridge.getColorBoxArtSvg === "function") {
+        artEl.dataset.rendered = "1";
+        artEl.innerHTML = `<span class="-rotate-6 drop-shadow-[0_0_8px_rgba(250,204,21,0.55)]">${_gameBridge.getColorBoxArtSvg("legendary", 24)}</span><span class="rotate-6 drop-shadow-[0_0_8px_rgba(250,204,21,0.55)]">${_gameBridge.getColorBoxArtSvg("legendary", 24)}</span>`;
+      }
+      const titleEl = document.getElementById("referralHomeWelcomeTitle");
+      const subEl = document.getElementById("referralHomeWelcomeSub");
+      const ctaEl = document.getElementById("referralHomeWelcomeCta");
+      if (titleEl) titleEl.textContent = isEn ? "Invite active: +2 Legendary!" : "Invito attivo: +2 Leggendarie!";
+      if (subEl) subEl.textContent = isEn ? "Create an account with Google to claim them" : "Crea un account con Google per riscattarle";
+      if (ctaEl) ctaEl.textContent = isEn ? "Sign in" : "Accedi";
+    }
+
+    function loadLocalClaimedReferrals(uid) {
+      try {
+        const raw = window.localStorage.getItem(REFERRAL_CLAIMED_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return {};
+        return parsed[uid] && typeof parsed[uid] === "object" ? parsed[uid] : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function markLocalClaimedReferral(uid, claimKey) {
+      if (!uid || !claimKey) return;
+      try {
+        const raw = window.localStorage.getItem(REFERRAL_CLAIMED_KEY);
+        const store = (raw ? JSON.parse(raw) : {}) || {};
+        if (!store[uid] || typeof store[uid] !== "object") store[uid] = {};
+        store[uid][claimKey] = 1;
+        window.localStorage.setItem(REFERRAL_CLAIMED_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function buildPersonalInviteUrl(uid) {
+      if (!uid) return "";
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}?ref=${encodeURIComponent(uid)}`;
+    }
+
+    async function tryRegisterPendingReferral(user, userDocAlreadyExisted) {
+      if (!firebaseDb || !user) return;
+      const refUid = getPendingReferrerUid();
+      if (!refUid) return;
+      if (userDocAlreadyExisted || refUid === user.uid) {
+        clearPendingReferrerUid();
+        return;
+      }
+      try {
+        const invitedName = String(customDisplayName || user.displayName || "Giocatore RGB").trim().slice(0, 60) || "Giocatore RGB";
+        const invitedPhoto = (typeof user.photoURL === "string" && user.photoURL.startsWith("http") && user.photoURL.length <= 600)
+          ? user.photoURL
+          : null;
+        await setDoc(doc(firebaseDb, "referrals", user.uid), {
+          invitedUid: user.uid,
+          referrerUid: refUid,
+          invitedName,
+          invitedPhoto,
+          createdAt: serverTimestamp(),
+          createdAtMs: Date.now()
+        });
+        clearPendingReferrerUid();
+        await checkAndClaimInvitedWelcomeReward(user, true);
+      } catch (err) {
+        const code = err?.code || "";
+        if (code === "permission-denied" || code === "already-exists" || code === "invalid-argument") {
+          clearPendingReferrerUid();
+        }
+      }
+    }
+
+    async function checkAndClaimInvitedWelcomeReward(user, justRegistered = false) {
+      if (!firebaseDb || !user || !runTransaction) return;
+      try {
+        const cache = loadLocalClaimedReferrals(user.uid);
+        if (cache["invited_welcome"]) return;
+
+        if (!justRegistered) {
+          const refSnap = await getDoc(doc(firebaseDb, "referrals", user.uid));
+          if (!refSnap.exists()) {
+            markLocalClaimedReferral(user.uid, "invited_welcome");
+            return;
+          }
+        }
+
+        const claimRef = doc(firebaseDb, "users", user.uid, "referralRewardClaims", "invited_welcome");
+        const didClaim = await runTransaction(firebaseDb, async (tx) => {
+          const snap = await tx.get(claimRef);
+          if (snap.exists()) return false;
+          tx.set(claimRef, {
+            uid: user.uid,
+            claimKey: "invited_welcome",
+            claimType: "invited_welcome",
+            boxes: ["legendary", "legendary"],
+            claimedAt: serverTimestamp(),
+            claimedAtMs: Date.now()
+          });
+          return true;
+        });
+        markLocalClaimedReferral(user.uid, "invited_welcome");
+        if (didClaim) {
+          if (typeof _gameBridge.enqueueDailyRewardBoxes === "function") {
+            _gameBridge.enqueueDailyRewardBoxes(["legendary", "legendary"]);
+          }
+          showReferralRewardClaimModal([{ claimType: "invited_welcome", boxes: ["legendary", "legendary"] }]);
+        }
+      } catch (e) {
+        // Non assegnare casse localmente in caso di errore permessi/rete
+      }
+    }
+
+    function showReferralRewardClaimModal(awardedList) {
+      const modal = document.getElementById("referralRewardClaimModal");
+      const badgeEl = document.getElementById("referralRewardClaimBadge");
+      const titleEl = document.getElementById("referralRewardClaimTitle");
+      const subEl = document.getElementById("referralRewardClaimSubtitle");
+      const listEl = document.getElementById("referralRewardClaimBoxesList");
+      const laterBtn = document.getElementById("referralRewardClaimLaterBtn");
+      const openBtn = document.getElementById("referralRewardClaimOpenBtn");
+      if (!modal || !listEl || !Array.isArray(awardedList) || awardedList.length === 0) return;
+
+      const isEn = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
+      const isInvitedWelcome = awardedList.some((x) => x.claimType === "invited_welcome");
+      const hasUltra = awardedList.some((x) => x.claimType === "milestone_10");
+      const rareCount = awardedList.filter((x) => x.claimType === "friend").length;
+
+      if (badgeEl) {
+        badgeEl.textContent = isInvitedWelcome
+          ? (isEn ? "✦ Welcome Gift" : "✦ Regalo di Benvenuto")
+          : (hasUltra ? (isEn ? "✦ Ultra Milestone!" : "✦ Traguardo Ultra!") : (isEn ? "🎁 Friend Invite Reward" : "🎁 Premio Invito Amico"));
+      }
+      if (titleEl) {
+        if (isInvitedWelcome) titleEl.textContent = isEn ? "2 Free Legendary Boxes!" : "2 Box Leggendarie gratis!";
+        else if (hasUltra && rareCount > 0) titleEl.textContent = isEn ? "Rare + Ultra Boxes Won!" : "Box Rara + Box Ultra vinte!";
+        else if (hasUltra) titleEl.textContent = isEn ? "10 Friends! Ultra Box!" : "10 Amici! Box Ultra!";
+        else if (rareCount > 1) titleEl.textContent = isEn ? `${rareCount} Friends Joined!` : `${rareCount} nuovi amici iscritti!`;
+        else titleEl.textContent = isEn ? "A friend joined via your link!" : "Un amico si è iscritto!";
+      }
+      if (subEl) {
+        if (isInvitedWelcome) subEl.textContent = isEn ? "Welcome! You joined via a friend's invite link." : "Benvenuto! Ti sei iscritto tramite il link di un amico.";
+        else if (hasUltra) subEl.textContent = isEn ? "Thank you for inviting 10 friends to RGB Color." : "Grazie per aver portato 10 amici nel gioco!";
+        else subEl.textContent = isEn ? "Your Rare Box rewards are ready to open." : "Le tue Box Rare sono pronte da aprire.";
+      }
+      if (laterBtn) laterBtn.textContent = isEn ? "Later" : "Più tardi";
+      if (openBtn) openBtn.textContent = isEn ? "Open Boxes →" : "Apri Box →";
+
+      const boxSummary = [];
+      if (isInvitedWelcome) {
+        boxSummary.push("legendary", "legendary");
+      } else {
+        if (hasUltra) boxSummary.push("unique");
+        if (rareCount > 0) {
+          for (let i = 0; i < Math.min(rareCount, 4); i++) boxSummary.push("rare");
+        }
+      }
+
+      listEl.innerHTML = boxSummary.map((bType) => {
+        const isUltra = bType === "unique";
+        const isLeg = bType === "legendary";
+        const art = typeof _gameBridge.getColorBoxArtSvg === "function" ? _gameBridge.getColorBoxArtSvg(bType, 68) : "🎁";
+        const lbl = isUltra ? (isEn ? "Ultra Box" : "Box Ultra") : (isLeg ? (isEn ? "Legendary Box" : "Box Leggendaria") : (isEn ? "Rare Box" : "Box Rara"));
+        const countTag = !isUltra && !isLeg && rareCount > 4 ? ` (${rareCount}×)` : "";
+        const cardCls = isUltra
+          ? "border-fuchsia-300/60 bg-fuchsia-500/12"
+          : (isLeg ? "border-amber-300/65 bg-amber-400/14" : "border-sky-300/50 bg-sky-500/12");
+        const txtCls = isUltra ? "text-fuchsia-100" : (isLeg ? "text-amber-100" : "text-sky-100");
+        return `
+          <div class="flex flex-col items-center gap-1.5 px-3 py-2.5 rounded-2xl border ${cardCls}">
+            <div class="drop-shadow-[0_6px_18px_rgba(0,0,0,0.6)]">${art}</div>
+            <span class="font-mono-code text-[10px] font-black ${txtCls}">${lbl}${countTag}</span>
+          </div>
+        `;
+      }).join("");
+
+      modal.style.display = "flex";
+      if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("reward");
+
+      const closeModal = () => { modal.style.display = "none"; };
+      if (laterBtn) laterBtn.onclick = closeModal;
+      if (openBtn) {
+        openBtn.onclick = () => {
+          closeModal();
+          if (typeof _gameBridge.openNextQueuedShopBox === "function") _gameBridge.openNextQueuedShopBox();
+        };
+      }
+    }
+
+    async function checkAndClaimReferralRewards(user) {
+      if (!firebaseDb || !user || !runTransaction || referralRewardCheckInFlight || activeReferralError) return;
+      referralRewardCheckInFlight = true;
+      try {
+        const claimedCache = loadLocalClaimedReferrals(user.uid);
+        myReferralClaimsSet.forEach((k) => { claimedCache[k] = 1; });
+
+        const candidates = [];
+        myReferralsList.forEach((r) => {
+          const refKey = `ref_${r.invitedUid}`;
+          if (!claimedCache[refKey]) {
+            candidates.push({
+              claimKey: refKey,
+              claimType: "friend",
+              invitedUid: r.invitedUid,
+              boxes: ["rare"]
+            });
+          }
+        });
+        if (myReferralsList.length >= REFERRAL_ULTRA_TARGET && !claimedCache["milestone_10"]) {
+          candidates.push({
+            claimKey: "milestone_10",
+            claimType: "milestone_10",
+            invitedUid: null,
+            boxes: ["unique"]
+          });
+        }
+
+        if (candidates.length === 0) return;
+
+        const newlyAwarded = [];
+        for (const cand of candidates) {
+          const claimRef = doc(firebaseDb, "users", user.uid, "referralRewardClaims", cand.claimKey);
+          try {
+            const didClaim = await runTransaction(firebaseDb, async (tx) => {
+              const snap = await tx.get(claimRef);
+              if (snap.exists()) return false;
+              const payload = {
+                uid: user.uid,
+                claimKey: cand.claimKey,
+                claimType: cand.claimType,
+                boxes: cand.boxes,
+                claimedAt: serverTimestamp(),
+                claimedAtMs: Date.now()
+              };
+              if (cand.claimType === "friend") payload.invitedUid = cand.invitedUid;
+              tx.set(claimRef, payload);
+              return true;
+            });
+            markLocalClaimedReferral(user.uid, cand.claimKey);
+            myReferralClaimsSet.add(cand.claimKey);
+            if (didClaim) newlyAwarded.push(cand);
+          } catch (txErr) {
+            const code = txErr?.code || "";
+            if (code === "permission-denied") {
+              activeReferralError = "permission-denied";
+              break;
+            }
+          }
+        }
+
+        if (newlyAwarded.length > 0) {
+          const allBoxes = [];
+          newlyAwarded.forEach((x) => x.boxes.forEach((b) => allBoxes.push(b)));
+          if (typeof _gameBridge.enqueueDailyRewardBoxes === "function") {
+            _gameBridge.enqueueDailyRewardBoxes(allBoxes);
+          }
+          showReferralRewardClaimModal(newlyAwarded);
+        }
+      } finally {
+        referralRewardCheckInFlight = false;
+        renderInviteHubUI();
+      }
+    }
+
+    function stopReferralsListener() {
+      if (typeof unsubReferrals === "function") {
+        try { unsubReferrals(); } catch (e) {}
+      }
+      unsubReferrals = null;
+      myReferralsList = [];
+      myReferralClaimsSet.clear();
+      activeReferralError = null;
+      renderInviteHubUI();
+    }
+
+    function startReferralsListener(user) {
+      stopReferralsListener();
+      if (!firebaseDb || !user || !onSnapshot || !query || !where) return;
+      try {
+        const qRefs = query(collection(firebaseDb, "referrals"), where("referrerUid", "==", user.uid));
+        unsubReferrals = onSnapshot(qRefs, (snap) => {
+          const list = [];
+          snap.forEach((docSnap) => {
+            const d = docSnap.data() || {};
+            if (!d.invitedUid) return;
+            list.push({
+              invitedUid: d.invitedUid,
+              invitedName: d.invitedName || "Giocatore RGB",
+              invitedPhoto: d.invitedPhoto || null,
+              createdAtMs: Number(d.createdAtMs) || 0
+            });
+          });
+          list.sort((a, b) => b.createdAtMs - a.createdAtMs);
+          myReferralsList = list;
+          activeReferralError = null;
+          renderInviteHubUI();
+          checkAndClaimReferralRewards(user);
+        }, (err) => {
+          activeReferralError = err?.code || "error";
+          renderInviteHubUI();
+        });
+      } catch (e) {
+        activeReferralError = "error";
+      }
+    }
+
+    function renderInviteHubUI() {
+      const isEn = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+      // Render SVG artworks once
+      if (typeof _gameBridge.getColorBoxArtSvg === "function") {
+        const heroArt = document.getElementById("inviteHeroBoxesArt");
+        if (heroArt && !heroArt.dataset.rendered) {
+          heroArt.dataset.rendered = "1";
+          heroArt.innerHTML = `<span class="-rotate-6 drop-shadow-[0_6px_16px_rgba(56,189,248,0.45)]">${_gameBridge.getColorBoxArtSvg("rare", 44)}</span><span class="rotate-6 drop-shadow-[0_6px_20px_rgba(232,121,249,0.55)]">${_gameBridge.getColorBoxArtSvg("unique", 52)}</span>`;
+        }
+        const rareArt = document.getElementById("inviteMilestoneRareArt");
+        if (rareArt && !rareArt.dataset.rendered) {
+          rareArt.dataset.rendered = "1";
+          rareArt.innerHTML = _gameBridge.getColorBoxArtSvg("rare", 32);
+        }
+        const ultraArt = document.getElementById("inviteMilestoneUltraArt");
+        if (ultraArt && !ultraArt.dataset.rendered) {
+          ultraArt.dataset.rendered = "1";
+          ultraArt.innerHTML = _gameBridge.getColorBoxArtSvg("unique", 32);
+        }
+        const promoStage = document.getElementById("onlinePromoBoxesStage");
+        if (promoStage && !promoStage.dataset.rendered) {
+          promoStage.dataset.rendered = "1";
+          promoStage.innerHTML = `
+            <div class="online-promo-box online-promo-box--rare">${_gameBridge.getColorBoxArtSvg("rare", 44)}</div>
+            <div class="online-promo-box online-promo-box--ultra">${_gameBridge.getColorBoxArtSvg("unique", 54)}</div>
+            <div class="online-promo-box online-promo-box--leg">${_gameBridge.getColorBoxArtSvg("legendary", 46)}</div>
+          `;
+        }
+        const chipYouArt = document.getElementById("onlinePromoChipYouArt");
+        if (chipYouArt && !chipYouArt.dataset.rendered) {
+          chipYouArt.dataset.rendered = "1";
+          chipYouArt.innerHTML = `${_gameBridge.getColorBoxArtSvg("rare", 15)}${_gameBridge.getColorBoxArtSvg("unique", 16)}`;
+        }
+        const chipFriendArt = document.getElementById("onlinePromoChipFriendArt");
+        if (chipFriendArt && !chipFriendArt.dataset.rendered) {
+          chipFriendArt.dataset.rendered = "1";
+          chipFriendArt.innerHTML = `${_gameBridge.getColorBoxArtSvg("legendary", 15)}${_gameBridge.getColorBoxArtSvg("legendary", 15)}`;
+        }
+        const friendBonusArt = document.getElementById("inviteFriendBonusArt");
+        if (friendBonusArt && !friendBonusArt.dataset.rendered) {
+          friendBonusArt.dataset.rendered = "1";
+          friendBonusArt.innerHTML = `<span class="-rotate-6 drop-shadow-[0_0_10px_rgba(250,204,21,0.5)]">${_gameBridge.getColorBoxArtSvg("legendary", 36)}</span><span class="rotate-6 drop-shadow-[0_0_10px_rgba(250,204,21,0.5)]">${_gameBridge.getColorBoxArtSvg("legendary", 38)}</span>`;
+        }
+      }
+
+      setTxt("onlineTabDuelsLabel", isEn ? "Duels" : "Sfide");
+      setTxt("onlineTabFriendsLabel", isEn ? "Friends" : "Amici");
+      setTxt("onlineTabInviteLabel", isEn ? "Invite" : "Invita");
+      setTxt("onlinePromoBadgeText", isEn ? "Gift for both" : "Regalo per entrambi");
+      setTxt("onlineQuickInviteTitle", isEn ? "Invite friends, free crates!" : "Invita amici, casse gratis!");
+      setTxt("onlinePromoChipYouLabel", isEn ? "You: 1 Rare + Ultra" : "Tu: 1 Rara + Ultra");
+      setTxt("onlinePromoChipFriendLabel", isEn ? "Friend: 2 Leg." : "Amico: 2 Legg.");
+      setTxt("onlinePromoCtaPill", isEn ? "Invite ›" : "Invita ›");
+      setTxt("inviteHeroBadge", isEn ? "Referral Program" : "Programma Inviti");
+      setTxt("inviteHeroTitle", isEn ? "Invite friends, win crates" : "Invita amici, vinci casse");
+      setTxt("inviteHeroDesc", isEn
+        ? "You get 1 Rare Box per friend & 1 Ultra Box at 10. Your friend gets 2 FREE Legendary Boxes on sign-up!"
+        : "Tu ottieni 1 Box Rara per amico e 1 Box Ultra a 10. Ogni amico riceve 2 Box Leggendarie GRATIS all'iscrizione!");
+      setTxt("copyInviteLinkBtn", isEn ? "Copy" : "Copia");
+      setTxt("shareInviteLinkLabel", isEn ? "Share link" : "Condividi link");
+      setTxt("inviteProgressHeading", isEn ? "Ultra Box Goal" : "Obiettivo Box Ultra");
+      setTxt("inviteMilestoneRareTitle", isEn ? "1× Rare Box" : "1× Box Rara");
+      setTxt("inviteMilestoneRareDesc", isEn ? "For each friend who signs up" : "Per ogni amico che crea un account");
+      setTxt("inviteMilestoneUltraTitle", isEn ? "1× Ultra Box" : "1× Box Ultra");
+      setTxt("inviteMilestoneUltraDesc", isEn ? "Special bonus at 10 friends" : "Bonus speciale a 10 amici iscritti");
+      setTxt("inviteFriendBonusPill", isEn ? "Welcome gift" : "Regalo di benvenuto");
+      setTxt("inviteFriendBonusTitle", isEn ? "Your friend gets 2× Legendary Boxes!" : "Il tuo amico riceve 2× Box Leggendarie!");
+      setTxt("inviteFriendBonusDesc", isEn ? "Free as soon as they create an account via your link" : "Gratis appena crea un account dal tuo link");
+      setTxt("inviteListHeading", isEn ? "Invited friends" : "Amici invitati");
+      setTxt("accountFriendsShortcutTitle", isEn ? "Friends, Trades & Invites" : "Amici, Scambi & Inviti");
+      setTxt("accountFriendsShortcutSub", isEn ? "Now inside the Online section ›" : "Ora si trovano nella sezione Online ›");
+
+      const linkInput = document.getElementById("inviteLinkInput");
+      if (linkInput) {
+        linkInput.value = currentCloudUser ? buildPersonalInviteUrl(currentCloudUser.uid) : "";
+      }
+
+      const total = myReferralsList.length;
+      const clamped = Math.min(total, REFERRAL_ULTRA_TARGET);
+      const pct = Math.min(100, Math.round((clamped / REFERRAL_ULTRA_TARGET) * 100));
+      setTxt("inviteProgressSub", isEn
+        ? `${total} / ${REFERRAL_ULTRA_TARGET} friends joined via your link`
+        : `${total} / ${REFERRAL_ULTRA_TARGET} amici iscritti tramite il tuo link`);
+      setTxt("inviteProgressCountPill", `${clamped} / ${REFERRAL_ULTRA_TARGET}`);
+      const barFill = document.getElementById("inviteProgressBarFill");
+      if (barFill) barFill.style.width = `${pct}%`;
+      const promoFill = document.getElementById("onlinePromoProgressFill");
+      if (promoFill) promoFill.style.width = `${pct}%`;
+      setTxt("onlinePromoProgressLabel", `${clamped}/${REFERRAL_ULTRA_TARGET}`);
+      setTxt("inviteRareCountBadge", `${total}×`);
+      setTxt("inviteUltraStatusBadge", total >= REFERRAL_ULTRA_TARGET ? (isEn ? "Unlocked ✓" : "Sbloccata ✓") : `${clamped}/${REFERRAL_ULTRA_TARGET}`);
+      document.getElementById("inviteMilestoneUltraCard")?.classList.toggle("is-unlocked", total >= REFERRAL_ULTRA_TARGET);
+      setTxt("inviteListCount", String(total));
+
+      const noticeEl = document.getElementById("inviteNoticeBanner");
+      if (noticeEl) {
+        if (activeReferralError === "permission-denied") {
+          noticeEl.textContent = isEn
+            ? "Publish the updated Firestore rules to activate invite tracking and rewards."
+            : "Pubblica le nuove Regole Firestore per attivare il tracciamento inviti e i premi.";
+          noticeEl.classList.remove("hidden");
+        } else {
+          noticeEl.classList.add("hidden");
+        }
+      }
+
+      // Badge on Invita tab (unclaimed rewards count)
+      const inviteBadgeEl = document.getElementById("onlineTabInviteBadge");
+      if (inviteBadgeEl) {
+        const claimedCache = currentCloudUser ? loadLocalClaimedReferrals(currentCloudUser.uid) : {};
+        let unclaimed = 0;
+        myReferralsList.forEach((r) => {
+          const k = `ref_${r.invitedUid}`;
+          if (!claimedCache[k] && !myReferralClaimsSet.has(k)) unclaimed++;
+        });
+        if (total >= REFERRAL_ULTRA_TARGET && !claimedCache["milestone_10"] && !myReferralClaimsSet.has("milestone_10")) {
+          unclaimed++;
+        }
+        if (currentCloudUser && unclaimed > 0 && !activeReferralError) {
+          inviteBadgeEl.textContent = String(unclaimed);
+          inviteBadgeEl.classList.remove("hidden");
+        } else {
+          inviteBadgeEl.classList.add("hidden");
+        }
+      }
+
+      const listEl = document.getElementById("inviteReferralsList");
+      if (!listEl) return;
+      if (!currentCloudUser) {
+        listEl.innerHTML = `<div class="friends-empty-state"><div class="font-mono-code text-[11px] text-zinc-400">${isEn ? "Sign in with Google to see your invites." : "Accedi con Google per vedere i tuoi inviti."}</div></div>`;
+        return;
+      }
+      if (total === 0) {
+        listEl.innerHTML = `<div class="friends-empty-state"><span class="text-base opacity-70">🎁</span><div class="font-mono-code text-[11px] text-zinc-400">${isEn ? "No friends have signed up via your link yet." : "Nessun amico ancora iscritto dal tuo link."}</div></div>`;
+        return;
+      }
+      listEl.innerHTML = myReferralsList.map((r) => {
+        const prof = allUsersMap.get(r.invitedUid);
+        const safeName = escapeHtml(prof?.name || r.invitedName || (isEn ? "RGB Player" : "Giocatore RGB"));
+        const photo = prof?.photoURL || r.invitedPhoto || null;
+        const dateStr = r.createdAtMs > 0
+          ? new Date(r.createdAtMs).toLocaleDateString(isEn ? "en-US" : "it-IT", { day: "2-digit", month: "short" })
+          : "";
+        return `
+          <div class="invite-friend-row">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${photo
+                ? `<img src="${escapeHtml(photo)}" alt="" class="w-9 h-9 rounded-xl object-cover border border-sky-300/40 shrink-0" />`
+                : `<div class="w-9 h-9 rounded-xl bg-sky-500/18 border border-sky-300/40 flex items-center justify-center font-mono-code text-[11px] font-black text-sky-100 shrink-0">${safeName.slice(0, 2).toUpperCase()}</div>`}
+              <div class="min-w-0">
+                <div class="text-xs font-black text-white truncate">${safeName}</div>
+                <div class="font-mono-code text-[9.5px] text-zinc-400">${dateStr ? `${isEn ? "Joined" : "Iscritto"} · ${dateStr}` : (isEn ? "Account created" : "Account creato")}</div>
+              </div>
+            </div>
+            <span class="px-2 py-1 rounded-full font-mono-code text-[9px] font-black bg-sky-400/18 border border-sky-300/40 text-sky-200 shrink-0 whitespace-nowrap">${isEn ? "✓ Rare" : "✓ Rara"}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
     async function pullAndMergeCloudData(user) {
       if (!firebaseDb || !user) return;
       try {
         const userRef = doc(firebaseDb, "users", user.uid);
         const snapDoc = await getDoc(userRef);
+        const userExisted = snapDoc.exists();
         let shouldPush = false;
-        if (snapDoc.exists()) {
+        if (userExisted) {
           const data = snapDoc.data();
           if (typeof data.customDisplayName === "string" && data.customDisplayName.trim()) {
             customDisplayName = data.customDisplayName.trim().slice(0, 24);
@@ -15350,6 +16373,8 @@
         } else {
           shouldPush = true;
         }
+        // Registra il referral PRIMA di creare il documento /users/{uid} così le regole verificano !exists(/users/{uid})
+        await tryRegisterPendingReferral(user, userExisted);
         if (shouldPush || _gameBridge.isCloudSyncDirty()) {
           await syncProgressToCloud();
         }
@@ -17335,12 +18360,15 @@
           currentCloudUser = user || null;
           _gameBridge.currentFirebaseUser = currentCloudUser;
           updateProfileAccountUI();
+          syncReferralHomeWelcomeBanner();
           if (user) {
             if (typeof _gameBridge.startDuelsListeners === "function") _gameBridge.startDuelsListeners(user);
             await pullAndMergeCloudData(user);
             startUserProfileListener(user);
             startPresenceHeartbeat();
             startColorGiftsListener(user);
+            startReferralsListener(user);
+            checkAndClaimInvitedWelcomeReward(user, false);
             fetchGlobalLeaderboardData();
             fetchDailyLeaderboardData();
             checkAndClaimPastDailyRewards(user);
@@ -17349,6 +18377,7 @@
             stopUserProfileListener();
             stopPresenceHeartbeat();
             stopColorGiftsListener();
+            stopReferralsListener();
             myDailyCloudAttempt = null;
             myDailyRankCached = null;
             if (typeof _gameBridge.stopDuelsListeners === "function") _gameBridge.stopDuelsListeners();
@@ -17505,6 +18534,8 @@
         setText("dockLeaderboardLabel", currentUiLang === "en" ? "Rank" : "Classifica");
         setText("lbTabDailyLabel", currentUiLang === "en" ? "Today" : "Oggi");
         updateDailyHomeCardUI();
+        syncReferralHomeWelcomeBanner();
+        renderInviteHubUI();
         if (typeof _gameBridge.isDailyResultActive === "function" && _gameBridge.isDailyResultActive()) {
           const nb = document.getElementById("nextRoundBtn");
           if (nb) nb.textContent = currentUiLang === "en" ? "Today's Leaderboard →" : "Classifica di Oggi →";
@@ -18675,6 +19706,7 @@
         const pendingTradesToMe = allTradesList.filter((t) => t.status === "pending" && t.toUid === currentCloudUser?.uid);
         const sentTradesByMe = allTradesList.filter((t) => t.status === "pending" && t.fromUid === currentCloudUser?.uid);
         const badgeEl = document.getElementById("friendsIncomingBadge");
+        const onlineFriendsTabBadge = document.getElementById("onlineTabFriendsBadge");
         const alertTotal = incomingFriendReqs.length + pendingTradesToMe.length;
         if (badgeEl) {
           if (alertTotal > 0) {
@@ -18684,6 +19716,14 @@
           } else {
             badgeEl.classList.add("hidden");
             badgeEl.classList.remove("inline-flex");
+          }
+        }
+        if (onlineFriendsTabBadge) {
+          if (currentCloudUser && alertTotal > 0) {
+            onlineFriendsTabBadge.textContent = String(alertTotal);
+            onlineFriendsTabBadge.classList.remove("hidden");
+          } else {
+            onlineFriendsTabBadge.classList.add("hidden");
           }
         }
 
@@ -19517,6 +20557,7 @@
         if (recLbl) recLbl.textContent = duelTr("Bilancio", "Record");
         const onLbl = document.getElementById("onlineStatOnlineLabel");
         if (onLbl) onLbl.textContent = duelTr("Online", "Online");
+        renderInviteHubUI();
 
         let wins = 0, losses = 0, draws = 0;
         finished.forEach((d) => {
@@ -19635,9 +20676,11 @@
         const lobbyPanel = document.getElementById("onlineLobbyInlinePanel");
         const friendsPanel = document.getElementById("onlineFriendsPanel");
         const statsStrip = document.getElementById("onlineStatsStrip");
+        const promoBanner = document.getElementById("onlineQuickInviteBannerBtn");
         if (activeLobby && lobbyPanel && friendsPanel) {
           friendsPanel.classList.add("hidden");
           if (statsStrip) statsStrip.classList.add("hidden");
+          if (promoBanner) promoBanner.classList.add("hidden");
           lobbyPanel.classList.remove("hidden");
           lobbyPanel.classList.add("flex");
           const isFrom = activeLobby.fromUid === myUid;
@@ -19700,6 +20743,7 @@
           }
           if (friendsPanel) friendsPanel.classList.remove("hidden");
           if (statsStrip) statsStrip.classList.remove("hidden");
+          if (promoBanner) promoBanner.classList.remove("hidden");
 
           // Friends list
           const friendsEl = document.getElementById("onlineFriendsList");
@@ -20573,7 +21617,44 @@
         } catch (e) {}
       }
 
-      function openOnlinePage() {
+      function setOnlineTab(tabName) {
+        const nextTab = (tabName === "friends" || tabName === "invite") ? tabName : "duels";
+        activeOnlineTab = nextTab;
+        const phaseEl = document.getElementById("phaseOnline");
+        if (phaseEl) {
+          phaseEl.classList.toggle("is-tab-friends", nextTab === "friends");
+          phaseEl.classList.toggle("is-tab-invite", nextTab === "invite");
+        }
+        document.querySelectorAll(".online-hub-tab").forEach((btn) => {
+          const isAct = btn.dataset.onlineTab === nextTab;
+          btn.classList.toggle("is-active", isAct);
+          btn.setAttribute("aria-selected", isAct ? "true" : "false");
+        });
+        const pDuels = document.getElementById("onlinePanelDuels");
+        const pFriends = document.getElementById("onlinePanelFriends");
+        const pInvite = document.getElementById("onlinePanelInvite");
+        if (pDuels) {
+          pDuels.classList.toggle("hidden", nextTab !== "duels");
+          pDuels.classList.toggle("flex", nextTab === "duels");
+        }
+        if (pFriends) {
+          pFriends.classList.toggle("hidden", nextTab !== "friends");
+          pFriends.classList.toggle("flex", nextTab === "friends");
+        }
+        if (pInvite) {
+          pInvite.classList.toggle("hidden", nextTab !== "invite");
+          pInvite.classList.toggle("flex", nextTab === "invite");
+        }
+        if (nextTab === "friends" && currentCloudUser && typeof loadFriendsAndTradesData === "function") {
+          loadFriendsAndTradesData();
+        }
+        if (nextTab === "invite") {
+          renderInviteHubUI();
+          if (currentCloudUser) checkAndClaimReferralRewards(currentCloudUser);
+        }
+      }
+
+      function openOnlinePage(targetTab) {
         if (typeof _gameBridge.closeRarityLegendModalIfOpen === "function") _gameBridge.closeRarityLegendModalIfOpen();
         const phaseEl = document.getElementById("phaseOnline");
         if (phaseEl) phaseEl.classList.remove("is-shop-open");
@@ -20581,6 +21662,8 @@
         const shopV = document.getElementById("onlineShopView");
         if (shopV) { shopV.classList.add("hidden"); shopV.classList.remove("flex"); }
         if (mainC && currentCloudUser) mainC.classList.remove("hidden");
+        const resolvedTab = (targetTab === "duels" || targetTab === "friends" || targetTab === "invite") ? targetTab : "duels";
+        setOnlineTab(resolvedTab);
         renderOnlineLobbyUI();
         if (typeof _gameBridge.showPhase === "function") _gameBridge.showPhase("phaseOnline");
         if (currentCloudUser && typeof loadFriendsAndTradesData === "function") {
@@ -20619,7 +21702,7 @@
       if (currentCloudUser) startDuelsListeners(currentCloudUser);
 
       const dockOnlineBtnEl = document.getElementById("dockOnlineBtn");
-      if (dockOnlineBtnEl) dockOnlineBtnEl.addEventListener("click", openOnlinePage);
+      if (dockOnlineBtnEl) dockOnlineBtnEl.addEventListener("click", () => openOnlinePage("duels"));
       const onlineOpenShopBtnEl = document.getElementById("onlineOpenShopBtn");
       if (onlineOpenShopBtnEl) onlineOpenShopBtnEl.addEventListener("click", openOnlineShopView);
       const hudOnlinePointsBtnEl = document.getElementById("hudOnlinePointsBtn");
@@ -20654,13 +21737,87 @@
       if (missionsSignInBtnEl) missionsSignInBtnEl.addEventListener("click", () => document.getElementById("googleSignInBtn")?.click());
       const onlineOpenFriendsBtnEl = document.getElementById("onlineOpenFriendsDrawerBtn");
       if (onlineOpenFriendsBtnEl) {
-        onlineOpenFriendsBtnEl.addEventListener("click", () => {
-          document.getElementById("homeAccountBtn")?.click();
-          setTimeout(() => {
-            document.getElementById("friendsSoftCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
-          }, 180);
-        });
+        onlineOpenFriendsBtnEl.addEventListener("click", () => setOnlineTab("friends"));
       }
+      document.querySelectorAll(".online-hub-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
+          setOnlineTab(btn.dataset.onlineTab);
+        });
+      });
+      document.getElementById("onlineQuickInviteBannerBtn")?.addEventListener("click", () => {
+        if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
+        setOnlineTab("invite");
+      });
+      document.getElementById("accountFriendsShortcutBtn")?.addEventListener("click", () => {
+        const accModal = document.getElementById("accountProfileModal");
+        if (accModal) accModal.style.display = "none";
+        openOnlinePage("friends");
+      });
+      document.getElementById("referralHomeWelcomeBanner")?.addEventListener("click", () => {
+        document.getElementById("googleSignInBtn")?.click();
+      });
+
+      const showInviteCopyFeedback = (msg, isErr = false) => {
+        const el = document.getElementById("inviteCopyFeedback");
+        if (!el) return;
+        el.textContent = msg;
+        el.className = `font-mono-code text-[10px] font-bold text-center ${isErr ? "text-rose-300" : "text-emerald-300"}`;
+        el.classList.remove("hidden");
+        clearTimeout(showInviteCopyFeedback._t);
+        showInviteCopyFeedback._t = setTimeout(() => el.classList.add("hidden"), 2600);
+      };
+
+      const copyPersonalInviteLink = async () => {
+        if (!currentCloudUser) return false;
+        const url = buildPersonalInviteUrl(currentCloudUser.uid);
+        const isEn = isEnUi();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(url);
+          } else {
+            const inp = document.getElementById("inviteLinkInput");
+            if (inp) { inp.focus(); inp.select(); document.execCommand("copy"); }
+          }
+          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
+          showInviteCopyFeedback(isEn ? "Link copied! Send it to a friend." : "Link copiato! Invialo a un amico.");
+          return true;
+        } catch (e) {
+          showInviteCopyFeedback(isEn ? "Hold the link to copy it." : "Tieni premuto sul link per copiarlo.", true);
+          return false;
+        }
+      };
+
+      document.getElementById("copyInviteLinkBtn")?.addEventListener("click", copyPersonalInviteLink);
+      document.getElementById("shareInviteLinkBtn")?.addEventListener("click", async () => {
+        if (!currentCloudUser) return;
+        const url = buildPersonalInviteUrl(currentCloudUser.uid);
+        const isEn = isEnUi();
+        const shareData = {
+          title: isEn ? "RGB Color" : "Colore RGB",
+          text: isEn
+            ? "Come challenge me on RGB Color! Sign up with my link:"
+            : "Vieni a sfidarmi su Colore RGB! Crea il tuo account dal mio link:",
+          url
+        };
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (e) {
+            if (e?.name === "AbortError") return;
+          }
+        }
+        await copyPersonalInviteLink();
+      });
+      document.getElementById("refreshInvitesBtn")?.addEventListener("click", () => {
+        if (currentCloudUser) {
+          renderInviteHubUI();
+          checkAndClaimReferralRewards(currentCloudUser);
+        }
+      });
+      syncReferralHomeWelcomeBanner();
+      renderInviteHubUI();
       const duelToastAcceptEl = document.getElementById("duelToastAcceptBtn");
       if (duelToastAcceptEl) duelToastAcceptEl.addEventListener("click", () => { if (duelToastActiveId) acceptDuelInvite(duelToastActiveId); });
       const duelToastDeclineEl = document.getElementById("duelToastDeclineBtn");
