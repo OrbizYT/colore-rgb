@@ -4129,43 +4129,6 @@
       background: rgba(4, 6, 12, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .invite-msg-box {
-      border-radius: 16px;
-      background: rgba(4, 6, 12, 0.52);
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      padding: 9px 11px 8px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .invite-msg-box:focus-within {
-      border-color: rgba(125, 211, 252, 0.52);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.12);
-    }
-    .invite-msg-textarea {
-      width: 100%;
-      resize: none;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #f4f4f5;
-      font-size: 11.5px;
-      line-height: 1.45;
-      font-weight: 600;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    .invite-msg-textarea::placeholder {
-      color: rgba(161, 161, 170, 0.65);
-    }
-    .invite-msg-reset-btn {
-      font-size: 9.5px;
-      font-weight: 800;
-      color: rgba(125, 211, 252, 0.88);
-      cursor: pointer;
-      transition: color 0.18s ease, opacity 0.18s ease;
-      white-space: nowrap;
-    }
-    .invite-msg-reset-btn:hover {
-      color: #e0f2fe;
-    }
     .invite-roadmap-wrap {
       position: relative;
       padding: 6px 0 2px;
@@ -8575,29 +8538,17 @@
                 <div id="inviteHeroBoxesArt" class="flex items-center -space-x-2 shrink-0" aria-hidden="true"></div>
               </div>
 
-              <!-- Link personale + Messaggio personalizzato + Copia & Condividi -->
-              <div class="space-y-2.5">
-                <div class="invite-msg-box space-y-1.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <label id="inviteMsgLabel" for="inviteCustomMsgInput" class="font-mono-code text-[9.5px] font-black uppercase tracking-wider text-sky-200/90">Messaggio personalizzato</label>
-                    <button type="button" id="inviteResetMsgBtn" class="invite-msg-reset-btn hidden font-mono-code">Ripristina</button>
-                  </div>
-                  <textarea id="inviteCustomMsgInput" rows="2" maxlength="180" aria-label="Messaggio personalizzato di invito" class="invite-msg-textarea"></textarea>
-                  <div class="flex items-center justify-between gap-2 pt-0.5">
-                    <span id="inviteMsgHint" class="font-mono-code text-[9px] text-zinc-400">Incluso quando condividi o copi il messaggio</span>
-                    <span id="inviteMsgCharCount" class="font-mono-code text-[9px] text-zinc-500 tabular-nums shrink-0">0/180</span>
-                  </div>
-                </div>
+              <!-- Link personale + Copia & Condividi (con messaggio automatico incluso) -->
+              <div class="space-y-2">
                 <div class="invite-link-row">
                   <input id="inviteLinkInput" type="text" readonly value="" aria-label="Il tuo link di invito" class="flex-1 min-w-0 bg-transparent font-mono-code text-[10.5px] font-bold text-sky-100 focus:outline-none truncate select-all" />
-                  <button type="button" id="copyInviteLinkBtn" class="px-3 py-2 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-mono-code text-[10.5px] font-black cursor-pointer active:scale-95 transition shrink-0 whitespace-nowrap">Copia link</button>
+                  <button type="button" id="copyInviteLinkBtn" class="px-3.5 py-2 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-mono-code text-[10.5px] font-black cursor-pointer active:scale-95 transition shrink-0 whitespace-nowrap">Copia</button>
                 </div>
-                <div class="grid grid-cols-[1fr_auto_auto] gap-2">
+                <div class="grid grid-cols-[1fr_auto] gap-2">
                   <button type="button" id="shareInviteLinkBtn" class="py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 text-zinc-950 font-black text-xs cursor-pointer active:scale-[0.98] transition shadow-[0_8px_22px_-8px_rgba(56,189,248,0.6)] inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8" /><path d="M16 6l-4-4-4 4" /><path d="M12 2v13" /></svg>
                     <span id="shareInviteLinkLabel">Condividi invito</span>
                   </button>
-                  <button type="button" id="copyInviteMsgBtn" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/16 border border-white/18 text-white font-mono-code text-[10px] font-black cursor-pointer active:scale-95 transition shrink-0 whitespace-nowrap">Copia msg</button>
                   <button type="button" id="refreshInvitesBtn" title="Aggiorna inviti" aria-label="Aggiorna lista inviti" class="glass-pill w-10 h-10 rounded-xl flex items-center justify-center text-sm text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">↻</button>
                 </div>
                 <div id="inviteCopyFeedback" class="hidden font-mono-code text-[10px] font-bold text-emerald-300 text-center"></div>
@@ -16228,9 +16179,7 @@
     // ===== SISTEMA INVITA AMICI (REFERRAL: 1 BOX RARA / AMICO + 1 BOX ULTRA A 10 AMICI) =====
     const PENDING_REF_KEY = "rgb_pending_referrer_uid_v1";
     const REFERRAL_CLAIMED_KEY = "rgb_referral_claimed_v1";
-    const CUSTOM_INVITE_MSG_KEY = "rgb_invite_custom_msg_v1";
     const REFERRAL_ULTRA_TARGET = 10;
-    const INVITE_MSG_MAX_LEN = 180;
     let unsubReferrals = null;
     let myReferralsList = [];
     let myReferralClaimsSet = new Set();
@@ -16419,44 +16368,19 @@
       return `${base}?ref=${encodeURIComponent(uid)}`;
     }
 
-    function getMyInviteDisplayName(isEn) {
-      const fallback = isEn ? "RGB Player" : "Giocatore RGB";
-      const raw = (customDisplayName || (currentCloudUser && currentCloudUser.displayName) || "").trim();
-      return raw ? raw.slice(0, 32) : fallback;
-    }
-
-    function getDefaultInviteMessage(isEn) {
-      const name = getMyInviteDisplayName(isEn);
-      return isEn
-        ? `Hey! It's ${name} challenging you on RGB Color! Sign up with my link to add me as a friend automatically and get 2 free Legendary Boxes!`
-        : `Ciao! Sono ${name} e ti sfido su Colore RGB! Registrati dal mio link: ci aggiungiamo subito agli amici e ricevi 2 Box Leggendarie gratis!`;
-    }
-
-    function loadCustomInviteMessage() {
-      try {
-        const val = window.localStorage.getItem(CUSTOM_INVITE_MSG_KEY);
-        return typeof val === "string" && val.trim().length > 0 ? val.trim().slice(0, INVITE_MSG_MAX_LEN) : null;
-      } catch (e) {
-        return null;
+    function buildPersonalInviteMessage(isEn) {
+      const rawName = (customDisplayName || (currentCloudUser && currentCloudUser.displayName) || "").trim().slice(0, 32);
+      if (isEn) {
+        const who = rawName ? rawName : "me";
+        return `Click the link below to join ${who} on RGB Color and get 2 free Legendary Boxes! 👇`;
       }
-    }
-
-    function saveCustomInviteMessage(msg) {
-      try {
-        const clean = typeof msg === "string" ? msg.trim().slice(0, INVITE_MSG_MAX_LEN) : "";
-        if (clean) window.localStorage.setItem(CUSTOM_INVITE_MSG_KEY, clean);
-        else window.localStorage.removeItem(CUSTOM_INVITE_MSG_KEY);
-      } catch (e) {}
-    }
-
-    function getEffectiveInviteMessage(isEn) {
-      const custom = loadCustomInviteMessage();
-      return custom || getDefaultInviteMessage(isEn);
+      const who = rawName ? rawName : "me";
+      return `Clicca il link qui sotto per unirti a ${who} su Colore RGB e ricevere subito 2 Box Leggendarie gratis! 👇`;
     }
 
     function buildPersonalInviteFullText(uid, isEn) {
       const url = buildPersonalInviteUrl(uid);
-      const msg = getEffectiveInviteMessage(isEn);
+      const msg = buildPersonalInviteMessage(isEn);
       return url ? `${msg}\n${url}` : msg;
     }
 
@@ -16941,12 +16865,8 @@
       setTxt("inviteHeroDesc", isEn
         ? "1st friend gives you 2 Legendary Boxes (instead of Rare), then 1 Rare per friend and 1 Ultra at 10! You're also added as friends automatically, and your friend gets 2 Legendary Boxes free."
         : "Al 1° amico vinci 2 Box Leggendarie (al posto della Rara), poi 1 Box Rara per amico e 1 Box Ultra a 10! Vi aggiungete subito agli amici e lui riceve 2 Box Leggendarie gratis.");
-      setTxt("inviteMsgLabel", isEn ? "Personalized message" : "Messaggio personalizzato");
-      setTxt("inviteResetMsgBtn", isEn ? "Reset" : "Ripristina");
-      setTxt("inviteMsgHint", isEn ? "Included when sharing or copying the message" : "Incluso quando condividi o copi il messaggio");
-      setTxt("copyInviteLinkBtn", isEn ? "Copy link" : "Copia link");
+      setTxt("copyInviteLinkBtn", isEn ? "Copy" : "Copia");
       setTxt("shareInviteLinkLabel", isEn ? "Share invite" : "Condividi invito");
-      setTxt("copyInviteMsgBtn", isEn ? "Copy msg" : "Copia msg");
       setTxt("inviteProgressHeading", isEn ? "Invite Reward Roadmap" : "Percorso Premi Inviti");
       setTxt("inviteFriendBonusPill", isEn ? "Welcome gift" : "Regalo di benvenuto");
       setTxt("inviteFriendBonusTitle", isEn ? "Your friend gets 2× Legendary Boxes!" : "Il tuo amico riceve 2× Box Leggendarie!");
@@ -16954,19 +16874,6 @@
       setTxt("inviteListHeading", isEn ? "Invited friends" : "Amici invitati");
       setTxt("accountFriendsShortcutTitle", isEn ? "Friends, Trades & Invites" : "Amici, Scambi & Inviti");
       setTxt("accountFriendsShortcutSub", isEn ? "Now inside the Online section ›" : "Ora si trovano nella sezione Online ›");
-
-      const msgInput = document.getElementById("inviteCustomMsgInput");
-      const resetMsgBtn = document.getElementById("inviteResetMsgBtn");
-      const msgCountEl = document.getElementById("inviteMsgCharCount");
-      const savedCustomMsg = loadCustomInviteMessage();
-      if (msgInput && document.activeElement !== msgInput) {
-        msgInput.value = savedCustomMsg || getDefaultInviteMessage(isEn);
-      }
-      if (msgInput) {
-        msgInput.setAttribute("placeholder", getDefaultInviteMessage(isEn));
-        if (msgCountEl) msgCountEl.textContent = `${msgInput.value.length}/${INVITE_MSG_MAX_LEN}`;
-      }
-      if (resetMsgBtn) resetMsgBtn.classList.toggle("hidden", !savedCustomMsg);
 
       const linkInput = document.getElementById("inviteLinkInput");
       if (linkInput) {
@@ -22599,42 +22506,14 @@
         document.body.removeChild(ta);
       };
 
-      const inviteMsgInputEl = document.getElementById("inviteCustomMsgInput");
-      const inviteResetMsgBtnEl = document.getElementById("inviteResetMsgBtn");
-      const inviteMsgCountEl = document.getElementById("inviteMsgCharCount");
-      if (inviteMsgInputEl) {
-        inviteMsgInputEl.addEventListener("input", () => {
-          const isEn = isEnUi();
-          const val = inviteMsgInputEl.value.slice(0, INVITE_MSG_MAX_LEN);
-          if (inviteMsgInputEl.value !== val) inviteMsgInputEl.value = val;
-          if (inviteMsgCountEl) inviteMsgCountEl.textContent = `${val.length}/${INVITE_MSG_MAX_LEN}`;
-          const defaultMsg = getDefaultInviteMessage(isEn);
-          const isCustom = val.trim().length > 0 && val.trim() !== defaultMsg;
-          saveCustomInviteMessage(isCustom ? val : "");
-          if (inviteResetMsgBtnEl) inviteResetMsgBtnEl.classList.toggle("hidden", !isCustom);
-        });
-      }
-      if (inviteResetMsgBtnEl) {
-        inviteResetMsgBtnEl.addEventListener("click", () => {
-          saveCustomInviteMessage("");
-          const isEn = isEnUi();
-          const def = getDefaultInviteMessage(isEn);
-          if (inviteMsgInputEl) inviteMsgInputEl.value = def;
-          if (inviteMsgCountEl) inviteMsgCountEl.textContent = `${def.length}/${INVITE_MSG_MAX_LEN}`;
-          inviteResetMsgBtnEl.classList.add("hidden");
-          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
-          showInviteCopyFeedback(isEn ? "Default message restored." : "Messaggio predefinito ripristinato.");
-        });
-      }
-
       const copyPersonalInviteLink = async () => {
         if (!currentCloudUser) return false;
-        const url = buildPersonalInviteUrl(currentCloudUser.uid);
         const isEn = isEnUi();
+        const fullText = buildPersonalInviteFullText(currentCloudUser.uid, isEn);
         try {
-          await copyTextToClipboard(url, "inviteLinkInput");
+          await copyTextToClipboard(fullText);
           if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
-          showInviteCopyFeedback(isEn ? "Link copied! Send it to a friend." : "Link copiato! Invialo a un amico.");
+          showInviteCopyFeedback(isEn ? "Invite message & link copied!" : "Messaggio e link copiati! Inviali a un amico.");
           return true;
         } catch (e) {
           showInviteCopyFeedback(isEn ? "Hold the link to copy it." : "Tieni premuto sul link per copiarlo.", true);
@@ -22642,31 +22521,15 @@
         }
       };
 
-      const copyPersonalInviteMessage = async () => {
-        if (!currentCloudUser) return false;
-        const isEn = isEnUi();
-        const fullText = buildPersonalInviteFullText(currentCloudUser.uid, isEn);
-        try {
-          await copyTextToClipboard(fullText);
-          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
-          showInviteCopyFeedback(isEn ? "Personalized message + link copied!" : "Messaggio personalizzato e link copiati!");
-          return true;
-        } catch (e) {
-          showInviteCopyFeedback(isEn ? "Could not copy message." : "Impossibile copiare il messaggio.", true);
-          return false;
-        }
-      };
-
       document.getElementById("copyInviteLinkBtn")?.addEventListener("click", copyPersonalInviteLink);
-      document.getElementById("copyInviteMsgBtn")?.addEventListener("click", copyPersonalInviteMessage);
       document.getElementById("shareInviteLinkBtn")?.addEventListener("click", async () => {
         if (!currentCloudUser) return;
         const url = buildPersonalInviteUrl(currentCloudUser.uid);
         const isEn = isEnUi();
-        const customText = getEffectiveInviteMessage(isEn);
+        const inviteText = buildPersonalInviteMessage(isEn);
         const shareData = {
           title: isEn ? "RGB Color" : "Colore RGB",
-          text: customText,
+          text: inviteText,
           url
         };
         if (navigator.share) {
@@ -22677,7 +22540,7 @@
             if (e?.name === "AbortError") return;
           }
         }
-        await copyPersonalInviteMessage();
+        await copyPersonalInviteLink();
       });
       document.getElementById("refreshInvitesBtn")?.addEventListener("click", () => {
         if (currentCloudUser) {
