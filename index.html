@@ -4413,6 +4413,123 @@
       transform: scale(0.985);
     }
 
+    /* ===== POPUP FULL-SCREEN BENVENUTO REFERRAL (?ref=) ===== */
+    @keyframes referralEntryFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes referralEntryPopIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes referralEntryBoxFloatL {
+      0%, 100% { transform: translateY(0px) rotate(-10deg); }
+      50% { transform: translateY(-7px) rotate(-7deg); }
+    }
+    @keyframes referralEntryBoxFloatR {
+      0%, 100% { transform: translateY(-4px) rotate(9deg); }
+      50% { transform: translateY(3px) rotate(12deg); }
+    }
+    #referralInviteEntryModal {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(250, 204, 21, 0.22) 0%, rgba(245, 158, 11, 0.08) 28%, transparent 56%),
+        radial-gradient(circle at 50% 100%, rgba(120, 53, 15, 0.16) 0%, transparent 45%),
+        rgba(3, 3, 8, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      animation: referralEntryFadeIn 0.24s ease-out both;
+    }
+    .referral-entry-content {
+      animation: referralEntryPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .referral-entry-boxes-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 128px;
+      margin: 4px auto 8px;
+    }
+    .referral-entry-aura {
+      position: absolute;
+      width: 210px;
+      height: 140px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(253, 224, 71, 0.38) 0%, rgba(245, 158, 11, 0.16) 45%, transparent 72%);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+    .referral-entry-box-left {
+      position: relative;
+      z-index: 2;
+      margin-right: -18px;
+      filter: drop-shadow(0 16px 26px rgba(245, 158, 11, 0.45));
+      animation: referralEntryBoxFloatL 3.8s ease-in-out infinite;
+    }
+    .referral-entry-box-right {
+      position: relative;
+      z-index: 3;
+      margin-left: -10px;
+      filter: drop-shadow(0 18px 30px rgba(250, 204, 21, 0.55));
+      animation: referralEntryBoxFloatR 3.8s ease-in-out infinite;
+    }
+    .referral-entry-close-btn {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      right: max(18px, env(safe-area-inset-right));
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f4f4f5;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .referral-entry-close-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .referral-entry-close-btn:active {
+      transform: scale(0.92);
+    }
+    .referral-entry-cta {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 20px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 48%, #f59e0b 100%);
+      color: #09090b;
+      font-weight: 900;
+      font-size: 14px;
+      border: 1px solid rgba(255, 251, 235, 0.72);
+      box-shadow: 0 16px 38px -10px rgba(245, 158, 11, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .referral-entry-cta:hover {
+      filter: brightness(1.04);
+    }
+    .referral-entry-cta:active {
+      transform: scale(0.98);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #referralInviteEntryModal,
+      .referral-entry-content,
+      .referral-entry-box-left,
+      .referral-entry-box-right {
+        animation: none !important;
+      }
+    }
+
     /* ===== PROMO BANNER ACCATTIVANTE INVITA AMICI DENTRO ONLINE ===== */
     @keyframes promoShimmerSweep {
       0% { transform: translateX(-120%) skewX(-20deg); }
@@ -8916,6 +9033,53 @@
         <div class="relative z-10 grid grid-cols-2 gap-2.5 pt-1">
           <button type="button" id="referralRewardClaimLaterBtn" class="py-3 px-3 rounded-2xl glass-btn-secondary font-extrabold text-xs cursor-pointer active:scale-95 transition">Più tardi</button>
           <button type="button" id="referralRewardClaimOpenBtn" class="py-3 px-3 rounded-2xl font-black text-xs text-zinc-950 bg-gradient-to-r from-sky-300 via-indigo-300 to-fuchsia-300 border border-white/60 shadow-[0_10px_24px_-6px_rgba(56,189,248,0.55)] cursor-pointer active:scale-95 transition">Apri Box →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPUP FULL-SCREEN BENVENUTO INVITO REFERRAL (?ref=) -->
+    <div id="referralInviteEntryModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="referralInviteEntryTitle" class="fixed inset-0 z-[110] flex-col items-center justify-center p-6 overflow-y-auto select-none">
+      <button type="button" id="referralInviteDeclineBtn" class="referral-entry-close-btn" aria-label="Chiudi e rifiuta invito">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="referral-entry-content relative z-[2] w-full max-w-[360px] flex flex-col items-center text-center my-auto">
+        <span id="referralInviteEntryKicker" class="text-[11px] font-bold tracking-[0.14em] uppercase text-amber-300/95 mb-2">Invito da un amico</span>
+
+        <div id="referralInviteEntryBoxesArt" class="referral-entry-boxes-stage" aria-hidden="true">
+          <div class="referral-entry-aura"></div>
+          <div id="referralInviteEntryBoxLeft" class="referral-entry-box-left"></div>
+          <div id="referralInviteEntryBoxRight" class="referral-entry-box-right"></div>
+        </div>
+
+        <h2 id="referralInviteEntryTitle" class="text-[28px] leading-[1.12] font-black text-white tracking-tight mt-2" style="text-wrap: balance;">
+          Hai 2 Box Leggendarie in regalo!
+        </h2>
+
+        <p id="referralInviteEntryDesc" class="text-[14px] leading-relaxed text-zinc-300 mt-3 max-w-[32ch]">
+          Un tuo amico ti ha invitato su Colore RGB. Crea un nuovo account gratuito con Google per ricevere subito 2 Box Leggendarie e sbloccare colori rarissimi.
+        </p>
+
+        <p id="referralInviteEntryNote" class="font-mono-code text-[11px] text-amber-200/80 mt-3">
+          Valido una sola volta per nuovi account
+        </p>
+
+        <div class="w-full flex flex-col items-center gap-2.5 mt-7">
+          <button type="button" id="referralInviteAcceptBtn" class="referral-entry-cta whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span id="referralInviteAcceptLabel">Accedi con Google e riscatta</span>
+          </button>
+
+          <button type="button" id="referralInviteSkipBtn" class="min-h-[44px] px-4 py-2 text-[13px] font-semibold text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer">
+            No grazie, vai alla Home senza account
+          </button>
         </div>
       </div>
     </div>
@@ -16076,6 +16240,57 @@
       if (ctaEl) ctaEl.textContent = isEn ? "Sign in" : "Accedi";
     }
 
+    let referralEntryModalDismissed = false;
+
+    function syncReferralInviteEntryModalUI() {
+      const modal = document.getElementById("referralInviteEntryModal");
+      if (!modal) return;
+      const isEn = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
+      const boxLeft = document.getElementById("referralInviteEntryBoxLeft");
+      const boxRight = document.getElementById("referralInviteEntryBoxRight");
+      if (boxLeft && !boxLeft.dataset.rendered && typeof _gameBridge.getColorBoxArtSvg === "function") {
+        boxLeft.dataset.rendered = "1";
+        boxLeft.innerHTML = _gameBridge.getColorBoxArtSvg("legendary", 92);
+      }
+      if (boxRight && !boxRight.dataset.rendered && typeof _gameBridge.getColorBoxArtSvg === "function") {
+        boxRight.dataset.rendered = "1";
+        boxRight.innerHTML = _gameBridge.getColorBoxArtSvg("legendary", 104);
+      }
+      const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setT("referralInviteEntryKicker", isEn ? "Friend Invite" : "Invito da un amico");
+      setT("referralInviteEntryTitle", isEn ? "You got 2 Legendary Boxes!" : "Hai 2 Box Leggendarie in regalo!");
+      setT("referralInviteEntryDesc", isEn
+        ? "A friend invited you to RGB Color. Create a free account with Google to instantly receive 2 Legendary Boxes and discover ultra-rare colors."
+        : "Un tuo amico ti ha invitato su Colore RGB. Crea un nuovo account gratuito con Google per ricevere subito 2 Box Leggendarie e sbloccare colori rarissimi.");
+      setT("referralInviteEntryNote", isEn ? "Valid once for new accounts only" : "Valido una sola volta per nuovi account");
+      setT("referralInviteAcceptLabel", isEn ? "Sign in with Google & claim" : "Accedi con Google e riscatta");
+      setT("referralInviteSkipBtn", isEn ? "No thanks, go to Home without an account" : "No grazie, vai alla Home senza account");
+      const closeBtn = document.getElementById("referralInviteDeclineBtn");
+      if (closeBtn) closeBtn.setAttribute("aria-label", isEn ? "Decline invite and return to Home" : "Chiudi, rifiuta invito e torna alla Home");
+    }
+
+    function openReferralInviteEntryModalIfNeeded() {
+      const modal = document.getElementById("referralInviteEntryModal");
+      if (!modal) return;
+      if (referralEntryModalDismissed || currentCloudUser || !getPendingReferrerUid()) {
+        modal.style.display = "none";
+        return;
+      }
+      syncReferralInviteEntryModalUI();
+      modal.style.display = "flex";
+    }
+
+    function closeReferralInviteEntryModal(declineReferral = false) {
+      const modal = document.getElementById("referralInviteEntryModal");
+      if (modal) modal.style.display = "none";
+      if (declineReferral) {
+        referralEntryModalDismissed = true;
+        clearPendingReferrerUid();
+        if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
+        if (typeof _gameBridge.showPhase === "function") _gameBridge.showPhase("phaseStart");
+      }
+    }
+
     function loadLocalClaimedReferrals(uid) {
       try {
         const raw = window.localStorage.getItem(REFERRAL_CLAIMED_KEY);
@@ -18727,6 +18942,7 @@
           updateProfileAccountUI();
           syncReferralHomeWelcomeBanner();
           if (user) {
+            closeReferralInviteEntryModal(false);
             if (typeof _gameBridge.startDuelsListeners === "function") _gameBridge.startDuelsListeners(user);
             await pullAndMergeCloudData(user);
             startUserProfileListener(user);
@@ -18750,6 +18966,7 @@
             fetchDailyLeaderboardData();
             updateDailyHomeCardUI();
             if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+            openReferralInviteEntryModalIfNeeded();
           }
           if (typeof _gameBridge.syncCollectionAuthGate === "function") {
             _gameBridge.syncCollectionAuthGate();
@@ -18776,7 +18993,10 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       loadLocalProfilePrefs();
-      firebaseReady.then((ok) => { if (ok) initFirebaseService(); });
+      firebaseReady.then((ok) => {
+        if (ok) initFirebaseService();
+        else openReferralInviteEntryModalIfNeeded();
+      });
       updateProfileAccountUI();
 
       const accountModal = document.getElementById("accountProfileModal");
@@ -18900,6 +19120,7 @@
         setText("lbTabDailyLabel", currentUiLang === "en" ? "Today" : "Oggi");
         updateDailyHomeCardUI();
         syncReferralHomeWelcomeBanner();
+        syncReferralInviteEntryModalUI();
         renderInviteHubUI();
         if (typeof _gameBridge.isDailyResultActive === "function" && _gameBridge.isDailyResultActive()) {
           const nb = document.getElementById("nextRoundBtn");
@@ -22122,6 +22343,16 @@
       document.getElementById("referralHomeWelcomeBanner")?.addEventListener("click", () => {
         document.getElementById("googleSignInBtn")?.click();
       });
+      document.getElementById("referralInviteDeclineBtn")?.addEventListener("click", () => {
+        closeReferralInviteEntryModal(true);
+      });
+      document.getElementById("referralInviteSkipBtn")?.addEventListener("click", () => {
+        closeReferralInviteEntryModal(true);
+      });
+      document.getElementById("referralInviteAcceptBtn")?.addEventListener("click", () => {
+        closeReferralInviteEntryModal(false);
+        document.getElementById("googleSignInBtn")?.click();
+      });
 
       const showInviteCopyFeedback = (msg, isErr = false) => {
         const el = document.getElementById("inviteCopyFeedback");
@@ -23962,9 +24193,13 @@
         if (curPhase !== "phaseStart") return;
         const settingsOpen = document.getElementById("settingsModal")?.style.display === "flex";
         const accountOpen = document.getElementById("accountProfileModal")?.style.display === "flex";
-        if (settingsOpen || accountOpen) return;
+        const referralEntryOpen = document.getElementById("referralInviteEntryModal")?.style.display === "flex";
+        let hasPendingRef = false;
+        try { hasPendingRef = Boolean(!_gameBridge.currentFirebaseUser && window.localStorage.getItem("rgb_pending_referrer_uid_v1")); } catch (e) {}
+        if (settingsOpen || accountOpen || referralEntryOpen || hasPendingRef) return;
         setTimeout(() => {
-          if (!tutorialActive && (document.querySelector(".phase.active")?.id || "phaseStart") === "phaseStart") {
+          const refOpenNow = document.getElementById("referralInviteEntryModal")?.style.display === "flex";
+          if (!tutorialActive && !refOpenNow && (document.querySelector(".phase.active")?.id || "phaseStart") === "phaseStart") {
             enterTutorialStep("home_intro");
           }
         }, 380);
