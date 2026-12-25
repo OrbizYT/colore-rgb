@@ -3771,13 +3771,261 @@
     }
     .lb-seg-track {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
       padding: 4px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.5);
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ===== COLORE DEL GIORNO (DAILY CHALLENGE) ===== */
+    .daily-home-card {
+      position: relative;
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 9px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 16, 24, 0.86) 100%);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      box-shadow:
+        0 12px 26px -12px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.24s var(--ease-spring), border-color 0.24s ease, box-shadow 0.26s ease;
+    }
+    .daily-home-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 12% 50%, rgba(250, 204, 21, 0.16) 0%, transparent 56%);
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+    .daily-home-card.is-done::before {
+      background: radial-gradient(circle at 12% 50%, rgba(52, 211, 153, 0.2) 0%, transparent 58%);
+    }
+    .daily-home-card:hover {
+      transform: translateY(-1.5px) scale(1.008);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow:
+        0 16px 32px -12px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+    .daily-home-card:active {
+      transform: scale(0.978);
+    }
+    .daily-swatch-chip {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-weight: 900;
+      font-size: 17px;
+      color: #ffffff;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow:
+        0 8px 18px -6px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+    .daily-swatch-chip--mystery {
+      background: linear-gradient(135deg, #ff1744 0%, #ff9100 22%, #ffd600 42%, #00e676 62%, #00e5ff 80%, #d500f9 100%);
+      background-size: 260% 260%;
+      animation: familyAuroraShift 5.5s ease-in-out infinite;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+    body[data-lobby-theme="custom"] .daily-swatch-chip--mystery {
+      background: var(--lobby-accent-diag);
+      background-size: 240% 240%;
+    }
+    .daily-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fef08a;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      flex-shrink: 0;
+    }
+    .daily-status-pill.is-done {
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+    .daily-home-cta {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 900;
+      color: #060609;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 4px 12px -4px rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .daily-home-card.is-done .daily-home-cta {
+      color: #d1fae5;
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
+      box-shadow: none;
+    }
+    .daily-tab-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+      background: #facc15;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.9);
+      vertical-align: middle;
+    }
+    .lb-tab-pill.is-active .daily-tab-dot {
+      background: #d97706;
+      box-shadow: none;
+    }
+    .daily-lb-hero {
+      position: relative;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(12, 12, 18, 0.92) 100%);
+      box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      padding: 13px 14px;
+      overflow: hidden;
+    }
+    .daily-lb-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 12%, rgba(250, 204, 21, 0.16) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .daily-mode-banner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fef08a;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 0 6px 20px -8px rgba(250, 204, 21, 0.55);
+    }
+    .daily-rewards-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .daily-reward-tier-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      text-align: center;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+    }
+    .daily-reward-tier-pill--gold {
+      background: linear-gradient(160deg, rgba(250, 204, 21, 0.18) 0%, rgba(18, 16, 10, 0.6) 100%);
+      border-color: rgba(250, 204, 21, 0.42);
+    }
+    .daily-reward-tier-pill--silver {
+      background: linear-gradient(160deg, rgba(226, 232, 240, 0.13) 0%, rgba(15, 16, 22, 0.65) 100%);
+      border-color: rgba(203, 213, 225, 0.34);
+    }
+    .daily-reward-tier-pill--epic {
+      background: linear-gradient(160deg, rgba(192, 132, 252, 0.16) 0%, rgba(18, 12, 26, 0.65) 100%);
+      border-color: rgba(192, 132, 252, 0.38);
+    }
+    .daily-prize-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .daily-prize-chip--legendary {
+      color: #fef08a;
+      background: rgba(250, 204, 21, 0.18);
+      border: 1px solid rgba(250, 204, 21, 0.48);
+    }
+    .daily-prize-chip--mixed {
+      color: #fde68a;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(192, 132, 252, 0.2));
+      border: 1px solid rgba(233, 213, 255, 0.44);
+    }
+    .daily-prize-chip--epic {
+      color: #e9d5ff;
+      background: rgba(192, 132, 252, 0.18);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+    }
+    .daily-home-card.is-locked .daily-home-cta {
+      color: #060609;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      border-color: rgba(254, 240, 138, 0.85);
+      box-shadow: 0 4px 14px -4px rgba(250, 204, 21, 0.45);
+    }
+    .daily-status-pill.is-locked {
+      color: #e4e4e7;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    #nextRoundBtn.is-daily-cta {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      border-color: rgba(254, 240, 138, 0.9);
+      color: #09090d;
+      box-shadow: 0 12px 28px -8px rgba(250, 204, 21, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    @media (max-height: 700px) {
+      .daily-home-card {
+        padding: 7px 10px;
+        margin-bottom: 6px;
+        border-radius: 17px;
+      }
+      .daily-swatch-chip {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+        font-size: 15px;
+      }
     }
     .lb-tab-pill {
       min-height: 34px;
@@ -5688,8 +5936,21 @@
           </div>
         </div>
 
-        <!-- ZONA INFERIORE: PULSANTE GIOCA + DOCK SETTORI -->
+        <!-- ZONA INFERIORE: COLORE DEL GIORNO + PULSANTE GIOCA -->
         <div class="home-stagger-3 shrink-0">
+          <!-- Card compatta Colore del Giorno -->
+          <button type="button" id="dailyColorHomeCard" class="daily-home-card" aria-label="Colore del Giorno">
+            <span id="dailyHomeSwatch" class="daily-swatch-chip daily-swatch-chip--mystery" aria-hidden="true">?</span>
+            <div class="relative z-10 min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span id="dailyHomeTitle" class="text-[13px] sm:text-sm font-black text-white leading-tight truncate">Colore del Giorno</span>
+                <span id="dailyHomeStatusPill" class="daily-status-pill">OGGI</span>
+              </div>
+              <div id="dailyHomeMeta" class="font-mono-code text-[10px] font-bold text-zinc-300/90 mt-0.5 truncate tabular-nums">1 tentativo · Nuovo tra --:--:--</div>
+            </div>
+            <span id="dailyHomeCta" class="daily-home-cta relative z-10">Gioca ›</span>
+          </button>
+
           <!-- Pulsante GIOCA centrato, scritta nera pura, oscillazione fluida + bordo/aura RGB -->
           <div class="home-play-band-wrap">
             <div class="home-play-rgb-aura" aria-hidden="true"></div>
@@ -6826,7 +7087,7 @@
           </button>
         </div>
 
-        <!-- Selettore 3 categorie stile pill -->
+        <!-- Selettore 4 categorie stile pill -->
         <div class="lb-seg-track shrink-0">
           <button type="button" data-lb-tab="unlocked" class="lb-tab-btn lb-tab-pill is-active truncate">
             Colori
@@ -6837,6 +7098,9 @@
           <button type="button" data-lb-tab="streak" class="lb-tab-btn lb-tab-pill truncate">
             Streak
           </button>
+          <button type="button" data-lb-tab="daily" class="lb-tab-btn lb-tab-pill truncate">
+            <span id="lbTabDailyLabel">Oggi</span><span id="lbTabDailyDot" class="daily-tab-dot hidden" aria-hidden="true"></span>
+          </button>
         </div>
 
         <div id="leaderboardSyncAlert" class="hidden shrink-0 px-3 py-2 rounded-xl border border-rose-400/45 bg-rose-500/15 font-mono-code text-[10px] text-rose-100 flex items-center justify-between gap-2">
@@ -6846,6 +7110,8 @@
 
         <!-- Podio 3D + Elenco scorrevole -->
         <div id="leaderboardScrollArea" class="flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll space-y-3 pb-2 px-0.5">
+          <div id="dailyLbHeroCard" class="hidden daily-lb-hero"></div>
+          <div id="dailyRewardsStrip" class="hidden daily-rewards-strip" aria-label="Premi classifica giornaliera"></div>
           <div id="leaderboardPodium" class="lb-podium-grid"></div>
           <div id="leaderboardListContainer" class="space-y-2">
             <div class="py-10 text-center font-mono-code text-xs text-zinc-400">
@@ -7058,6 +7324,10 @@
         </div>
       </div>
 
+      <div id="dailyMemorizeBannerWrap" class="hidden mb-2 flex justify-center">
+        <span id="dailyMemorizeBanner" class="daily-mode-banner">✦ Colore del Giorno · 1 tentativo</span>
+      </div>
+
       <div class="flip-scene game-target-frame">
         <div id="memoryFlipCard" class="flip-card">
           <div class="card-face card-back"></div>
@@ -7075,7 +7345,8 @@
     <!-- 4. FASE 2 - RICREA IL COLORE -->
     <section id="phaseGuess" class="phase">
       <div class="flex-1 flex flex-col md:flex-row gap-3 sm:gap-5 min-h-0 mb-3 sm:mb-4">
-        <div id="livePreview" class="game-preview-card w-full md:flex-1 flex-1 min-h-[112px] sm:min-h-[190px] flex items-end justify-between p-3 sm:p-4 transition-colors duration-75" style="background-color: rgb(128, 128, 128);">
+        <div id="livePreview" class="game-preview-card relative w-full md:flex-1 flex-1 min-h-[112px] sm:min-h-[190px] flex items-end justify-between p-3 sm:p-4 transition-colors duration-75" style="background-color: rgb(128, 128, 128);">
+          <span id="dailyGuessBadge" class="hidden absolute top-2.5 left-2.5 z-10 font-mono-code text-[9.5px] font-black px-2.5 py-1 rounded-full bg-black/60 border border-amber-300/55 text-amber-200 backdrop-blur-md">✦ Colore del Giorno</span>
           <span id="liveHexBadge" class="relative z-10 font-mono-code px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-black backdrop-blur-xl border border-white/25 shadow-lg">#808080</span>
           <span id="liveRgbBadge" class="relative z-10 font-mono-code px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold backdrop-blur-xl border border-white/25 shadow-lg">rgb(128, 128, 128)</span>
         </div>
@@ -7193,6 +7464,11 @@
               Comune
             </span>
           </div>
+        </div>
+
+        <div id="dailyResultBanner" class="hidden mb-1.5 flex flex-wrap items-center justify-center gap-1.5">
+          <span id="dailyResultRankChip" class="daily-mode-banner">✦ Colore del Giorno · Salvato</span>
+          <button type="button" id="dailyGuestSaveBtn" class="hidden px-2.5 py-1 rounded-full font-mono-code text-[9.5px] font-black bg-white text-zinc-950 hover:bg-zinc-200 active:scale-95 transition cursor-pointer">Accedi per salvare</button>
         </div>
 
         <div id="unlockedToastBadge" class="hidden mb-1">
@@ -7893,6 +8169,23 @@
             <button type="button" id="reportCancelBtn" class="py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-zinc-200 cursor-pointer active:scale-95 transition">Annulla</button>
             <button type="button" id="reportSubmitBtn" class="py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-xs font-black text-white cursor-pointer active:scale-95 transition shadow-[0_0_20px_rgba(225,29,72,0.4)]">Invia segnalazione</button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE PREMI FINE GIORNATA COLORE DEL GIORNO (1 SOLA VOLTA CROSS-DEVICE) -->
+    <div id="dailyRewardClaimModal" style="display: none;" class="fixed inset-0 z-[72] bg-[#04040a]/[0.92] backdrop-blur-2xl flex-col items-center justify-center p-5 overflow-hidden select-none">
+      <div class="relative w-full max-w-sm rounded-[28px] border border-amber-300/45 bg-gradient-to-b from-[#171522] to-[#0b0b12] shadow-[0_28px_80px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.22)] p-5 text-center space-y-4 overflow-hidden">
+        <div class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-amber-400/20 blur-3xl"></div>
+        <div class="relative z-10 space-y-1">
+          <span id="dailyRewardClaimBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono-code text-[10px] font-black uppercase tracking-widest bg-amber-400/20 text-amber-200 border border-amber-300/50">✦ Premio Giornaliero</span>
+          <h3 id="dailyRewardClaimTitle" class="text-xl font-black text-white tracking-tight mt-1">Ottimo piazzamento!</h3>
+          <p id="dailyRewardClaimSubtitle" class="font-mono-code text-[11px] text-zinc-300">Ecco le tue Color Box vinte in classifica.</p>
+        </div>
+        <div id="dailyRewardClaimBoxesList" class="relative z-10 flex flex-wrap items-center justify-center gap-3 py-2"></div>
+        <div class="relative z-10 grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" id="dailyRewardClaimLaterBtn" class="py-3 px-3 rounded-2xl glass-btn-secondary font-extrabold text-xs cursor-pointer active:scale-95 transition">Più tardi</button>
+          <button type="button" id="dailyRewardClaimOpenBtn" class="py-3 px-3 rounded-2xl font-black text-xs text-zinc-950 bg-gradient-to-b from-amber-300 to-amber-500 border border-amber-200/80 shadow-[0_10px_24px_-6px_rgba(250,204,21,0.55)] cursor-pointer active:scale-95 transition">Apri Box →</button>
         </div>
       </div>
     </div>
@@ -11152,7 +11445,176 @@
       }
     }
 
+    // ===== COLORE DEL GIORNO: STATO E GENERATORE DETERMINISTICO UTC =====
+    const DAILY_COLOR_STORAGE_KEY = "rgb_daily_color_attempt_v1";
+    let isDailyRoundActive = false;
+    let isDailyResultActive = false;
+    let dailyRoundDateKey = null;
+    let dailyGuessStartMs = 0;
+
+    function getUtcDateKey() {
+      const d = new Date();
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+    }
+
+    function getMsUntilNextUtcMidnight() {
+      const now = new Date();
+      const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0, 0);
+      return Math.max(0, next - now.getTime());
+    }
+
+    function formatCountdownHms(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function getDailyTargetColor(dateKey) {
+      const key = String(dateKey || getUtcDateKey());
+      const seedStr = `colore-rgb-daily:${key}`;
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      const nextRand = () => {
+        h = (h + 0x6d2b79f5) >>> 0;
+        let t = Math.imul(h ^ (h >>> 15), 1 | h);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      // Genera una tinta bilanciata e ben distinguibile su tutto lo spettro RGB (evita quasi-nero piatto)
+      let r = 0, g = 0, b = 0;
+      for (let attempt = 0; attempt < 24; attempt++) {
+        r = Math.floor(nextRand() * 256);
+        g = Math.floor(nextRand() * 256);
+        b = Math.floor(nextRand() * 256);
+        const mx = Math.max(r, g, b);
+        const mn = Math.min(r, g, b);
+        if (mx >= 75 && mx - mn >= 38) break;
+      }
+      return { r, g, b, dateKey: key };
+    }
+
+    function getDailyStorageScopeUid() {
+      const u = _gameBridge.currentFirebaseUser;
+      return u && u.uid ? u.uid : "guest";
+    }
+
+    function loadLocalDailyAttempt(dateKey = getUtcDateKey(), scopeUid = null) {
+      try {
+        const raw = window.localStorage.getItem(DAILY_COLOR_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return null;
+        const scope = scopeUid || getDailyStorageScopeUid();
+        const rec = parsed[`${dateKey}|${scope}`];
+        if (!rec || rec.dateKey !== dateKey) return null;
+        return rec;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveLocalDailyAttempt(record, scopeUid = null) {
+      if (!record || !record.dateKey) return;
+      try {
+        const raw = window.localStorage.getItem(DAILY_COLOR_STORAGE_KEY);
+        let store = {};
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") store = parsed;
+        }
+        // Pulizia vecchie chiavi più vecchie di qualche giorno
+        const today = getUtcDateKey();
+        Object.keys(store).forEach((k) => {
+          if (!k.startsWith(`${today}|`)) delete store[k];
+        });
+        const scope = scopeUid || record.uid || getDailyStorageScopeUid();
+        store[`${record.dateKey}|${scope}`] = record;
+        window.localStorage.setItem(DAILY_COLOR_STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function clearDailyRoundUiDecorations() {
+      document.getElementById("dailyMemorizeBannerWrap")?.classList.add("hidden");
+      document.getElementById("dailyGuessBadge")?.classList.add("hidden");
+      document.getElementById("dailyResultBanner")?.classList.add("hidden");
+      document.getElementById("dailyGuestSaveBtn")?.classList.add("hidden");
+      const nextBtn = document.getElementById("nextRoundBtn");
+      if (nextBtn) {
+        nextBtn.classList.remove("is-daily-cta");
+        const isEn = typeof _gameBridge.getUiLang === "function" && _gameBridge.getUiLang() === "en";
+        nextBtn.textContent = isEn ? "Continue →" : "Continua →";
+      }
+    }
+
+    _gameBridge.getUtcDateKey = getUtcDateKey;
+    _gameBridge.getMsUntilNextUtcMidnight = getMsUntilNextUtcMidnight;
+    _gameBridge.formatCountdownHms = formatCountdownHms;
+    _gameBridge.getDailyTargetColor = getDailyTargetColor;
+    _gameBridge.loadLocalDailyAttempt = loadLocalDailyAttempt;
+    _gameBridge.saveLocalDailyAttempt = saveLocalDailyAttempt;
+    _gameBridge.isDailyResultActive = () => isDailyResultActive;
+
+    function startDailyColorRound() {
+      if (!_gameBridge.currentFirebaseUser) {
+        document.getElementById("googleSignInBtn")?.click();
+        return;
+      }
+      const today = getUtcDateKey();
+      const existing = loadLocalDailyAttempt(today);
+      if (existing) {
+        if (typeof _gameBridge.openLeaderboardPage === "function") {
+          _gameBridge.openLeaderboardPage("daily");
+        }
+        return;
+      }
+      clearInterval(timerInterval);
+      clearVictoryCelebration();
+      isDailyRoundActive = true;
+      isDailyResultActive = false;
+      dailyRoundDateKey = today;
+      dailyGuessStartMs = 0;
+
+      const dailyCol = getDailyTargetColor(today);
+      rybTarget = null;
+      target = { r: dailyCol.r, g: dailyCol.g, b: dailyCol.b };
+
+      const targetCardFace = document.getElementById("targetCardFace");
+      const memoryFlipCard = document.getElementById("memoryFlipCard");
+      const timerFill = document.getElementById("timerFill");
+      const timerText = document.getElementById("timerText");
+      const dailyMemWrap = document.getElementById("dailyMemorizeBannerWrap");
+      const dailyMemBanner = document.getElementById("dailyMemorizeBanner");
+      if (dailyMemWrap) dailyMemWrap.classList.remove("hidden");
+      if (dailyMemBanner) dailyMemBanner.textContent = tr("✦ Colore del Giorno · 1 tentativo", "✦ Daily Color · 1 attempt");
+      document.getElementById("dailyGuessBadge")?.classList.remove("hidden");
+
+      targetCardFace.style.background = toCssColor(target.r, target.g, target.b, "srgb");
+      memoryFlipCard.classList.remove("flipped");
+      timerFill.style.width = "100%";
+      timerText.textContent = "5.0s";
+      showPhase("phaseMemorize");
+      playSfx("play");
+      setTimeout(() => memoryFlipCard.classList.add("flipped"), 160);
+      const duration = 5000, startTime = performance.now();
+      timerInterval = setInterval(() => {
+        const remaining = Math.max(0, duration - (performance.now() - startTime));
+        timerFill.style.width = `${(remaining / duration) * 100}%`;
+        timerText.textContent = `${(remaining / 1000).toFixed(1)}s`;
+        if (remaining <= 0) { clearInterval(timerInterval); goToGuessPhase(GAMUTS[activeGamut].defaultVal); }
+      }, 50);
+    }
+    _gameBridge.startDailyColorRound = startDailyColorRound;
+
     function startNewRound() {
+      isDailyRoundActive = false;
+      isDailyResultActive = false;
+      dailyRoundDateKey = null;
+      clearDailyRoundUiDecorations();
       clearInterval(timerInterval);
       clearVictoryCelebration();
       const maxVal = GAMUTS[activeGamut].maxVal;
@@ -11208,6 +11670,12 @@
     function goToGuessPhase() {
       clearInterval(timerInterval);
       document.getElementById("memoryFlipCard").classList.remove("flipped");
+      const dailyGuessBadge = document.getElementById("dailyGuessBadge");
+      if (dailyGuessBadge) {
+        dailyGuessBadge.classList.toggle("hidden", !isDailyRoundActive);
+        if (isDailyRoundActive) dailyGuessBadge.textContent = tr("✦ Colore del Giorno", "✦ Daily Color");
+      }
+      if (isDailyRoundActive) dailyGuessStartMs = performance.now();
       sliderState = Object.assign({}, getSliderDefaults());
       ["R", "G", "B", "W"].forEach((ch) => {
         document.getElementById(`range${ch}`).value = sliderState[ch];
@@ -11359,6 +11827,71 @@
         if (isRybRound) deltaWEl.textContent = formatDelta(tr("N/B", "B/W"), sliderState.W - rybTarget.W);
       }
 
+      const wasDailyRound = isDailyRoundActive;
+      isDailyRoundActive = false;
+      isDailyResultActive = wasDailyRound;
+      const dailyBannerEl = document.getElementById("dailyResultBanner");
+      const dailyRankChipEl = document.getElementById("dailyResultRankChip");
+      const dailyGuestSaveBtnEl = document.getElementById("dailyGuestSaveBtn");
+      const nextBtnEl = document.getElementById("nextRoundBtn");
+      if (wasDailyRound) {
+        const dKey = dailyRoundDateKey || getUtcDateKey();
+        dailyRoundDateKey = null;
+        const guessR = Math.max(0, Math.min(255, Math.round(guess.r)));
+        const guessG = Math.max(0, Math.min(255, Math.round(guess.g)));
+        const guessB = Math.max(0, Math.min(255, Math.round(guess.b)));
+        const distVal = Math.round(distance * 100) / 100;
+        const durationMsVal = dailyGuessStartMs > 0
+          ? Math.max(0, Math.min(3600000, Math.round(performance.now() - dailyGuessStartMs)))
+          : 0;
+        const uNow = _gameBridge.currentFirebaseUser;
+        const attemptRecord = {
+          uid: uNow ? uNow.uid : "guest",
+          dateKey: dKey,
+          accuracy,
+          distance: distVal,
+          guessR,
+          guessG,
+          guessB,
+          gamut: activeGamut === "ryb" ? "ryb" : "srgb",
+          durationMs: durationMsVal,
+          submittedAtMs: Date.now(),
+          synced: false
+        };
+        saveLocalDailyAttempt(attemptRecord, uNow ? uNow.uid : "guest");
+        if (dailyBannerEl) dailyBannerEl.classList.remove("hidden");
+        if (dailyRankChipEl) {
+          dailyRankChipEl.textContent = uNow
+            ? tr("✦ Colore del Giorno · Invio in classifica...", "✦ Daily Color · Submitting...")
+            : tr("✦ Colore del Giorno · Locale", "✦ Daily Color · Local");
+        }
+        if (dailyGuestSaveBtnEl) {
+          dailyGuestSaveBtnEl.classList.toggle("hidden", Boolean(uNow));
+        }
+        if (nextBtnEl) {
+          nextBtnEl.classList.add("is-daily-cta");
+          nextBtnEl.textContent = tr("Classifica di Oggi →", "Today's Leaderboard →");
+        }
+        if (typeof _gameBridge.updateDailyHomeCardUI === "function") _gameBridge.updateDailyHomeCardUI();
+        if (uNow && typeof _gameBridge.submitDailyColorEntryToCloud === "function") {
+          _gameBridge.submitDailyColorEntryToCloud(attemptRecord).then((res) => {
+            if (!dailyRankChipEl) return;
+            if (res && res.ok) {
+              dailyRankChipEl.textContent = res.rank
+                ? tr(`✦ Colore del Giorno · #${res.rank} oggi`, `✦ Daily Color · #${res.rank} today`)
+                : tr("✦ Colore del Giorno · Salvato!", "✦ Daily Color · Saved!");
+            } else if (res && res.alreadyExists) {
+              dailyRankChipEl.textContent = tr("✦ Già giocato oggi sul tuo account", "✦ Already played today on your account");
+            } else {
+              dailyRankChipEl.textContent = tr("✦ Salvato in locale (errore cloud)", "✦ Saved locally (cloud error)");
+            }
+            if (typeof _gameBridge.updateDailyHomeCardUI === "function") _gameBridge.updateDailyHomeCardUI();
+          }).catch(() => {});
+        }
+      } else {
+        clearDailyRoundUiDecorations();
+      }
+
       const origCard = document.getElementById("origResultCard");
       const userCard = document.getElementById("userResultCard");
       origCard.classList.remove("reveal"); userCard.classList.remove("reveal");
@@ -11372,7 +11905,7 @@
       } else {
         playSfx("miss");
       }
-      if (typeof _gameBridge.onTutorialMatchFinished === "function") _gameBridge.onTutorialMatchFinished(tutorialMatchUnlockInfo);
+      if (!wasDailyRound && typeof _gameBridge.onTutorialMatchFinished === "function") _gameBridge.onTutorialMatchFinished(tutorialMatchUnlockInfo);
       setTimeout(() => origCard.classList.add("reveal"), 140);
       setTimeout(() => userCard.classList.add("reveal"), 340);
     }
@@ -12871,6 +13404,18 @@
     }
     _gameBridge.renderOnlineShopUi = renderOnlineShopUI;
     _gameBridge.openNextQueuedShopBox = openNextQueuedShopBox;
+    _gameBridge.getColorBoxArtSvg = getColorBoxArtSvg;
+    _gameBridge.enqueueDailyRewardBoxes = (boxTypes) => {
+      if (!Array.isArray(boxTypes) || boxTypes.length === 0) return 0;
+      const valid = boxTypes.filter((b) => SHOP_BOX_KEYS.includes(b));
+      if (valid.length === 0) return 0;
+      const sState = ensureOnlineShopState();
+      sState.pendingQueue = [...sState.pendingQueue, ...valid];
+      saveOnlineMeta();
+      renderOnlineShopUI();
+      if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+      return sState.pendingQueue.length;
+    };
 
     function closeColorBoxModal() {
       if (activeBoxSession && activeBoxSession.isShopQueue && ensureOnlineShopState().pendingQueue.length > 0 && activeBoxSession.busy) {
@@ -13347,8 +13892,32 @@
     document.getElementById("collectionCenterMenuBtn").addEventListener("click", handleCollectionCenterAction);
     document.getElementById("skipBtn").addEventListener("click", () => goToGuessPhase(GAMUTS[activeGamut].defaultVal));
     document.getElementById("confirmBtn").addEventListener("click", evaluateGuess);
-    document.getElementById("nextRoundBtn").addEventListener("click", startNewRound);
-    document.getElementById("changeGamutBtn").addEventListener("click", () => { clearVictoryCelebration(); showPhase("phaseStart"); });
+    document.getElementById("nextRoundBtn").addEventListener("click", () => {
+      if (isDailyResultActive && typeof _gameBridge.openLeaderboardPage === "function") {
+        isDailyResultActive = false;
+        clearDailyRoundUiDecorations();
+        _gameBridge.openLeaderboardPage("daily");
+        return;
+      }
+      startNewRound();
+    });
+    document.getElementById("changeGamutBtn").addEventListener("click", () => {
+      isDailyRoundActive = false;
+      isDailyResultActive = false;
+      clearDailyRoundUiDecorations();
+      clearVictoryCelebration();
+      showPhase("phaseStart");
+    });
+    document.getElementById("dailyColorHomeCard")?.addEventListener("click", () => {
+      if (typeof _gameBridge.handleDailyHomeCardClick === "function") {
+        _gameBridge.handleDailyHomeCardClick();
+      } else {
+        startDailyColorRound();
+      }
+    });
+    document.getElementById("dailyGuestSaveBtn")?.addEventListener("click", () => {
+      document.getElementById("googleSignInBtn")?.click();
+    });
 
     // Interazioni 3D (tilt puntatore, flip animato e burst RGB al click) sulla Carta Colore Preferito
     const homeFavStage = document.getElementById("homeFavCardStage");
@@ -13545,6 +14114,13 @@
     let allowFriendRequests = true;
     let activeLeaderboardTab = "unlocked";
     let cachedLeaderboardDocs = [];
+    let cachedDailyLeaderboardDocs = [];
+    let cachedDailyDateKey = "";
+    let cachedDailyLoading = false;
+    let cachedDailyError = null;
+    let myDailyCloudAttempt = null;
+    let myDailyRankCached = null;
+    let dailyCountdownTimer = null;
     let activeClaimedUsernameKey = null;
     let allUsersMap = new Map();
     let myFriendsUids = new Set();
@@ -14842,12 +15418,784 @@
 
     _gameBridge.fetchGlobalLeaderboardData = fetchGlobalLeaderboardData;
 
+    // ===== COLORE DEL GIORNO: SYNC FIRESTORE, CLASSIFICA E COUNTDOWN =====
+    const getUtcDateKey = () => _gameBridge.getUtcDateKey();
+    const getMsUntilNextUtcMidnight = () => _gameBridge.getMsUntilNextUtcMidnight();
+    const formatCountdownHms = (ms) => _gameBridge.formatCountdownHms(ms);
+    const getDailyTargetColor = (dateKey) => _gameBridge.getDailyTargetColor(dateKey);
+
+    function sortDailyEntries(list) {
+      return [...list].sort((a, b) =>
+        (b.accuracy - a.accuracy)
+        || (a.distance - b.distance)
+        || ((a.durationMs || 999999) - (b.durationMs || 999999))
+        || ((a.submittedAtMs || 0) - (b.submittedAtMs || 0))
+      );
+    }
+
+    function getMyCurrentDailyAttempt(dateKey = getUtcDateKey()) {
+      if (currentCloudUser && myDailyCloudAttempt && myDailyCloudAttempt.dateKey === dateKey) {
+        return myDailyCloudAttempt;
+      }
+      const localUser = currentCloudUser ? _gameBridge.loadLocalDailyAttempt?.(dateKey, currentCloudUser.uid) : null;
+      if (localUser) return localUser;
+      if (!currentCloudUser) {
+        return _gameBridge.loadLocalDailyAttempt?.(dateKey, "guest") || null;
+      }
+      return null;
+    }
+
+    function getPendingGuestDailyAttempt(dateKey = getUtcDateKey()) {
+      if (!currentCloudUser) return null;
+      if (myDailyCloudAttempt && myDailyCloudAttempt.dateKey === dateKey) return null;
+      const userLocal = _gameBridge.loadLocalDailyAttempt?.(dateKey, currentCloudUser.uid);
+      if (userLocal) return null;
+      const guestLocal = _gameBridge.loadLocalDailyAttempt?.(dateKey, "guest");
+      return guestLocal && guestLocal.dateKey === dateKey ? guestLocal : null;
+    }
+
+    const DAILY_CLAIMED_DAYS_KEY = "rgb_daily_claimed_days_v1";
+    let dailyRewardCheckInFlight = false;
+
+    function getUtcDateKeyOffset(dayOffset) {
+      const now = new Date();
+      const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + dayOffset, 0, 0, 0, 0));
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+    }
+
+    function getDailyRewardBoxesForRank(rank) {
+      const r = Number(rank) || 0;
+      if (r === 1) return ["legendary", "legendary"];
+      if (r === 2) return ["legendary", "epic"];
+      if (r === 3) return ["epic", "epic"];
+      if (r === 4 || r === 5) return ["epic"];
+      return [];
+    }
+
+    function getDailyPrizeChipHtml(rank, isEnLb) {
+      if (rank === 1) {
+        return `<span class="daily-prize-chip daily-prize-chip--legendary">${isEnLb ? "2× Leg." : "2× Legg."}</span>`;
+      }
+      if (rank === 2) {
+        return `<span class="daily-prize-chip daily-prize-chip--mixed">${isEnLb ? "1L + 1E" : "1L + 1E"}</span>`;
+      }
+      if (rank === 3) {
+        return `<span class="daily-prize-chip daily-prize-chip--epic">${isEnLb ? "2× Epic" : "2× Epiche"}</span>`;
+      }
+      if (rank === 4 || rank === 5) {
+        return `<span class="daily-prize-chip daily-prize-chip--epic">${isEnLb ? "1× Epic" : "1× Epica"}</span>`;
+      }
+      return "";
+    }
+
+    function loadLocalClaimedDailyDays(uid) {
+      try {
+        const raw = window.localStorage.getItem(DAILY_CLAIMED_DAYS_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return {};
+        return parsed[uid] && typeof parsed[uid] === "object" ? parsed[uid] : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function markLocalClaimedDailyDay(uid, dateKey, status = "claimed") {
+      if (!uid || !dateKey) return;
+      try {
+        const raw = window.localStorage.getItem(DAILY_CLAIMED_DAYS_KEY);
+        const store = (raw ? JSON.parse(raw) : {}) || {};
+        if (!store[uid] || typeof store[uid] !== "object") store[uid] = {};
+        store[uid][dateKey] = status;
+        // Mantieni solo gli ultimi 20 giorni per utente
+        const keys = Object.keys(store[uid]).sort();
+        if (keys.length > 20) {
+          keys.slice(0, keys.length - 20).forEach((k) => { delete store[uid][k]; });
+        }
+        window.localStorage.setItem(DAILY_CLAIMED_DAYS_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function showDailyRewardClaimModal(rewardsList) {
+      const modal = document.getElementById("dailyRewardClaimModal");
+      const badgeEl = document.getElementById("dailyRewardClaimBadge");
+      const titleEl = document.getElementById("dailyRewardClaimTitle");
+      const subEl = document.getElementById("dailyRewardClaimSubtitle");
+      const listEl = document.getElementById("dailyRewardClaimBoxesList");
+      const laterBtn = document.getElementById("dailyRewardClaimLaterBtn");
+      const openBtn = document.getElementById("dailyRewardClaimOpenBtn");
+      if (!modal || !listEl || !Array.isArray(rewardsList) || rewardsList.length === 0) return;
+
+      const isEn = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
+      const totalBoxes = rewardsList.reduce((sum, item) => sum + item.boxes.length, 0);
+      const bestRank = Math.min(...rewardsList.map((item) => item.rank));
+      const allBoxes = rewardsList.flatMap((item) => item.boxes);
+
+      if (badgeEl) {
+        badgeEl.textContent = rewardsList.length === 1
+          ? (isEn ? `✦ Daily #${bestRank} · ${rewardsList[0].dateKey}` : `✦ Giornaliera #${bestRank} · ${rewardsList[0].dateKey}`)
+          : (isEn ? `✦ ${rewardsList.length} Daily Rewards` : `✦ ${rewardsList.length} Premi Giornalieri`);
+      }
+      if (titleEl) {
+        titleEl.textContent = bestRank === 1
+          ? (isEn ? "1st Place Champion!" : "Campione! 1° Posto")
+          : (isEn ? `You finished #${bestRank}!` : `Hai chiuso #${bestRank}!`);
+      }
+      if (subEl) {
+        subEl.textContent = isEn
+          ? `You earned ${totalBoxes} Color ${totalBoxes === 1 ? "Box" : "Boxes"} from completed daily rankings.`
+          : `Hai vinto ${totalBoxes} Color Box dalla classifica del Colore del Giorno.`;
+      }
+      listEl.innerHTML = allBoxes.map((bType) => {
+        const isLeg = bType === "legendary";
+        const art = typeof _gameBridge.getColorBoxArtSvg === "function" ? _gameBridge.getColorBoxArtSvg(bType, 68) : "🎁";
+        const label = isLeg ? (isEn ? "Legendary" : "Leggendaria") : (isEn ? "Epic" : "Epica");
+        const borderCls = isLeg ? "border-amber-300/60 bg-amber-400/12 text-amber-100" : "border-purple-300/55 bg-purple-500/14 text-purple-100";
+        return `
+          <div class="flex flex-col items-center gap-1.5 px-3 py-2.5 rounded-2xl border ${borderCls} shadow-lg">
+            <div>${art}</div>
+            <span class="font-mono-code text-[10px] font-black uppercase tracking-wider">${label}</span>
+          </div>
+        `;
+      }).join("");
+      if (laterBtn) laterBtn.textContent = isEn ? "Later" : "Più tardi";
+      if (openBtn) openBtn.textContent = isEn ? "Open Boxes →" : "Apri Box →";
+
+      const closeClaimModal = () => { modal.style.display = "none"; };
+      if (laterBtn) laterBtn.onclick = closeClaimModal;
+      if (openBtn) {
+        openBtn.onclick = () => {
+          closeClaimModal();
+          if (typeof _gameBridge.openNextQueuedShopBox === "function") {
+            _gameBridge.openNextQueuedShopBox();
+          }
+        };
+      }
+      modal.style.display = "flex";
+    }
+
+    async function checkAndClaimPastDailyRewards(user) {
+      if (!firebaseDb || !user || !user.uid || dailyRewardCheckInFlight) return;
+      dailyRewardCheckInFlight = true;
+      try {
+        const uid = user.uid;
+        const localClaimed = loadLocalClaimedDailyDays(uid);
+        const wonRewards = [];
+
+        // Controlla gli ultimi 7 giorni UTC conclusi (offset -1 .. -7, mai oggi)
+        for (let offset = -1; offset >= -7; offset--) {
+          const dKey = getUtcDateKeyOffset(offset);
+          if (localClaimed[dKey]) continue;
+
+          const claimRef = doc(firebaseDb, "users", uid, "dailyRewardClaims", dKey);
+          let claimSnap;
+          try {
+            claimSnap = await getDoc(claimRef);
+          } catch (err) {
+            // Se le regole Firestore non sono ancora pubblicate, fermati subito senza consegnare box locali.
+            break;
+          }
+          if (claimSnap.exists()) {
+            markLocalClaimedDailyDay(uid, dKey, "claimed");
+            continue;
+          }
+
+          // Verifica se l'utente ha giocato quel giorno prima di leggere tutta la classifica
+          const myEntryRef = doc(firebaseDb, "dailyColors", dKey, "entries", uid);
+          const myEntrySnap = await getDoc(myEntryRef);
+          if (!myEntrySnap.exists()) {
+            markLocalClaimedDailyDay(uid, dKey, "no-entry");
+            continue;
+          }
+
+          // Carica la classifica finale del giorno concluso e calcola la posizione
+          const daySnap = await getDocs(collection(firebaseDb, "dailyColors", dKey, "entries"));
+          const dayEntries = [];
+          daySnap.forEach((docSnap) => {
+            const d = docSnap.data();
+            if (!d || typeof d.accuracy !== "number") return;
+            dayEntries.push({
+              uid: d.uid || docSnap.id,
+              accuracy: Number(d.accuracy) || 0,
+              distance: Number(d.distance) || 0,
+              durationMs: Math.max(0, Number(d.durationMs) || 0),
+              submittedAtMs: d.submittedAt?.toMillis ? d.submittedAt.toMillis() : (Number(d.submittedAtMs) || 0)
+            });
+          });
+          const sortedDay = sortDailyEntries(dayEntries);
+          const rankIdx = sortedDay.findIndex((e) => e.uid === uid);
+          const finalRank = rankIdx >= 0 ? rankIdx + 1 : 0;
+          const rewardBoxes = getDailyRewardBoxesForRank(finalRank);
+
+          // Transazione atomica: garantisce che solo 1 dispositivo al mondo possa riscattare quel giorno
+          let claimedNow = false;
+          try {
+            claimedNow = await runTransaction(firebaseDb, async (tx) => {
+              const latest = await tx.get(claimRef);
+              if (latest.exists()) return false;
+              tx.set(claimRef, {
+                uid,
+                dateKey: dKey,
+                rank: finalRank,
+                boxes: rewardBoxes,
+                claimedAtMs: Date.now(),
+                claimedAt: serverTimestamp()
+              });
+              return true;
+            });
+          } catch (txErr) {
+            claimedNow = false;
+          }
+
+          markLocalClaimedDailyDay(uid, dKey, "claimed");
+          if (claimedNow && rewardBoxes.length > 0) {
+            wonRewards.push({ dateKey: dKey, rank: finalRank, boxes: rewardBoxes });
+          }
+        }
+
+        if (wonRewards.length > 0) {
+          const allBoxes = wonRewards.flatMap((w) => w.boxes);
+          if (typeof _gameBridge.enqueueDailyRewardBoxes === "function") {
+            _gameBridge.enqueueDailyRewardBoxes(allBoxes);
+          }
+          showDailyRewardClaimModal(wonRewards);
+        }
+      } catch (e) {
+      } finally {
+        dailyRewardCheckInFlight = false;
+      }
+    }
+    _gameBridge.checkAndClaimPastDailyRewards = checkAndClaimPastDailyRewards;
+
+    function updateDailyHomeCardUI() {
+      const card = document.getElementById("dailyColorHomeCard");
+      const swatch = document.getElementById("dailyHomeSwatch");
+      const title = document.getElementById("dailyHomeTitle");
+      const pill = document.getElementById("dailyHomeStatusPill");
+      const meta = document.getElementById("dailyHomeMeta");
+      const cta = document.getElementById("dailyHomeCta");
+      const tabDot = document.getElementById("lbTabDailyDot");
+      const tabLabel = document.getElementById("lbTabDailyLabel");
+      const isEn = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
+
+      const today = getUtcDateKey();
+      const countdown = formatCountdownHms(getMsUntilNextUtcMidnight());
+      const isSignedIn = Boolean(currentCloudUser);
+      const attempt = isSignedIn ? getMyCurrentDailyAttempt(today) : null;
+      const isDone = Boolean(attempt);
+
+      if (tabLabel) tabLabel.textContent = isEn ? "Today" : "Oggi";
+      if (tabDot) tabDot.classList.toggle("hidden", isDone);
+      if (title) title.textContent = isEn ? "Daily Color" : "Colore del Giorno";
+
+      if (card) {
+        card.classList.toggle("is-done", isDone);
+        card.classList.toggle("is-locked", !isSignedIn);
+      }
+      if (pill) {
+        pill.classList.toggle("is-done", isDone);
+        pill.classList.toggle("is-locked", !isSignedIn);
+        pill.textContent = !isSignedIn
+          ? (isEn ? "GOOGLE" : "GOOGLE")
+          : (isDone ? (isEn ? "DONE" : "FATTO") : (isEn ? "TODAY" : "OGGI"));
+      }
+      if (swatch) {
+        if (isDone) {
+          const targetCol = getDailyTargetColor(today);
+          swatch.classList.remove("daily-swatch-chip--mystery");
+          swatch.style.background = `rgb(${targetCol.r}, ${targetCol.g}, ${targetCol.b})`;
+          swatch.textContent = "✓";
+          const lum = 0.299 * targetCol.r + 0.587 * targetCol.g + 0.114 * targetCol.b;
+          swatch.style.color = lum > 155 ? "#09090d" : "#ffffff";
+        } else {
+          swatch.classList.add("daily-swatch-chip--mystery");
+          swatch.style.background = "";
+          swatch.style.color = "#ffffff";
+          swatch.textContent = isSignedIn ? "?" : "🔒";
+        }
+      }
+      if (meta) {
+        if (!isSignedIn) {
+          meta.textContent = isEn
+            ? `Sign in to play · New in ${countdown}`
+            : `Accedi per giocare · Nuovo tra ${countdown}`;
+        } else if (isDone) {
+          const accText = `${Number(attempt.accuracy || 0).toFixed(1)}%`;
+          const rankText = myDailyRankCached ? ` · #${myDailyRankCached}` : "";
+          meta.textContent = isEn
+            ? `${accText}${rankText} · Next in ${countdown}`
+            : `${accText}${rankText} · Nuovo tra ${countdown}`;
+        } else {
+          meta.textContent = isEn
+            ? `1 attempt · Top 5 win Boxes · ${countdown}`
+            : `1 tentativo · Top 5 vince Box · ${countdown}`;
+        }
+      }
+      if (cta) {
+        if (!isSignedIn) {
+          cta.textContent = isEn ? "Sign in ›" : "Accedi ›";
+        } else {
+          cta.textContent = isDone
+            ? (isEn ? "Rank ›" : "Classifica ›")
+            : (isEn ? "Play ›" : "Gioca ›");
+        }
+      }
+
+      // Aggiorna solo il timer nel hero card se la tab "Oggi" è aperta (evita re-render pesanti ogni secondo)
+      const heroTimerEl = document.getElementById("dailyHeroCountdownText");
+      if (heroTimerEl) {
+        heroTimerEl.textContent = isEn ? `Reset in ${countdown}` : `Reset tra ${countdown}`;
+      }
+    }
+    _gameBridge.updateDailyHomeCardUI = updateDailyHomeCardUI;
+
+    function startDailyCountdownTicker() {
+      if (dailyCountdownTimer) return;
+      dailyCountdownTimer = setInterval(() => {
+        const nowKey = getUtcDateKey();
+        if (cachedDailyDateKey && cachedDailyDateKey !== nowKey) {
+          cachedDailyDateKey = nowKey;
+          cachedDailyLeaderboardDocs = [];
+          myDailyCloudAttempt = null;
+          myDailyRankCached = null;
+          if (activeLeaderboardTab === "daily" && document.getElementById("phaseLeaderboard")?.classList.contains("active")) {
+            fetchDailyLeaderboardData();
+          }
+          if (currentCloudUser) {
+            checkAndClaimPastDailyRewards(currentCloudUser);
+          }
+        }
+        updateDailyHomeCardUI();
+      }, 1000);
+    }
+
+    async function fetchDailyLeaderboardData() {
+      const today = getUtcDateKey();
+      if (cachedDailyDateKey !== today) {
+        cachedDailyDateKey = today;
+        cachedDailyLeaderboardDocs = [];
+        myDailyCloudAttempt = null;
+        myDailyRankCached = null;
+      }
+      if (!firebaseDb) {
+        cachedDailyLoading = false;
+        if (activeLeaderboardTab === "daily") renderLeaderboard();
+        return;
+      }
+      cachedDailyLoading = cachedDailyLeaderboardDocs.length === 0;
+      cachedDailyError = null;
+      if (activeLeaderboardTab === "daily") renderLeaderboard();
+
+      try {
+        const snap = await getDocs(collection(firebaseDb, "dailyColors", today, "entries"));
+        const entries = [];
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          if (!d || typeof d.accuracy !== "number") return;
+          const uid = d.uid || docSnap.id;
+          entries.push({
+            uid,
+            dateKey: d.dateKey || today,
+            displayName: (typeof d.displayName === "string" && d.displayName.trim()) ? d.displayName.trim() : "Giocatore RGB",
+            favoriteColor: Number.isInteger(d.favoriteColor) ? d.favoriteColor : null,
+            accuracy: Number(d.accuracy) || 0,
+            distance: Number(d.distance) || 0,
+            guessR: Number.isInteger(d.guessR) ? d.guessR : 0,
+            guessG: Number.isInteger(d.guessG) ? d.guessG : 0,
+            guessB: Number.isInteger(d.guessB) ? d.guessB : 0,
+            gamut: d.gamut === "ryb" ? "ryb" : "srgb",
+            durationMs: Math.max(0, Number(d.durationMs) || 0),
+            submittedAtMs: d.submittedAt?.toMillis ? d.submittedAt.toMillis() : (Number(d.submittedAtMs) || 0)
+          });
+        });
+        const sorted = sortDailyEntries(entries);
+        cachedDailyLeaderboardDocs = sorted;
+        cachedDailyError = null;
+
+        if (currentCloudUser) {
+          const myIdx = sorted.findIndex((x) => x.uid === currentCloudUser.uid);
+          if (myIdx >= 0) {
+            myDailyCloudAttempt = { ...sorted[myIdx], synced: true };
+            myDailyRankCached = myIdx + 1;
+            _gameBridge.saveLocalDailyAttempt?.(myDailyCloudAttempt, currentCloudUser.uid);
+          } else {
+            myDailyRankCached = null;
+          }
+        } else {
+          myDailyRankCached = null;
+        }
+      } catch (err) {
+        const isPermDenied = err && (err.code === "permission-denied" || String(err.message || "").toLowerCase().includes("permission"));
+        cachedDailyError = isPermDenied ? "permission-denied" : "fetch-error";
+      } finally {
+        cachedDailyLoading = false;
+        updateDailyHomeCardUI();
+        if (activeLeaderboardTab === "daily") renderLeaderboard();
+      }
+    }
+    _gameBridge.fetchDailyLeaderboardData = fetchDailyLeaderboardData;
+
+    async function checkMyDailyCloudAttempt() {
+      const today = getUtcDateKey();
+      if (!firebaseDb || !currentCloudUser) return null;
+      try {
+        const ref = doc(firebaseDb, "dailyColors", today, "entries", currentCloudUser.uid);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const d = snap.data();
+          myDailyCloudAttempt = {
+            uid: currentCloudUser.uid,
+            dateKey: today,
+            displayName: d.displayName || "Giocatore RGB",
+            favoriteColor: Number.isInteger(d.favoriteColor) ? d.favoriteColor : null,
+            accuracy: Number(d.accuracy) || 0,
+            distance: Number(d.distance) || 0,
+            guessR: Number.isInteger(d.guessR) ? d.guessR : 0,
+            guessG: Number.isInteger(d.guessG) ? d.guessG : 0,
+            guessB: Number.isInteger(d.guessB) ? d.guessB : 0,
+            gamut: d.gamut === "ryb" ? "ryb" : "srgb",
+            durationMs: Math.max(0, Number(d.durationMs) || 0),
+            submittedAtMs: d.submittedAt?.toMillis ? d.submittedAt.toMillis() : (Number(d.submittedAtMs) || 0),
+            synced: true
+          };
+          _gameBridge.saveLocalDailyAttempt?.(myDailyCloudAttempt, currentCloudUser.uid);
+          updateDailyHomeCardUI();
+          return myDailyCloudAttempt;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function submitDailyColorEntryToCloud(attemptRecord) {
+      if (!firebaseDb || !currentCloudUser || !attemptRecord) return { ok: false };
+      const today = attemptRecord.dateKey || getUtcDateKey();
+      try {
+        const ref = doc(firebaseDb, "dailyColors", today, "entries", currentCloudUser.uid);
+        const existingSnap = await getDoc(ref);
+        if (existingSnap.exists()) {
+          await checkMyDailyCloudAttempt();
+          await fetchDailyLeaderboardData();
+          return { ok: false, alreadyExists: true };
+        }
+        const safeName = (customDisplayName && customDisplayName.trim())
+          ? customDisplayName.trim().slice(0, 24)
+          : (currentCloudUser.displayName ? currentCloudUser.displayName.trim().slice(0, 24) : "Giocatore RGB");
+        const safeFav = Number.isInteger(favoriteColorInt) && favoriteColorInt >= 0 && favoriteColorInt < 16777216
+          ? favoriteColorInt
+          : null;
+        const payload = {
+          uid: currentCloudUser.uid,
+          dateKey: today,
+          displayName: safeName,
+          favoriteColor: safeFav,
+          accuracy: Math.max(0, Math.min(100, Number(attemptRecord.accuracy) || 0)),
+          distance: Math.max(0, Math.min(442, Number(attemptRecord.distance) || 0)),
+          guessR: Math.max(0, Math.min(255, Math.round(Number(attemptRecord.guessR) || 0))),
+          guessG: Math.max(0, Math.min(255, Math.round(Number(attemptRecord.guessG) || 0))),
+          guessB: Math.max(0, Math.min(255, Math.round(Number(attemptRecord.guessB) || 0))),
+          gamut: attemptRecord.gamut === "ryb" ? "ryb" : "srgb",
+          durationMs: Math.max(0, Math.min(3600000, Math.round(Number(attemptRecord.durationMs) || 0))),
+          submittedAtMs: Date.now(),
+          submittedAt: serverTimestamp()
+        };
+        await setDoc(ref, payload);
+        myDailyCloudAttempt = { ...payload, synced: true };
+        _gameBridge.saveLocalDailyAttempt?.(myDailyCloudAttempt, currentCloudUser.uid);
+        await fetchDailyLeaderboardData();
+        return { ok: true, rank: myDailyRankCached };
+      } catch (err) {
+        const isPerm = err && (err.code === "permission-denied" || String(err.message || "").toLowerCase().includes("permission"));
+        return { ok: false, error: isPerm ? "permission-denied" : "write-error" };
+      }
+    }
+    _gameBridge.submitDailyColorEntryToCloud = submitDailyColorEntryToCloud;
+
+    async function handleDailyHomeCardClick() {
+      if (!currentCloudUser) {
+        document.getElementById("googleSignInBtn")?.click();
+        return;
+      }
+      const today = getUtcDateKey();
+      let existing = getMyCurrentDailyAttempt(today);
+      if (!existing && firebaseDb) {
+        existing = await checkMyDailyCloudAttempt();
+      }
+      if (existing) {
+        if (typeof _gameBridge.openLeaderboardPage === "function") {
+          _gameBridge.openLeaderboardPage("daily");
+        }
+        return;
+      }
+      if (typeof _gameBridge.startDailyColorRound === "function") {
+        _gameBridge.startDailyColorRound();
+      }
+    }
+    _gameBridge.handleDailyHomeCardClick = handleDailyHomeCardClick;
+
+    function renderDailyLeaderboard(container, podiumEl, myRankBadge, hudPlayersEl, hudMyRankEl, heroEl, isEnLb) {
+      const today = getUtcDateKey();
+      const targetCol = getDailyTargetColor(today);
+      const targetHex = `#${targetCol.r.toString(16).padStart(2, "0")}${targetCol.g.toString(16).padStart(2, "0")}${targetCol.b.toString(16).padStart(2, "0")}`.toUpperCase();
+      const myAttempt = currentCloudUser ? getMyCurrentDailyAttempt(today) : null;
+      const countdown = formatCountdownHms(getMsUntilNextUtcMidnight());
+      const rewardsStripEl = document.getElementById("dailyRewardsStrip");
+
+      const userLookup = new Map(cachedLeaderboardDocs.map((u) => [u.uid, u]));
+      const sorted = sortDailyEntries(cachedDailyLeaderboardDocs).map((dEntry) => {
+        const prof = userLookup.get(dEntry.uid);
+        return {
+          ...dEntry,
+          customDisplayName: (prof && prof.customDisplayName) ? prof.customDisplayName : (dEntry.displayName || "Giocatore RGB"),
+          photoURL: prof ? (prof.photoURL || null) : null,
+          favoriteColor: (prof && Number.isInteger(prof.favoriteColor)) ? prof.favoriteColor : dEntry.favoriteColor,
+          profileEntry: prof || {
+            uid: dEntry.uid,
+            customDisplayName: dEntry.displayName || "Giocatore RGB",
+            photoURL: null,
+            favoriteColor: dEntry.favoriteColor,
+            unlockedColors: [],
+            unlockedCount: 0,
+            avgAccuracy: 0,
+            rounds: 0,
+            bestStreak: 0,
+            bestScore: null,
+            perfectCount: 0
+          }
+        };
+      });
+
+      const myIdx = currentCloudUser ? sorted.findIndex((e) => e.uid === currentCloudUser.uid) : -1;
+      myDailyRankCached = myIdx >= 0 ? myIdx + 1 : null;
+      if (hudPlayersEl) hudPlayersEl.textContent = String(sorted.length);
+      if (hudMyRankEl) hudMyRankEl.textContent = myIdx >= 0 ? `#${myIdx + 1}` : "#—";
+      if (myRankBadge) {
+        if (currentCloudUser && myIdx >= 0) {
+          myRankBadge.textContent = isEnLb ? `Today: #${myIdx + 1}` : `Oggi: #${myIdx + 1}`;
+          myRankBadge.classList.remove("hidden");
+        } else {
+          myRankBadge.classList.add("hidden");
+        }
+      }
+
+      if (rewardsStripEl) {
+        rewardsStripEl.classList.remove("hidden");
+        rewardsStripEl.innerHTML = `
+          <div class="daily-reward-tier-pill daily-reward-tier-pill--gold">
+            <span class="text-[9.5px] font-black text-amber-200">#1</span>
+            <span class="text-[8.5px] font-bold text-amber-100 leading-tight">${isEnLb ? "2× Leg." : "2× Legg."}</span>
+          </div>
+          <div class="daily-reward-tier-pill daily-reward-tier-pill--silver">
+            <span class="text-[9.5px] font-black text-zinc-100">#2</span>
+            <span class="text-[8.5px] font-bold text-amber-100/90 leading-tight">1L + 1E</span>
+          </div>
+          <div class="daily-reward-tier-pill daily-reward-tier-pill--epic">
+            <span class="text-[9.5px] font-black text-purple-200">#3</span>
+            <span class="text-[8.5px] font-bold text-purple-100 leading-tight">${isEnLb ? "2× Epic" : "2× Epiche"}</span>
+          </div>
+          <div class="daily-reward-tier-pill daily-reward-tier-pill--epic">
+            <span class="text-[9.5px] font-black text-purple-200">#4–5</span>
+            <span class="text-[8.5px] font-bold text-purple-100 leading-tight">${isEnLb ? "1× Epic" : "1× Epica"}</span>
+          </div>
+        `;
+      }
+
+      if (heroEl) {
+        heroEl.classList.remove("hidden");
+        const countText = isEnLb
+          ? `${sorted.length} ${sorted.length === 1 ? "player" : "players"} today`
+          : `${sorted.length} ${sorted.length === 1 ? "giocatore" : "giocatori"} oggi`;
+        if (myAttempt) {
+          const gHex = `#${Number(myAttempt.guessR || 0).toString(16).padStart(2, "0")}${Number(myAttempt.guessG || 0).toString(16).padStart(2, "0")}${Number(myAttempt.guessB || 0).toString(16).padStart(2, "0")}`.toUpperCase();
+          const secStr = `${(Math.max(0, Number(myAttempt.durationMs) || 0) / 1000).toFixed(1)}s`;
+          const myPrizeChip = myIdx >= 0 ? getDailyPrizeChipHtml(myIdx + 1, isEnLb) : "";
+          heroEl.innerHTML = `
+            <div class="relative z-10 flex items-center justify-between gap-2 mb-2.5">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm font-black text-white truncate">${isEnLb ? "Daily Color" : "Colore del Giorno"}</span>
+                  <span class="daily-status-pill is-done">${isEnLb ? "DONE" : "FATTO"}</span>
+                  ${myPrizeChip}
+                </div>
+                <div class="font-mono-code text-[10px] text-zinc-400 mt-0.5 tabular-nums"><span id="dailyHeroCountdownText">${isEnLb ? `Reset in ${countdown}` : `Reset tra ${countdown}`}</span> · ${countText}</div>
+              </div>
+              <div class="text-right font-mono-code shrink-0">
+                <div class="text-base font-black text-amber-200 leading-none tabular-nums">${Number(myAttempt.accuracy || 0).toFixed(1)}%</div>
+                <div class="text-[9px] text-zinc-400 mt-0.5 tabular-nums">${myIdx >= 0 ? `#${myIdx + 1} · ` : ""}${secStr}</div>
+              </div>
+            </div>
+            <div class="relative z-10 grid grid-cols-2 gap-2">
+              <div class="flex items-center gap-2 px-2.5 py-2 rounded-2xl bg-black/45 border border-white/12">
+                <span class="w-8 h-8 rounded-xl border border-white/30 shrink-0 shadow-md" style="background:rgb(${targetCol.r},${targetCol.g},${targetCol.b});"></span>
+                <div class="min-w-0 font-mono-code">
+                  <div class="text-[8.5px] uppercase tracking-wider text-zinc-400">Target</div>
+                  <div class="text-[11px] font-black text-white truncate">${targetHex}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 px-2.5 py-2 rounded-2xl bg-black/45 border border-white/12">
+                <span class="w-8 h-8 rounded-xl border border-white/30 shrink-0 shadow-md" style="background:rgb(${myAttempt.guessR},${myAttempt.guessG},${myAttempt.guessB});"></span>
+                <div class="min-w-0 font-mono-code">
+                  <div class="text-[8.5px] uppercase tracking-wider text-zinc-400">${isEnLb ? "Yours" : "Tuo"}</div>
+                  <div class="text-[11px] font-black text-white truncate">${gHex}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          heroEl.innerHTML = `
+            <div class="relative z-10 flex items-center gap-3">
+              <span class="daily-swatch-chip daily-swatch-chip--mystery !w-12 !h-12 !rounded-2xl !text-xl" aria-hidden="true">${currentCloudUser ? "?" : "🔒"}</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-black text-white truncate">${isEnLb ? "Daily Color" : "Colore del Giorno"}</span>
+                  <span class="daily-status-pill">${today}</span>
+                </div>
+                <div class="font-mono-code text-[10px] text-zinc-300/90 mt-0.5 tabular-nums"><span id="dailyHeroCountdownText">${isEnLb ? `Reset in ${countdown}` : `Reset tra ${countdown}`}</span> · ${countText}</div>
+                <div class="font-mono-code text-[9.5px] text-zinc-400 mt-0.5">${currentCloudUser ? (isEnLb ? "Same color worldwide · boxes awarded after reset" : "Stesso colore per tutti · Box consegnate dopo il reset") : (isEnLb ? "Sign in with Google to play today's color" : "Accedi con Google per giocare il colore di oggi")}</div>
+              </div>
+              <button type="button" id="dailyHeroPlayBtn" class="px-3.5 py-2 rounded-full bg-white text-zinc-950 font-mono-code text-[10.5px] font-black hover:bg-zinc-200 active:scale-95 transition cursor-pointer shrink-0">${currentCloudUser ? (isEnLb ? "Play →" : "Gioca →") : (isEnLb ? "Sign in →" : "Accedi →")}</button>
+            </div>
+          `;
+        }
+        document.getElementById("dailyHeroPlayBtn")?.addEventListener("click", () => handleDailyHomeCardClick());
+      }
+
+      if (cachedDailyLoading) {
+        if (podiumEl) podiumEl.innerHTML = "";
+        container.innerHTML = `<div class="py-8 text-center font-mono-code text-xs text-zinc-400">${isEnLb ? "Loading today's ranking..." : "Caricamento classifica di oggi..."}</div>`;
+        return;
+      }
+
+      if (cachedDailyError) {
+        if (podiumEl) podiumEl.innerHTML = "";
+        const errMsg = cachedDailyError === "permission-denied"
+          ? (isEnLb
+              ? "Publish the updated Firestore rules to enable the Daily Color leaderboard."
+              : "Pubblica le nuove Regole Firestore per attivare la classifica del Colore del Giorno.")
+          : (isEnLb ? "Unable to load today's leaderboard." : "Impossibile caricare la classifica di oggi.");
+        container.innerHTML = `<div class="py-6 px-3 text-center font-mono-code text-[11px] text-rose-300 leading-relaxed">${errMsg}</div>`;
+        return;
+      }
+
+      if (sorted.length === 0) {
+        if (podiumEl) podiumEl.innerHTML = "";
+        container.innerHTML = `<div class="py-6 text-center font-mono-code text-xs text-zinc-400">${isEnLb ? "No one has tried today's color yet. Be the first!" : "Nessuno ha ancora provato il colore di oggi. Sii il primo!"}</div>`;
+        return;
+      }
+
+      const entriesMap = new Map(sorted.map((item) => [item.uid, item.profileEntry]));
+      const getDailySub = (entry) => {
+        const sec = (Math.max(0, Number(entry.durationMs) || 0) / 1000).toFixed(1);
+        return `${entry.gamut === "ryb" ? "RYB" : "RGB"} · ${sec}s`;
+      };
+
+      if (podiumEl) {
+        const podiumOrder = [
+          sorted[1] ? { entry: sorted[1], rank: 2 } : null,
+          sorted[0] ? { entry: sorted[0], rank: 1 } : null,
+          sorted[2] ? { entry: sorted[2], rank: 3 } : null
+        ];
+        podiumEl.innerHTML = podiumOrder.map((slot) => {
+          if (!slot) return `<div aria-hidden="true"></div>`;
+          const { entry, rank } = slot;
+          const isMe = Boolean(currentCloudUser && entry.uid === currentCloudUser.uid);
+          const displayName = escapeHtml(entry.customDisplayName || "Giocatore RGB");
+          const medal = rank === 1 ? "👑" : (rank === 2 ? "🥈" : "🥉");
+          const prizeChip = getDailyPrizeChipHtml(rank, isEnLb);
+          const avatarSize = rank === 1 ? "w-12 h-12" : "w-10 h-10";
+          const ringColor = rank === 1 ? "rgba(250, 204, 21, 0.85)" : (rank === 2 ? "rgba(226, 232, 240, 0.72)" : "rgba(251, 146, 60, 0.72)");
+          const favInt = Number.isInteger(entry.favoriteColor) && entry.favoriteColor >= 0 && entry.favoriteColor < 16777216 ? entry.favoriteColor : null;
+          let cardStyle = "";
+          if (favInt !== null) {
+            const r = (favInt >> 16) & 255, g = (favInt >> 8) & 255, b = favInt & 255;
+            cardStyle = `background: linear-gradient(165deg, rgba(${r}, ${g}, ${b}, ${rank === 1 ? "0.3" : "0.2"}) 0%, rgba(11, 11, 17, 0.94) 72%); border-color: ${rank === 1 ? "rgba(250, 204, 21, 0.65)" : `rgba(${r}, ${g}, ${b}, 0.55)`};`;
+          }
+          return `
+            <div role="button" tabindex="0" data-lb-uid="${escapeHtml(entry.uid)}" data-lb-rank="${rank}" style="${cardStyle}" class="lb-player-row lb-podium-card lb-podium-card--${rank} relative cursor-pointer">
+              <span class="text-sm leading-none drop-shadow">${medal}</span>
+              <div class="relative z-10 rounded-2xl p-[2px]" style="background: linear-gradient(135deg, ${ringColor}, rgba(255,255,255,0.2));">
+                ${entry.photoURL
+                  ? `<img src="${escapeHtml(entry.photoURL)}" alt="" class="${avatarSize} rounded-[14px] object-cover block bg-zinc-900" />`
+                  : `<div class="${avatarSize} rounded-[14px] bg-zinc-900/90 flex items-center justify-center font-mono-code text-xs font-black text-white">${displayName.slice(0, 2).toUpperCase()}</div>`
+                }
+              </div>
+              <div class="relative z-10 w-full min-w-0 px-0.5">
+                <div class="text-[11px] font-black text-white truncate">${displayName}</div>
+                ${isMe ? `<div class="font-mono-code text-[8px] uppercase tracking-wider text-amber-300 font-bold">${isEnLb ? "You" : "Tu"}</div>` : `<div class="font-mono-code text-[8px] text-zinc-400 font-bold">#${rank}</div>`}
+              </div>
+              <div class="relative z-10 mt-auto pt-0.5 font-mono-code flex flex-col items-center gap-1">
+                <div class="text-xs font-black text-white leading-tight tabular-nums">${entry.accuracy.toFixed(1)}%</div>
+                <div class="text-[8px] text-zinc-400 uppercase tracking-wider leading-none">${getDailySub(entry)}</div>
+                ${prizeChip}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const restEntries = sorted.slice(3, 50);
+      if (restEntries.length === 0) {
+        container.innerHTML = `<div class="py-4 text-center font-mono-code text-[10px] text-zinc-500">${isEnLb ? "Tap a player on the podium to view their profile" : "Tocca un giocatore sul podio per aprire la scheda profilo"}</div>`;
+      } else {
+        container.innerHTML = restEntries.map((entry, idx) => {
+          const rank = idx + 4;
+          const isMe = Boolean(currentCloudUser && entry.uid === currentCloudUser.uid);
+          const displayName = escapeHtml(entry.customDisplayName || "Giocatore RGB");
+          const prizeChip = getDailyPrizeChipHtml(rank, isEnLb);
+          const swatchHtml = myAttempt
+            ? `<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-white/40 inline-block" style="background:rgb(${entry.guessR},${entry.guessG},${entry.guessB});"></span>${getDailySub(entry)}</span>`
+            : `<span>${getDailySub(entry)}</span>`;
+          return `
+            <div role="button" tabindex="0" data-lb-uid="${escapeHtml(entry.uid)}" data-lb-rank="${rank}" class="lb-player-row lb-3d-row w-full text-left flex items-center justify-between gap-2.5 px-3 py-2.5 cursor-pointer hover:brightness-110 ${isMe ? "border-amber-300/60" : ""}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 text-center font-mono-code text-xs font-black text-zinc-400 shrink-0 tabular-nums">#${rank}</span>
+                ${entry.photoURL
+                  ? `<img src="${escapeHtml(entry.photoURL)}" alt="" class="w-8 h-8 rounded-xl object-cover border border-white/25 shrink-0" />`
+                  : `<div class="w-8 h-8 rounded-xl bg-white/[0.08] border border-white/20 flex items-center justify-center font-mono-code text-[10px] font-black text-zinc-200 shrink-0">${displayName.slice(0, 2).toUpperCase()}</div>`
+                }
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs sm:text-sm font-bold text-white truncate">${displayName}</span>
+                    ${isMe ? `<span class="font-mono-code text-[9px] uppercase tracking-wider px-1.5 py-0.2 rounded bg-white/20 text-white font-bold shrink-0">${isEnLb ? "You" : "Tu"}</span>` : ""}
+                    ${prizeChip}
+                  </div>
+                  <div class="flex items-center gap-1.5 font-mono-code text-[9px] sm:text-[10px] text-zinc-400">
+                    ${swatchHtml}
+                  </div>
+                </div>
+              </div>
+              <div class="text-right font-mono-code shrink-0">
+                <div class="text-xs sm:text-sm font-black text-white tabular-nums">${entry.accuracy.toFixed(1)}%</div>
+                <div class="text-[9px] sm:text-[10px] text-zinc-400 tabular-nums">${isEnLb ? "dist" : "dist"} ${entry.distance.toFixed(1)}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.querySelectorAll("#phaseLeaderboard .lb-player-row").forEach((rowBtn) => {
+        const openRow = () => {
+          const entry = entriesMap.get(rowBtn.dataset.lbUid);
+          const rankNum = Number(rowBtn.dataset.lbRank) || null;
+          if (entry) openPublicPlayerProfile(entry, rankNum);
+        };
+        rowBtn.addEventListener("click", openRow);
+        rowBtn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openRow();
+          }
+        });
+      });
+    }
+
     function renderLeaderboard() {
       const container = document.getElementById("leaderboardListContainer");
       const podiumEl = document.getElementById("leaderboardPodium");
       const myRankBadge = document.getElementById("leaderboardMyRankBadge");
       const hudPlayersEl = document.getElementById("hudLbPlayersCount");
       const hudMyRankEl = document.getElementById("hudLbMyRankVal");
+      const dailyHeroEl = document.getElementById("dailyLbHeroCard");
+      const dailyRewardsStripEl = document.getElementById("dailyRewardsStrip");
       if (!container) return;
       updateLeaderboardSyncAlertUI();
 
@@ -14856,6 +16204,14 @@
         btn.classList.add("lb-tab-pill");
         btn.classList.toggle("is-active", isAct);
       });
+
+      const isEnLb = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
+      if (activeLeaderboardTab === "daily") {
+        renderDailyLeaderboard(container, podiumEl, myRankBadge, hudPlayersEl, hudMyRankEl, dailyHeroEl, isEnLb);
+        return;
+      }
+      if (dailyHeroEl) dailyHeroEl.classList.add("hidden");
+      if (dailyRewardsStripEl) dailyRewardsStripEl.classList.add("hidden");
 
       let sorted = [...cachedLeaderboardDocs];
       if (activeLeaderboardTab === "unlocked") {
@@ -14867,7 +16223,6 @@
         sorted.sort((a, b) => (b.bestStreak - a.bestStreak) || (b.unlockedCount - a.unlockedCount));
       }
 
-      const isEnLb = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
       if (hudPlayersEl) {
         hudPlayersEl.textContent = sorted.length > 0 ? sorted.length.toLocaleString(isEnLb ? "en-US" : "it-IT") : "0";
       }
@@ -15944,13 +17299,19 @@
             startPresenceHeartbeat();
             startColorGiftsListener(user);
             fetchGlobalLeaderboardData();
+            fetchDailyLeaderboardData();
+            checkAndClaimPastDailyRewards(user);
             if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
           } else {
             stopUserProfileListener();
             stopPresenceHeartbeat();
             stopColorGiftsListener();
+            myDailyCloudAttempt = null;
+            myDailyRankCached = null;
             if (typeof _gameBridge.stopDuelsListeners === "function") _gameBridge.stopDuelsListeners();
             fetchGlobalLeaderboardData();
+            fetchDailyLeaderboardData();
+            updateDailyHomeCardUI();
             if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
           }
           if (typeof _gameBridge.syncCollectionAuthGate === "function") {
@@ -16099,6 +17460,12 @@
         setText("dockHomeLabel", t.homeLabel);
         setText("gameHudHomeLabel", t.homeLabel);
         setText("dockLeaderboardLabel", currentUiLang === "en" ? "Rank" : "Classifica");
+        setText("lbTabDailyLabel", currentUiLang === "en" ? "Today" : "Oggi");
+        updateDailyHomeCardUI();
+        if (typeof _gameBridge.isDailyResultActive === "function" && _gameBridge.isDailyResultActive()) {
+          const nb = document.getElementById("nextRoundBtn");
+          if (nb) nb.textContent = currentUiLang === "en" ? "Today's Leaderboard →" : "Classifica di Oggi →";
+        }
         setText("dockMissionsLabel", currentUiLang === "en" ? "Missions" : "Missioni");
         setText("hudMissionsTitleText", currentUiLang === "en" ? "Missions" : "Missioni");
         setText("hudColTitleText", t.collectionTitle);
@@ -16344,9 +17711,15 @@
         });
       }
 
+      startDailyCountdownTicker();
+      updateDailyHomeCardUI();
+
       const refreshLeaderboardWithSync = async () => {
         await ensureCloudSyncedBeforeLeaderboard();
-        await fetchGlobalLeaderboardData();
+        await Promise.all([
+          fetchGlobalLeaderboardData(),
+          fetchDailyLeaderboardData()
+        ]);
       };
 
       const openLeaderboardPage = (forceTab = null) => {
@@ -16396,6 +17769,9 @@
       document.querySelectorAll(".lb-tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeLeaderboardTab = btn.dataset.lbTab;
+          if (activeLeaderboardTab === "daily") {
+            fetchDailyLeaderboardData();
+          }
           renderLeaderboard();
         });
       });
@@ -16935,13 +18311,17 @@
             deleteQueryMatches("colorGifts", "toUid")
           ]);
 
-          // 3) Elimina il documento pubblico utente (scompare da Classifica, Amici e Online)
+          // 3) Elimina il documento pubblico utente (scompare da Classifica, Amici e Online) e il tentativo giornaliero di oggi
           await deleteDoc(doc(firebaseDb, "users", myUid));
+          try { await deleteDoc(doc(firebaseDb, "dailyColors", getUtcDateKey(), "entries", myUid)); } catch (e) {}
 
           // 4) Pulisce cache locali e stato in memoria
-          ["rgb_calib_16m_unlocked_v1", "rgb_online_meta_v1", "rgb_daily_missions_v1", "rgb_calib_player_stats_v1", "rgb_calib_profile_prefs_v1"].forEach((k) => {
+          ["rgb_calib_16m_unlocked_v1", "rgb_online_meta_v1", "rgb_daily_missions_v1", "rgb_calib_player_stats_v1", "rgb_calib_profile_prefs_v1", "rgb_daily_color_attempt_v1"].forEach((k) => {
             try { window.localStorage.removeItem(k); } catch (e) {}
           });
+          myDailyCloudAttempt = null;
+          myDailyRankCached = null;
+          cachedDailyLeaderboardDocs = cachedDailyLeaderboardDocs.filter((x) => x.uid !== myUid);
           cachedLeaderboardDocs = cachedLeaderboardDocs.filter((x) => x.uid !== myUid);
           allUsersMap.delete(myUid);
           myFriendsUids.clear();
