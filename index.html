@@ -4129,21 +4129,140 @@
       background: rgba(4, 6, 12, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
+    .invite-roadmap-wrap {
+      position: relative;
+      padding: 16px 6px 6px;
+    }
     .invite-progress-track {
       position: relative;
-      height: 10px;
+      height: 12px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       overflow: hidden;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
     }
     .invite-progress-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #38bdf8 0%, #818cf8 48%, #e879f9 78%, #facc15 100%);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+      background: linear-gradient(90deg, #facc15 0%, #38bdf8 34%, #818cf8 66%, #e879f9 100%);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.72), 0 0 10px rgba(250, 204, 21, 0.45);
       transition: width 0.55s var(--ease-fluid);
+    }
+    .invite-roadmap-nodes {
+      position: absolute;
+      inset: 16px 6px auto 6px;
+      height: 12px;
+      pointer-events: none;
+    }
+    @keyframes roadmapNextPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(125, 211, 252, 0.65); }
+      50% { box-shadow: 0 0 0 5px rgba(125, 211, 252, 0); }
+    }
+    .invite-roadmap-node {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 7.5px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.62);
+      background: #0d101b;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      transition: transform 0.3s var(--ease-spring), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+    }
+    .invite-roadmap-node.is-end {
+      transform: translate(-100%, -50%);
+    }
+    .invite-roadmap-node.is-first {
+      width: 24px;
+      height: 24px;
+      font-size: 8.5px;
+      border-color: rgba(253, 224, 71, 0.65);
+      color: #fef08a;
+      background: linear-gradient(145deg, rgba(120, 72, 8, 0.92), rgba(20, 14, 8, 0.96));
+    }
+    .invite-roadmap-node.is-ultra {
+      width: 26px;
+      height: 26px;
+      font-size: 8.5px;
+      border-color: rgba(232, 121, 249, 0.72);
+      color: #f5d0fe;
+      background: linear-gradient(145deg, rgba(112, 26, 117, 0.9), rgba(14, 10, 26, 0.96));
+    }
+    .invite-roadmap-node.is-next {
+      border-color: rgba(125, 211, 252, 0.92);
+      color: #ffffff;
+      animation: roadmapNextPulse 2s ease-in-out infinite;
+    }
+    .invite-roadmap-node.is-first.is-next {
+      border-color: rgba(254, 240, 138, 0.98);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
+    }
+    .invite-roadmap-node.is-done {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      border-color: #e0f2fe;
+      color: #09090d;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .invite-roadmap-node.is-first.is-done {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      border-color: #fef9c3;
+      color: #1c1003;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.82);
+    }
+    .invite-roadmap-node.is-ultra.is-done {
+      transform: translate(-100%, -50%) scale(1.08);
+      background: linear-gradient(135deg, #e879f9, #38bdf8, #fde047);
+      border-color: #ffffff;
+      color: #09090d;
+      box-shadow: 0 0 18px rgba(232, 121, 249, 0.9), 0 0 10px rgba(250, 204, 21, 0.65);
+    }
+    .invite-roadmap-node.is-end.is-next:not(.is-done) {
+      transform: translate(-100%, -50%);
+    }
+    .invite-roadmap-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 13px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .invite-roadmap-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      white-space: nowrap;
+    }
+    .invite-roadmap-chip--gold {
+      border-color: rgba(253, 224, 71, 0.45);
+      background: rgba(250, 204, 21, 0.12);
+      color: #fef08a;
+    }
+    .invite-roadmap-chip--sky {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.1);
+      color: #bae6fd;
+    }
+    .invite-roadmap-chip--ultra {
+      border-color: rgba(232, 121, 249, 0.48);
+      background: rgba(232, 121, 249, 0.12);
+      color: #f5d0fe;
     }
     .invite-milestone-card {
       position: relative;
@@ -4155,7 +4274,19 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: border-color 0.25s ease, transform 0.2s ease;
+      transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .invite-milestone-card--gold {
+      border-color: rgba(253, 224, 71, 0.5);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.18) 0%, rgba(245, 158, 11, 0.09) 55%, rgba(12, 10, 18, 0.8) 100%);
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .invite-milestone-card--gold.is-unlocked {
+      border-color: rgba(254, 240, 138, 0.82);
+      box-shadow: 0 0 24px -6px rgba(250, 204, 21, 0.55);
     }
     .invite-milestone-card--rare {
       border-color: rgba(56, 189, 248, 0.36);
@@ -7970,7 +8101,7 @@
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="online-promo-chip online-promo-chip--you">
                     <span id="onlinePromoChipYouArt" class="inline-flex items-center -space-x-1" aria-hidden="true"></span>
-                    <span id="onlinePromoChipYouLabel">Tu: 1 Rara + Ultra</span>
+                    <span id="onlinePromoChipYouLabel">Tu: 2L · Rare · Ultra</span>
                   </span>
                   <span class="online-promo-chip online-promo-chip--friend">
                     <span id="onlinePromoChipFriendArt" class="inline-flex items-center -space-x-1" aria-hidden="true"></span>
@@ -8206,7 +8337,7 @@
                 <div class="min-w-0 flex-1 space-y-1">
                   <span id="inviteHeroBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-400/18 border border-sky-300/45 font-mono-code text-[9px] font-black uppercase tracking-wider text-sky-200">Programma Inviti</span>
                   <h3 id="inviteHeroTitle" class="text-lg sm:text-xl font-black text-white leading-tight">Invita amici, vinci casse</h3>
-                  <p id="inviteHeroDesc" class="font-mono-code text-[10px] text-zinc-300/90 leading-relaxed">Condividi il tuo link: ogni amico che crea un account ti regala 1 Box Rara. A 10 amici sblocchi 1 Box Ultra!</p>
+                  <p id="inviteHeroDesc" class="font-mono-code text-[10px] text-zinc-300/90 leading-relaxed">Al 1° amico vinci 2 Box Leggendarie (al posto della Rara), poi 1 Box Rara per amico e 1 Box Ultra a 10! Il tuo amico riceve 2 Box Leggendarie gratis.</p>
                 </div>
                 <div id="inviteHeroBoxesArt" class="flex items-center -space-x-2 shrink-0" aria-hidden="true"></div>
               </div>
@@ -8231,26 +8362,50 @@
             <!-- Banner premi pronti / verifica regole -->
             <div id="inviteNoticeBanner" class="hidden px-4 py-2.5 rounded-2xl border border-sky-400/40 bg-sky-500/12 font-mono-code text-[11px] font-bold text-sky-100 text-center"></div>
 
-            <!-- Progresso verso la Box Ultra (10 amici) -->
+            <!-- Progresso a tappe verso la Box Ultra (10 amici) -->
             <div class="duel-panel p-4 space-y-3 border-sky-300/22">
               <div class="flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <div id="inviteProgressHeading" class="text-xs font-black text-white">Obiettivo Box Ultra</div>
+                  <div id="inviteProgressHeading" class="text-xs font-black text-white">Percorso Premi Inviti</div>
                   <div id="inviteProgressSub" class="font-mono-code text-[10px] text-zinc-400 mt-0.5 tabular-nums">0 / 10 amici iscritti tramite il tuo link</div>
                 </div>
                 <span id="inviteProgressCountPill" class="px-2.5 py-1 rounded-full font-mono-code text-[10.5px] font-black bg-white/10 border border-white/20 text-white tabular-nums shrink-0">0 / 10</span>
               </div>
-              <div class="invite-progress-track">
-                <div id="inviteProgressBarFill" class="invite-progress-fill" style="width: 0%;"></div>
+              <div class="invite-roadmap-wrap">
+                <div class="invite-progress-track">
+                  <div id="inviteProgressBarFill" class="invite-progress-fill" style="width: 0%;"></div>
+                </div>
+                <div id="inviteRoadmapNodes" class="invite-roadmap-nodes" aria-hidden="true"></div>
+                <div class="invite-roadmap-legend">
+                  <span class="invite-roadmap-chip invite-roadmap-chip--gold">
+                    <span id="inviteRoadmapFirstArt" class="inline-flex items-center shrink-0" aria-hidden="true"></span>
+                    <span id="inviteRoadmapFirstLabel">1°: 2× Legg.</span>
+                  </span>
+                  <span id="inviteRoadmapMidLabel" class="invite-roadmap-chip invite-roadmap-chip--sky">2°–9°: +1 Rara</span>
+                  <span class="invite-roadmap-chip invite-roadmap-chip--ultra">
+                    <span id="inviteRoadmapUltraArt" class="inline-flex items-center shrink-0" aria-hidden="true"></span>
+                    <span id="inviteRoadmapUltraLabel">10°: Ultra</span>
+                  </span>
+                </div>
               </div>
-              <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+              <div id="inviteMilestoneFirstCard" class="invite-milestone-card invite-milestone-card--gold">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span id="inviteMilestoneFirstArt" class="flex items-center -space-x-2 shrink-0" aria-hidden="true"></span>
+                  <div class="min-w-0">
+                    <div id="inviteMilestoneFirstTitle" class="text-xs font-black text-white leading-tight">1° Amico · 2× Box Leggendarie</div>
+                    <div id="inviteMilestoneFirstDesc" class="font-mono-code text-[9.5px] text-amber-100/85 leading-snug">Bonus speciale al posto della Box Rara</div>
+                  </div>
+                </div>
+                <span id="inviteFirstStatusBadge" class="font-mono-code text-[9.5px] font-black px-2 py-0.5 rounded-full bg-amber-400/22 text-amber-100 border border-amber-300/50 tabular-nums shrink-0 whitespace-nowrap">0/1</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
                 <div class="invite-milestone-card invite-milestone-card--rare">
                   <div class="flex items-center justify-between gap-1.5">
                     <span id="inviteMilestoneRareArt" class="shrink-0" aria-hidden="true"></span>
                     <span id="inviteRareCountBadge" class="font-mono-code text-[9.5px] font-black px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/40 tabular-nums">0×</span>
                   </div>
                   <div id="inviteMilestoneRareTitle" class="text-xs font-black text-white leading-tight">1× Box Rara</div>
-                  <div id="inviteMilestoneRareDesc" class="font-mono-code text-[9.5px] text-sky-200/85 leading-snug">Per ogni amico che crea un account</div>
+                  <div id="inviteMilestoneRareDesc" class="font-mono-code text-[9.5px] text-sky-200/85 leading-snug">Per ogni amico dal 2° in poi</div>
                 </div>
                 <div id="inviteMilestoneUltraCard" class="invite-milestone-card invite-milestone-card--ultra">
                   <div class="flex items-center justify-between gap-1.5">
@@ -15977,6 +16132,15 @@
       }
     }
 
+    function getOrderedReferralsOldestFirst(list) {
+      if (!Array.isArray(list)) return [];
+      return [...list].sort((a, b) => {
+        const diff = (Number(a.createdAtMs) || 0) - (Number(b.createdAtMs) || 0);
+        if (diff !== 0) return diff;
+        return String(a.invitedUid || "").localeCompare(String(b.invitedUid || ""));
+      });
+    }
+
     function showReferralRewardClaimModal(awardedList) {
       const modal = document.getElementById("referralRewardClaimModal");
       const badgeEl = document.getElementById("referralRewardClaimBadge");
@@ -15989,24 +16153,30 @@
 
       const isEn = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
       const isInvitedWelcome = awardedList.some((x) => x.claimType === "invited_welcome");
+      const hasFirstFriend = awardedList.some((x) => x.claimType === "first_friend");
       const hasUltra = awardedList.some((x) => x.claimType === "milestone_10");
       const rareCount = awardedList.filter((x) => x.claimType === "friend").length;
 
       if (badgeEl) {
         badgeEl.textContent = isInvitedWelcome
           ? (isEn ? "✦ Welcome Gift" : "✦ Regalo di Benvenuto")
-          : (hasUltra ? (isEn ? "✦ Ultra Milestone!" : "✦ Traguardo Ultra!") : (isEn ? "🎁 Friend Invite Reward" : "🎁 Premio Invito Amico"));
+          : (hasUltra
+            ? (isEn ? "✦ Ultra Milestone!" : "✦ Traguardo Ultra!")
+            : (hasFirstFriend ? (isEn ? "★ 1st Friend Bonus!" : "★ Bonus 1° Amico!") : (isEn ? "🎁 Friend Invite Reward" : "🎁 Premio Invito Amico")));
       }
       if (titleEl) {
         if (isInvitedWelcome) titleEl.textContent = isEn ? "2 Free Legendary Boxes!" : "2 Box Leggendarie gratis!";
-        else if (hasUltra && rareCount > 0) titleEl.textContent = isEn ? "Rare + Ultra Boxes Won!" : "Box Rara + Box Ultra vinte!";
+        else if (hasUltra && (hasFirstFriend || rareCount > 0)) titleEl.textContent = isEn ? "Invite Rewards + Ultra Box!" : "Premi Invito + Box Ultra!";
         else if (hasUltra) titleEl.textContent = isEn ? "10 Friends! Ultra Box!" : "10 Amici! Box Ultra!";
+        else if (hasFirstFriend && rareCount > 0) titleEl.textContent = isEn ? "2 Legendary + Rare Boxes!" : "2 Leggendarie + Box Rare!";
+        else if (hasFirstFriend) titleEl.textContent = isEn ? "1st Friend! 2 Legendary!" : "1° Amico! 2 Leggendarie!";
         else if (rareCount > 1) titleEl.textContent = isEn ? `${rareCount} Friends Joined!` : `${rareCount} nuovi amici iscritti!`;
         else titleEl.textContent = isEn ? "A friend joined via your link!" : "Un amico si è iscritto!";
       }
       if (subEl) {
         if (isInvitedWelcome) subEl.textContent = isEn ? "Welcome! You joined via a friend's invite link." : "Benvenuto! Ti sei iscritto tramite il link di un amico.";
         else if (hasUltra) subEl.textContent = isEn ? "Thank you for inviting 10 friends to RGB Color." : "Grazie per aver portato 10 amici nel gioco!";
+        else if (hasFirstFriend) subEl.textContent = isEn ? "Your special 1st-friend bonus replaced the Rare Box!" : "Il bonus del 1° amico sostituisce la Box Rara!";
         else subEl.textContent = isEn ? "Your Rare Box rewards are ready to open." : "Le tue Box Rare sono pronte da aprire.";
       }
       if (laterBtn) laterBtn.textContent = isEn ? "Later" : "Più tardi";
@@ -16017,6 +16187,7 @@
         boxSummary.push("legendary", "legendary");
       } else {
         if (hasUltra) boxSummary.push("unique");
+        if (hasFirstFriend) boxSummary.push("legendary", "legendary");
         if (rareCount > 0) {
           for (let i = 0; i < Math.min(rareCount, 4); i++) boxSummary.push("rare");
         }
@@ -16060,8 +16231,23 @@
         const claimedCache = loadLocalClaimedReferrals(user.uid);
         myReferralClaimsSet.forEach((k) => { claimedCache[k] = 1; });
 
+        const ordered = getOrderedReferralsOldestFirst(myReferralsList);
         const candidates = [];
-        myReferralsList.forEach((r) => {
+        if (ordered.length >= 1) {
+          const first = ordered[0];
+          const legacyFirstKey = `ref_${first.invitedUid}`;
+          if (!claimedCache["first_friend"] && !claimedCache[legacyFirstKey]) {
+            candidates.push({
+              claimKey: "first_friend",
+              claimType: "first_friend",
+              invitedUid: first.invitedUid,
+              legacyKey: legacyFirstKey,
+              boxes: ["legendary", "legendary"]
+            });
+          }
+        }
+        for (let i = 1; i < ordered.length; i++) {
+          const r = ordered[i];
           const refKey = `ref_${r.invitedUid}`;
           if (!claimedCache[refKey]) {
             candidates.push({
@@ -16071,8 +16257,8 @@
               boxes: ["rare"]
             });
           }
-        });
-        if (myReferralsList.length >= REFERRAL_ULTRA_TARGET && !claimedCache["milestone_10"]) {
+        }
+        if (ordered.length >= REFERRAL_ULTRA_TARGET && !claimedCache["milestone_10"]) {
           candidates.push({
             claimKey: "milestone_10",
             claimType: "milestone_10",
@@ -16086,10 +16272,17 @@
         const newlyAwarded = [];
         for (const cand of candidates) {
           const claimRef = doc(firebaseDb, "users", user.uid, "referralRewardClaims", cand.claimKey);
+          const legacyRef = cand.legacyKey
+            ? doc(firebaseDb, "users", user.uid, "referralRewardClaims", cand.legacyKey)
+            : null;
           try {
             const didClaim = await runTransaction(firebaseDb, async (tx) => {
               const snap = await tx.get(claimRef);
               if (snap.exists()) return false;
+              if (legacyRef) {
+                const legacySnap = await tx.get(legacyRef);
+                if (legacySnap.exists()) return false;
+              }
               const payload = {
                 uid: user.uid,
                 claimKey: cand.claimKey,
@@ -16098,12 +16291,18 @@
                 claimedAt: serverTimestamp(),
                 claimedAtMs: Date.now()
               };
-              if (cand.claimType === "friend") payload.invitedUid = cand.invitedUid;
+              if (cand.claimType === "friend" || cand.claimType === "first_friend") {
+                payload.invitedUid = cand.invitedUid;
+              }
               tx.set(claimRef, payload);
               return true;
             });
             markLocalClaimedReferral(user.uid, cand.claimKey);
             myReferralClaimsSet.add(cand.claimKey);
+            if (cand.legacyKey) {
+              markLocalClaimedReferral(user.uid, cand.legacyKey);
+              myReferralClaimsSet.add(cand.legacyKey);
+            }
             if (didClaim) newlyAwarded.push(cand);
           } catch (txErr) {
             const code = txErr?.code || "";
@@ -16179,7 +16378,22 @@
         const heroArt = document.getElementById("inviteHeroBoxesArt");
         if (heroArt && !heroArt.dataset.rendered) {
           heroArt.dataset.rendered = "1";
-          heroArt.innerHTML = `<span class="-rotate-6 drop-shadow-[0_6px_16px_rgba(56,189,248,0.45)]">${_gameBridge.getColorBoxArtSvg("rare", 44)}</span><span class="rotate-6 drop-shadow-[0_6px_20px_rgba(232,121,249,0.55)]">${_gameBridge.getColorBoxArtSvg("unique", 52)}</span>`;
+          heroArt.innerHTML = `<span class="-rotate-6 drop-shadow-[0_6px_16px_rgba(250,204,21,0.5)]">${_gameBridge.getColorBoxArtSvg("legendary", 42)}</span><span class="rotate-6 drop-shadow-[0_6px_20px_rgba(232,121,249,0.55)]">${_gameBridge.getColorBoxArtSvg("unique", 52)}</span>`;
+        }
+        const firstArt = document.getElementById("inviteMilestoneFirstArt");
+        if (firstArt && !firstArt.dataset.rendered) {
+          firstArt.dataset.rendered = "1";
+          firstArt.innerHTML = `<span class="-rotate-6 drop-shadow-[0_0_10px_rgba(250,204,21,0.45)]">${_gameBridge.getColorBoxArtSvg("legendary", 32)}</span><span class="rotate-6 drop-shadow-[0_0_10px_rgba(250,204,21,0.45)]">${_gameBridge.getColorBoxArtSvg("legendary", 34)}</span>`;
+        }
+        const roadFirstArt = document.getElementById("inviteRoadmapFirstArt");
+        if (roadFirstArt && !roadFirstArt.dataset.rendered) {
+          roadFirstArt.dataset.rendered = "1";
+          roadFirstArt.innerHTML = _gameBridge.getColorBoxArtSvg("legendary", 13);
+        }
+        const roadUltraArt = document.getElementById("inviteRoadmapUltraArt");
+        if (roadUltraArt && !roadUltraArt.dataset.rendered) {
+          roadUltraArt.dataset.rendered = "1";
+          roadUltraArt.innerHTML = _gameBridge.getColorBoxArtSvg("unique", 13);
         }
         const rareArt = document.getElementById("inviteMilestoneRareArt");
         if (rareArt && !rareArt.dataset.rendered) {
@@ -16203,7 +16417,7 @@
         const chipYouArt = document.getElementById("onlinePromoChipYouArt");
         if (chipYouArt && !chipYouArt.dataset.rendered) {
           chipYouArt.dataset.rendered = "1";
-          chipYouArt.innerHTML = `${_gameBridge.getColorBoxArtSvg("rare", 15)}${_gameBridge.getColorBoxArtSvg("unique", 16)}`;
+          chipYouArt.innerHTML = `${_gameBridge.getColorBoxArtSvg("legendary", 15)}${_gameBridge.getColorBoxArtSvg("rare", 15)}${_gameBridge.getColorBoxArtSvg("unique", 16)}`;
         }
         const chipFriendArt = document.getElementById("onlinePromoChipFriendArt");
         if (chipFriendArt && !chipFriendArt.dataset.rendered) {
@@ -16222,19 +16436,24 @@
       setTxt("onlineTabInviteLabel", isEn ? "Invite" : "Invita");
       setTxt("onlinePromoBadgeText", isEn ? "Gift for both" : "Regalo per entrambi");
       setTxt("onlineQuickInviteTitle", isEn ? "Invite friends, free crates!" : "Invita amici, casse gratis!");
-      setTxt("onlinePromoChipYouLabel", isEn ? "You: 1 Rare + Ultra" : "Tu: 1 Rara + Ultra");
+      setTxt("onlinePromoChipYouLabel", isEn ? "You: 2L · Rare · Ultra" : "Tu: 2L · Rare · Ultra");
       setTxt("onlinePromoChipFriendLabel", isEn ? "Friend: 2 Leg." : "Amico: 2 Legg.");
       setTxt("onlinePromoCtaPill", isEn ? "Invite ›" : "Invita ›");
       setTxt("inviteHeroBadge", isEn ? "Referral Program" : "Programma Inviti");
       setTxt("inviteHeroTitle", isEn ? "Invite friends, win crates" : "Invita amici, vinci casse");
       setTxt("inviteHeroDesc", isEn
-        ? "You get 1 Rare Box per friend & 1 Ultra Box at 10. Your friend gets 2 FREE Legendary Boxes on sign-up!"
-        : "Tu ottieni 1 Box Rara per amico e 1 Box Ultra a 10. Ogni amico riceve 2 Box Leggendarie GRATIS all'iscrizione!");
+        ? "1st friend gives you 2 Legendary Boxes (instead of Rare), then 1 Rare per friend and 1 Ultra at 10! Your friend gets 2 Legendary Boxes free."
+        : "Al 1° amico vinci 2 Box Leggendarie (al posto della Rara), poi 1 Box Rara per amico e 1 Box Ultra a 10! Il tuo amico riceve 2 Box Leggendarie gratis.");
       setTxt("copyInviteLinkBtn", isEn ? "Copy" : "Copia");
       setTxt("shareInviteLinkLabel", isEn ? "Share link" : "Condividi link");
-      setTxt("inviteProgressHeading", isEn ? "Ultra Box Goal" : "Obiettivo Box Ultra");
+      setTxt("inviteProgressHeading", isEn ? "Invite Reward Roadmap" : "Percorso Premi Inviti");
+      setTxt("inviteRoadmapFirstLabel", isEn ? "1st: 2× Leg." : "1°: 2× Legg.");
+      setTxt("inviteRoadmapMidLabel", isEn ? "2nd–9th: +1 Rare" : "2°–9°: +1 Rara");
+      setTxt("inviteRoadmapUltraLabel", isEn ? "10th: Ultra" : "10°: Ultra");
+      setTxt("inviteMilestoneFirstTitle", isEn ? "1st Friend · 2× Legendary Boxes" : "1° Amico · 2× Box Leggendarie");
+      setTxt("inviteMilestoneFirstDesc", isEn ? "Special bonus instead of the Rare Box" : "Bonus speciale al posto della Box Rara");
       setTxt("inviteMilestoneRareTitle", isEn ? "1× Rare Box" : "1× Box Rara");
-      setTxt("inviteMilestoneRareDesc", isEn ? "For each friend who signs up" : "Per ogni amico che crea un account");
+      setTxt("inviteMilestoneRareDesc", isEn ? "For each friend from 2nd onward" : "Per ogni amico dal 2° in poi");
       setTxt("inviteMilestoneUltraTitle", isEn ? "1× Ultra Box" : "1× Box Ultra");
       setTxt("inviteMilestoneUltraDesc", isEn ? "Special bonus at 10 friends" : "Bonus speciale a 10 amici iscritti");
       setTxt("inviteFriendBonusPill", isEn ? "Welcome gift" : "Regalo di benvenuto");
@@ -16249,19 +16468,53 @@
         linkInput.value = currentCloudUser ? buildPersonalInviteUrl(currentCloudUser.uid) : "";
       }
 
-      const total = myReferralsList.length;
+      const ordered = getOrderedReferralsOldestFirst(myReferralsList);
+      const firstFriendUid = ordered.length > 0 ? ordered[0].invitedUid : null;
+      const total = ordered.length;
       const clamped = Math.min(total, REFERRAL_ULTRA_TARGET);
       const pct = Math.min(100, Math.round((clamped / REFERRAL_ULTRA_TARGET) * 100));
+      const rareEarned = Math.max(0, total - 1);
+
       setTxt("inviteProgressSub", isEn
-        ? `${total} / ${REFERRAL_ULTRA_TARGET} friends joined via your link`
-        : `${total} / ${REFERRAL_ULTRA_TARGET} amici iscritti tramite il tuo link`);
+        ? (total >= REFERRAL_ULTRA_TARGET
+          ? `${total} friends joined — Ultra Box unlocked!`
+          : `${total} / ${REFERRAL_ULTRA_TARGET} friends joined (${total === 0 ? "next: 2× Leg." : `${REFERRAL_ULTRA_TARGET - total} left to Ultra`})`)
+        : (total >= REFERRAL_ULTRA_TARGET
+          ? `${total} amici iscritti — Box Ultra sbloccata!`
+          : `${total} / ${REFERRAL_ULTRA_TARGET} amici iscritti (${total === 0 ? "prossimo: 2× Legg." : `-${REFERRAL_ULTRA_TARGET - total} alla Ultra`})`));
       setTxt("inviteProgressCountPill", `${clamped} / ${REFERRAL_ULTRA_TARGET}`);
       const barFill = document.getElementById("inviteProgressBarFill");
       if (barFill) barFill.style.width = `${pct}%`;
       const promoFill = document.getElementById("onlinePromoProgressFill");
       if (promoFill) promoFill.style.width = `${pct}%`;
       setTxt("onlinePromoProgressLabel", `${clamped}/${REFERRAL_ULTRA_TARGET}`);
-      setTxt("inviteRareCountBadge", `${total}×`);
+
+      // Render dynamic 1..10 milestone roadmap nodes along the track
+      const nodesEl = document.getElementById("inviteRoadmapNodes");
+      if (nodesEl) {
+        let nodesHtml = "";
+        for (let i = 1; i <= REFERRAL_ULTRA_TARGET; i++) {
+          const isFirst = i === 1;
+          const isUltra = i === REFERRAL_ULTRA_TARGET;
+          const isDone = total >= i;
+          const isNext = total === i - 1;
+          const cls = [
+            "invite-roadmap-node",
+            isFirst ? "is-first" : "",
+            isUltra ? "is-ultra is-end" : "",
+            isDone ? "is-done" : "",
+            isNext ? "is-next" : ""
+          ].filter(Boolean).join(" ");
+          const leftPct = Math.round((i / REFERRAL_ULTRA_TARGET) * 100);
+          const content = isDone ? "✓" : (isFirst ? "2L" : (isUltra ? "★" : String(i)));
+          nodesHtml += `<span class="${cls}" style="left:${leftPct}%;">${content}</span>`;
+        }
+        nodesEl.innerHTML = nodesHtml;
+      }
+
+      setTxt("inviteFirstStatusBadge", total >= 1 ? (isEn ? "Unlocked ✓" : "Sbloccate ✓") : "0/1");
+      document.getElementById("inviteMilestoneFirstCard")?.classList.toggle("is-unlocked", total >= 1);
+      setTxt("inviteRareCountBadge", `${rareEarned}×`);
       setTxt("inviteUltraStatusBadge", total >= REFERRAL_ULTRA_TARGET ? (isEn ? "Unlocked ✓" : "Sbloccata ✓") : `${clamped}/${REFERRAL_ULTRA_TARGET}`);
       document.getElementById("inviteMilestoneUltraCard")?.classList.toggle("is-unlocked", total >= REFERRAL_ULTRA_TARGET);
       setTxt("inviteListCount", String(total));
@@ -16278,15 +16531,23 @@
         }
       }
 
-      // Badge on Invita tab (unclaimed rewards count)
+      // Badge on Invita tab (unclaimed rewards count matching exact first_friend + ref + milestone_10 logic)
       const inviteBadgeEl = document.getElementById("onlineTabInviteBadge");
       if (inviteBadgeEl) {
         const claimedCache = currentCloudUser ? loadLocalClaimedReferrals(currentCloudUser.uid) : {};
         let unclaimed = 0;
-        myReferralsList.forEach((r) => {
-          const k = `ref_${r.invitedUid}`;
+        if (ordered.length >= 1) {
+          const first = ordered[0];
+          const legacyFirstKey = `ref_${first.invitedUid}`;
+          if (!claimedCache["first_friend"] && !myReferralClaimsSet.has("first_friend")
+            && !claimedCache[legacyFirstKey] && !myReferralClaimsSet.has(legacyFirstKey)) {
+            unclaimed++;
+          }
+        }
+        for (let i = 1; i < ordered.length; i++) {
+          const k = `ref_${ordered[i].invitedUid}`;
           if (!claimedCache[k] && !myReferralClaimsSet.has(k)) unclaimed++;
-        });
+        }
         if (total >= REFERRAL_ULTRA_TARGET && !claimedCache["milestone_10"] && !myReferralClaimsSet.has("milestone_10")) {
           unclaimed++;
         }
@@ -16309,24 +16570,28 @@
         return;
       }
       listEl.innerHTML = myReferralsList.map((r) => {
+        const isFirstInvited = r.invitedUid === firstFriendUid;
         const prof = allUsersMap.get(r.invitedUid);
         const safeName = escapeHtml(prof?.name || r.invitedName || (isEn ? "RGB Player" : "Giocatore RGB"));
         const photo = prof?.photoURL || r.invitedPhoto || null;
         const dateStr = r.createdAtMs > 0
           ? new Date(r.createdAtMs).toLocaleDateString(isEn ? "en-US" : "it-IT", { day: "2-digit", month: "short" })
           : "";
+        const rewardBadge = isFirstInvited
+          ? `<span class="px-2 py-1 rounded-full font-mono-code text-[9px] font-black bg-amber-400/20 border border-amber-300/55 text-amber-100 shrink-0 whitespace-nowrap">${isEn ? "1st · 2× Leg." : "1° · 2× Legg."}</span>`
+          : `<span class="px-2 py-1 rounded-full font-mono-code text-[9px] font-black bg-sky-400/18 border border-sky-300/40 text-sky-200 shrink-0 whitespace-nowrap">${isEn ? "✓ Rare" : "✓ Rara"}</span>`;
         return `
-          <div class="invite-friend-row">
+          <div class="invite-friend-row${isFirstInvited ? " border-amber-300/40 bg-amber-400/[0.06]" : ""}">
             <div class="flex items-center gap-2.5 min-w-0">
               ${photo
-                ? `<img src="${escapeHtml(photo)}" alt="" class="w-9 h-9 rounded-xl object-cover border border-sky-300/40 shrink-0" />`
-                : `<div class="w-9 h-9 rounded-xl bg-sky-500/18 border border-sky-300/40 flex items-center justify-center font-mono-code text-[11px] font-black text-sky-100 shrink-0">${safeName.slice(0, 2).toUpperCase()}</div>`}
+                ? `<img src="${escapeHtml(photo)}" alt="" class="w-9 h-9 rounded-xl object-cover border ${isFirstInvited ? "border-amber-300/55" : "border-sky-300/40"} shrink-0" />`
+                : `<div class="w-9 h-9 rounded-xl ${isFirstInvited ? "bg-amber-500/20 border-amber-300/55 text-amber-100" : "bg-sky-500/18 border-sky-300/40 text-sky-100"} border flex items-center justify-center font-mono-code text-[11px] font-black shrink-0">${safeName.slice(0, 2).toUpperCase()}</div>`}
               <div class="min-w-0">
                 <div class="text-xs font-black text-white truncate">${safeName}</div>
                 <div class="font-mono-code text-[9.5px] text-zinc-400">${dateStr ? `${isEn ? "Joined" : "Iscritto"} · ${dateStr}` : (isEn ? "Account created" : "Account creato")}</div>
               </div>
             </div>
-            <span class="px-2 py-1 rounded-full font-mono-code text-[9px] font-black bg-sky-400/18 border border-sky-300/40 text-sky-200 shrink-0 whitespace-nowrap">${isEn ? "✓ Rare" : "✓ Rara"}</span>
+            ${rewardBadge}
           </div>
         `;
       }).join("");
